@@ -1,0 +1,307 @@
+\section{Hệ thống đề xuất}
+
+\subsection{Ngữ cảnh nghiệp vụ}
+
+\subsubsection{Bối cảnh vận hành trang trại}
+
+Trong phạm vi đề tài, đối tượng nghiên cứu là hoạt động canh tác cà chua ngoài trời tại tỉnh Lâm Đồng. Trang trại được tổ chức thành nhiều khu vực canh tác, có thể khác nhau về diện tích, thời điểm bắt đầu trồng và giai đoạn sinh trưởng.
+
+Hoạt động vận hành trang trại bao gồm theo dõi tình trạng cây trồng, xác định nhu cầu chăm sóc, quản lý nguồn lực, lập kế hoạch và tổ chức thực hiện công việc. Các công việc có thể phát sinh từ nhu cầu chăm sóc định kỳ, tình trạng bất thường của cây trồng hoặc các công việc chưa hoàn thành trong những kế hoạch trước.
+
+Người quản lý chịu trách nhiệm điều phối bốn nhóm nguồn lực chính gồm nhân công, thiết bị, vật tư và nguồn nước. Việc tổ chức thực hiện công việc cần xem xét khả năng đáp ứng của nguồn lực, khung giờ làm việc, điều kiện thời tiết và các ràng buộc kỹ thuật canh tác.
+
+Công nhân trực tiếp thực hiện các công việc được phân công tại khu vực canh tác và ghi nhận kết quả thực tế. Các thông tin phát sinh trong quá trình thực hiện được sử dụng để cập nhật trạng thái công việc và nguồn lực của trang trại.
+
+\subsubsection{Quy trình nghiệp vụ tổng quan}
+
+Quy trình vận hành trang trại được tổ chức thành các giai đoạn từ theo dõi tình trạng canh tác, xác định nhu cầu công việc, lập kế hoạch đến thực hiện và ghi nhận kết quả.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Giai đoạn} & \textbf{Nội dung nghiệp vụ} \\ \hline
+Theo dõi canh tác & Ghi nhận điều kiện môi trường, tình trạng cây trồng và nguồn lực hiện có. \\ \hline
+Xác định nhu cầu công việc & Tổng hợp công việc định kỳ, công việc phát sinh từ tình trạng bất thường và công việc tồn đọng. \\ \hline
+Lập kế hoạch & Xác định các công việc cần thực hiện, thời gian thực hiện và nguồn lực tương ứng. \\ \hline
+Phê duyệt và phân công & Người quản lý xem xét, phê duyệt kế hoạch và giao việc cho công nhân. \\ \hline
+Thực hiện công việc & Công nhân thực hiện công việc, xác nhận kết quả và nêu lý do khi chưa hoàn thành. \\ \hline
+Theo dõi và điều chỉnh & Cập nhật trạng thái công việc, nguồn lực và điều chỉnh kế hoạch khi điều kiện vận hành thay đổi. \\ \hline
+\end{tabularx}
+\caption{Quy trình nghiệp vụ tổng quan}
+\label{tab:overall_business_process}
+\end{table}
+
+Các giai đoạn trên tạo thành một chu trình vận hành liên tục. Kết quả của quá trình thực hiện được sử dụng làm thông tin đầu vào cho các lần lập kế hoạch tiếp theo.
+
+\subsection{Mô tả hệ thống}
+
+\subsubsection{Tổng quan hệ thống}
+
+ViFarm là hệ thống hỗ trợ ra quyết định trong hoạt động canh tác nông nghiệp, kết hợp các chức năng quản lý thông tin trang trại với các chức năng hỗ trợ lập kế hoạch và điều phối công việc trong điều kiện nguồn lực hạn chế.
+
+Hệ thống cung cấp các chức năng quản lý dữ liệu canh tác và nguồn lực, đánh giá rủi ro, cấu hình quy tắc nghiệp vụ, xác định mức độ ưu tiên và lập lịch công việc. Bên cạnh đó, hệ thống hỗ trợ giải thích quyết định, phân tích kịch bản giả định, theo dõi quá trình thực hiện và tổng hợp báo cáo quản trị.
+
+ViFarm đóng vai trò hỗ trợ quá trình ra quyết định thay vì thay thế vai trò của người quản lý. Các phương án do hệ thống cung cấp là cơ sở để người quản lý xem xét, điều chỉnh và tổ chức thực hiện phù hợp với điều kiện thực tế của trang trại.
+
+\subsubsection{Các bên liên quan}
+
+Trong phạm vi đề tài, hai nhóm người dùng trực tiếp của hệ thống được xác định là Người quản lý và Công nhân.
+
+\noindent\textbf{a) Người quản lý}\par\nopagebreak
+Người quản lý chịu trách nhiệm tổ chức, điều phối và giám sát hoạt động canh tác tại trang trại. Phạm vi tương tác với hệ thống bao gồm:
+\begin{itemize}
+    \item Quản lý thông tin trang trại, khu vực canh tác, tài khoản công nhân và nguồn lực.
+    \item Theo dõi tình trạng cây trồng, ghi nhận thông tin quan sát và xem kết quả đánh giá rủi ro.
+    \item Cấu hình mẫu công việc, công việc định kỳ, quy tắc nghiệp vụ và các tham số phục vụ ra quyết định.
+    \item Xem xét đề xuất công việc, lập kế hoạch, phân công và phê duyệt kế hoạch.
+    \item Theo dõi quá trình thực hiện và điều chỉnh kế hoạch khi điều kiện vận hành thay đổi.
+    \item Phân tích kịch bản giả định, truy vết quyết định và tra cứu báo cáo quản trị.
+\end{itemize}
+
+\noindent\textbf{b) Công nhân}\par\nopagebreak
+Công nhân là người trực tiếp thực hiện các công việc tại khu vực canh tác theo kế hoạch được phân công. Phạm vi tương tác với hệ thống bao gồm:
+\begin{itemize}
+    \item Điểm danh trước giờ bắt đầu làm việc.
+    \item Xem danh sách và thông tin chi tiết của các công việc được phân công.
+    \item Xác nhận bắt đầu và hoàn thành công việc.
+    \item Ghi nhận sự cố phát sinh trong quá trình thực hiện.
+    \item Cung cấp hình ảnh lá cây và ghi nhận thông tin quan sát về sự hiện diện của tác nhân truyền bệnh phục vụ đánh giá rủi ro.
+    \item Xác nhận lượng nguồn lực tiêu hao thực tế và tra cứu lịch sử công việc.
+\end{itemize}
+
+Phạm vi truy cập và thao tác của mỗi người dùng được xác định dựa trên vai trò và trang trại trực thuộc. Người quản lý chịu trách nhiệm quản lý tài khoản công nhân trong phạm vi trang trại của mình. Hệ thống không tổ chức vai trò quản trị viên dùng chung giữa các trang trại.
+
+\subsubsection{Các thách thức trong vận hành}
+
+Quá trình xây dựng hệ thống cần xem xét các thách thức phát sinh từ đặc điểm dữ liệu và điều kiện vận hành thực tế của trang trại, bao gồm:
+\begin{itemize}
+    \item \textbf{Sự không đồng nhất của dữ liệu:} Dữ liệu khí tượng, quan trắc đất, hình ảnh cây trồng và thông tin quan sát có sự khác biệt về tần suất cập nhật, độ tin cậy và mức độ đầy đủ.
+    \item \textbf{Sự cạnh tranh nguồn lực:} Nhiều công việc có thể yêu cầu sử dụng cùng một nguồn lực trong những khoảng thời gian trùng nhau.
+    \item \textbf{Sự biến động của điều kiện vận hành:} Thời tiết, số lượng nhân công thực tế, trạng thái thiết bị và nhu cầu công việc có thể thay đổi sau khi kế hoạch được xây dựng.
+    \item \textbf{Tính nhất quán trong quá trình thực hiện:} Việc thay đổi kế hoạch, cập nhật trạng thái công việc và ghi nhận tiêu hao nguồn lực có thể ảnh hưởng đến các công việc và nguồn lực đã được phân bổ.
+    \item \textbf{Khả năng kiểm tra kết quả ra quyết định:} Người quản lý cần xác định được cơ sở hình thành đề xuất và nguyên nhân dẫn đến kết quả phân bổ công việc.
+\end{itemize}
+
+Các thách thức trên là cơ sở để xác định các yêu cầu chức năng, quy tắc nghiệp vụ và yêu cầu phi chức năng của hệ thống.
+
+\subsection{Yêu cầu hệ thống}
+
+\subsubsection{Yêu cầu chức năng}
+
+Các yêu cầu chức năng (FR) được định danh bằng tiền tố FR.
+
+Các yêu cầu chức năng của ViFarm được tổ chức thành mười nhóm nghiệp vụ, bao quát quá trình quản lý trang trại, đánh giá rủi ro, cấu hình tri thức, hình thành đề xuất, lập lịch và thực hiện công việc.
+
+\subsubsubsection{Quản lý trang trại và tài khoản}
+\begin{itemize}
+    \item \textbf{FR-01:} Hệ thống cho phép người quản lý tạo trang trại bằng cách khai báo tên và tọa độ địa lý.
+    \item \textbf{FR-02:} Hệ thống tự động xác định múi giờ của trang trại dựa trên tọa độ địa lý đã khai báo.
+    \item \textbf{FR-03:} Hệ thống cho phép người quản lý tạo, cập nhật và chuyển đổi trạng thái tài khoản công nhân giữa Đang làm việc và Ngừng hoạt động.
+\end{itemize}
+
+\subsubsubsection{Quản lý giai đoạn sinh trưởng và đánh giá rủi ro}
+\begin{itemize}
+    \item \textbf{FR-04:} Hệ thống cho phép người quản lý xem danh mục giai đoạn sinh trưởng của cây cà chua, bao gồm Sinh dưỡng, Ra hoa, Đậu quả, Phát triển quả và Chín.
+    \item \textbf{FR-05:} Hệ thống cho phép người quản lý xác nhận giai đoạn sinh trưởng thực tế của từng khu vực canh tác.
+    \item \textbf{FR-06:} Hệ thống đánh giá và hiển thị kết quả rủi ro theo từng mối nguy tại mỗi khu vực canh tác, bao gồm bệnh hại, thiếu nước và stress nhiệt.
+    \item \textbf{FR-07:} Hệ thống cho phép người quản lý xem và điều chỉnh các tham số vận hành được hỗ trợ của mô hình đánh giá rủi ro tích hợp sẵn, bao gồm các tham số đặc trưng của đất, cây trồng và ngưỡng đánh giá tương ứng, không cho phép thay đổi công thức tính toán cốt lõi.
+\end{itemize}
+
+\subsubsubsection{Quản lý khu vực, lịch làm việc và nguồn lực}
+\begin{itemize}
+    \item \textbf{FR-08:} Hệ thống cho phép người quản lý khai báo và cập nhật thông tin thiết bị, vật tư và nguồn nước của trang trại.
+    \item \textbf{FR-09:} Hệ thống cho phép người quản lý khai báo và cập nhật khu vực canh tác, bao gồm diện tích và nguồn nước chính; ngày bắt đầu trồng được ghi nhận cho từng vụ trồng của khu vực.
+    \item \textbf{FR-10:} Hệ thống cho phép người quản lý thiết lập lịch làm việc theo ngày của trang trại, gồm giờ bắt đầu, giờ kết thúc, ngày làm việc, ngày ngoại lệ và các khoảng nghỉ.
+    \item \textbf{FR-11:} Hệ thống cho phép người quản lý ghi nhận hoạt động nhập kho và kiểm kê vật tư.
+    \item \textbf{FR-12:} Hệ thống cho phép người quản lý cập nhật trạng thái vận hành của thiết bị.
+    \item \textbf{FR-13:} Hệ thống cho phép người quản lý hủy công việc đã được đưa vào kế hoạch nhưng chưa được thực hiện.
+\end{itemize}
+
+\subsubsubsection{Quản lý mẫu công việc, công việc định kỳ và quy tắc nghiệp vụ}
+\begin{itemize}
+    \item \textbf{FR-14:} Hệ thống cho phép người quản lý tạo và chỉnh sửa mẫu công việc; mẫu chưa được sử dụng có thể xóa, còn mẫu đã được dùng phải được ngừng sử dụng hoặc tạo phiên bản mới khi thay đổi nội dung.
+    \item \textbf{FR-15:} Hệ thống cho phép người quản lý thiết lập công việc định kỳ theo chu kỳ số ngày hoặc giai đoạn sinh trưởng, quản lý phiên bản cấu hình và thời điểm hiệu lực.
+    \item \textbf{FR-16:} Hệ thống xác định kỳ đến hạn của cấu hình định kỳ cho ngày được chọn khi lập lịch và cho ngày hiện tại theo tác vụ tự động; tạo đề xuất khi đủ điều kiện và không sinh trùng cho cùng cấu hình, khu vực, vụ trồng và kỳ.
+    \item \textbf{FR-17:} Hệ thống cho phép người quản lý tạo, sửa, kích hoạt và vô hiệu hóa luật theo một hoặc nhiều mối nguy, giai đoạn và khu vực áp dụng; mỗi luật có thể khai báo nhiều hành động sinh việc. Hệ thống quản lý phiên bản, kiểm tra tính hợp lệ và trùng lặp, đồng thời hỗ trợ đánh giá lại trên dữ kiện hiện hành.
+    \end{itemize}
+
+\subsubsubsection{Cấu hình mức độ thiệt hại và trọng số ưu tiên}
+\begin{itemize}
+    \item \textbf{FR-18:} Hệ thống cho phép người quản lý khai báo tỷ lệ suy giảm năng suất tiềm năng tương ứng với từng mối nguy và giai đoạn sinh trưởng.
+    \item \textbf{FR-19:} Hệ thống cho phép người quản lý thực hiện sáu phép so sánh cặp giữa bốn tiêu chí đánh giá công việc, bao gồm chỉ số mối nguy, mức độ thiệt hại, mức độ khẩn cấp và quy mô diện tích.
+    \item \textbf{FR-20:} Hệ thống tính toán và hiển thị bộ trọng số từ kết quả so sánh cặp, thông báo khi bộ đánh giá chưa đáp ứng điều kiện sử dụng và cho phép người quản lý khôi phục bộ trọng số mặc định.
+\end{itemize}
+
+\subsubsubsection{Tiếp nhận dữ liệu và quản lý danh sách đề xuất}
+\begin{itemize}
+    \item \textbf{FR-21:} Hệ thống tiếp nhận dữ liệu khí tượng theo giờ, dữ liệu dự báo thời tiết tại tọa độ trang trại và dữ liệu quan trắc đất, vùng rễ từ các nguồn được tích hợp. Hệ thống ghi nhận đơn vị, vị trí, thời điểm quan trắc và trạng thái hợp lệ của dữ liệu, đồng thời hỗ trợ xác định các đại lượng dẫn xuất cần thiết phục vụ mô hình đánh giá rủi ro.
+    \item \textbf{FR-22:} Hệ thống cho phép công nhân tải lên hình ảnh lá cây tại khu vực canh tác và xem kết quả phân loại hình ảnh.
+    \item \textbf{FR-23:} Hệ thống cho phép người quản lý xem và làm mới danh sách đề xuất chưa duyệt, gồm đề xuất từ luật rủi ro, việc định kỳ đến hạn và đề xuất tạo thủ công; công việc đã duyệt còn tồn đọng được hiển thị riêng để xem xét tái lập lịch.
+    \item \textbf{FR-24:} Hệ thống đề xuất gộp các nhu cầu cùng thao tác và có phạm vi, cửa sổ thời gian tương thích; lưu thành phần và định mức gốc, cho phép người quản lý tách hoặc điều chỉnh phương án trước khi duyệt.
+    \item \textbf{FR-25:} Hệ thống xác định dấu hiệu quá hạn từ thời hạn của đề xuất hoặc công việc đã duyệt, không thêm trạng thái nghiệp vụ riêng; những đối tượng còn hợp lệ tiếp tục được xét trong lần lập lịch sau.
+    \item \textbf{FR-43:} Hệ thống cho phép người quản lý và công nhân ghi nhận thông tin quan sát về sự hiện diện của tác nhân truyền bệnh tại từng khu vực canh tác.
+\end{itemize}
+
+\subsubsubsection{Lập lịch và phê duyệt kế hoạch}
+\begin{itemize}
+    \item \textbf{FR-26:} Hệ thống cho phép người quản lý lập lịch cho một ngày từ hôm nay đến sáu ngày tiếp theo trên các phương án đề xuất còn hiệu lực và công việc đã duyệt cần tái lập lịch; hiển thị giờ, nguồn lực, trạng thái bộ giải và lý do chưa xếp nếu xác định được.
+    \item \textbf{FR-27:} Hệ thống cho phép người quản lý điều chỉnh số lượng nhân công, thời lượng và nhu cầu vật tư của công việc trong lần lập lịch hiện tại; bổ sung công việc thủ công, ghim thời gian thực hiện hoặc chỉ định công nhân.
+    \item \textbf{FR-28:} Hệ thống cho phép người quản lý phê duyệt phương án còn hợp lệ; khi đó mới tạo Task cho ứng viên đề xuất mới, lưu phiên bản kế hoạch, phân công và giữ chỗ, rồi gửi thông báo cho công nhân liên quan.
+    \item \textbf{FR-29:} Hệ thống cho phép người quản lý đối chiếu số lượng công nhân đã điểm danh với kế hoạch dự kiến và kích hoạt tái lập lịch khi có biến động về nguồn lực, điều kiện thời tiết hoặc công việc khẩn cấp.
+    \item \textbf{FR-30:} Hệ thống cho phép người quản lý kích hoạt hoặc vô hiệu hóa cơ chế tự động đưa công việc khẩn cấp vào kế hoạch, đồng thời thiết lập ngưỡng điểm ưu tiên và khoảng thời gian chờ cho từng loại công việc.
+    \item \textbf{FR-31:} Khi đề xuất khẩn đáp ứng chính sách tự duyệt và được kiểm tra lại sau thời gian chờ, hệ thống phê duyệt, tạo Task và phân công trên phiên bản kế hoạch mới mà không thay đổi các phân công đã duyệt, sau đó gửi thông báo.
+    \item \textbf{FR-32:} Hệ thống cho phép người quản lý tạo kịch bản giả định từ kế hoạch tham chiếu, thay đổi các giả định về nhân công, thiết bị, vật tư, nguồn nước và dự báo mưa; thực hiện lại quá trình lập lịch trên tập công việc và điểm ưu tiên tham chiếu, đồng thời so sánh kết quả với kế hoạch gốc.
+\end{itemize}
+
+\subsubsubsection{Quản lý thực hiện công việc}
+\begin{itemize}
+    \item \textbf{FR-33:} Hệ thống cho phép công nhân điểm danh trước giờ bắt đầu làm việc.
+    \item \textbf{FR-34:} Hệ thống cho phép công nhân xem danh sách và thông tin chi tiết của các công việc được phân công, bao gồm khu vực canh tác, khung thời gian, thiết bị và vật tư cần chuẩn bị.
+    \item \textbf{FR-35:} Hệ thống cho phép công nhân xác nhận bắt đầu công việc.
+    \item \textbf{FR-36:} Khi xác nhận công việc chưa hoàn thành, hệ thống yêu cầu công nhân nhập lý do; lý do có thể mô tả sự cố thực tế, không tạo luồng ghi sự cố độc lập.
+    \item \textbf{FR-37:} Hệ thống cho phép công nhân
+xác nhận kết thúc công việc với kết quả hoàn thành
+hoặc chưa hoàn thành, đồng thời xác nhận hoặc điều chỉnh
+lượng vật tư và nước tiêu hao thực tế.
+\end{itemize}
+
+\subsubsubsection{Truy vết quyết định và lịch sử công việc}
+\begin{itemize}
+    \item \textbf{FR-38:} Hệ thống cho phép người quản lý xem chuỗi truy vết của công việc, bao gồm dữ liệu đầu vào, kết quả đánh giá rủi ro, nguồn hình thành đề xuất, phiên bản quy tắc được kích hoạt, cửa sổ thời gian, điểm ưu tiên và kết quả lập lịch tương ứng.
+    \item \textbf{FR-39:} Hệ thống cho phép người quản lý và công nhân tra cứu lịch sử công việc theo thời gian, khu vực, loại công việc và người thực hiện trong phạm vi được cấp quyền.
+\end{itemize}
+
+\subsubsubsection{Báo cáo quản trị}
+\begin{itemize}
+    \item \textbf{FR-40:} Hệ thống cho phép người quản lý xem các ứng viên chưa được bố trí theo lý do xác định được trong lần lập lịch, gồm thời gian, thời tiết và nguồn lực; trường hợp bộ giải chưa kết luận được nguyên nhân phải được hiển thị riêng.
+    \item \textbf{FR-41:} Hệ thống cho phép người quản lý xem báo cáo về tần suất kích hoạt của từng quy tắc, tỷ lệ công việc được phê duyệt và tỷ lệ công việc bị hủy.
+    \item \textbf{FR-42:} Hệ thống cho phép người quản lý xem và đối chiếu các kết quả đánh giá rủi ro tại những thời điểm khác nhau khi có dữ liệu đầu vào hợp lệ, đồng thời hiển thị nguồn dữ liệu và thời điểm đánh giá.
+\end{itemize}
+\subsubsection{Quy tắc nghiệp vụ}
+
+Các quy tắc nghiệp vụ (BR) được định danh bằng tiền tố BR.
+
+Các quy tắc nghiệp vụ xác định những điều kiện và ràng buộc cần được duy trì trong quá trình quản lý trang trại, đánh giá rủi ro, hình thành đề xuất, lập lịch và thực hiện công việc.
+
+\subsubsubsection{Quản lý người dùng và trạng thái canh tác}
+\begin{itemize}
+    \item \textbf{BR-01:} Công nhân ở trạng thái Ngừng hoạt động không được tính vào nguồn nhân lực khả dụng khi lập lịch.
+    \item \textbf{BR-02:} Người dùng chỉ được truy cập và cập nhật dữ liệu thuộc phạm vi trang trại và quyền hạn được cấp.
+    \item \textbf{BR-03:} Giai đoạn sinh trưởng chính thức của khu vực canh tác xác định tri thức đánh giá rủi ro, mức độ thiệt hại và các quy tắc nghiệp vụ được áp dụng.
+    \item \textbf{BR-04:} Giai đoạn sinh trưởng chính thức của khu vực chỉ được thay đổi sau khi người quản lý xác nhận tình trạng thực tế.
+\end{itemize}
+
+\subsubsubsection{Ràng buộc kỹ thuật canh tác và sử dụng nguồn lực}
+\begin{itemize}
+    \item \textbf{BR-05:} Công việc thuộc nhóm Phun chỉ được bắt đầu sau thời điểm lá khô sương và phải kết thúc đủ sớm để thuốc có thời gian khô trước khi mưa.
+    \item \textbf{BR-06:} Công việc phun thuốc tham chiếu sản phẩm thuốc đã khai báo; thời gian cách ly trước thu hoạch được chụp tại thời điểm duyệt và tính từ lần phun thực tế được ghi nhận.
+    \item \textbf{BR-07:} Tại cùng một thời điểm, một máy bơm chỉ được phân bổ cho một khu vực canh tác.
+    \item \textbf{BR-08:} Tổng lượng nước được phân bổ không được vượt quá lượng nước khả dụng của nguồn nước tương ứng.
+    \item \textbf{BR-09:} Công việc thu hoạch chỉ được bắt đầu khi đã qua mốc cách ly muộn nhất tính từ các Task phun có ghi nhận thời điểm phun thực tế tại khu vực.
+    \item \textbf{BR-10:} Công việc thuộc nhóm Khác không mặc định áp dụng các điều kiện đặc thù của nhóm Phun và nhóm Tưới, nhưng vẫn phải đáp ứng các ràng buộc về khung giờ làm việc và nguồn lực được khai báo.
+    \item \textbf{BR-11:} Thiết bị chỉ được phân bổ cho công việc có nhóm hành vi tương thích với nhóm thiết bị.
+    \item \textbf{BR-12:} Nguồn nước được quản lý độc lập với vật tư và không được ghi nhận như một dòng vật tư trong sổ kho.
+    \item \textbf{BR-13:} Mỗi khu vực canh tác có một nguồn nước chính. Một nguồn nước có thể phục vụ nhiều khu vực.
+    \item \textbf{BR-14:} Công việc được bố trí trong khung giờ làm việc theo lịch đã cấu hình.
+\end{itemize}
+
+\subsubsubsection{Quản lý và cập nhật nguồn lực}
+\begin{itemize}
+    \item \textbf{BR-15:} Số lượng vật tư tồn kho chỉ được thay đổi thông qua hoạt động nhập kho, kiểm kê hoặc ghi nhận tiêu hao.
+    \item \textbf{BR-16:} Hoạt động kiểm kê làm thay đổi số lượng tồn kho phải kèm theo lý do điều chỉnh.
+    \item \textbf{BR-17:} Lượng vật tư và nước tiêu hao
+thực tế được ghi nhận khi công việc kết thúc,
+kể cả trường hợp công việc chưa hoàn thành.
+    \item \textbf{BR-18:} Thiết bị ở trạng thái Không hoạt động không được đưa vào quá trình lập lịch.
+    \item \textbf{BR-19:} Công việc đã được phê duyệt nhưng chưa thực hiện chỉ giữ chỗ nguồn lực. Lượng nguồn lực giữ chỗ làm giảm lượng khả dụng phục vụ lập lịch nhưng chưa được ghi nhận là lượng tiêu hao thực tế.
+    \item \textbf{BR-20:} Khi công việc chưa thực hiện bị hủy, hệ thống giải phóng phần nguồn lực đã giữ chỗ và không phát sinh giao dịch hoàn kho đối với nguồn lực chưa tiêu hao.
+\end{itemize}
+
+\subsubsubsection{Quản lý quy tắc và đề xuất công việc}
+\begin{itemize}
+    \item \textbf{BR-21:} Mẫu công việc thuộc nhóm Phun bắt buộc được cấu hình thuộc tính nhạy cảm với mưa. Khi thuộc tính này được kích hoạt, thời gian thuốc cần khô trước khi mưa và ngưỡng xác suất mưa phải được khai báo đầy đủ.
+    \item \textbf{BR-22:} Luật rủi ro được xét theo chu kỳ một giờ, khi người quản lý làm mới danh sách, hoặc sau thay đổi giai đoạn và dữ kiện có liên quan. Một lần xét có thể dùng nhiều kết quả đánh giá mối nguy; mỗi hành động của phiên bản luật khớp có thể sinh một đề xuất riêng.
+    \item \textbf{BR-23:} Bộ trọng số được xác định bằng phương pháp AHP chỉ được đưa vào sử dụng khi tỷ số nhất quán CR nhỏ hơn 0,1.
+    \item \textbf{BR-24:} Chỉ đề xuất cùng khu vực, cùng thao tác hoặc nhóm hành vi tương thích, có cửa sổ giao nhau và định mức có thể hợp nhất mới được đề nghị gộp; cùng một mối nguy và cùng phạm vi không cộng trùng diện tích hoặc lượng nước của một thao tác.
+    \item \textbf{BR-25:} Không tự động gộp hai đề xuất phun dùng sản phẩm thuốc khác nhau thành một lượt xử lý; các vật tư khác loại chỉ được dùng chung nếu thao tác cụ thể cho phép và người quản lý xác nhận.
+    \item \textbf{BR-26:} Khi tách một phương án gộp chưa duyệt, từng đề xuất thành phần giữ nội dung và định mức đã lưu trước khi gộp.
+    \item \textbf{BR-27:} Đề xuất quá hạn chỉ còn trong danh sách hiện hành nếu căn cứ và cửa sổ thực hiện vẫn hợp lệ; công việc đã duyệt chưa thực hiện được xem xét tái lập lịch, không biến trở lại thành đề xuất.
+    \item \textbf{BR-40:} Một lần đánh giá lại không sinh trùng cùng hành động của phiên bản luật trên cùng khu vực, vụ trồng và kỳ xử lý; nếu Task chưa kết thúc đã phục vụ đúng nhu cầu, hệ thống không tạo thêm đề xuất tương đương.
+    \end{itemize}
+
+\subsubsubsection{Lập lịch, phê duyệt và tái lập lịch}
+\begin{itemize}
+    \item \textbf{BR-28:} Nguồn nhân lực của kế hoạch dự kiến được xác định từ danh sách công nhân đang ở trạng thái Đang làm việc.
+    \item \textbf{BR-29:} Công việc được ghim thời gian hoặc được chỉ định công nhân phải duy trì các điều kiện đã ghim trong lần lập lịch tương ứng.
+    \item \textbf{BR-30:} Công việc không có cửa sổ thời gian khả dụng đáp ứng thời lượng thực hiện và các ràng buộc thời gian bắt buộc được xác định là Không khả thi trong lần lập lịch tương ứng và không được đưa vào bộ giải lập lịch. Việc vượt quá thời hạn hoàn thành không mặc nhiên làm công việc mất tính khả thi nếu công việc vẫn được phép thực hiện sau thời hạn đó.
+    \item \textbf{BR-31:} Sau khi chốt điểm danh đầu ngày, nếu nhân lực thực tế đáp ứng kế hoạch đã khóa, kế hoạch được chuyển sang trạng thái thực hiện. Nếu nguồn nhân lực không đáp ứng, phần công việc chưa thực hiện được xem xét tái lập lịch.
+    \item \textbf{BR-32:} Khi thực hiện tái lập lịch, các công việc đang thực hiện và đã hoàn thành phải được giữ nguyên.
+    \item \textbf{BR-33:} Công việc khẩn cấp mặc định phải được Người quản lý phê duyệt. Cơ chế chỉ áp dụng khi Người quản lý đã bật cho loại công việc tương ứng, điểm ưu tiên đạt ngưỡng cấu hình của loại việc, thời gian chờ đã kết thúc và các ràng buộc vận hành được đáp ứng. Đạt ngưỡng điểm ưu tiên không đồng nghĩa với được tự động phê duyệt.
+    \item \textbf{BR-34:} Quá trình phân tích kịch bản What-if không được làm thay đổi kế hoạch gốc, trạng thái công việc thực tế hoặc sổ ghi nhận nguồn lực.
+    \item \textbf{BR-35:} Việc phân bổ nguồn lực phải bảo đảm tổng nhu cầu của các công việc không vượt quá khả năng đáp ứng của nguồn lực tương ứng trong khoảng thời gian sử dụng.
+\end{itemize}
+
+\subsubsubsection{Quản lý phiên bản quy tắc và tính nhất quán của thông tin}
+\begin{itemize}
+    \item \textbf{BR-36:} Việc chỉnh sửa nội dung quy tắc đã được sử dụng trong quá trình ra quyết định phải tạo phiên bản mới, không ghi đè phiên bản đã tham gia vào các quyết định trước đó.
+    \item \textbf{BR-37:} Quy tắc chỉ được kích hoạt sau khi đáp ứng các điều kiện kiểm tra tính hợp lệ và không trùng lặp với quy tắc đang có hiệu lực trong cùng phạm vi áp dụng.
+    \item \textbf{BR-38:} Dữ liệu thiếu hoặc không hợp lệ không được mặc định diễn giải thành trạng thái không có rủi ro.
+    \item \textbf{BR-39:} Công việc được sinh từ quy tắc phải duy trì liên kết với phiên bản quy tắc đã kích hoạt tại thời điểm hình thành đề xuất.
+\end{itemize}
+\subsubsection{Yêu cầu phi chức năng}
+
+Các yêu cầu phi chức năng (NFR) được định danh bằng tiền tố NFR.
+
+Các yêu cầu phi chức năng được xác định nhằm bảo đảm hệ thống đáp ứng các đặc tính chất lượng cần thiết trong quá trình vận hành. Các chỉ tiêu định lượng được sử dụng làm mục tiêu thiết kế và tiêu chí kiểm thử, chưa được xem là kết quả thực nghiệm tại giai đoạn phân tích và thiết kế.
+
+\subsubsubsection{Hiệu năng xử lý}
+\begin{itemize}
+    \item \textbf{NFR-01 -- Hiệu năng Rule Engine:} Trong môi trường kiểm thử được xác định trước, thời gian đánh giá một sự kiện trên tập dữ kiện và quy tắc tương ứng không vượt quá $500\text{ ms}$ ở phân vị 95 (P95), với tối đa 1.000 quy tắc đang hoạt động. Thời gian đo không bao gồm quá trình tiếp nhận dữ liệu từ nguồn bên ngoài.
+    \item \textbf{NFR-02 -- Hiệu năng lập lịch:} Bộ giải lập lịch phải kết thúc quá trình tìm kiếm trong giới hạn thời gian 10 giây đối với mỗi lần chạy thuộc tập kịch bản kiểm thử đã xác định. Hệ thống phải cung cấp kết quả tìm được hoặc trạng thái tương ứng nếu chưa tìm được phương án khả thi trong thời gian giới hạn.
+    \item \textbf{NFR-03 -- Hiệu năng phân tích hình ảnh:} Trong điều kiện phần cứng và môi trường triển khai được xác định trước, thời gian suy luận của mô hình phân loại hình ảnh đối với một ảnh đầu vào không vượt quá 2 giây ở P95, không bao gồm thời gian truyền tải hình ảnh.
+\end{itemize}
+
+\subsubsubsection{Tính nhất quán và khả năng truy vết}
+\begin{itemize}
+    \item \textbf{NFR-04 -- Tính độc lập của dữ liệu mô phỏng:} Quá trình thực hiện What-if không được làm thay đổi dữ liệu vận hành thực tế. Kết quả phân tích phải duy trì được thông tin về dữ liệu tham chiếu và bộ giả định đã sử dụng.
+    \item \textbf{NFR-05 -- Khả năng truy vết quyết định:} Hệ thống phải lưu trữ đầy đủ các thông tin đã được sử dụng trong quá trình hình thành đề xuất, đánh giá ưu tiên và lập lịch công việc.
+    \item \textbf{NFR-06 -- Tính toàn vẹn dữ liệu:} Các thao tác cập nhật trạng thái công việc, phân bổ nguồn lực và ghi nhận tiêu hao phải duy trì tính nhất quán của dữ liệu. Hệ thống không được ghi nhận trùng lượng tiêu hao hoặc tạo trạng thái phân bổ nguồn lực không hợp lệ.
+\end{itemize}
+
+\subsubsubsection{Bảo mật và kiểm soát truy cập}
+\begin{itemize}
+    \item \textbf{NFR-07 -- Xác thực và phân quyền:} Hệ thống phải xác thực người dùng trước khi cho phép truy cập các chức năng nghiệp vụ. Quyền truy cập được xác định dựa trên vai trò và phạm vi trang trại của người dùng.
+    \item \textbf{NFR-08 -- Bảo mật dữ liệu:} Thông tin xác thực và dữ liệu trao đổi giữa các thành phần hệ thống phải được bảo vệ trong quá trình lưu trữ và truyền tải. Mật khẩu không được lưu trữ dưới dạng văn bản thuần.
+    \item \textbf{NFR-09 -- Nhật ký hoạt động:} Hệ thống phải ghi nhận các thao tác quan trọng có ảnh hưởng đến cấu hình nghiệp vụ, nguồn lực và kế hoạch, bao gồm người thực hiện, thời điểm và nội dung thay đổi.
+\end{itemize}
+
+\subsubsubsection{Độ tin cậy và khả năng sử dụng}
+\begin{itemize}
+    \item \textbf{NFR-10 -- Khả năng xử lý gián đoạn:} Khi nguồn dữ liệu bên ngoài không khả dụng hoặc quá trình xử lý gặp lỗi, hệ thống phải ghi nhận trạng thái tương ứng và cung cấp thông báo phù hợp cho người dùng.
+    \item \textbf{NFR-11 -- Khả năng sử dụng:} Giao diện hệ thống phải phù hợp với trách nhiệm của từng nhóm người dùng. Các chức năng quản lý và lập kế hoạch được tổ chức phù hợp với giao diện máy tính; các chức năng dành cho công nhân phải có khả năng sử dụng trên thiết bị di động.
+    \item \textbf{NFR-12 -- Khả năng giải thích:} Thông tin giải thích quyết định phải được trình bày theo cách có thể tiếp cận đối với người dùng không có kiến thức chuyên sâu về thuật toán.
+    \item \textbf{NFR-13 -- Khả năng bảo trì và mở rộng:} Các thành phần xử lý của hệ thống phải được phân tách theo trách nhiệm, tạo điều kiện cập nhật và mở rộng chức năng mà hạn chế ảnh hưởng đến các thành phần khác.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Mã yêu cầu} & \textbf{Tiêu chí kiểm chứng} \\ \hline
+NFR-01 & $\text{P95} \le 500\text{ ms}$ với tối đa 1.000 quy tắc đang hoạt động. \\ \hline
+NFR-02 & Giới hạn thời gian tìm kiếm của bộ giải là 10 giây/lần chạy. \\ \hline
+NFR-03 & $\text{P95} \le 2\text{ giây/ảnh}$ đối với quá trình suy luận. \\ \hline
+NFR-04 & Dữ liệu vận hành không thay đổi sau khi thực hiện What-if. \\ \hline
+NFR-05 & Thông tin truy vết phù hợp với dữ liệu và kết quả xử lý thực tế. \\ \hline
+NFR-06 & Không phát sinh dữ liệu tiêu hao trùng lặp hoặc phân bổ vượt nguồn lực. \\ \hline
+NFR-07, NFR-08 & Ngăn chặn truy cập trái quyền và bảo vệ thông tin xác thực. \\ \hline
+NFR-09 & Các thao tác quan trọng có bản ghi nhật ký tương ứng. \\ \hline
+NFR-10 & Hệ thống phản ánh đúng trạng thái khi nguồn dữ liệu hoặc quá trình xử lý gặp lỗi. \\ \hline
+NFR-11 & Các luồng nghiệp vụ có thể thực hiện trên thiết bị tương ứng với từng nhóm người dùng. \\ \hline
+NFR-12 & Nội dung giải thích phản ánh đúng cơ sở hình thành quyết định. \\ \hline
+NFR-13 & Các thành phần được phân tách trách nhiệm trong thiết kế và hiện thực hệ thống. \\ \hline
+\end{tabularx}
+\caption{Tiêu chí kiểm chứng yêu cầu phi chức năng}
+\label{tab:nfr_verification}
+\end{table}

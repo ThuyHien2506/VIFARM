@@ -1,0 +1,16 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${CORE_SERVICE_PORT:8080}
+spring:
+  application:
+    name: vifarm-core
+  datasource:
+    url: ${JDBC_DATABASE_URL:jdbc:postgresql://localhost:5432/vifarm}
+    username: ${POSTGRES_USER:vifarm}
+    password: ${POSTGRES_PASSWORD:change-me-local-only}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  jackson:
+    time-zone: UTC

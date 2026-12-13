@@ -1,0 +1,1113 @@
+\section{Các bảng dữ liệu trọng tâm}
+\label{app:vf-data-schema}
+
+
+
+
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{User}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{User}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{username} & Tên đăng nhập duy nhất.\\
+\hline
+\texttt{email} & Email xác thực duy nhất.\\
+\hline
+\texttt{password\_hash} & Mật khẩu đã băm.\\
+\hline
+\texttt{full\_name} & Họ tên.\\
+\hline
+\texttt{phone} & Số liên hệ.\\
+\hline
+\texttt{account\_status} & Trạng thái tài khoản.\\
+\hline
+\texttt{created\_at} & Lúc tạo tài khoản.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Farm}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{Farm}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{manager\_id} & FK đến Manager.user\_id.\\
+\hline
+\texttt{name} & Tên trang trại.\\
+\hline
+\texttt{location} & Địa chỉ mô tả.\\
+\hline
+\texttt{latitude} & Vĩ độ.\\
+\hline
+\texttt{longitude} & Kinh độ.\\
+\hline
+\texttt{timezone} & Múi giờ.\\
+\hline
+\texttt{status} & Trạng thái.\\
+\hline
+\texttt{auto\_approval\_config} & Cấu hình tự duyệt.\\
+\hline
+\texttt{risk\_parameters} & Tham số đánh giá rủi ro.\\
+\hline
+\texttt{kc\_stage\_duration\_defaults} & Thời lượng giai đoạn mặc định.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Farm.auto\_approval\_config (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{Farm.auto\_approval\_config (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{task\_type} & Loại việc.\\
+\hline
+\texttt{enabled} & Có bật tự duyệt.\\
+\hline
+\texttt{min\_priority\_score} & Ngưỡng điểm ưu tiên tối thiểu (0--1).\\
+\hline
+\texttt{wait\_minutes} & Thời gian chờ.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Farm.risk\_parameters (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{Farm.risk\_parameters (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{soil} & Tham số đất.\\
+\hline
+\texttt{crop} & Tham số cây.\\
+\hline
+\texttt{thresholds} & Ngưỡng theo mối nguy.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Zone}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{Zone}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{farm\_id} & FK đến Farm.id.\\
+\hline
+\texttt{primary\_water\_source\_id} & FK đến WaterSource.id; tùy chọn.\\
+\hline
+\texttt{name} & Tên khu vực.\\
+\hline
+\texttt{area} & Diện tích canh tác.\\
+\hline
+\texttt{status} & Trạng thái khu vực.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{CropCycle}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{CropCycle}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{zone\_id} & FK đến Zone.id.\\
+\hline
+\texttt{cultivar} & Giống cà chua.\\
+\hline
+\texttt{planting\_date} & Ngày bắt đầu vụ.\\
+\hline
+\texttt{ended\_at} & Ngày kết thúc thực tế.\\
+\hline
+\texttt{current\_stage} & Giai đoạn hiện tại.\\
+\hline
+\texttt{status} & Trạng thái vụ.\\
+\hline
+\texttt{kc\_stage\_duration\_days} & Số ngày từng giai đoạn áp dụng cho vụ.\\
+\hline
+\end{longtable}
+
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{DamageMatrixVersion}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{DamageMatrixVersion}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh phiên bản.\\
+\hline
+\texttt{farm\_id} & FK đến Farm.id.\\
+\hline
+\texttt{version\_no} & Số phiên bản.\\
+\hline
+\texttt{damage\_rates} & Tỷ lệ thiệt hại theo mối nguy và giai đoạn.\\
+\hline
+\texttt{effective\_from} & Thời điểm áp dụng.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{DamageMatrixVersion.damage\_rates (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{DamageMatrixVersion.damage\_rates (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{hazard} & Mối nguy.\\
+\hline
+\texttt{stage} & Giai đoạn.\\
+\hline
+\texttt{loss\_rate} & Tỷ lệ suy giảm trong khoảng 0 đến 1.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{HazardAssessment}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{HazardAssessment}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{cycle\_id} & FK đến CropCycle.id.\\
+\hline
+\texttt{image\_id} & FK đến LeafImage.id; tùy chọn.\\
+\hline
+\texttt{damage\_version\_id} & FK đến DamageMatrixVersion.id; tùy chọn.\\
+\hline
+\texttt{hazard\_type} & Loại mối nguy.\\
+\hline
+\texttt{assessed\_at} & Lúc đánh giá.\\
+\hline
+\texttt{hazard\_index} & Chỉ số H.\\
+\hline
+\texttt{impact\_index} & Chỉ số I.\\
+\hline
+\texttt{risk\_index} & Chỉ số rủi ro tổng hợp.\\
+\hline
+\texttt{risk\_level} & Mức cảnh báo.\\
+\hline
+\texttt{assessment\_status} & Thành công hoặc thiếu dữ liệu.\\
+\hline
+\texttt{input\_snapshot} & Dữ kiện được dùng lúc tính.\\
+\hline
+\texttt{parameter\_snapshot} & Tham số tại lần tính.\\
+\hline
+\texttt{missing\_inputs} & Đầu vào thiếu.\\
+\hline
+\texttt{calculation\_trace} & Các bước tính trung gian.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{HazardAssessment.input\_snapshot (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{HazardAssessment.input\_snapshot (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{metric} & Đại lượng.\\
+\hline
+\texttt{value} & Giá trị.\\
+\hline
+\texttt{source\_id} & Nguồn.\\
+\hline
+\texttt{observed\_or\_valid\_at} & Mốc dữ kiện.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{TaskTemplate}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{TaskTemplate}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{farm\_id} & FK đến Farm.id.\\
+\hline
+\texttt{task\_type} & Loại công việc.\\
+\hline
+\texttt{title\_default} & Tiêu đề gợi ý.\\
+\hline
+\texttt{description\_default} & Mô tả gợi ý.\\
+\hline
+\texttt{duration\_minutes} & Thời lượng dự kiến.\\
+\hline
+\texttt{relative\_due\_days} & Số ngày đến hạn tính từ mốc sinh.\\
+\hline
+\texttt{worker\_count} & Số nhân công yêu cầu.\\
+\hline
+\texttt{environment\_constraints} & Giới hạn môi trường theo loại việc.\\
+\hline
+\texttt{status} & Trạng thái mẫu.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{RuleVersion}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{RuleVersion}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{rule\_id} & FK đến RiskRule.id.\\
+\hline
+\texttt{version\_no} & Số phiên bản.\\
+\hline
+\texttt{event\_type} & Loại sự kiện kích hoạt.\\
+\hline
+\texttt{zone\_scope} & Phạm vi Zone.\\
+\hline
+\texttt{stage\_scope} & Phạm vi giai đoạn.\\
+\hline
+\texttt{conditions} & Cây điều kiện AND.\\
+\hline
+\texttt{actions} & Danh sách hành động, mỗi hành động có action\_key.\\
+\hline
+\texttt{effective\_from} & Thời điểm áp dụng.\\
+\hline
+\texttt{status} & Nháp hoặc đang áp dụng.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{RuleVersion.conditions (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{RuleVersion.conditions (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{operator} & AND.\\
+\hline
+\texttt{clauses} & Các điều kiện field, comparator, value.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{RuleVersion.actions (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{RuleVersion.actions (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{action\_key} & Mã hành động trong phiên bản.\\
+\hline
+\texttt{task\_spec} & Nội dung và định mức việc.\\
+\hline
+\texttt{target\_hazards} & Mối nguy việc xử lý.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{RuleEvaluation}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{RuleEvaluation}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{rule\_version\_id} & FK đến RuleVersion.id.\\
+\hline
+\texttt{cycle\_id} & FK đến CropCycle.id.\\
+\hline
+\texttt{event\_type} & Sự kiện đã xét.\\
+\hline
+\texttt{evaluated\_at} & Lúc xét.\\
+\hline
+\texttt{matched} & Điều kiện có khớp hay không.\\
+\hline
+\texttt{reason} & Giải thích kết quả.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{RecurringRuleVersion}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{RecurringRuleVersion}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{recurring\_rule\_id} & FK đến RecurringRule.id.\\
+\hline
+\texttt{version\_no} & Số phiên bản.\\
+\hline
+\texttt{anchor\_date} & Ngày neo chu kỳ.\\
+\hline
+\texttt{repeat\_unit} & Đơn vị lặp.\\
+\hline
+\texttt{repeat\_interval} & Khoảng cách giữa hai kỳ.\\
+\hline
+\texttt{zone\_scope} & Phạm vi Zone.\\
+\hline
+\texttt{stage\_scope} & Giai đoạn áp dụng.\\
+\hline
+\texttt{action\_spec} & Nội dung việc sau khi chỉnh.\\
+\hline
+\texttt{effective\_from} & Ngày bắt đầu.\\
+\hline
+\texttt{effective\_to} & Ngày kết thúc.\\
+\hline
+\texttt{status} & Trạng thái phiên bản.\\
+\hline
+\end{longtable}
+
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{TaskProposal}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{TaskProposal}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{cycle\_id} & FK đến CropCycle.id.\\
+\hline
+\texttt{template\_id} & FK đến TaskTemplate.id; tùy chọn.\\
+\hline
+\texttt{evaluation\_id} & FK đến RuleEvaluation.id; tùy chọn.\\
+\hline
+\texttt{recurring\_version\_id} & FK đến RecurringRuleVersion.id; tùy chọn.\\
+\hline
+\texttt{created\_by\_manager\_id} & FK đến Manager.user\_id; tùy chọn.\\
+\hline
+\texttt{source\_type} & Nguồn luật, định kỳ hoặc thủ công.\\
+\hline
+\texttt{action\_key} & Hành động thuộc phiên bản luật.\\
+\hline
+\texttt{occurrence\_key} & Khóa chống sinh trùng kỳ định kỳ.\\
+\hline
+\texttt{task\_type} & Loại việc.\\
+\hline
+\texttt{title} & Tên việc.\\
+\hline
+\texttt{description} & Nội dung việc.\\
+\hline
+\texttt{earliest\_start\_at} & Đầu cửa sổ khả thi.\\
+\hline
+\texttt{latest\_end\_at} & Cuối cửa sổ khả thi.\\
+\hline
+\texttt{due\_at} & Hạn thực hiện.\\
+\hline
+\texttt{duration\_minutes} & Thời lượng.\\
+\hline
+\texttt{worker\_count} & Số nhân công.\\
+\hline
+\texttt{target\_hazards} & Mối nguy mà hành động xử lý.\\
+\hline
+\texttt{environment\_constraints} & Điều kiện thời tiết đã chỉnh.\\
+\hline
+\texttt{spec\_snapshot} & Chi tiết bổ sung sau khi điền mẫu.\\
+\hline
+\texttt{status} & Chờ, hết hiệu lực hoặc đã duyệt.\\
+\hline
+\texttt{invalidated\_at} & Lúc hết hiệu lực.\\
+\hline
+\texttt{invalidation\_reason} & Mã lý do hết hiệu lực.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{TaskProposal.spec\_snapshot (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{TaskProposal.spec\_snapshot (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{template\_values} & Nội dung điền từ mẫu.\\
+\hline
+\texttt{overrides} & Phần Manager đã chỉnh.\\
+\hline
+\texttt{type\_specific} & Trường phụ theo loại việc.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{ProposalBundle}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{ProposalBundle}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{cycle\_id} & FK đến CropCycle.id.\\
+\hline
+\texttt{formed\_at} & Lúc tạo phương án.\\
+\hline
+\texttt{task\_type} & Loại thao tác chung.\\
+\hline
+\texttt{earliest\_start\_at} & Đầu cửa sổ giao.\\
+\hline
+\texttt{latest\_end\_at} & Cuối cửa sổ giao.\\
+\hline
+\texttt{duration\_minutes} & Thời lượng sau gộp.\\
+\hline
+\texttt{worker\_count} & Số người sau gộp.\\
+\hline
+\texttt{merged\_resource\_snapshot} & Định mức nguồn lực sau gộp.\\
+\hline
+\texttt{status} & Hiện hành hoặc đã thay thế.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{ProposalBundle.merged\_resource\_snapshot (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{ProposalBundle.merged\_resource\_snapshot (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{materials} & Sản phẩm và lượng sau gộp.\\
+\hline
+\texttt{equipment} & Loại và số lượng.\\
+\hline
+\texttt{water} & Nguồn và lượng.\\
+\hline
+\texttt{worker\_count} & Số người.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{PriorityPolicyVersion}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{PriorityPolicyVersion}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{farm\_id} & FK đến Farm.id.\\
+\hline
+\texttt{version\_no} & Số phiên bản.\\
+\hline
+\texttt{w\_h} & Trọng số mối nguy.\\
+\hline
+\texttt{w\_i} & Trọng số ảnh hưởng.\\
+\hline
+\texttt{w\_u} & Trọng số khẩn cấp.\\
+\hline
+\texttt{w\_a} & Trọng số diện tích.\\
+\hline
+\texttt{pairwise\_matrix} & Sáu so sánh cặp AHP.\\
+\hline
+\texttt{consistency\_ratio} & Tỷ số nhất quán CR.\\
+\hline
+\texttt{effective\_from} & Thời điểm hiệu lực.\\
+\hline
+\texttt{status} & Trạng thái.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{PriorityScore}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{PriorityScore}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{bundle\_id} & FK đến ProposalBundle.id.\\
+\hline
+\texttt{policy\_version\_id} & FK đến PriorityPolicyVersion.id.\\
+\hline
+\texttt{calculated\_at} & Lúc tính.\\
+\hline
+\texttt{hazard\_score} & Thành phần H và I sau tổng hợp.\\
+\hline
+\texttt{urgency\_score} & Độ khẩn cấp U.\\
+\hline
+\texttt{area\_score} & Diện tích A.\\
+\hline
+\texttt{total\_score} & Điểm ưu tiên cuối.\\
+\hline
+\texttt{hazard\_contributions} & Điểm của từng mối nguy.\\
+\hline
+\texttt{criterion\_trace} & Các bước tính SAW và gộp.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{PriorityScore.hazard\_contributions (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{PriorityScore.hazard\_contributions (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{hazard} & Mối nguy mục tiêu.\\
+\hline
+\texttt{h} & Chỉ số H.\\
+\hline
+\texttt{i} & Chỉ số I.\\
+\hline
+\texttt{q} & Điểm thành phần dùng tổng hợp.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{ScheduleRun}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{ScheduleRun}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{farm\_id} & FK đến Farm.id.\\
+\hline
+\texttt{schedule\_date} & Ngày cần lập lịch.\\
+\hline
+\texttt{requested\_at} & Lúc yêu cầu.\\
+\hline
+\texttt{started\_at} & Lúc solver bắt đầu.\\
+\hline
+\texttt{finished\_at} & Lúc solver kết thúc.\\
+\hline
+\texttt{solver\_status} & Có nghiệm, vô nghiệm, chưa rõ hoặc lỗi.\\
+\hline
+\texttt{time\_limit\_seconds} & Giới hạn thời gian solver.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{RunCandidate}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{RunCandidate}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{run\_id} & FK đến ScheduleRun.id.\\
+\hline
+\texttt{bundle\_id} & FK đến ProposalBundle.id; tùy chọn.\\
+\hline
+\texttt{existing\_task\_id} & FK đến Task.id; tùy chọn.\\
+\hline
+\texttt{score\_id} & FK đến PriorityScore.id; tùy chọn.\\
+\hline
+\texttt{selected} & Có được xếp trong lần chạy.\\
+\hline
+\texttt{unscheduled\_reason} & Mã lý do chưa xếp.\\
+\hline
+\texttt{priority\_value} & Điểm solver đã dùng.\\
+\hline
+\texttt{score\_snapshot} & Căn cứ điểm tại lần chạy.\\
+\hline
+\texttt{resource\_snapshot} & Nhu cầu nguồn lực và công nhân ghim đưa vào solver.\\
+\hline
+\texttt{earliest\_start\_at} & Đầu cửa sổ.\\
+\hline
+\texttt{latest\_end\_at} & Cuối cửa sổ.\\
+\hline
+\texttt{duration\_minutes} & Thời lượng.\\
+\hline
+\texttt{planned\_start\_at} & Giờ solver chọn.\\
+\hline
+\texttt{planned\_end\_at} & Giờ kết thúc dự kiến.\\
+\hline
+\texttt{pinned\_start\_at} & Giờ bắt đầu bị ghim.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{RunCandidate.resource\_snapshot (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{RunCandidate.resource\_snapshot (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{worker\_count} & Số người.\\
+\hline
+\texttt{pinned\_worker\_ids} & Công nhân được ghim trước khi giải; có thể rỗng.\\
+\hline
+\texttt{equipment} & Loại và số lượng.\\
+\hline
+\texttt{materials} & Sản phẩm và lượng.\\
+\hline
+\texttt{water} & Nguồn và lượng.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{RunCandidateWorker}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{RunCandidateWorker}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{candidate\_id} & PK ghép; FK đến RunCandidate.id.\\
+\hline
+\texttt{worker\_id} & PK ghép; FK đến Worker.user\_id; công nhân được bộ giải chọn.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{PlanVersion}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{PlanVersion}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{farm\_id} & FK đến Farm.id.\\
+\hline
+\texttt{run\_id} & FK đến ScheduleRun.id.\\
+\hline
+\texttt{schedule\_date} & Ngày vận hành.\\
+\hline
+\texttt{version\_no} & Phiên bản của Farm và ngày.\\
+\hline
+\texttt{status} & Nháp, duyệt hoặc thay thế.\\
+\hline
+\texttt{saved\_at} & Lúc lưu.\\
+\hline
+\texttt{approved\_at} & Lúc duyệt.\\
+\hline
+\texttt{approval\_source} & Thủ công hoặc tự động.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Task}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{Task}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{cycle\_id} & FK đến CropCycle.id.\\
+\hline
+\texttt{origin\_bundle\_id} & FK đến ProposalBundle.id; tùy chọn.\\
+\hline
+\texttt{approved\_candidate\_id} & FK đến RunCandidate.id; tùy chọn.\\
+\hline
+\texttt{task\_type} & Loại công việc.\\
+\hline
+\texttt{title} & Tên việc.\\
+\hline
+\texttt{description} & Nội dung đã duyệt.\\
+\hline
+\texttt{earliest\_start\_at} & Đầu cửa sổ.\\
+\hline
+\texttt{due\_at} & Hạn thực hiện.\\
+\hline
+\texttt{status} & Trạng thái vòng đời.\\
+\hline
+\texttt{approved\_at} & Lúc duyệt.\\
+\hline
+\texttt{approval\_source} & Thủ công hoặc tự động.\\
+\hline
+\texttt{applied\_auto\_config} & Cấu hình đã dùng khi tự duyệt; rỗng nếu duyệt thủ công.\\
+\hline
+\texttt{started\_by\_worker\_id} & FK đến Worker.user\_id; người xác nhận bắt đầu.\\
+\hline
+\texttt{actual\_started\_at} & Lúc bắt đầu thực tế.\\
+\hline
+\texttt{actual\_finished\_at} & Lúc kết thúc thực tế.\\
+\hline
+\texttt{finished\_by\_worker\_id} & FK đến Worker.user\_id; người xác nhận kết thúc.\\
+\hline
+\texttt{incomplete\_reason} & Lý do chưa hoàn thành.\\
+\hline
+\texttt{completed\_work\_note} & Ghi chú kết quả.\\
+\hline
+\texttt{sprayed\_at} & Mốc đã phun nếu có.\\
+\hline
+\texttt{completion\_image\_uri} & Ảnh kết quả nếu có.\\
+\hline
+\texttt{approved\_resource\_snapshot} & Định mức và PHI đã duyệt.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Task.applied\_auto\_config (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{Task.applied\_auto\_config (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{task\_type} & Loại việc được tự duyệt.\\
+\hline
+\texttt{enabled} & Trạng thái bật tại lúc duyệt.\\
+\hline
+\texttt{min\_priority\_score} & Ngưỡng điểm đã áp dụng.\\
+\hline
+\texttt{wait\_minutes} & Thời gian chờ đã áp dụng.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Task.approved\_resource\_snapshot (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{Task.approved\_resource\_snapshot (JSONB)}}\\
+\hline
+\textbf{Thành phần} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{materials} & Sản phẩm và định mức đã duyệt.\\
+\hline
+\texttt{equipment} & Số thiết bị.\\
+\hline
+\texttt{water} & Lượng nước.\\
+\hline
+\texttt{spray\_phi\_days} & PHI của sản phẩm thuốc lúc duyệt.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Assignment}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{Assignment}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{plan\_version\_id} & FK đến PlanVersion.id.\\
+\hline
+\texttt{task\_id} & FK đến Task.id.\\
+\hline
+\texttt{candidate\_id} & FK đến RunCandidate.id; tùy chọn.\\
+\hline
+\texttt{planned\_start\_at} & Bắt đầu dự kiến.\\
+\hline
+\texttt{planned\_end\_at} & Kết thúc dự kiến.\\
+\hline
+\texttt{pinned\_start\_at} & Giờ bắt đầu Manager ghim.\\
+\hline
+\texttt{worker\_count} & Số nhân công yêu cầu; đối chiếu với danh sách được phân công.\\
+\hline
+\texttt{allocation\_status} & Trạng thái phân bổ.\\
+\hline
+\end{longtable}
+
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{AssignmentWorker}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{AssignmentWorker}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{assignment\_id} & PK ghép; FK đến Assignment.id.\\
+\hline
+\texttt{worker\_id} & PK ghép; FK đến Worker.user\_id.\\
+\hline
+\end{longtable}
+
+\noindent Kết quả lập lịch lưu công nhân dự kiến trong \texttt{RunCandidateWorker}. Khi kế hoạch được duyệt, hệ thống kiểm tra lại khả dụng và ghi phân công có hiệu lực vào \texttt{AssignmentWorker}; số người được giao phải đáp ứng nhu cầu của công việc.\par
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Equipment}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{Equipment}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{farm\_id} & FK đến Farm.id.\\
+\hline
+\texttt{name} & Tên thiết bị.\\
+\hline
+\texttt{equipment\_type} & Loại thiết bị.\\
+\hline
+\texttt{total\_quantity} & Tổng số.\\
+\hline
+\texttt{active\_quantity} & Số sử dụng được.\\
+\hline
+\texttt{status} & Trạng thái.\\
+\hline
+\texttt{capability} & Đặc tính kỹ thuật nếu cần.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Material}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{Material}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{farm\_id} & FK đến Farm.id.\\
+\hline
+\texttt{name} & Tên sản phẩm.\\
+\hline
+\texttt{material\_type} & Loại vật tư.\\
+\hline
+\texttt{unit} & Đơn vị.\\
+\hline
+\texttt{status} & Trạng thái.\\
+\hline
+\texttt{is\_pesticide} & Có phải thuốc hay không.\\
+\hline
+\texttt{phi\_days} & Số ngày cách ly thu hoạch của thuốc.\\
+\hline
+\texttt{rainfast\_minutes} & Thời gian khô trước mưa.\\
+\hline
+\texttt{minimum\_reapplication\_days} & Khoảng cách lần phun tiếp theo.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{WaterSource}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{WaterSource}}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Mô tả}\\
+\hline
+\endhead
+\texttt{id} & PK; định danh duy nhất.\\
+\hline
+\texttt{farm\_id} & FK đến Farm.id.\\
+\hline
+\texttt{name} & Tên nguồn.\\
+\hline
+\texttt{unit} & Đơn vị nước.\\
+\hline
+\texttt{status} & Trạng thái.\\
+\hline
+\texttt{flow\_rate} & Lưu lượng khai báo.\\
+\hline
+\end{longtable}

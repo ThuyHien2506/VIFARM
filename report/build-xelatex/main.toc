@@ -1,0 +1,193 @@
+\thispagestyle {empty}
+\babel@toc {vietnamese}{}\relax 
+\contentsline {section}{Lời cam đoan}{i}{section*.2}%
+\contentsline {section}{Lời cảm ơn}{ii}{section*.3}%
+\contentsline {section}{Tóm tắt}{iii}{section*.4}%
+\contentsline {section}{Danh mục chữ viết tắt}{vii}{section*.6}%
+\contentsline {section}{\numberline {1}Giới thiệu}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Động cơ của đề tài}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Mục tiêu}{2}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Phạm vi}{3}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Phạm vi nghiên cứu và ứng dụng}{3}{subsubsection.1.3.1}%
+\contentsline {subsubsection}{\numberline {1.3.2}Phạm vi dữ liệu và đánh giá}{3}{subsubsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.4}Ý nghĩa}{3}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}Ý nghĩa thực tiễn}{3}{subsubsection.1.4.1}%
+\contentsline {subsubsection}{\numberline {1.4.2}Ý nghĩa khoa học}{4}{subsubsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.5}Cấu trúc báo cáo}{4}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Cơ sở lý thuyết}{6}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Cơ sở nông học phục vụ đánh giá rủi ro}{6}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Giai đoạn sinh trưởng và nhu cầu chăm sóc}{6}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}Các yếu tố môi trường và dữ liệu quan trắc}{6}{subsubsection.2.1.2}%
+\contentsline {subsubsection}{\numberline {2.1.3}Các nhóm mối nguy và phương pháp đánh giá}{8}{subsubsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.2}Trí tuệ nhân tạo và phân tích dữ liệu đa phương thức}{11}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Thị giác máy tính và mạng nơ-ron tích chập}{11}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Học chuyển giao trong phân loại bệnh cây}{12}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Kỹ thuật dung hợp dữ liệu đa phương thức (Multimodal Fusion)}{12}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}Các chỉ số đánh giá hiệu năng mô hình}{14}{subsubsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.3}Cơ sở lý thuyết về hệ thống hỗ trợ ra quyết định}{15}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Tổng quan về FMIS và DSS trong nông nghiệp}{15}{subsubsection.2.3.1}%
+\contentsline {subsubsubsection}{\numberline {2.3.1.1}Hệ thống thông tin quản lý nông nghiệp}{15}{subsubsubsection.2.3.1.1}%
+\contentsline {subsubsubsection}{\numberline {2.3.1.2}Hệ thống hỗ trợ ra quyết định}{16}{subsubsubsection.2.3.1.2}%
+\contentsline {subsubsection}{\numberline {2.3.2}Mô hình Business Rule và cơ chế thực thi}{16}{subsubsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.3}Ra quyết định đa tiêu chí và phương pháp tính điểm ưu tiên}{18}{subsubsection.2.3.3}%
+\contentsline {subsubsubsection}{\numberline {2.3.3.1}Bài toán ra quyết định đa tiêu chí}{18}{subsubsubsection.2.3.3.1}%
+\contentsline {subsubsubsection}{\numberline {2.3.3.2}Cơ sở đánh giá mức độ khẩn cấp trong điều độ công việc}{19}{subsubsubsection.2.3.3.2}%
+\contentsline {subsubsubsection}{\numberline {2.3.3.3}Xác định trọng số tiêu chí bằng phương pháp AHP}{19}{subsubsubsection.2.3.3.3}%
+\contentsline {subsubsubsection}{\numberline {2.3.3.4}Phương pháp cộng trọng số đơn giản (SAW)}{21}{subsubsubsection.2.3.3.4}%
+\contentsline {subsubsection}{\numberline {2.3.4}Tối ưu hóa lập lịch dưới ràng buộc nguồn lực}{22}{subsubsection.2.3.4}%
+\contentsline {subsubsubsection}{\numberline {2.3.4.1}Từ bài toán thỏa mãn ràng buộc đến bài toán tối ưu ràng buộc}{22}{subsubsubsection.2.3.4.1}%
+\contentsline {subsubsubsection}{\numberline {2.3.4.2}RCPSP và các biến thể mở rộng}{22}{subsubsubsection.2.3.4.2}%
+\contentsline {subsubsubsection}{\numberline {2.3.4.3}Các phương pháp giải bài toán lập lịch}{23}{subsubsubsection.2.3.4.3}%
+\contentsline {subsubsection}{\numberline {2.3.5}Tính minh bạch và truy vết quyết định}{24}{subsubsection.2.3.5}%
+\contentsline {subsubsubsection}{\numberline {2.3.5.1}Khả năng giải thích}{24}{subsubsubsection.2.3.5.1}%
+\contentsline {subsubsubsection}{\numberline {2.3.5.2}Các dạng giải thích trong DSS}{24}{subsubsubsection.2.3.5.2}%
+\contentsline {subsubsection}{\numberline {2.3.6}Mô phỏng và phân tích kịch bản What-if}{25}{subsubsection.2.3.6}%
+\contentsline {section}{\numberline {3}Công trình và hệ thống liên quan}{26}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Các công trình khoa học liên quan}{26}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Các hệ thống và phần mềm hiện có}{27}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Đánh giá và so sánh}{28}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Khoảng trống và định vị đề tài}{29}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Hệ thống đề xuất}{30}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Ngữ cảnh nghiệp vụ}{30}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Bối cảnh vận hành trang trại}{30}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}Quy trình nghiệp vụ tổng quan}{30}{subsubsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.2}Mô tả hệ thống}{31}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Tổng quan hệ thống}{31}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Các bên liên quan}{31}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}Các thách thức trong vận hành}{32}{subsubsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.3}Yêu cầu hệ thống}{32}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Yêu cầu chức năng}{32}{subsubsection.4.3.1}%
+\contentsline {subsubsubsection}{\numberline {4.3.1.1}Quản lý trang trại và tài khoản}{33}{subsubsubsection.4.3.1.1}%
+\contentsline {subsubsubsection}{\numberline {4.3.1.2}Quản lý giai đoạn sinh trưởng và đánh giá rủi ro}{33}{subsubsubsection.4.3.1.2}%
+\contentsline {subsubsubsection}{\numberline {4.3.1.3}Quản lý khu vực, lịch làm việc và nguồn lực}{33}{subsubsubsection.4.3.1.3}%
+\contentsline {subsubsubsection}{\numberline {4.3.1.4}Quản lý mẫu công việc, công việc định kỳ và quy tắc nghiệp vụ}{34}{subsubsubsection.4.3.1.4}%
+\contentsline {subsubsubsection}{\numberline {4.3.1.5}Cấu hình mức độ thiệt hại và trọng số ưu tiên}{34}{subsubsubsection.4.3.1.5}%
+\contentsline {subsubsubsection}{\numberline {4.3.1.6}Tiếp nhận dữ liệu và quản lý danh sách đề xuất}{34}{subsubsubsection.4.3.1.6}%
+\contentsline {subsubsubsection}{\numberline {4.3.1.7}Lập lịch và phê duyệt kế hoạch}{35}{subsubsubsection.4.3.1.7}%
+\contentsline {subsubsubsection}{\numberline {4.3.1.8}Quản lý thực hiện công việc}{36}{subsubsubsection.4.3.1.8}%
+\contentsline {subsubsubsection}{\numberline {4.3.1.9}Truy vết quyết định và lịch sử công việc}{36}{subsubsubsection.4.3.1.9}%
+\contentsline {subsubsubsection}{\numberline {4.3.1.10}Báo cáo quản trị}{36}{subsubsubsection.4.3.1.10}%
+\contentsline {subsubsection}{\numberline {4.3.2}Quy tắc nghiệp vụ}{36}{subsubsection.4.3.2}%
+\contentsline {subsubsubsection}{\numberline {4.3.2.1}Quản lý người dùng và trạng thái canh tác}{37}{subsubsubsection.4.3.2.1}%
+\contentsline {subsubsubsection}{\numberline {4.3.2.2}Ràng buộc kỹ thuật canh tác và sử dụng nguồn lực}{37}{subsubsubsection.4.3.2.2}%
+\contentsline {subsubsubsection}{\numberline {4.3.2.3}Quản lý và cập nhật nguồn lực}{38}{subsubsubsection.4.3.2.3}%
+\contentsline {subsubsubsection}{\numberline {4.3.2.4}Quản lý quy tắc và đề xuất công việc}{38}{subsubsubsection.4.3.2.4}%
+\contentsline {subsubsubsection}{\numberline {4.3.2.5}Lập lịch, phê duyệt và tái lập lịch}{39}{subsubsubsection.4.3.2.5}%
+\contentsline {subsubsubsection}{\numberline {4.3.2.6}Quản lý phiên bản quy tắc và tính nhất quán của thông tin}{39}{subsubsubsection.4.3.2.6}%
+\contentsline {subsubsection}{\numberline {4.3.3}Yêu cầu phi chức năng}{40}{subsubsection.4.3.3}%
+\contentsline {subsubsubsection}{\numberline {4.3.3.1}Hiệu năng xử lý}{40}{subsubsubsection.4.3.3.1}%
+\contentsline {subsubsubsection}{\numberline {4.3.3.2}Tính nhất quán và khả năng truy vết}{40}{subsubsubsection.4.3.3.2}%
+\contentsline {subsubsubsection}{\numberline {4.3.3.3}Bảo mật và kiểm soát truy cập}{41}{subsubsubsection.4.3.3.3}%
+\contentsline {subsubsubsection}{\numberline {4.3.3.4}Độ tin cậy và khả năng sử dụng}{41}{subsubsubsection.4.3.3.4}%
+\contentsline {section}{\numberline {5}Phân tích và thiết kế}{43}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Phân tích}{43}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}Mô hình hóa quy trình nghiệp vụ}{43}{subsubsection.5.1.1}%
+\contentsline {subsubsubsection}{\numberline {5.1.1.1}Quy trình tiếp nhận dữ liệu và đánh giá rủi ro}{43}{subsubsubsection.5.1.1.1}%
+\contentsline {subsubsubsection}{\numberline {5.1.1.2}Quy trình cấu hình và quản lý luật sinh việc}{43}{subsubsubsection.5.1.1.2}%
+\contentsline {subsubsubsection}{\numberline {5.1.1.3}Quy trình tự động duyệt công việc khẩn cấp}{44}{subsubsubsection.5.1.1.3}%
+\contentsline {subsubsubsection}{\numberline {5.1.1.4}Quy trình xử lý rủi ro và sinh đề xuất công việc}{45}{subsubsubsection.5.1.1.4}%
+\contentsline {subsubsubsection}{\numberline {5.1.1.5}Quy trình lập lịch và phê duyệt kế hoạch}{46}{subsubsubsection.5.1.1.5}%
+\contentsline {subsubsubsection}{\numberline {5.1.1.6}Quy trình phân tích kịch bản giả định}{47}{subsubsubsection.5.1.1.6}%
+\contentsline {subsubsection}{\numberline {5.1.2}Mô hình hóa tương tác}{48}{subsubsection.5.1.2}%
+\contentsline {subsubsubsection}{\numberline {5.1.2.1}Sơ đồ Use Case tổng quan}{48}{subsubsubsection.5.1.2.1}%
+\contentsline {subsubsubsection}{\numberline {5.1.2.2}Các sơ đồ Use Case chi tiết}{49}{subsubsubsection.5.1.2.2}%
+\contentsline {subsection}{\numberline {5.2}Giải pháp công nghệ}{57}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Kiến trúc hệ thống}{58}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.1}Kiến trúc tổng thể hệ thống}{58}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.2}Mô hình luồng dữ liệu}{60}{subsubsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.4}Thiết kế mô hình và thuật toán hỗ trợ ra quyết định}{62}{subsection.5.4}%
+\contentsline {subsubsection}{\numberline {5.4.1}Tiếp nhận và tiền xử lý dữ liệu}{62}{subsubsection.5.4.1}%
+\contentsline {subsubsection}{\numberline {5.4.2}Phân loại bệnh cây từ ảnh}{63}{subsubsection.5.4.2}%
+\contentsline {subsubsection}{\numberline {5.4.3}Đánh giá rủi ro}{63}{subsubsection.5.4.3}%
+\contentsline {subsubsection}{\numberline {5.4.4}Thiết kế Rule Engine sinh công việc}{67}{subsubsection.5.4.4}%
+\contentsline {subsubsection}{\numberline {5.4.5}Tính điểm ưu tiên công việc}{70}{subsubsection.5.4.5}%
+\contentsline {subsubsection}{\numberline {5.4.6}Tối ưu hóa lập lịch và tái lập lịch}{74}{subsubsection.5.4.6}%
+\contentsline {subsubsection}{\numberline {5.4.7}Truy vết và giải thích quyết định}{77}{subsubsection.5.4.7}%
+\contentsline {subsubsection}{\numberline {5.4.8}Mô hình phân tích What-if}{78}{subsubsection.5.4.8}%
+\contentsline {subsection}{\numberline {5.5}Thiết kế nghiệp vụ vận hành}{80}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Thiết kế cơ sở dữ liệu}{82}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Thiết kế phần mềm chi tiết}{87}{subsection.5.7}%
+\contentsline {subsection}{\numberline {5.8}Thiết kế giao diện người dùng}{90}{subsection.5.8}%
+\contentsline {subsubsection}{\numberline {5.8.1}Giao diện Web}{90}{subsubsection.5.8.1}%
+\contentsline {subsubsection}{\numberline {5.8.2}Giao diện Mobile}{90}{subsubsection.5.8.2}%
+\contentsline {section}{\numberline {6}Hiện thực và kiểm thử}{91}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Môi trường hiện thực và triển khai}{91}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Hiện thực hệ thống}{91}{subsection.6.2}%
+\contentsline {subsubsection}{\numberline {6.2.1}Hiện thực Core Service}{91}{subsubsection.6.2.1}%
+\contentsline {subsubsection}{\numberline {6.2.2}Hiện thực AI Service}{91}{subsubsection.6.2.2}%
+\contentsline {subsubsection}{\numberline {6.2.3}Hiện thực cơ sở dữ liệu}{91}{subsubsection.6.2.3}%
+\contentsline {subsubsection}{\numberline {6.2.4}Hiện thực giao diện người dùng}{91}{subsubsection.6.2.4}%
+\contentsline {subsubsection}{\numberline {6.2.5}Tích hợp và triển khai hệ thống}{92}{subsubsection.6.2.5}%
+\contentsline {subsection}{\numberline {6.3}Kiểm thử hệ thống}{92}{subsection.6.3}%
+\contentsline {subsubsection}{\numberline {6.3.1}Phương pháp và phạm vi kiểm thử}{92}{subsubsection.6.3.1}%
+\contentsline {subsubsection}{\numberline {6.3.2}Kiểm thử chức năng và quy tắc nghiệp vụ}{92}{subsubsection.6.3.2}%
+\contentsline {subsubsection}{\numberline {6.3.3}Kiểm thử tích hợp}{93}{subsubsection.6.3.3}%
+\contentsline {subsubsection}{\numberline {6.3.4}Kiểm thử yêu cầu phi chức năng}{94}{subsubsection.6.3.4}%
+\contentsline {subsubsection}{\numberline {6.3.5}Tổng hợp kết quả kiểm thử}{94}{subsubsection.6.3.5}%
+\contentsline {section}{\numberline {7}Đánh giá hệ thống}{95}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Phương pháp và thiết lập đánh giá}{95}{subsection.7.1}%
+\contentsline {subsubsection}{\numberline {7.1.1}Mục tiêu đánh giá}{95}{subsubsection.7.1.1}%
+\contentsline {subsubsection}{\numberline {7.1.2}Dữ liệu và kịch bản thực nghiệm}{95}{subsubsection.7.1.2}%
+\contentsline {subsubsection}{\numberline {7.1.3}Tiêu chí và phương pháp so sánh}{96}{subsubsection.7.1.3}%
+\contentsline {subsection}{\numberline {7.2}Đánh giá mô hình phân tích hình ảnh}{96}{subsection.7.2}%
+\contentsline {subsubsection}{\numberline {7.2.1}Dữ liệu và thiết lập thực nghiệm}{96}{subsubsection.7.2.1}%
+\contentsline {subsubsection}{\numberline {7.2.2}So sánh các kiến trúc}{98}{subsubsection.7.2.2}%
+\contentsline {subsubsection}{\numberline {7.2.3}Quá trình huấn luyện}{99}{subsubsection.7.2.3}%
+\contentsline {subsubsection}{\numberline {7.2.4}Các yếu tố ảnh hưởng đến kết quả}{100}{subsubsection.7.2.4}%
+\contentsline {subsubsection}{\numberline {7.2.5}Kết quả theo nguồn ảnh}{101}{subsubsection.7.2.5}%
+\contentsline {subsubsection}{\numberline {7.2.6}Kết quả theo lớp}{101}{subsubsection.7.2.6}%
+\contentsline {subsubsection}{\numberline {7.2.7}Phân tích lỗi trên tập kiểm thử}{102}{subsubsection.7.2.7}%
+\contentsline {subsubsection}{\numberline {7.2.8}Lớp khác và ngưỡng từ chối}{102}{subsubsection.7.2.8}%
+\contentsline {subsubsection}{\numberline {7.2.9}Hiệu chỉnh độ tin cậy}{103}{subsubsection.7.2.9}%
+\contentsline {subsubsection}{\numberline {7.2.10}Thời gian suy luận}{103}{subsubsection.7.2.10}%
+\contentsline {subsection}{\numberline {7.3}Đánh giá mô hình rủi ro và dung hợp dữ liệu}{104}{subsection.7.3}%
+\contentsline {subsubsection}{\numberline {7.3.1}Đánh giá mối nguy từ dữ liệu môi trường}{104}{subsubsection.7.3.1}%
+\contentsline {subsubsection}{\numberline {7.3.2}Tỷ số khả dĩ của bằng chứng ảnh}{104}{subsubsection.7.3.2}%
+\contentsline {subsubsection}{\numberline {7.3.3}Kiểm chứng LR trên ảnh để riêng}{105}{subsubsection.7.3.3}%
+\contentsline {subsubsection}{\numberline {7.3.4}Đánh giá cơ chế dung hợp dữ liệu}{105}{subsubsection.7.3.4}%
+\contentsline {subsubsection}{\numberline {7.3.5}Phân tích độ nhạy của các tham số}{106}{subsubsection.7.3.5}%
+\contentsline {subsection}{\numberline {7.4}Đánh giá cơ chế sinh đề xuất công việc}{107}{subsection.7.4}%
+\contentsline {subsubsection}{\numberline {7.4.1}Chất lượng đề xuất công việc}{107}{subsubsection.7.4.1}%
+\contentsline {subsubsection}{\numberline {7.4.2}Khả năng cấu hình và thích ứng của Rule Engine}{107}{subsubsection.7.4.2}%
+\contentsline {subsection}{\numberline {7.5}Đánh giá mô hình tính điểm ưu tiên}{107}{subsection.7.5}%
+\contentsline {subsubsection}{\numberline {7.5.1}Đánh giá kết quả xếp hạng công việc}{107}{subsubsection.7.5.1}%
+\contentsline {subsubsection}{\numberline {7.5.2}Phân tích độ nhạy của trọng số và tham số}{107}{subsubsection.7.5.2}%
+\contentsline {subsection}{\numberline {7.6}Đánh giá mô hình tối ưu hóa lập lịch}{107}{subsection.7.6}%
+\contentsline {subsubsection}{\numberline {7.6.1}Phương pháp và kịch bản so sánh}{107}{subsubsection.7.6.1}%
+\contentsline {subsubsection}{\numberline {7.6.2}Chất lượng phương án lập lịch}{107}{subsubsection.7.6.2}%
+\contentsline {subsubsection}{\numberline {7.6.3}Hiệu năng và khả năng mở rộng}{107}{subsubsection.7.6.3}%
+\contentsline {subsubsection}{\numberline {7.6.4}Đánh giá khả năng tái lập lịch}{107}{subsubsection.7.6.4}%
+\contentsline {subsection}{\numberline {7.7}Đánh giá khả năng giải thích quyết định}{107}{subsection.7.7}%
+\contentsline {subsection}{\numberline {7.8}Đánh giá chức năng phân tích What-if}{107}{subsection.7.8}%
+\contentsline {subsection}{\numberline {7.9}Đánh giá tổng thể hệ thống}{107}{subsection.7.9}%
+\contentsline {subsection}{\numberline {7.10}Thảo luận kết quả}{107}{subsection.7.10}%
+\contentsline {section}{\numberline {8}Tổng kết}{109}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Kết quả đạt được}{109}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Hạn chế}{109}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Hướng phát triển}{109}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Kế hoạch thực hiện Đồ án tốt nghiệp}{110}{subsection.8.4}%
+\contentsline {section}{Tài liệu tham khảo}{111}{section*.76}%
+\setcounter {tocdepth}{1}
+\contentsline {section}{\numberline {Phụ lục A}Đặc tả Use Case chi tiết}{117}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Truy cập và quản lý tài khoản}{117}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Quản lý trang trại, khu vực và vụ trồng}{121}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}Quản lý nguồn lực và tồn kho}{126}{subsection.A.3}%
+\contentsline {subsection}{\numberline {A.4}Tiếp nhận dữ liệu và đánh giá rủi ro}{129}{subsection.A.4}%
+\contentsline {subsection}{\numberline {A.5}Cấu hình công việc và mức ưu tiên}{134}{subsection.A.5}%
+\contentsline {subsection}{\numberline {A.6}Lập kế hoạch và xử lý công việc}{138}{subsection.A.6}%
+\contentsline {subsection}{\numberline {A.7}Thực hiện và tra cứu công việc được giao}{145}{subsection.A.7}%
+\contentsline {subsection}{\numberline {A.8}Phân tích kịch bản giả định}{149}{subsection.A.8}%
+\contentsline {subsection}{\numberline {A.9}Tra cứu lịch sử và xem báo cáo quản trị}{150}{subsection.A.9}%
+\contentsline {section}{\numberline {Phụ lục B}Danh mục quy tắc và logic quyết định}{153}{appendix.B}%
+\contentsline {section}{\numberline {Phụ lục C}Các bảng dữ liệu trọng tâm}{155}{appendix.C}%
+\contentsline {section}{\numberline {Phụ lục D}Ma trận kiểm thử cốt lõi dự kiến}{167}{appendix.D}%
+\contentsline {section}{\numberline {Phụ lục E}Tham số đánh giá mối nguy}{169}{appendix.E}%
+\contentsline {section}{\numberline {Phụ lục F}Khảo sát và lựa chọn giải pháp công nghệ}{171}{appendix.F}%
+\contentsline {subsection}{\numberline {F.1}Kiến trúc phần mềm}{171}{subsection.F.1}%
+\contentsline {subsection}{\numberline {F.2}Công nghệ Back-end}{174}{subsection.F.2}%
+\contentsline {subsection}{\numberline {F.3}Công nghệ thực thi luật và tối ưu hóa lập lịch}{177}{subsection.F.3}%
+\contentsline {subsection}{\numberline {F.4}Công nghệ phân tích hình ảnh}{180}{subsection.F.4}%
+\contentsline {subsection}{\numberline {F.5}Công nghệ Front-end}{180}{subsection.F.5}%
+\contentsline {subsection}{\numberline {F.6}Thu thập dữ liệu và tích hợp dịch vụ bên ngoài}{181}{subsection.F.6}%
+\contentsline {subsection}{\numberline {F.7}Cơ sở dữ liệu và lưu trữ tệp}{182}{subsection.F.7}%
+\contentsline {subsection}{\numberline {F.8}Đóng gói và triển khai hệ thống}{183}{subsection.F.8}%

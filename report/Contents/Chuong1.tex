@@ -1,0 +1,107 @@
+\section{Giới thiệu}
+
+\subsection{Động cơ của đề tài}
+
+Trong xu thế phát triển của nông nghiệp hiện đại, công nghệ thông tin ngày càng được ứng dụng rộng rãi vào hoạt động sản xuất và quản lý trang trại. Sự phát triển của Internet vạn vật (IoT), thiết bị bay không người lái, dữ liệu viễn thám và các nền tảng nông nghiệp số giúp thu thập và cung cấp ngày càng nhiều thông tin về thời tiết, đất đai, cây trồng, sâu bệnh, thiết bị và các nguồn lực phục vụ sản xuất. Điều này tạo ra cơ sở dữ liệu phong phú hơn cho quá trình theo dõi và quản lý hoạt động nông nghiệp.
+
+Các hệ thống như hệ thống thông tin quản lý trang trại (FMIS) và hệ thống hỗ trợ ra quyết định (DSS) trong nông nghiệp được phát triển nhằm hỗ trợ người quản lý khai thác những thông tin này trong quá trình quản lý và ra quyết định. FMIS cung cấp nền tảng để quản lý các thông tin và hoạt động của trang trại, trong khi DSS hướng đến việc hỗ trợ phân tích, lập kế hoạch và lựa chọn phương án trong những tình huống cần ra quyết định. Nhờ đó, quá trình quản lý nông nghiệp có thể chuyển từ việc theo dõi các hoạt động đã xảy ra sang việc sử dụng dữ liệu để hỗ trợ các quyết định trong quá trình sản xuất.
+
+Tuy nhiên, hoạt động nông nghiệp diễn ra trong một môi trường có nhiều yếu tố thay đổi và phụ thuộc lẫn nhau. Một trang trại có thể đồng thời phát sinh nhiều nhu cầu xử lý liên quan đến cây trồng, thời tiết, sâu bệnh, nước tưới, nhân công, thiết bị và vật tư. Trong khi đó, các nguồn lực phục vụ sản xuất thường không phải lúc nào cũng sẵn có tại cùng một thời điểm. Vì vậy, việc có đầy đủ thông tin không đồng nghĩa với việc người quản lý có thể dễ dàng xác định nên thực hiện công việc nào trước, công việc nào có thể trì hoãn và phương án nào phù hợp với nguồn lực hiện tại.
+
+Bên cạnh vấn đề về lựa chọn và sắp xếp các hoạt động, quyết định trong nông nghiệp còn phụ thuộc vào điều kiện cụ thể của từng trang trại và cách thức tổ chức sản xuất. Các tiêu chí, mức độ ưu tiên hoặc điều kiện vận hành có thể thay đổi theo từng loại cây trồng, mùa vụ hoặc tình trạng nguồn lực. Do đó, hệ thống hỗ trợ quyết định cần có khả năng thích ứng với những điều kiện nghiệp vụ khác nhau thay vì chỉ dựa trên một cách xử lý cố định.
+
+Đồng thời, khi ngày càng có nhiều công nghệ phân tích và tự động hóa được đưa vào quá trình hỗ trợ quyết định, việc cung cấp một kết quả cuối cùng là chưa đủ đối với những quyết định có ảnh hưởng trực tiếp đến hoạt động sản xuất. Người quản lý cần có khả năng hiểu cơ sở của một đề xuất để có thể xem xét, điều chỉnh và chịu trách nhiệm đối với quyết định cuối cùng.
+
+Từ những vấn đề trên, cần có một hướng tiếp cận hỗ trợ người quản lý chuyển đổi thông tin về trạng thái sản xuất, rủi ro và nguồn lực thành các quyết định vận hành phù hợp, đồng thời vẫn duy trì khả năng điều chỉnh theo điều kiện thực tế và hiểu được cơ sở của các đề xuất. Đây là động lực để đề tài ``Hệ thống hỗ trợ ra quyết định có thể cấu hình và giải thích được cho hoạt động nông nghiệp trong điều kiện nguồn lực hạn chế'' được thực hiện, với định hướng nghiên cứu một hệ thống hỗ trợ ra quyết định cho các hoạt động nông nghiệp trong điều kiện nguồn lực bị giới hạn.
+
+\subsection{Mục tiêu}
+
+Mục tiêu của đề tài là nghiên cứu, thiết kế và phát triển một hệ thống hỗ trợ ra quyết định có khả năng cấu hình và giải thích được, nhằm hỗ trợ người quản lý trong việc đánh giá rủi ro, xác định mức độ ưu tiên và lập kế hoạch thực hiện các công việc canh tác trong điều kiện nguồn lực hạn chế. Hệ thống kết hợp dữ liệu môi trường, hình ảnh cây trồng, tri thức nghiệp vụ và trạng thái nguồn lực để hình thành các đề xuất công việc, phân bổ nguồn lực và cung cấp cơ sở giải thích cho các quyết định được đưa ra.
+
+Để đạt được mục tiêu tổng quát, đề tài tập trung giải quyết các bài toán sau:
+\begin{itemize}
+    \item \textbf{Nhận diện và đánh giá rủi ro trong canh tác:} Nghiên cứu và ứng dụng mô hình phân loại bệnh cây từ hình ảnh lá, kết hợp dữ liệu môi trường và các phương pháp đánh giá chuyên biệt để xem xét ba nhóm mối nguy gồm bệnh hại, thiếu nước và stress nhiệt, làm cơ sở xác định nhu cầu công việc canh tác.
+    \item \textbf{Biểu diễn và áp dụng tri thức nghiệp vụ có thể cấu hình:} Xây dựng cơ chế cho phép người quản lý cấu hình, quản lý phiên bản và thực thi các quy tắc sinh công việc theo điều kiện canh tác; đồng thời tổng hợp công việc định kỳ và công việc tồn đọng để hình thành danh sách đề xuất.
+    \item \textbf{Đánh giá mức độ ưu tiên và lập lịch công việc dưới ràng buộc nguồn lực:} Xây dựng cơ chế xác định mức độ ưu tiên dựa trên chỉ số mối nguy, mức hậu quả tiềm năng, tính khẩn cấp và diện tích chịu ảnh hưởng; từ đó hỗ trợ phân bổ nhân công, thiết bị, vật tư và nguồn nước để đề xuất lịch thực hiện đáp ứng các ràng buộc vận hành.
+    \item \textbf{Giải thích và phân tích các phương án ra quyết định:} Xây dựng cơ chế truy vết quá trình hình thành đề xuất, từ dữ liệu đầu vào, kết quả đánh giá rủi ro, quy tắc được kích hoạt và điểm ưu tiên đến kết quả lập lịch. Đồng thời, hỗ trợ phân tích các kịch bản giả định (What-if) nhằm so sánh sự thay đổi của phương án thực hiện khi điều kiện nguồn lực hoặc môi trường thay đổi.
+    \item \textbf{Đánh giá chất lượng và hiệu quả của hệ thống:} Xây dựng các kịch bản và tiêu chí đánh giá nhằm kiểm chứng chất lượng nhận diện và đánh giá rủi ro, tính đúng đắn của cơ chế sinh công việc, chất lượng ưu tiên và lập lịch dưới ràng buộc nguồn lực, khả năng truy vết quyết định và hiệu quả quan sát được của các quy tắc trong quá trình vận hành.
+\end{itemize}
+
+\subsection{Phạm vi}
+
+\subsubsection{Phạm vi nghiên cứu và ứng dụng}
+
+Đề tài lựa chọn hoạt động canh tác cà chua ngoài trời tại tỉnh Lâm Đồng làm bối cảnh nghiên cứu và xây dựng hệ thống. Việc giới hạn trong một loại cây trồng nhằm bảo đảm tính nhất quán của cơ sở tri thức nghiệp vụ, các mô hình đánh giá rủi ro và những ràng buộc vận hành.
+
+Phạm vi ứng dụng tập trung vào hoạt động quản lý và điều phối công việc canh tác ở cấp trang trại trong điều kiện nguồn lực hạn chế. Hệ thống đóng vai trò hỗ trợ người quản lý trong quá trình ra quyết định và theo dõi hoạt động vận hành, không hướng đến quản lý toàn diện các nghiệp vụ sản xuất, kinh doanh và tài chính của trang trại.
+
+Về mặt kỹ thuật, đề tài tập trung tích hợp các phương pháp đánh giá rủi ro, suy luận dựa trên quy tắc, ra quyết định đa tiêu chí và lập lịch dưới ràng buộc nguồn lực trong một hệ thống có khả năng cấu hình và giải thích được. Đối với bài toán nhận diện bệnh cây từ hình ảnh, đề tài tập trung huấn luyện và ứng dụng mô hình phân loại ảnh, không đặt mục tiêu phát triển kiến trúc học sâu mới. Đối với dữ liệu quan trắc từ cảm biến, đề tài xây dựng cơ chế tiếp nhận dữ liệu thông qua giao diện tích hợp thống nhất và sử dụng nguồn dữ liệu cảm biến giả lập. Phạm vi nghiên cứu không bao gồm triển khai thiết bị IoT vật lý, nhưng thiết kế hệ thống hướng đến khả năng tích hợp các nguồn dữ liệu quan trắc thực tế trong tương lai.
+
+\subsubsection{Phạm vi dữ liệu và đánh giá}
+
+Dữ liệu sử dụng trong đề tài bao gồm thông tin về điều kiện canh tác, dữ liệu môi trường, hình ảnh cây trồng, nguồn lực và công việc. Các thông số và quy tắc nghiệp vụ được xây dựng trên cơ sở tài liệu chuyên ngành. Dữ liệu khí tượng và hình ảnh được thu thập từ các nguồn phù hợp, trong khi dữ liệu quan trắc từ cảm biến được giả lập để kiểm chứng quá trình tiếp nhận và xử lý dữ liệu của hệ thống. Dữ liệu vận hành và nguồn lực được mô phỏng để phục vụ đánh giá các phương pháp hỗ trợ ra quyết định.
+
+Các kịch bản đánh giá tập trung vào những tình huống phát sinh rủi ro canh tác, cạnh tranh nguồn lực và biến động điều kiện vận hành. Phạm vi đánh giá hướng đến kiểm chứng chất lượng và khả năng hỗ trợ ra quyết định của hệ thống trong các điều kiện nghiên cứu xác định, không nhằm khẳng định hiệu quả sản xuất trong điều kiện canh tác thực tế.
+
+\subsection{Ý nghĩa}
+
+\subsubsection{Ý nghĩa thực tiễn}
+
+Đề tài hướng đến hỗ trợ người quản lý trong việc tổ chức và điều phối hoạt động canh tác khi nguồn lực không đủ để đáp ứng đồng thời tất cả nhu cầu công việc. Thông qua việc kết hợp thông tin về rủi ro, mức độ khẩn cấp và khả năng đáp ứng nguồn lực, hệ thống cung cấp cơ sở để người quản lý xác định công việc cần ưu tiên, xây dựng kế hoạch thực hiện và điều chỉnh phương án khi điều kiện vận hành thay đổi.
+
+Bên cạnh đó, khả năng cấu hình quy tắc nghiệp vụ giúp hệ thống thích ứng với các điều kiện canh tác khác nhau mà không cần thay đổi mã nguồn xử lý cốt lõi. Cơ chế truy vết quyết định và phân tích kịch bản giả định hỗ trợ người dùng hiểu cơ sở hình thành khuyến nghị, so sánh các phương án và chủ động lựa chọn kế hoạch phù hợp với tình hình thực tế.
+
+\subsubsection{Ý nghĩa khoa học}
+
+Đề tài nghiên cứu khả năng kết hợp các phương pháp đánh giá rủi ro, suy luận dựa trên quy tắc, ra quyết định đa tiêu chí và lập lịch dưới ràng buộc nguồn lực trong một quy trình hỗ trợ ra quyết định thống nhất. Việc tích hợp kết quả phân loại bệnh cây từ hình ảnh với dữ liệu môi trường và tri thức nông học tạo cơ sở nghiên cứu cách chuyển đổi các tín hiệu rủi ro thành đề xuất công việc phục vụ điều phối canh tác.
+
+Bên cạnh đó, đề tài xem xét khả năng truy vết và giải thích kết quả ra quyết định thông qua các dữ liệu đầu vào, quy tắc được kích hoạt, tiêu chí ưu tiên và ràng buộc lập lịch. Việc xây dựng các kịch bản đánh giá và phân tích What-if cung cấp cơ sở để kiểm chứng tính nhất quán, khả năng đáp ứng ràng buộc và sự thay đổi của phương án khi điều kiện vận hành biến động. Qua đó, đề tài góp phần làm rõ khả năng ứng dụng và những giới hạn của cách tiếp cận hỗ trợ ra quyết định có thể cấu hình và giải thích được trong bối cảnh nông nghiệp có nguồn lực hạn chế.
+
+\subsection{Cấu trúc báo cáo}
+
+Báo cáo được tổ chức thành tám chương, trình bày quá trình
+nghiên cứu, phân tích, thiết kế, hiện thực và đánh giá hệ thống ViFarm.
+
+\begin{itemize}
+    \item \textbf{Chương 1 -- Giới thiệu:} Trình bày động cơ,
+    mục tiêu, phạm vi nghiên cứu và ý nghĩa của đề tài.
+
+    \item \textbf{Chương 2 -- Cơ sở lý thuyết:} Trình bày
+    các kiến thức nông học, phương pháp phân loại ảnh và
+    dung hợp dữ liệu, mô hình thực thi quy tắc nghiệp vụ,
+    ra quyết định đa tiêu chí, tối ưu hóa lập lịch và
+    cơ chế giải thích quyết định.
+
+    \item \textbf{Chương 3 -- Công trình và hệ thống liên quan:}
+    Khảo sát các nghiên cứu và hệ thống hiện có, phân tích
+    những đặc điểm liên quan đến bài toán, từ đó xác định
+    khoảng trống nghiên cứu và định vị đề tài.
+
+    \item \textbf{Chương 4 -- Hệ thống đề xuất:} Phân tích
+    ngữ cảnh nghiệp vụ, xác định các bên liên quan,
+    đặc tả yêu cầu chức năng, quy tắc nghiệp vụ và
+    yêu cầu phi chức năng của hệ thống.
+
+    \item \textbf{Chương 5 -- Phân tích và thiết kế:}
+    Trình bày các mô hình nghiệp vụ, kiến trúc hệ thống,
+    giải pháp công nghệ, mô hình đánh giá rủi ro,
+    cơ chế sinh và ưu tiên công việc, thuật toán lập lịch,
+    cơ chế truy vết quyết định, thiết kế cơ sở dữ liệu
+    và các thành phần phần mềm.
+
+    \item \textbf{Chương 6 -- Hiện thực và kiểm thử:}
+    Trình bày quá trình hiện thực, tích hợp các thành phần,
+    thiết lập môi trường triển khai và kiểm thử hệ thống
+    theo các yêu cầu đã xác định.
+
+    \item \textbf{Chương 7 -- Đánh giá hệ thống:}
+    Trình bày phương pháp, dữ liệu và kết quả thực nghiệm
+    của bộ phân loại ảnh; đánh giá cơ chế sinh công việc,
+    chất lượng lập lịch, khả năng giải thích và phân tích
+    kịch bản giả định thông qua các tình huống kiểm chứng.
+
+    \item \textbf{Chương 8 -- Tổng kết:}
+Tổng hợp các kết quả đạt được, phân tích những hạn chế,
+đề xuất hướng phát triển và trình bày kế hoạch thực hiện
+Đồ án tốt nghiệp.
+\end{itemize}

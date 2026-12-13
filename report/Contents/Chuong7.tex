@@ -1,0 +1,1289 @@
+\section{Đánh giá hệ thống}
+
+\subsection{Phương pháp và thiết lập đánh giá}
+
+\subsubsection{Mục tiêu đánh giá}
+
+Quá trình đánh giá tập trung vào chất lượng và hiệu quả
+của các mô hình, thuật toán và phương pháp hỗ trợ ra
+quyết định được sử dụng trong hệ thống ViFarm. Phạm vi
+đánh giá bao gồm từng thành phần độc lập và quy trình
+hỗ trợ ra quyết định tổng thể trong các điều kiện
+vận hành khác nhau.
+
+Khác với quá trình kiểm thử tại Chương~6, vốn tập trung
+vào tính đúng đắn và mức độ đáp ứng các yêu cầu phần mềm,
+quá trình đánh giá trong chương này xem xét chất lượng
+của kết quả phân tích, mức độ phù hợp của các quyết định,
+hiệu quả phân bổ nguồn lực và khả năng thích ứng
+của hệ thống.
+
+Các nội dung đánh giá chính bao gồm:
+
+\begin{itemize}
+    \item Chất lượng mô hình phân tích hình ảnh
+    và khả năng cung cấp bằng chứng cho quá trình
+    đánh giá rủi ro.
+
+    \item Mức độ phù hợp của kết quả đánh giá rủi ro
+    từ dữ liệu môi trường và hình ảnh cây trồng.
+
+    \item Chất lượng đề xuất công việc và khả năng
+    cấu hình quy tắc nghiệp vụ.
+
+    \item Mức độ phù hợp của phương pháp xác định
+    thứ tự ưu tiên công việc.
+
+    \item Chất lượng phương án lập lịch, hiệu năng
+    tối ưu hóa và khả năng thích ứng với những
+    thay đổi về điều kiện vận hành.
+
+    \item Khả năng giải thích quyết định và phân tích
+    các kịch bản What-if.
+
+    \item Hiệu quả hỗ trợ ra quyết định khi tích hợp
+    các thành phần trong một quy trình thống nhất.
+\end{itemize}
+
+
+\subsubsection{Dữ liệu và kịch bản thực nghiệm}
+
+Dữ liệu thực nghiệm được tổ chức phù hợp với đặc điểm
+của từng thành phần đánh giá và phạm vi canh tác
+cà chua ngoài trời của đề tài.
+
+Đối với mô hình phân tích hình ảnh, dữ liệu được tổng hợp
+từ các nguồn công khai có sự đa dạng về loại bệnh,
+điều kiện chụp và môi trường canh tác.
+
+Đối với các thành phần hỗ trợ ra quyết định, các kịch bản
+thực nghiệm được xây dựng từ thông tin canh tác,
+dữ liệu môi trường, danh mục công việc, quy tắc nghiệp vụ
+và trạng thái nguồn lực tương ứng với từng điều kiện
+vận hành.
+
+% Bổ sung dữ liệu thực nghiệm và nguồn dữ liệu.
+%
+% Xây dựng các nhóm kịch bản:
+% - Điều kiện vận hành thông thường.
+% - Nhiều mối nguy xuất hiện đồng thời.
+% - Nguồn lực hạn chế.
+% - Phát sinh công việc khẩn cấp.
+% - Thay đổi điều kiện thời tiết.
+% - Thay đổi khả năng đáp ứng của nguồn lực.
+%
+% Bổ sung bảng tổng hợp quy mô dữ liệu,
+% đặc điểm và mục tiêu của từng kịch bản.
+%
+% Trình bày chi tiết dữ liệu và cấu hình
+% thực nghiệm tại Phụ lục E.
+
+
+\subsubsection{Tiêu chí và phương pháp so sánh}
+
+Các tiêu chí đánh giá được lựa chọn dựa trên mục tiêu
+và đặc điểm của từng thành phần. Đối với các thực nghiệm
+có phương pháp đối chứng, các phương án được đánh giá
+trên cùng dữ liệu đầu vào và điều kiện thực nghiệm
+để bảo đảm tính nhất quán trong quá trình so sánh.
+
+Bảng~\ref{tab:vf-evaluation-criteria} trình bày
+các nhóm tiêu chí đánh giá chính của hệ thống.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {@{}p{0.24\textwidth}XX@{}}
+        \toprule
+
+        \textbf{Thành phần} &
+        \textbf{Khía cạnh đánh giá} &
+        \textbf{Tiêu chí đánh giá dự kiến} \\
+
+        \midrule
+
+        Phân tích hình ảnh &
+        Chất lượng dự đoán, khả năng tổng quát hóa
+        và hiệu chỉnh độ tin cậy &
+        Accuracy, Precision, Recall, Macro-F1,
+        ECE, NLL và thời gian suy luận. \\
+
+        Đánh giá rủi ro &
+        Mức độ phù hợp của kết quả và ảnh hưởng
+        của việc dung hợp dữ liệu &
+        Mức độ phù hợp với dữ liệu tham chiếu,
+        sự thay đổi của chỉ số mối nguy
+        và độ nhạy của tham số. \\
+
+        Rule Engine &
+        Chất lượng đề xuất công việc và khả năng
+        điều chỉnh quy tắc nghiệp vụ &
+        Mức độ phù hợp, mức độ bao phủ nhu cầu
+        xử lý và khả năng cấu hình. \\
+
+        Tính điểm ưu tiên &
+        Mức độ phù hợp và ổn định
+        của thứ tự ưu tiên &
+        Kết quả xếp hạng, tương quan thứ hạng
+        và độ nhạy đối với trọng số. \\
+
+        Lập lịch và tái lập lịch &
+        Chất lượng phương án, hiệu năng
+        và khả năng thích ứng &
+        Tổng điểm ưu tiên, tỷ lệ công việc
+        được lập lịch, mức độ trễ hạn,
+        thời gian giải và mức độ thay đổi lịch. \\
+
+        Explainability &
+        Chất lượng thông tin giải thích
+        quyết định &
+        Tính đầy đủ, tính trung thực
+        và khả năng hiểu của nội dung giải thích. \\
+
+        What-if &
+        Khả năng phân tích tác động
+        của các thay đổi trong điều kiện vận hành &
+        Chênh lệch về tập công việc, tổng điểm
+        ưu tiên, phân công và mức sử dụng nguồn lực. \\
+
+        Toàn hệ thống &
+        Hiệu quả hỗ trợ ra quyết định &
+        Chất lượng kế hoạch và khả năng đáp ứng
+        nhu cầu xử lý trong các kịch bản vận hành. \\
+
+        \bottomrule
+    \end{tabularx}
+    \caption{Các nhóm tiêu chí đánh giá hệ thống ViFarm}
+    \label{tab:vf-evaluation-criteria}
+\end{table}
+
+% Bổ sung định nghĩa và công thức của các chỉ số.
+% Xác định phương pháp đối chứng, số lần thực nghiệm
+% và cách tổng hợp kết quả cho từng thành phần.
+
+
+\subsection{Đánh giá mô hình phân tích hình ảnh}
+\label{sec:eval-image}
+
+\subsubsection{Dữ liệu và thiết lập thực nghiệm}
+
+Dữ liệu ảnh được tổng hợp từ bảy nguồn công khai.
+Các nguồn khác nhau về điều kiện chụp, từ lá đơn
+trên nền đồng nhất trong phòng thí nghiệm đến ảnh
+chụp tại nơi trồng. Mỗi nguồn được ánh xạ về mười lớp
+chung của bộ phân loại theo Mục~\ref{sec:vf-risk-design}.
+Số ảnh của từng tập được trình bày tại
+Bảng~\ref{tab:img-sources}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{|p{0.2\textwidth}|X|c|c|c|c|}
+\hline
+\textbf{Nguồn} & \textbf{Đặc điểm ảnh} & \textbf{Train} & \textbf{Val} & \textbf{Calib} & \textbf{Test} \\ \hline
+PlantVillage, cà chua \cite{hughes2015plantvillage} & Lá đơn trên nền đồng nhất, chụp trong phòng thí nghiệm & 9.325 & -- & -- & -- \\ \hline
+PlantVillage, cây khác \cite{hughes2015plantvillage} & Lá khỏe của sáu loài cây khác, dùng cho lớp khác & 922 & 115 & 115 & -- \\ \hline
+Bangladesh \cite{hossain2025bdtomato} & Lá hái đặt trên giấy trắng & 2.094 & 528 & -- & -- \\ \hline
+Tomato-Village \cite{gehlot2023tomatovillage} & Lá đặt trên giấy trắng & 3.619 & 903 & -- & -- \\ \hline
+WUR \cite{nieuwenhuizen2019wur} & Ô cắt từ ảnh nhà kính, gồm lá bị nhện đỏ hại và lá khỏe & 883 & 226 & -- & -- \\ \hline
+Pakistan \cite{malik2026pktomato} & Lá chụp tại nơi trồng, nền ruộng & 309 & 104 & 102 & -- \\ \hline
+PlantDoc \cite{singh2020plantdoc} & Ảnh thu thập từ Internet, nền tự nhiên & -- & -- & -- & 686 \\ \hline
+Tổng & & 17.152 & 1.876 & 217 & 686 \\ \hline
+\end{tabularx}
+    \caption{Dữ liệu ảnh}
+    \label{tab:img-sources}
+\end{table}
+
+Ảnh gần trùng được phát hiện bằng mã băm cảm nhận
+và xác nhận lại bằng chênh lệch điểm ảnh. Các ảnh
+trong cùng một cụm gần trùng được giữ trong cùng
+một tập. Ảnh của các nguồn khác gần trùng với ảnh
+kiểm thử bị loại khỏi dữ liệu huấn luyện và kiểm định.
+
+Mỗi lớp cà chua của PlantVillage được giới hạn
+1.000 ảnh và mỗi loài cây khác 200 ảnh để giảm mất
+cân bằng giữa các nguồn. Trong hai bước này,
+12.978 ảnh bị loại do vượt giới hạn và 303 ảnh
+bị loại do gần trùng với tập kiểm thử.
+
+Tập kiểm thử gồm 686 ảnh PlantDoc, không được sử dụng
+trong quá trình huấn luyện, lựa chọn mô hình hay lựa chọn
+ngưỡng. Tập này được sử dụng để báo cáo kết quả
+phân loại và ước lượng tỷ số khả dĩ của bằng chứng ảnh.
+Tập hiệu chỉnh gồm 217 ảnh, chỉ được sử dụng
+để xác định tham số Temperature Scaling.
+
+Tập kiểm thử không có ảnh đốm nâu Target Spot
+và chỉ có hai ảnh nhện đỏ. Do đó, không thể đánh giá
+lớp Target Spot trên tập này, trong khi kết quả
+của lớp nhện đỏ chỉ có giá trị mô tả và chưa đủ
+cơ sở để đưa ra kết luận tổng quát.
+
+Hai mươi kiến trúc đã huấn luyện trước từ thư viện
+timm được tinh chỉnh trên cùng dữ liệu, bao gồm
+mạng tích chập, Vision Transformer và các kiến trúc lai.
+
+Ảnh đầu vào có kích thước $224\times224$.
+Dữ liệu huấn luyện được tăng cường bằng cắt ngẫu nhiên,
+lật, xoay tối đa $20^\circ$ và thay đổi màu sắc
+ở mức nhẹ. Các lớp được cân bằng bằng phương pháp
+lấy mẫu có trọng số.
+
+Quá trình huấn luyện gồm hai giai đoạn với bộ tối ưu
+AdamW: hai epoch đầu chỉ cập nhật lớp phân loại,
+sau đó cập nhật toàn bộ mạng tối đa 15 epoch
+và dừng sớm khi điểm kiểm định không tăng sau
+năm epoch. Các mô hình được huấn luyện trên
+hai GPU RTX 5090, mỗi mô hình sử dụng một GPU.
+
+Learning rate của lớp phân loại ở giai đoạn đầu là $10^{-3}$.
+Ở giai đoạn sau, phần thân dùng learning rate nhỏ theo
+Bảng~\ref{tab:img-hparams}, lớp phân loại dùng gấp 10 lần
+phần thân và cả hai giảm theo hàm cosine. Hàm mất mát là
+cross-entropy. Khi lấy mẫu, các lớp có xác suất được chọn
+như nhau; trong một lớp, tỷ lệ của mỗi nguồn theo căn bậc
+hai số ảnh để nguồn lớn không lấn át nguồn ảnh ruộng.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Nhóm mô hình} & \textbf{Learning rate} & \textbf{Weight decay} & \textbf{Batch} \\ \hline
+MobileNetV3, EfficientNet, DenseNet, ResNet & $10^{-4}$ & $10^{-4}$ & 64 \\ \hline
+ConvNeXt-Tiny, Swin-Tiny, MaxViT-Tiny & $5\cdot10^{-5}$ & 0,05 & 64 \\ \hline
+ConvNeXt-Base, ConvNeXtV2-Base, Swin-Base, DeiT-III & $3\cdot10^{-5}$ & 0,05 & 64 \\ \hline
+ConvNeXt-Large & $2\cdot10^{-5}$ & 0,05 & 48 \\ \hline
+ViT-Base, DINOv2 ViT-S & $2\cdot10^{-5}$ & 0,05 & 64 \\ \hline
+CLIP ViT-B/16, DINOv2 ViT-B, EVA-02 & $10^{-5}$ & 0,05 & 64 \\ \hline
+DINOv2 ViT-L & $5\cdot10^{-6}$ & 0,05 & $32\times2$ \\ \hline
+\end{tabular}
+\caption{Tham số huấn luyện}
+\label{tab:img-hparams}
+\end{table}
+
+Mô hình được lựa chọn theo điểm trên tập kiểm định:
+
+\begin{equation}
+    S =
+    \frac{1}{2}
+    \left(
+        \text{Macro-F1}_{\text{val}}
+        +
+        \text{Macro-F1}_{\text{ruộng}}
+    \right).
+\end{equation}
+
+Trong đó, $\text{Macro-F1}_{\text{val}}$ được tính
+trên toàn bộ tập kiểm định và
+$\text{Macro-F1}_{\text{ruộng}}$ được tính trên
+104 ảnh nền ruộng của nguồn Pakistan thuộc tập
+kiểm định.
+
+Thành phần thứ hai ưu tiên những mô hình có kết quả
+tốt trên ảnh gần với điều kiện sử dụng thực tế.
+Macro-F1 được sử dụng thay cho Accuracy do số lượng
+ảnh giữa các lớp có sự chênh lệch lớn. Điểm $S$
+là tiêu chí lựa chọn mô hình do nhóm đề xuất,
+không phải một chỉ số đánh giá chuẩn.
+
+
+Macro-F1 chỉ lấy trung bình trên các lớp có ảnh trong tập
+đang đánh giá. Lớp có mặt nhưng không được dự đoán đúng ảnh
+nào nhận F1 bằng 0.
+
+\subsubsection{So sánh các kiến trúc}
+
+Bảng~\ref{tab:img-leaderboard} trình bày kết quả
+của hai mươi mô hình, được sắp xếp theo điểm $S$.
+Số tham số được tính theo triệu. Macro-F1 trên
+tập kiểm thử được tính trên các lớp có mặt
+trong tập dữ liệu này.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{|c|l|c|c|c|c|c|c|}
+\hline
+\textbf{Hạng} & \textbf{Mô hình} & \textbf{Tham số} & \textbf{$S$} & \textbf{Acc val} & \textbf{F1 val} & \textbf{Acc test} & \textbf{F1 test} \\ \hline
+1 & ConvNeXt-Base & 87,6 & 0,887 & 0,887 & 0,883 & 0,576 & 0,439 \\ \hline
+2 & ConvNeXtV2-Base & 87,7 & 0,873 & 0,892 & 0,884 & 0,564 & 0,426 \\ \hline
+3 & Swin-Tiny & 27,5 & 0,869 & 0,873 & 0,871 & 0,541 & 0,399 \\ \hline
+4 & ViT-Base & 85,8 & 0,867 & 0,890 & 0,878 & 0,542 & 0,416 \\ \hline
+5 & MaxViT-Tiny & 30,4 & 0,865 & 0,887 & 0,880 & 0,564 & 0,428 \\ \hline
+6 & DINOv2 ViT-L & 303,2 & 0,863 & 0,899 & 0,887 & 0,598 & 0,458 \\ \hline
+7 & ConvNeXt-Large & 196,2 & 0,859 & 0,880 & 0,869 & 0,550 & 0,414 \\ \hline
+8 & DeiT-III Small & 21,7 & 0,857 & 0,869 & 0,867 & 0,534 & 0,399 \\ \hline
+9 & DINOv2 ViT-B & 85,7 & 0,854 & 0,879 & 0,874 & 0,560 & 0,422 \\ \hline
+10 & EVA-02 Base & 85,8 & 0,853 & 0,894 & 0,888 & 0,548 & 0,409 \\ \hline
+11 & ConvNeXt-Tiny & 27,8 & 0,847 & 0,859 & 0,853 & 0,538 & 0,412 \\ \hline
+12 & DenseNet-121 & 7,0 & 0,847 & 0,885 & 0,876 & 0,474 & 0,347 \\ \hline
+13 & MobileNetV3-Large & 4,2 & 0,842 & 0,840 & 0,850 & 0,436 & 0,317 \\ \hline
+14 & Swin-Base & 86,8 & 0,840 & 0,887 & 0,876 & 0,558 & 0,432 \\ \hline
+15 & DINOv2 ViT-S & 21,6 & 0,838 & 0,884 & 0,863 & 0,545 & 0,409 \\ \hline
+16 & CLIP ViT-B/16 & 85,8 & 0,838 & 0,883 & 0,874 & 0,563 & 0,417 \\ \hline
+17 & EfficientNet-B3 & 10,7 & 0,834 & 0,865 & 0,852 & 0,490 & 0,364 \\ \hline
+18 & ResNet-50 & 23,5 & 0,826 & 0,826 & 0,841 & 0,459 & 0,336 \\ \hline
+19 & EfficientNetV2-S & 20,2 & 0,820 & 0,836 & 0,833 & 0,493 & 0,359 \\ \hline
+20 & EfficientNet-B0 & 4,0 & 0,817 & 0,860 & 0,854 & 0,478 & 0,350 \\ \hline
+\end{tabular}
+    \caption{Kết quả các mô hình}
+    \label{tab:img-leaderboard}
+\end{table}
+
+ConvNeXt-Base \cite{liu2022convnext} đạt điểm $S$
+cao nhất, 0,887, và được lựa chọn làm mô hình phân tích
+hình ảnh của ViFarm. Trên tập kiểm thử, mô hình
+đạt độ chính xác 57,6\% và Macro-F1 bằng 0,439.
+
+Tất cả các mô hình đều giảm đáng kể về chất lượng
+phân loại khi chuyển từ tập kiểm định sang tập kiểm thử.
+Độ chính xác giảm từ khoảng 83--90\% xuống 44--60\%.
+Một số mô hình nhẹ có mức suy giảm lớn,
+chẳng hạn MobileNetV3-Large đạt 43,6\%
+và EfficientNet-B0 đạt 47,8\%.
+
+DINOv2 ViT-L đạt kết quả kiểm thử cao nhất với
+độ chính xác 59,8\%, cao hơn ConvNeXt-Base
+2,2 điểm phần trăm. Tuy nhiên, mô hình này
+không được lựa chọn do tiêu chí lựa chọn mô hình
+được xác định trên tập kiểm định, đồng thời
+số lượng tham số lớn gấp khoảng 3,5 lần
+so với ConvNeXt-Base.
+
+
+\subsubsection{Quá trình huấn luyện}
+
+Hình~\ref{fig:img-curve} là quá trình huấn luyện
+ConvNeXt-Base. Sau hai epoch đầu, Macro-F1 kiểm định
+đạt 0,710. Khi cập nhật toàn mạng, giá trị này tăng nhanh
+lên 0,847 ở epoch 4 và đạt 0,883 ở epoch 14. Loss huấn
+luyện giảm còn 0,008, tức mô hình gần như khớp hết dữ liệu
+huấn luyện. Sai số còn lại chủ yếu đến từ khác biệt giữa
+ảnh huấn luyện và ảnh đánh giá. Điểm trên 104 ảnh ruộng
+dao động mạnh giữa các epoch do số ảnh ít.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Images/Chuong7/hinh_7_1_duong_cong_convnext_base.pdf}
+\caption{Quá trình huấn luyện ConvNeXt-Base}
+\label{fig:img-curve}
+\end{figure}
+
+\subsubsection{Các yếu tố ảnh hưởng đến kết quả}
+
+Trên tập kiểm định, Macro-F1 của hai mươi mô hình chỉ
+nằm trong khoảng 0,833--0,888. Trên tập kiểm thử, độ chính
+xác chênh nhau đến 16,2 điểm phần trăm. Nhóm dùng hệ số
+tương quan hạng Spearman để xem chỉ số nào đi cùng với
+kết quả kiểm thử.
+
+Kích thước mô hình có tương quan cao nhất, $\rho=0{,}85$.
+Tuy nhiên, phần lớn mô hình nhỏ cũng chỉ được học trước
+trên ImageNet-1k. Sáu mô hình học trước trên ImageNet-1k
+đạt trung bình 48,3\%, các mô hình còn lại đạt 55,1\%,
+như Hình~\ref{fig:img-params}. Hai yếu tố này đi cùng nhau
+nên chưa tách riêng được.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Images/Chuong7/hinh_7_2_tham_so_va_kiem_thu.pdf}
+\caption{Số tham số và độ chính xác}
+\label{fig:img-params}
+\end{figure}
+
+Macro-F1 kiểm định có $\rho=0{,}75$, điểm $S$ có
+$\rho=0{,}61$, còn riêng điểm ảnh ruộng Pakistan chỉ có
+$\rho=0{,}38$ và không có ý nghĩa thống kê ở mức 5\%.
+Như vậy 104 ảnh của một nguồn chưa đủ để dự báo kết quả
+trên ảnh thực tế, tiêu chí chọn mô hình cần một tập ảnh
+ruộng lớn và đa dạng hơn.
+
+\subsubsection{Kết quả theo nguồn ảnh}
+
+Bảng~\ref{tab:img-per-source} trình bày kết quả
+của ConvNeXt-Base theo từng nguồn ảnh.
+Macro-F1 của mỗi nguồn được tính trên các lớp
+có mặt trong nguồn dữ liệu tương ứng.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|l|c|c|c|c|}
+\hline
+\textbf{Nguồn} & \textbf{Tập} & \textbf{Số ảnh} & \textbf{Số lớp} & \textbf{Acc} & \textbf{Macro-F1} \\ \hline
+Bangladesh & Kiểm định & 528 & 8 & 0,998 & 0,997 \\ \hline
+Pakistan & Kiểm định & 104 & 6 & 0,894 & 0,892 \\ \hline
+WUR & Kiểm định & 226 & 2 & 0,903 & 0,894 \\ \hline
+Tomato-Village & Kiểm định & 903 & 4 & 0,803 & 0,685 \\ \hline
+PlantVillage, cây khác & Kiểm định & 115 & 1 & 1,000 & -- \\ \hline
+PlantDoc & Kiểm thử & 686 & 9 & 0,576 & 0,439 \\ \hline
+\end{tabular}
+    \caption{Kết quả theo nguồn ảnh}
+    \label{tab:img-per-source}
+\end{table}
+
+Kết quả cho thấy sự chênh lệch đáng kể giữa các nguồn
+dữ liệu. Ảnh Bangladesh gần như được phân loại đúng
+hoàn toàn, trong khi Tomato-Village chỉ đạt
+Macro-F1 bằng 0,685 mặc dù cũng sử dụng ảnh lá
+đặt trên giấy trắng. Đối với nguồn này, chỉ 28
+trong số 96 ảnh đốm vòng được nhận diện đúng.
+
+Ảnh nền ruộng của Pakistan đạt Macro-F1 bằng 0,892,
+cao hơn đáng kể so với PlantDoc. Tuy nhiên, ảnh Pakistan
+có cùng nguồn gốc với một phần dữ liệu huấn luyện,
+trong khi PlantDoc là nguồn chưa từng xuất hiện
+trong quá trình huấn luyện. Vì vậy, kết quả trên
+PlantDoc cung cấp thêm thông tin về khả năng
+tổng quát hóa của mô hình khi chuyển sang
+nguồn dữ liệu khác.
+
+Nguồn PlantVillage dành cho cây khác chỉ bao gồm
+một lớp. Do đó, nhóm không sử dụng Macro-F1
+của nguồn này để so sánh chất lượng phân loại
+đa lớp giữa các nguồn dữ liệu.
+
+
+\subsubsection{Kết quả theo lớp}
+
+Bảng~\ref{tab:img-per-class} trình bày kết quả
+theo lớp của ConvNeXt-Base. Lớp đốm nâu Target Spot
+không có ảnh trong tập kiểm định và tập kiểm thử
+nên không được đưa vào bảng.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Lớp} & \textbf{Ảnh val} & \textbf{Recall val} & \textbf{Ảnh test} & \textbf{Prec. test} & \textbf{Recall test} & \textbf{F1 test} \\ \hline
+Xoăn vàng lá & 88 & 0,989 & 72 & 0,650 & 0,931 & 0,766 \\ \hline
+Mốc sương & 228 & 0,781 & 105 & 0,744 & 0,857 & 0,796 \\ \hline
+Đốm lá & 16 & 0,875 & 142 & 0,548 & 0,852 & 0,667 \\ \hline
+Đốm vòng & 153 & 0,529 & 62 & 0,459 & 0,629 & 0,531 \\ \hline
+Đốm lá vi khuẩn & 75 & 1,000 & 103 & 0,000 & 0,000 & 0,000 \\ \hline
+Mốc lá & 45 & 1,000 & 86 & 0,583 & 0,407 & 0,479 \\ \hline
+Nhện đỏ & 201 & 0,965 & 2 & 0,000 & 0,000 & 0,000 \\ \hline
+Lá khỏe & 171 & 0,871 & 62 & 0,635 & 0,645 & 0,640 \\ \hline
+Khác & 899 & 0,935 & 52 & 0,111 & 0,058 & 0,076 \\ \hline
+\end{tabular}
+    \caption{Kết quả theo lớp}
+    \label{tab:img-per-class}
+\end{table}
+
+Xoăn vàng lá, mốc sương và đốm lá có Recall
+trên 85\% ở tập kiểm thử. Tuy nhiên, Precision
+của đốm lá chỉ đạt 54,8\% do 63 trong số 103 ảnh
+đốm lá vi khuẩn bị dự đoán thành đốm lá.
+
+Đốm lá vi khuẩn đạt Recall 100\% trên tập kiểm định
+nhưng không có ảnh nào được nhận diện đúng trên
+tập kiểm thử. Ảnh đốm lá vi khuẩn được sử dụng
+trong quá trình huấn luyện chủ yếu đến từ
+PlantVillage và Bangladesh, không có ảnh nền ruộng.
+
+Mốc lá đạt Recall 40,7\%. Đối với lớp khác,
+tập kiểm thử chỉ bao gồm ảnh bệnh khảm và
+đạt Recall 5,8\%. Dữ liệu huấn luyện của lớp này
+chủ yếu là lá cây khác, lá thiếu dinh dưỡng
+và lá bị sâu vẽ bùa. Ảnh bệnh khảm chỉ gồm
+373 ảnh PlantVillage được chụp trong phòng thí nghiệm.
+
+Đối với lớp nhện đỏ, tập kiểm thử chỉ có hai ảnh
+và cả hai đều không được nhận diện đúng.
+Số lượng mẫu này chưa đủ để đưa ra kết luận
+về khả năng nhận diện nhện đỏ trong điều kiện
+canh tác thực tế.
+
+Kết quả trên là một trong những cơ sở xác định
+phạm vi sử dụng hình ảnh tại
+Mục~\ref{sec:vf-risk-design}. Bốn bệnh gồm
+xoăn vàng lá, mốc sương, đốm lá và đốm vòng
+được sử dụng bằng chứng hình ảnh trong quá trình
+dung hợp đánh giá mối nguy. Đối với đốm lá vi khuẩn,
+hệ thống chỉ sử dụng dữ liệu môi trường
+trong mô hình đánh giá tương ứng.
+
+
+\subsubsection{Phân tích lỗi trên tập kiểm thử}
+
+Mô hình dự đoán sai 291 trong 686 ảnh.
+Bảng~\ref{tab:img-confusion} cho thấy phân bố dự đoán.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Nhãn thật} & \textbf{Số ảnh} & \textbf{Mốc sương} & \textbf{Đốm vòng} & \textbf{Xoăn lá} & \textbf{Mốc lá} & \textbf{Đốm lá} & \textbf{Khỏe} & \textbf{Còn lại} \\ \hline
+Đốm lá vi khuẩn & 103 & 6 & 12 & 4 & 8 & 63 & 3 & 7 \\ \hline
+Mốc sương & 105 & 90 & 9 & 0 & 3 & 3 & 0 & 0 \\ \hline
+Đốm vòng & 62 & 2 & 39 & 0 & 2 & 19 & 0 & 0 \\ \hline
+Xoăn vàng lá & 72 & 0 & 0 & 67 & 1 & 0 & 2 & 2 \\ \hline
+Mốc lá & 86 & 18 & 10 & 4 & 35 & 9 & 7 & 3 \\ \hline
+Đốm lá & 142 & 0 & 13 & 1 & 1 & 121 & 3 & 3 \\ \hline
+Lá khỏe & 62 & 1 & 0 & 7 & 1 & 1 & 40 & 12 \\ \hline
+Khác & 52 & 4 & 1 & 20 & 9 & 4 & 8 & 6 \\ \hline
+\end{tabular}
+\caption{Ma trận nhầm lẫn rút gọn}
+\label{tab:img-confusion}
+\end{table}
+
+Lỗi tập trung vào ba nhóm. Thứ nhất, toàn bộ 103 ảnh đốm
+lá vi khuẩn đều sai, chiếm 35\% số lỗi; nếu bỏ lớp này,
+độ chính xác là 67,8\%. Thứ hai là các bệnh cùng gây đốm
+hoặc cháy lá bị nhầm lẫn nhau. Thứ ba là 20 ảnh bệnh khảm
+bị đoán thành xoăn vàng lá, làm precision của lớp này chỉ
+còn 65\%. Độ tin cậy trung vị của dự đoán đúng là 0,92 và
+của dự đoán sai là 0,63, nhưng vẫn có 92 lỗi với độ tin
+cậy từ 0,8 trở lên.
+
+\subsubsection{Lớp khác và ngưỡng từ chối}
+\label{sec:img-reject}
+
+Lớp khác đạt recall 93,5\% trên tập kiểm định nhưng chỉ
+5,8\% trên tập kiểm thử. Tập kiểm thử của lớp này chỉ gồm
+52 ảnh bệnh khảm chụp ngoài thực tế, trong khi dữ liệu
+huấn luyện chỉ có ảnh khảm chụp trong phòng thí nghiệm.
+Lớp khác vì vậy chỉ nhận được các dạng ảnh đã học.
+
+Nhóm thử thêm ngưỡng trên độ tin cậy cực đại. Diện tích
+dưới đường ROC khi tách ảnh khảm khỏi các ảnh còn lại
+là 0,77. Bảng~\ref{tab:img-reject} là kết quả ở một số
+ngưỡng.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Ngưỡng} & \textbf{Ảnh được giữ} & \textbf{Độ chính xác trên ảnh giữ} & \textbf{Ảnh khảm bị loại} \\ \hline
+Không dùng & 100\% & 57,6\% & 0\% \\ \hline
+0,5 & 81,3\% & 64,9\% & 42,3\% \\ \hline
+0,7 & 62,2\% & 73,3\% & 80,8\% \\ \hline
+0,9 & 39,5\% & 79,7\% & 94,2\% \\ \hline
+\end{tabular}
+\caption{Kết quả theo ngưỡng từ chối}
+\label{tab:img-reject}
+\end{table}
+
+Ngưỡng cao loại được nhiều ảnh lạ hơn nhưng cũng có nhiều
+ảnh không được trả kết quả. Nhóm chưa chốt ngưỡng vì cần
+chọn trên một tập ảnh thực tế riêng.
+
+\subsubsection{Hiệu chỉnh độ tin cậy}
+
+Tham số nhiệt độ được xác định trên tập hiệu chỉnh
+theo phương pháp tối thiểu hóa Negative Log-Likelihood
+đã trình bày tại Chương~2, thu được
+$T=1{,}835$.
+
+Expected Calibration Error (ECE) được tính
+với 15 nhóm độ tin cậy. Kết quả trước và sau
+khi áp dụng Temperature Scaling được trình bày
+tại Bảng~\ref{tab:img-ece}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Tập} & \textbf{Số ảnh} & \textbf{ECE trước} & \textbf{ECE sau} & \textbf{NLL trước} & \textbf{NLL sau} \\ \hline
+Hiệu chỉnh & 217 & 0,054 & 0,033 & 0,280 & 0,204 \\ \hline
+Kiểm định & 1.876 & 0,076 & 0,027 & 0,447 & 0,330 \\ \hline
+Kiểm thử & 686 & 0,290 & 0,183 & 2,893 & 1,819 \\ \hline
+\end{tabular}
+    \caption{ECE và NLL trước và sau hiệu chỉnh}
+    \label{tab:img-ece}
+\end{table}
+
+Temperature Scaling giúp giảm ECE và NLL
+trên cả ba tập dữ liệu. Trên tập kiểm định,
+ECE giảm từ 0,076 xuống 0,027. Trên tập kiểm thử,
+ECE giảm từ 0,290 xuống 0,183 nhưng vẫn
+ở mức tương đối cao.
+
+Kết quả cho thấy quá trình hiệu chỉnh giúp cải thiện
+mức độ phù hợp giữa độ tin cậy dự đoán và kết quả
+phân loại thực tế. Tuy nhiên, mô hình vẫn có hạn chế
+về độ tin cậy khi được sử dụng trên nguồn dữ liệu
+khác với dữ liệu huấn luyện và hiệu chỉnh.
+
+Tập hiệu chỉnh chỉ bao gồm ảnh PlantVillage
+và ảnh nền ruộng của nguồn Pakistan. Do đó,
+tham số $T$ chưa phản ánh đầy đủ sự đa dạng
+của ảnh trong điều kiện sử dụng thực tế.
+
+
+\subsubsection{Thời gian suy luận}
+
+Thời gian xử lý được đo trên 200 ảnh của tập kiểm thử,
+mỗi lần một ảnh, tương ứng với cách xử lý một yêu cầu
+phân tích hình ảnh. Thời gian tiền xử lý bao gồm
+đọc ảnh, thu nhỏ và chuẩn hóa dữ liệu đầu vào.
+
+Kết quả thực nghiệm được trình bày tại
+Bảng~\ref{tab:img-latency}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Phần cứng} & \textbf{Suy luận, trung vị} & \textbf{Suy luận, P95} & \textbf{Tổng, P95} \\ \hline
+CPU AMD Ryzen 7 7435HS, 8 luồng & 196 ms & 216 ms & 336 ms \\ \hline
+GPU RTX 4060 Laptop & 28 ms & 34 ms & 142 ms \\ \hline
+\end{tabular}
+    \caption{Thời gian xử lý một ảnh}
+    \label{tab:img-latency}
+\end{table}
+
+Trên cả hai cấu hình, tổng thời gian xử lý
+ở phân vị 95 đều thấp hơn 2 giây.
+Kết quả trên cấu hình CPU cho thấy mô hình
+có khả năng thực hiện suy luận với thời gian
+phù hợp mà không yêu cầu GPU chuyên dụng.
+
+NFR-03 quy định thời gian suy luận một ảnh không quá
+2 giây ở phân vị 95 và không tính thời gian truyền ảnh.
+Giá trị đo được là 216 ms trên CPU và 34 ms trên GPU,
+nên mô hình đáp ứng yêu cầu này.
+
+
+\subsection{Đánh giá mô hình rủi ro và dung hợp dữ liệu}
+\label{sec:eval-risk}
+
+\subsubsection{Đánh giá mối nguy từ dữ liệu môi trường}
+
+% Trình bày dữ liệu và kịch bản thực nghiệm
+% đối với các mô hình đánh giá mối nguy
+% từ điều kiện môi trường.
+%
+% Các nội dung đánh giá:
+% - Ảnh hưởng của nhiệt độ và độ ẩm không khí.
+% - Ảnh hưởng của điều kiện ẩm ướt trên lá.
+% - Ảnh hưởng của lượng mưa và dự báo thời tiết.
+% - Ảnh hưởng của độ ẩm đất và tình trạng thiếu nước.
+% - Sự thay đổi của chỉ số mối nguy theo thời gian.
+%
+% Đối chiếu với dữ liệu quan sát thực tế,
+% dữ liệu tham chiếu hoặc kịch bản nông học
+% được xác định trước.
+%
+% Bổ sung bảng và biểu đồ kết quả.
+% Phân tích những trường hợp kết quả phù hợp
+% hoặc chưa phù hợp với điều kiện tham chiếu.
+
+
+\subsubsection{Tỷ số khả dĩ của bằng chứng ảnh}
+
+Với mỗi bệnh $k$, điểm xác suất đã hiệu chỉnh $p_k$
+của ảnh được chia thành ba mức bằng chứng:
+
+\begin{itemize}
+    \item \textbf{Rõ:} $p_k\geq0{,}8$.
+
+    \item \textbf{Nghi ngờ:}
+    $0{,}3\leq p_k<0{,}8$.
+
+    \item \textbf{Không thấy dấu hiệu:}
+    $p_k<0{,}3$.
+\end{itemize}
+
+Hai ngưỡng được xác định trước khi đo và được
+sử dụng làm cấu hình khởi tạo. Nhóm có bệnh
+bao gồm các ảnh mang nhãn $k$, trong khi nhóm
+không có bệnh bao gồm các ảnh mang nhãn khác.
+
+Tỷ số khả dĩ (Likelihood Ratio -- LR)
+và khoảng tin cậy 95\% được tính theo các công thức
+tại Mục~2.2.4. Khi một mức bằng chứng có số đếm
+bằng 0, mọi ô trong bảng đếm tương ứng được
+cộng thêm 0,5.
+
+Các giá trị LR được ước lượng trên chính 686 ảnh
+PlantDoc sử dụng trong quá trình đánh giá
+bộ phân loại ảnh tại Mục~\ref{sec:eval-image}.
+Vì vậy, các giá trị này được sử dụng làm tham số
+khởi tạo cho mô hình dung hợp, không phải kết quả
+đánh giá độc lập của toàn bộ mô hình đánh giá
+rủi ro trong điều kiện canh tác tại Lâm Đồng.
+
+Kích thước và phân bố lớp của tập dữ liệu
+cũng ảnh hưởng đến mức độ bất định
+của các giá trị ước lượng.
+
+LR đo trên tập kiểm định có giá trị từ vài chục
+đến hàng nghìn do phần lớn ảnh được chụp trong
+điều kiện có kiểm soát. Các giá trị này có thể
+không phản ánh phù hợp đặc điểm của ảnh
+trong môi trường sử dụng thực tế.
+
+Do đó, ViFarm lựa chọn các giá trị LR
+ước lượng từ tập PlantDoc làm tham số khởi tạo
+cho cơ chế dung hợp dữ liệu.
+Kết quả được trình bày tại Bảng~\ref{tab:img-lr}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Bệnh} & \textbf{Rõ} & \textbf{Nghi ngờ} & \textbf{Không thấy dấu hiệu} \\ \hline
+Xoăn vàng lá & 72,5 [32,3; 162,9] & 4,26 [2,51; 7,23] & 0,06 [0,02; 0,15] \\ \hline
+Mốc sương & 37,6 [20,0; 70,7] & 4,58 [2,78; 7,54] & 0,13 [0,08; 0,22] \\ \hline
+Đốm vòng & 16,1 [7,6; 34,0] & 5,42 [3,71; 7,91] & 0,32 [0,22; 0,48] \\ \hline
+Đốm lá & 6,65 [5,09; 8,70] & 2,03 [1,32; 3,11] & 0,14 [0,09; 0,22] \\ \hline
+Đốm lá vi khuẩn & Không xác định & Không xác định & 1,00 [0,98; 1,01] \\ \hline
+\end{tabular}
+    \caption{LR theo bệnh và mức bằng chứng}
+    \label{tab:img-lr}
+\end{table}
+
+Ở mức bằng chứng Rõ, xoăn vàng lá và mốc sương
+có giá trị LR lớn nhất. Đốm lá có LR thấp nhất
+trong bốn bệnh sử dụng bằng chứng hình ảnh,
+phù hợp với hiện tượng ảnh đốm lá vi khuẩn
+thường bị nhận nhầm thành đốm lá.
+
+Đối với đốm lá vi khuẩn, không có ảnh nào
+trong tập kiểm thử đạt $p_k\geq0{,}3$.
+Giá trị LR ở mức Không thấy dấu hiệu bằng 1,
+cho thấy bằng chứng này không làm thay đổi
+điểm mối nguy ban đầu trong mô hình dung hợp.
+
+
+\subsubsection{Kiểm chứng LR trên ảnh để riêng}
+\label{sec:img-lr-cv}
+
+Để xem LR còn đúng với ảnh chưa dùng để ước lượng hay
+không, tập kiểm thử được chia ngẫu nhiên thành hai nửa
+cùng tỷ lệ lớp. LR đo trên một nửa được dùng cho nửa còn
+lại rồi đổi vai trò, lặp 500 lần. Tiên nghiệm $p_0$ lấy
+bằng tỷ lệ bệnh ở nửa dùng để đo.
+Bảng~\ref{tab:img-lr-cv} so sánh log loss và Brier Score,
+giá trị càng thấp càng tốt.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Bệnh}} & \multicolumn{3}{c|}{\textbf{Log loss}} & \multicolumn{2}{c|}{\textbf{Brier}} \\ \cline{2-6}
+ & \textbf{Chỉ $p_0$} & \textbf{Có ảnh} & \textbf{LR tập kiểm định} & \textbf{Chỉ $p_0$} & \textbf{Có ảnh} \\ \hline
+Xoăn vàng lá & 0,336 & 0,117 & 0,285 & 0,094 & 0,031 \\ \hline
+Mốc sương & 0,428 & 0,193 & 0,224 & 0,130 & 0,052 \\ \hline
+Đốm lá & 0,510 & 0,328 & 0,744 & 0,164 & 0,102 \\ \hline
+Đốm vòng & 0,303 & 0,224 & 0,240 & 0,082 & 0,063 \\ \hline
+Đốm lá vi khuẩn & 0,423 & 0,423 & 1,016 & 0,128 & 0,128 \\ \hline
+\end{tabular}
+\caption{Kiểm chứng chéo LR}
+\label{tab:img-lr-cv}
+\end{table}
+
+Với bốn bệnh dùng ảnh, LR đo từ một nửa vẫn cải thiện kết
+quả trên nửa còn lại. LR lấy từ tập kiểm định kém hơn, với
+đốm lá còn tệ hơn không dùng ảnh. Đốm lá vi khuẩn không
+được cải thiện nên hệ thống không dùng ảnh cho bệnh này.
+Phép kiểm tra vẫn nằm trong cùng một nguồn ảnh, chưa thay
+được cho đánh giá trên ảnh chụp tại Lâm Đồng.
+
+\subsubsection{Đánh giá cơ chế dung hợp dữ liệu}
+
+Ảnh hưởng của bằng chứng hình ảnh đến kết quả
+đánh giá mối nguy có thể được minh họa thông qua
+các giá trị LR đã xác định.
+
+Với điểm khởi tạo $p_0=0{,}5$ và bằng chứng ảnh
+ở mức Rõ, điểm mối nguy sau dung hợp của
+xoăn vàng lá, mốc sương, đốm vòng và đốm lá
+lần lượt là 0,986; 0,974; 0,942 và 0,869.
+
+Khi bằng chứng ảnh ở mức Không thấy dấu hiệu,
+điểm mối nguy của đốm vòng giảm còn 0,244
+và của đốm lá giảm còn 0,123.
+
+Các giá trị trên minh họa cơ chế điều chỉnh
+chỉ số mối nguy dựa trên mức độ hỗ trợ của
+bằng chứng hình ảnh. Mức độ điều chỉnh khác nhau
+giữa các bệnh do đặc điểm của mô hình phân loại
+và giá trị LR tương ứng.
+
+Kết quả dung hợp được sử dụng như chỉ số hỗ trợ
+ra quyết định, không được diễn giải trực tiếp
+thành xác suất mắc bệnh đã được hiệu chuẩn
+trong điều kiện canh tác thực tế.
+
+% Bổ sung thực nghiệm so sánh các phương án:
+% - Chỉ sử dụng dữ liệu môi trường.
+% - Chỉ sử dụng hình ảnh.
+% - Kết hợp dữ liệu môi trường và hình ảnh.
+%
+% Xem xét các tình huống:
+% - Hai nguồn bằng chứng cùng chiều.
+% - Hai nguồn bằng chứng mâu thuẫn.
+% - Không có dữ liệu hình ảnh.
+% - Hình ảnh không đủ điều kiện sử dụng.
+%
+% Đánh giá sự thay đổi của chỉ số mối nguy
+% và mức cảnh báo tương ứng.
+%
+% Sử dụng dữ liệu tham chiếu độc lập nếu
+% đánh giá chất lượng dự đoán của mô hình dung hợp.
+
+
+\subsubsection{Phân tích độ nhạy của các tham số}
+
+Đầu tiên, điểm sau dung hợp được tính với ba giá trị
+$p_0$ của cấu hình khởi tạo, như
+Bảng~\ref{tab:img-sens-p0}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Bệnh}} & \multicolumn{3}{c|}{\textbf{Ảnh mức Rõ}} & \multicolumn{3}{c|}{\textbf{Ảnh không thấy dấu hiệu}} \\ \cline{2-7}
+ & \textbf{0,15} & \textbf{0,50} & \textbf{0,85} & \textbf{0,15} & \textbf{0,50} & \textbf{0,85} \\ \hline
+Xoăn vàng lá & 0,927 & 0,986 & 0,998 & 0,010 & 0,056 & 0,252 \\ \hline
+Mốc sương & 0,869 & 0,974 & 0,995 & 0,023 & 0,117 & 0,429 \\ \hline
+Đốm lá & 0,540 & 0,869 & 0,974 & 0,024 & 0,123 & 0,443 \\ \hline
+Đốm vòng & 0,740 & 0,942 & 0,989 & 0,054 & 0,244 & 0,646 \\ \hline
+\end{tabular}
+\caption{Điểm dung hợp theo $p_0$}
+\label{tab:img-sens-p0}
+\end{table}
+
+Với xoăn vàng lá và mốc sương, một ảnh mức Rõ đủ đưa điểm
+lên cao dù môi trường ở mức thấp. Ngược lại, khi môi trường
+ở mức cao mà ảnh không thấy dấu hiệu, điểm của đốm vòng vẫn
+là 0,646. Ảnh vì vậy có ảnh hưởng khác nhau giữa các bệnh.
+
+Tiếp theo, hai ngưỡng điểm ảnh được thay đổi và LR mức Rõ
+được tính lại như Bảng~\ref{tab:img-sens-thr}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Bệnh} & \textbf{0,2 và 0,7} & \textbf{0,3 và 0,8} & \textbf{0,4 và 0,9} \\ \hline
+Xoăn vàng lá & 47,8 & 72,5 & 366,7 \\ \hline
+Mốc sương & 32,4 & 37,6 & 50,7 \\ \hline
+Đốm lá & 6,25 & 6,65 & 7,48 \\ \hline
+Đốm vòng & 18,7 & 16,1 & 55,4 \\ \hline
+\end{tabular}
+\caption{LR mức Rõ theo ngưỡng ảnh}
+\label{tab:img-sens-thr}
+\end{table}
+
+LR của đốm lá và mốc sương thay đổi ít. Xoăn vàng lá và
+đốm vòng thay đổi mạnh ở ngưỡng 0,9 do còn rất ít ảnh ở
+mức Rõ. Cấu hình 0,3 và 0,8 được giữ nguyên.
+
+% Phân tích ảnh hưởng của:
+% - Ngưỡng đánh giá mối nguy.
+% - Giá trị khởi tạo của mô hình dung hợp.
+% - Tỷ số khả dĩ của bằng chứng hình ảnh.
+% - Ma trận hậu quả tiềm năng.
+% - Giai đoạn sinh trưởng.
+%
+% Đánh giá sự thay đổi của chỉ số mối nguy,
+% điểm rủi ro và mức cảnh báo.
+%
+% Bổ sung biểu đồ độ nhạy và nhận xét.
+
+
+\subsection{Đánh giá cơ chế sinh đề xuất công việc}
+\label{sec:eval-rule-engine}
+
+\subsubsection{Chất lượng đề xuất công việc}
+
+% Xây dựng các kịch bản có nhu cầu xử lý
+% được xác định trước từ dữ liệu canh tác
+% và tri thức nông học.
+%
+% Đối chiếu tập đề xuất do Rule Engine sinh ra
+% với tập công việc tham chiếu.
+%
+% Các nội dung đánh giá:
+% - Mức độ phù hợp của loại công việc.
+% - Khả năng bao phủ nhu cầu xử lý.
+% - Mức độ phù hợp của thời hạn thực hiện.
+% - Mức độ phù hợp của định mức nguồn lực.
+% - Các đề xuất không cần thiết hoặc còn thiếu.
+%
+% Bổ sung bảng kết quả theo từng kịch bản
+% và phân tích những trường hợp chưa phù hợp.
+
+
+\subsubsection{Khả năng cấu hình và thích ứng của Rule Engine}
+
+% Xây dựng các tình huống thay đổi nghiệp vụ:
+% - Thay đổi ngưỡng kích hoạt.
+% - Thay đổi điều kiện theo giai đoạn sinh trưởng.
+% - Thay đổi phạm vi áp dụng.
+% - Thay đổi loại công việc được đề xuất.
+% - Bổ sung quy tắc nghiệp vụ mới.
+%
+% Đánh giá phạm vi thay đổi có thể thực hiện
+% thông qua cấu hình mà không sửa mã nguồn.
+%
+% So sánh công sức và phạm vi thay đổi với
+% phương pháp hiện thực nghiệp vụ tham chiếu,
+% nếu có.
+%
+% Bổ sung kết quả và nhận xét.
+
+
+\subsection{Đánh giá mô hình tính điểm ưu tiên}
+\label{sec:eval-priority}
+
+\subsubsection{Đánh giá kết quả xếp hạng công việc}
+
+% Xây dựng tập công việc với các đặc điểm
+% khác nhau về chỉ số mối nguy, hậu quả tiềm năng,
+% mức độ khẩn cấp và diện tích chịu ảnh hưởng.
+%
+% Các phương pháp so sánh dự kiến:
+% - Xếp hạng theo chỉ số rủi ro.
+% - Xếp hạng theo hạn thực hiện sớm nhất.
+% - SAW với trọng số bằng nhau.
+% - SAW với trọng số xác định bằng AHP.
+%
+% Đối chiếu với thứ tự ưu tiên tham chiếu
+% của Người quản lý hoặc chuyên gia, nếu có.
+%
+% Bổ sung bảng thứ hạng, chỉ số tương quan
+% thứ hạng và phân tích kết quả.
+
+
+\subsubsection{Phân tích độ nhạy của trọng số và tham số}
+
+% Phân tích ảnh hưởng của:
+% - Trọng số các tiêu chí.
+% - Tham số tính mức độ khẩn cấp.
+% - Hạn mềm của công việc.
+% - Cửa sổ thời gian thực hiện.
+% - Diện tích chịu ảnh hưởng.
+%
+% Đánh giá sự thay đổi của điểm ưu tiên
+% và thứ hạng công việc.
+%
+% Xem xét mức độ ổn định của kết quả
+% khi thay đổi chính sách ưu tiên.
+%
+% Bổ sung bảng, biểu đồ và nhận xét.
+
+
+\subsection{Đánh giá mô hình tối ưu hóa lập lịch}
+\label{sec:eval-scheduling}
+
+\subsubsection{Phương pháp và kịch bản so sánh}
+
+% Trình bày dữ liệu thực nghiệm:
+% - Số lượng công việc ứng viên.
+% - Thời lượng và cửa sổ thực hiện.
+% - Điểm ưu tiên và hạn mềm.
+% - Nguồn lực khả dụng.
+% - Các điều kiện ghim và khoảng thời gian cấm.
+%
+% Phương pháp đối chứng dự kiến:
+% - Earliest Due Date (EDD).
+% - Greedy theo điểm ưu tiên.
+% - Phương pháp CP-SAT đề xuất.
+%
+% Hiện thực các phương pháp đối chứng sao cho
+% cùng tuân thủ các ràng buộc bắt buộc.
+%
+% Các nhóm kịch bản:
+% - Nguồn lực đáp ứng đầy đủ.
+% - Thiếu nhân công.
+% - Thiếu thiết bị.
+% - Thiếu vật tư hoặc nguồn nước.
+% - Nhiều công việc ưu tiên cao xuất hiện đồng thời.
+% - Cửa sổ thực hiện bị thu hẹp.
+%
+% Bổ sung quy mô bài toán, cấu hình bộ giải,
+% giới hạn thời gian và phương pháp thực nghiệm.
+
+
+\subsubsection{Chất lượng phương án lập lịch}
+
+% So sánh các phương pháp dựa trên:
+% - Số lượng công việc được lập lịch.
+% - Tỷ lệ công việc được lập lịch.
+% - Tổng điểm ưu tiên của công việc được lập lịch.
+% - Tỷ lệ đáp ứng công việc ưu tiên cao.
+% - Tổng mức độ trễ so với hạn mềm.
+% - Mức sử dụng và cân bằng nguồn lực.
+%
+% Bổ sung bảng kết quả theo từng kịch bản.
+% Bổ sung biểu đồ so sánh các phương pháp.
+%
+% Phân tích sự đánh đổi giữa các mục tiêu
+% tối ưu hóa và chất lượng phương án.
+
+
+\subsubsection{Hiệu năng và khả năng mở rộng}
+
+% Thực nghiệm với các quy mô khác nhau:
+% - Số lượng công việc.
+% - Số lượng nhân công.
+% - Số lượng thiết bị.
+% - Số lượng loại nguồn lực.
+% - Độ dài khoảng thời gian lập lịch.
+%
+% Đo thời gian tìm nghiệm đầu tiên,
+% thời gian giải và chất lượng nghiệm.
+%
+% Ghi nhận trạng thái của bộ giải:
+% OPTIMAL, FEASIBLE, INFEASIBLE, UNKNOWN.
+%
+% Bổ sung bảng và biểu đồ thể hiện quan hệ
+% giữa quy mô bài toán và thời gian xử lý.
+%
+% Phân tích giới hạn thực tế của phương pháp.
+
+
+\subsubsection{Đánh giá khả năng tái lập lịch}
+
+% Xây dựng các tình huống thay đổi trên
+% kế hoạch đã được phê duyệt:
+% - Nhân công vắng mặt.
+% - Thiết bị không còn khả dụng.
+% - Nguồn lực tiêu hao thay đổi.
+% - Điều kiện thời tiết thay đổi.
+% - Phát sinh công việc khẩn cấp.
+%
+% Đánh giá:
+% - Khả năng đáp ứng công việc phát sinh.
+% - Chất lượng phương án sau tái lập lịch.
+% - Số lượng công việc phải điều chỉnh.
+% - Mức độ thay đổi thời gian thực hiện.
+% - Mức độ thay đổi phân công nhân lực.
+% - Thời gian xử lý tái lập lịch.
+%
+% So sánh với phương án tham chiếu phù hợp.
+% Bổ sung kết quả và nhận xét.
+
+
+\subsection{Đánh giá khả năng giải thích quyết định}
+\label{sec:eval-explainability}
+
+% Xây dựng các tình huống giải thích tiêu biểu:
+% - Vì sao hệ thống sinh một đề xuất công việc.
+% - Vì sao công việc có điểm ưu tiên cao hoặc thấp.
+% - Vì sao công việc được đưa vào kế hoạch.
+% - Vì sao công việc chưa được lập lịch.
+% - Vì sao kế hoạch thay đổi sau khi tái lập lịch.
+%
+% Đánh giá dựa trên ba khía cạnh:
+%
+% 1. Tính đầy đủ:
+% Nội dung giải thích có bao quát các yếu tố
+% quan trọng dẫn đến quyết định hay không.
+%
+% 2. Tính trung thực:
+% Nội dung giải thích có phù hợp với dữ liệu,
+% phiên bản luật, trọng số và kết quả xử lý
+% thực tế của hệ thống hay không.
+%
+% 3. Khả năng hiểu:
+% Người sử dụng có thể hiểu được cơ sở
+% của quyết định và xác định thông tin
+% cần thiết để xem xét hay không.
+%
+% Bổ sung phương pháp đánh giá, tình huống
+% minh họa và kết quả khảo sát nếu có.
+
+
+\subsection{Đánh giá chức năng phân tích What-if}
+\label{sec:eval-whatif}
+
+% Xây dựng các kịch bản What-if từ cùng
+% một kế hoạch tham chiếu.
+%
+% Thay đổi lần lượt hoặc kết hợp
+% các biến số kịch bản được hỗ trợ.
+%
+% So sánh kết quả với phương án tham chiếu
+% dựa trên:
+% - Số lượng công việc được lập lịch.
+% - Tổng điểm ưu tiên của các công việc
+%   được lập lịch.
+% - Sự thay đổi của thời gian thực hiện.
+% - Sự thay đổi của phân công.
+% - Sự thay đổi của mức sử dụng nguồn lực.
+% - Thời gian xử lý kịch bản.
+%
+% Phân tích khả năng cung cấp thông tin
+% về tác động và sự đánh đổi giữa các phương án.
+%
+% Bổ sung bảng so sánh, biểu đồ và nhận xét
+% đối với từng kịch bản.
+
+
+\subsection{Đánh giá tổng thể hệ thống}
+\label{sec:eval-overall}
+
+% Đánh giá toàn bộ quy trình hỗ trợ ra quyết định
+% thông qua các kịch bản vận hành tích hợp.
+%
+% Mỗi kịch bản cần trình bày:
+% - Điều kiện canh tác và dữ liệu đầu vào.
+% - Trạng thái nguồn lực của trang trại.
+% - Kết quả đánh giá rủi ro.
+% - Các đề xuất công việc được hình thành.
+% - Thứ tự ưu tiên của các công việc.
+% - Kết quả lập lịch và phân bổ nguồn lực.
+% - Thông tin giải thích quyết định.
+%
+% So sánh với phương pháp lập kế hoạch tham chiếu
+% trong cùng điều kiện dữ liệu và nguồn lực.
+%
+% Phân tích:
+% - Khả năng đáp ứng các nhu cầu xử lý.
+% - Chất lượng của phương án lập lịch.
+% - Khả năng thích ứng với điều kiện vận hành.
+% - Đóng góp của từng thành phần vào kết quả
+%   hỗ trợ ra quyết định tổng thể.
+%
+% Bổ sung bảng kết quả định lượng,
+% nhận xét định tính và tình huống minh họa.
+
+
+\subsection{Thảo luận kết quả}
+
+\noindent\textbf{Mô hình phân tích hình ảnh.}
+
+Khoảng cách giữa kết quả kiểm định và kiểm thử
+tại Mục~\ref{sec:eval-image} cho thấy bộ phân loại
+chịu ảnh hưởng đáng kể của sự thay đổi phân phối
+dữ liệu giữa các nguồn (Domain Shift).
+
+Khoảng 93\% ảnh huấn luyện được chụp trong
+phòng thí nghiệm hoặc đặt trên giấy trắng,
+trong khi chỉ có 309 ảnh được chụp trên nền ruộng.
+Hiện tượng này phù hợp với kết quả nghiên cứu
+của Mohanty và cộng sự \cite{mohanty2016}
+đã được trình bày tại Chương~2.
+
+Việc thay đổi kiến trúc mô hình chưa khắc phục
+được vấn đề trong phạm vi thực nghiệm.
+Hai mươi mô hình có độ chính xác kiểm thử
+chênh lệch nhau khoảng 16 điểm phần trăm
+và đều thấp hơn 60\%.
+
+Do đó, kết quả phân tích hình ảnh trong ViFarm
+được sử dụng như một nguồn bằng chứng
+với mức độ ảnh hưởng xác định từ LR,
+thay vì sử dụng trực tiếp như kết luận chẩn đoán.
+
+Đối với những bệnh có bằng chứng hình ảnh
+ít khả năng phân biệt hơn, chẳng hạn đốm lá,
+cần kết hợp với các nguồn thông tin khác
+và xác nhận tại hiện trường trước khi
+đưa ra quyết định xử lý phù hợp.
+
+
+\noindent\textbf{Mô hình đánh giá rủi ro và dung hợp dữ liệu.}
+
+LR theo từng bệnh cho phép ảnh tác động ít hay nhiều tùy
+độ phân biệt của mô hình. Bệnh có LR thấp như đốm lá nên
+được xác nhận tại hiện trường trước khi phun.
+
+% Thảo luận chất lượng của mô hình đánh giá
+% mối nguy từ dữ liệu môi trường.
+%
+% Phân tích đóng góp của bằng chứng hình ảnh
+% đối với kết quả đánh giá.
+%
+% Xem xét ảnh hưởng của tham số, dữ liệu thiếu
+% và sự khác biệt giữa các nguồn bằng chứng.
+%
+% Phân tích giới hạn của kết quả dung hợp.
+
+
+\noindent\textbf{Các phương pháp hỗ trợ ra quyết định.}
+
+% Thảo luận kết quả đánh giá Rule Engine,
+% AHP, SAW và CP-SAT.
+%
+% Phân tích:
+% - Chất lượng đề xuất công việc.
+% - Khả năng điều chỉnh chính sách nghiệp vụ.
+% - Mức độ phù hợp của thứ tự ưu tiên.
+% - Chất lượng và hiệu năng của phương án lập lịch.
+% - Sự đánh đổi giữa các mục tiêu tối ưu hóa.
+% - Khả năng thích ứng khi điều kiện vận hành đổi.
+
+
+\noindent\textbf{Khả năng giải thích và phân tích kịch bản.}
+
+% Thảo luận chất lượng thông tin giải thích,
+% khả năng truy vết và mức độ hỗ trợ Người quản lý.
+%
+% Phân tích hiệu quả của What-if trong việc
+% so sánh phương án và xem xét tác động
+% của những thay đổi giả định.
+
+
+\noindent\textbf{Hiệu quả hỗ trợ ra quyết định tổng thể.}
+
+% Thảo luận kết quả đánh giá tích hợp.
+%
+% Phân tích đóng góp của từng thành phần
+% đối với hiệu quả hỗ trợ ra quyết định.
+%
+% Xem xét tính linh hoạt, tính minh bạch
+% và khả năng đáp ứng điều kiện vận hành
+% có nguồn lực hạn chế.
+
+
+\noindent\textbf{Các yếu tố ảnh hưởng đến độ tin cậy
+của kết quả đánh giá.}
+
+Đối với mô hình phân tích hình ảnh và các tham số
+được xác định từ dữ liệu ảnh, một số yếu tố
+ảnh hưởng đến độ tin cậy của kết quả bao gồm:
+
+\begin{itemize}
+    \item Thành phần ảnh nền ruộng trong điểm $S$
+    chỉ bao gồm 104 ảnh. Vì vậy, những chênh lệch
+    nhỏ về điểm giữa các mô hình chưa chắc
+    phản ánh sự khác biệt đáng kể về chất lượng.
+
+    \item Tập kiểm thử PlantDoc bao gồm ảnh
+    thu thập từ Internet, có thể chứa sai lệch
+    về nhãn và chưa đại diện đầy đủ cho điều kiện
+    canh tác tại Lâm Đồng.
+
+    \item Các giá trị LR được ước lượng trên chính
+    tập kiểm thử ảnh. Kiểm chứng chéo tại
+    Mục~\ref{sec:img-lr-cv} cho thấy LR còn tác dụng trên
+    ảnh để riêng cùng nguồn, nhưng chưa được đánh giá
+    trên nguồn ảnh độc lập.
+
+    \item Dữ liệu thực nghiệm chưa bao gồm ảnh
+    được thu thập và xác nhận nhãn tại Lâm Đồng.
+    Việc bổ sung dữ liệu địa phương là cơ sở
+    để đánh giá lại chất lượng mô hình,
+    tham số Temperature Scaling và các giá trị LR.
+
+    \item Sự mất cân bằng giữa các lớp,
+    đặc biệt đối với những lớp có ít hoặc
+    không có mẫu trong tập kiểm thử,
+    làm hạn chế khả năng đưa ra kết luận
+    về chất lượng nhận diện của các lớp tương ứng.
+\end{itemize}
+
+% Bổ sung các yếu tố ảnh hưởng đến độ tin cậy
+% của những thực nghiệm còn lại:
+%
+% - Mức độ đại diện của dữ liệu và kịch bản.
+% - Các giả định về điều kiện canh tác.
+% - Cách xác định công việc tham chiếu.
+% - Phương pháp lựa chọn trọng số ưu tiên.
+% - Cách hiện thực các phương pháp đối chứng.
+% - Quy mô bài toán và cấu hình bộ giải.
+% - Phương pháp đánh giá khả năng giải thích.
+% - Khả năng tổng quát hóa kết quả thực nghiệm.

@@ -1,0 +1,127 @@
+\section{Tổng kết}
+
+\subsection{Kết quả đạt được}
+
+% Tổng kết kết quả thực hiện đề tài theo các mục tiêu
+% đã xác định tại Chương 1.
+%
+% - Kết quả xây dựng hệ thống ViFarm.
+% - Kết quả nhận diện và đánh giá rủi ro.
+% - Kết quả xây dựng cơ chế sinh công việc theo luật.
+% - Kết quả tính điểm ưu tiên và lập lịch.
+% - Khả năng truy vết và giải thích quyết định.
+% - Khả năng phân tích kịch bản What-if.
+% - Kết quả kiểm thử và đánh giá hệ thống.
+%
+% Tổng hợp các kết quả thực nghiệm quan trọng
+% và mức độ đáp ứng mục tiêu của đề tài.
+
+
+Về phân tích ảnh, nhóm đã huấn luyện và so sánh 20 kiến trúc trên cùng dữ liệu, sau đó chọn ConvNeXt-Base. Mô hình đạt độ chính xác 88,7\% trên tập kiểm định và 57,6\% trên tập kiểm thử PlantDoc. Temperature Scaling giảm ECE từ 0,076 xuống 0,027 trên tập kiểm định và từ 0,290 xuống 0,183 trên tập kiểm thử. Bảng LR của bốn bệnh đã được ước lượng để dung hợp với điểm môi trường. Thời gian suy luận P95 trên CPU là 216 ms, đáp ứng NFR-03.
+
+Về Decision Engine, đề tài đã thiết kế cách tính điểm ưu tiên bằng AHP, SAW và mức khẩn cấp theo cửa sổ thời gian, cùng mô hình lập lịch và tái lập lịch trên CP-SAT. Phần này chưa được hiện thực và đánh giá bằng thực nghiệm.
+
+
+\subsection{Hạn chế}
+
+Trong phạm vi nghiên cứu, đề tài tập trung vào hoạt động
+canh tác cà chua ngoài trời tại Lâm Đồng. Các mô hình
+đánh giá rủi ro, tri thức nông học và quy tắc nghiệp vụ
+được xây dựng phù hợp với đối tượng nghiên cứu này.
+Việc áp dụng hệ thống cho các loại cây trồng hoặc
+điều kiện canh tác khác đòi hỏi điều chỉnh cơ sở
+tri thức và các tham số đánh giá tương ứng.
+
+Dữ liệu quan trắc từ cảm biến và một phần dữ liệu
+vận hành được mô phỏng phục vụ quá trình kiểm chứng.
+Do đó, mức độ đại diện của các kịch bản phụ thuộc vào
+giả định về điều kiện canh tác, trạng thái nguồn lực
+và đặc điểm tổ chức công việc tại trang trại.
+
+Đối với thành phần phân tích hình ảnh, sự khác biệt
+về điều kiện chụp, chất lượng ảnh và nguồn dữ liệu
+có thể ảnh hưởng đến khả năng tổng quát hóa
+của mô hình phân loại. Các tham số dung hợp dữ liệu
+và chỉ số mối nguy cũng cần được xem xét trong
+mối quan hệ với điều kiện canh tác thực tế.
+
+Khoảng 93\% ảnh huấn luyện được chụp trong phòng thí nghiệm hoặc đặt trên giấy trắng, và chưa có ảnh thu thập tại Lâm Đồng. Kết quả trên ảnh ngoài thực tế còn thấp, trong đó đốm lá vi khuẩn không được nhận diện đúng ảnh nào trên tập kiểm thử. Recall của lớp khác trên tập kiểm thử chỉ đạt 5,8\% và chưa chọn được ngưỡng từ chối. Bảng LR mới được kiểm tra chéo trên cùng một nguồn ảnh, chưa được đánh giá trên dữ liệu độc lập.
+
+Mô hình lập lịch mới dừng ở mức thiết kế nên chưa có số liệu về chất lượng lịch và thời gian giải.
+
+
+% Bổ sung các hạn chế phát hiện từ kết quả hiện thực
+% và đánh giá hệ thống:
+%
+% - Hạn chế của mô hình đánh giá rủi ro và dung hợp.
+% - Hạn chế về chất lượng hoặc hiệu năng lập lịch.
+% - Hạn chế của cơ chế giải thích quyết định.
+% - Hạn chế về dữ liệu và quy mô thực nghiệm.
+% - Hạn chế về khả năng vận hành và mở rộng.
+
+
+\subsection{Hướng phát triển}
+
+Trên cơ sở các phương pháp và mô hình được nghiên cứu,
+đề tài có thể tiếp tục phát triển theo những hướng sau:
+
+\begin{itemize}
+    \item \textbf{Mở rộng phạm vi ứng dụng:}
+    Mở rộng cơ sở tri thức nông học, danh mục mối nguy
+    và quy tắc nghiệp vụ để hỗ trợ thêm các loại cây trồng
+    và điều kiện canh tác khác nhau.
+
+    \item \textbf{Tích hợp dữ liệu quan trắc thực tế:}
+    Kết nối hệ thống với các thiết bị IoT tại trang trại,
+    xây dựng cơ chế thu thập và kiểm soát chất lượng
+    dữ liệu nhằm nâng cao mức độ phản ánh
+    điều kiện canh tác thực tế.
+
+    \item \textbf{Nâng cao chất lượng đánh giá rủi ro:}
+    Bổ sung dữ liệu hình ảnh và dữ liệu môi trường
+    được thu thập tại hiện trường, từ đó hiệu chỉnh
+    các mô hình đánh giá và tham số dung hợp
+    phù hợp với điều kiện ứng dụng.
+
+    \item \textbf{Mở rộng mô hình tối ưu hóa:}
+    Nghiên cứu các ràng buộc vận hành phức tạp hơn,
+    các phương pháp lập lịch thích ứng và khả năng
+    xử lý bài toán có quy mô lớn hơn.
+
+    \item \textbf{Nâng cao khả năng hỗ trợ và giải thích
+    quyết định:}
+    Phát triển các phương pháp phân tích độ nhạy,
+    giải thích sự đánh đổi giữa các phương án và
+    đánh giá ảnh hưởng của những thay đổi trong
+    chính sách nghiệp vụ.
+\end{itemize}
+
+
+Với phần phân tích ảnh, kết quả hiện tại được dùng làm mốc so sánh cho giai đoạn sau. Hướng tiếp theo là bổ sung ảnh chụp ngoài ruộng, thử phương pháp phát hiện ảnh ngoài phạm vi và đánh giá LR trên một tập ảnh độc lập. Ngoài ra có thể thử mô hình ngôn ngữ đa phương thức qua API và so sánh trên cùng tập kiểm thử.
+
+
+\subsection{Kế hoạch thực hiện Đồ án tốt nghiệp}
+
+% Xác định phạm vi phát triển tiếp nối từ Đồ án chuyên ngành.
+%
+% Trình bày các nội dung:
+% - Mục tiêu của Đồ án tốt nghiệp.
+% - Các chức năng và mô hình cần mở rộng.
+% - Kế hoạch thu thập và bổ sung dữ liệu.
+% - Kế hoạch thực nghiệm và đánh giá.
+% - Phân công công việc giữa các thành viên.
+% - Các mốc thời gian và tiêu chí hoàn thành.
+%
+% Bổ sung bảng kế hoạch sau khi nhóm thống nhất
+% phạm vi và định hướng với giảng viên hướng dẫn.
+
+
+Đối với phần phân tích ảnh và Decision Engine, các công việc dự kiến gồm:
+
+\begin{enumerate}
+    \item Hiện thực AI Service, cung cấp API phân tích ảnh và ghép với Core Service.
+    \item Thu thập ảnh lá cà chua tại ruộng ở Lâm Đồng, đánh giá lại và huấn luyện bổ sung mô hình.
+    \item Chọn ngưỡng từ chối ảnh và đo lại bảng LR trên tập ảnh độc lập.
+    \item Hiện thực phần tính điểm ưu tiên và mô hình lập lịch CP-SAT.
+    \item So sánh lịch của CP-SAT với cách xếp tuần tự theo điểm ưu tiên và kiểm tra giới hạn 10 giây theo NFR-02.
+\end{enumerate}

@@ -1,0 +1,65 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: IEEEtran.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'wiz_functions' (item size: 4) to 6000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Database file #1: references.bib
+Warning--I didn't find a database entry for "lecun2015"
+Warning--I didn't find a database entry for "kamilaris2018"
+Warning--I didn't find a database entry for "dosovitskiy2021"
+Warning--I didn't find a database entry for "liu2021swin"
+Warning--I didn't find a database entry for "keeney1976"
+Warning--I didn't find a database entry for "marler2004"
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+You've used 62 entries,
+            4087 wiz_defined-function locations,
+            1185 strings with 19008 characters,
+and the built_in function-call counts, 35793 in all, are:
+= -- 3021
+> -- 747
+< -- 183
++ -- 395
+- -- 149
+* -- 1698
+:= -- 6136
+add.period$ -- 125
+call.type$ -- 62
+change.case$ -- 64
+chr.to.int$ -- 417
+cite$ -- 62
+duplicate$ -- 2625
+empty$ -- 2918
+format.name$ -- 184
+if$ -- 8058
+int.to.chr$ -- 0
+int.to.str$ -- 62
+missing$ -- 502
+newline$ -- 317
+num.names$ -- 62
+pop$ -- 1260
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 2765
+stack$ -- 0
+substring$ -- 1057
+swap$ -- 1903
+text.length$ -- 44
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 62
+warning$ -- 0
+while$ -- 130
+width$ -- 64
+write$ -- 713
+(There were 6 warnings)

@@ -1,0 +1,11 @@
+.env
+.git
+report
+docs
+apps
+packages
+scripts
+**/node_modules
+**/dist
+**/target
+**/.venv

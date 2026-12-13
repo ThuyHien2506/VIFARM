@@ -1,0 +1,40 @@
+\thispagestyle {empty}
+\babel@toc {vietnamese}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces Cấu trúc quy tắc theo mô hình ECA.}}{17}{figure.caption.12}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Quy trình tiếp nhận dữ liệu và đánh giá rủi ro.}}{43}{figure.caption.18}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Quy trình cấu hình và quản lý luật sinh việc.}}{44}{figure.caption.19}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Quy trình tự động duyệt công việc khẩn cấp.}}{45}{figure.caption.20}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Quy trình xử lý rủi ro và sinh đề xuất công việc.}}{46}{figure.caption.21}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Quy trình lập lịch và phê duyệt kế hoạch.}}{47}{figure.caption.22}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Quy trình phân tích kịch bản giả định.}}{48}{figure.caption.23}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Sơ đồ Use Case tổng quan của hệ thống ViFarm.}}{49}{figure.caption.24}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Sơ đồ Use Case truy cập và quản lý tài khoản.}}{50}{figure.caption.25}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Sơ đồ Use Case quản lý trang trại, khu vực và vụ trồng.}}{51}{figure.caption.26}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Sơ đồ Use Case quản lý nguồn lực và tồn kho.}}{52}{figure.caption.27}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Sơ đồ Use Case tiếp nhận dữ liệu và đánh giá rủi ro.}}{53}{figure.caption.28}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Sơ đồ Use Case cấu hình công việc và mức ưu tiên.}}{54}{figure.caption.29}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Sơ đồ Use Case lập kế hoạch và xử lý công việc.}}{55}{figure.caption.30}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Sơ đồ Use Case thực hiện và tra cứu công việc được giao.}}{56}{figure.caption.31}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Sơ đồ Use Case phân tích kịch bản giả định.}}{56}{figure.caption.32}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Sơ đồ Use Case tra cứu lịch sử và xem báo cáo quản trị.}}{57}{figure.caption.33}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Kiến trúc tổng thể hệ thống ViFarm.}}{59}{figure.caption.35}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Sơ đồ ngữ cảnh của luồng hỗ trợ quyết định ViFarm.}}{61}{figure.caption.36}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Sơ đồ luồng dữ liệu mức 1 của luồng hỗ trợ quyết định ViFarm.}}{61}{figure.caption.37}%
+\contentsline {figure}{\numberline {21}{\ignorespaces Sơ đồ luồng dữ liệu của tiến trình đánh giá rủi ro.}}{67}{figure.caption.41}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Mô hình tổ chức Rule Engine sinh công việc trong ViFarm.}}{69}{figure.caption.42}%
+\contentsline {figure}{\numberline {23}{\ignorespaces Trạng thái đề xuất công việc trong ViFarm.}}{80}{figure.caption.44}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Trạng thái công việc đã phê duyệt trong ViFarm.}}{81}{figure.caption.45}%
+\contentsline {figure}{\numberline {25}{\ignorespaces Sơ đồ EER tổng quan của hệ thống ViFarm}}{82}{figure.caption.46}%
+\contentsline {figure}{\numberline {26}{\ignorespaces Sơ đồ EER nhóm tài khoản và canh tác}}{83}{figure.caption.47}%
+\contentsline {figure}{\numberline {27}{\ignorespaces Sơ đồ EER nhóm dữ liệu và đánh giá rủi ro}}{83}{figure.caption.48}%
+\contentsline {figure}{\numberline {28}{\ignorespaces Sơ đồ EER mẫu, luật và công việc định kỳ}}{84}{figure.caption.49}%
+\contentsline {figure}{\numberline {29}{\ignorespaces Sơ đồ EER nhóm đề xuất, gộp và ưu tiên}}{85}{figure.caption.50}%
+\contentsline {figure}{\numberline {30}{\ignorespaces Sơ đồ EER nhóm lập lịch, mô phỏng và thông báo}}{86}{figure.caption.51}%
+\contentsline {figure}{\numberline {31}{\ignorespaces Sơ đồ EER nhóm công việc và nguồn lực}}{86}{figure.caption.52}%
+\contentsline {figure}{\numberline {32}{\ignorespaces Sơ đồ thành phần của Core Service}}{87}{figure.caption.53}%
+\contentsline {figure}{\numberline {33}{\ignorespaces Sơ đồ lớp của hệ thống ViFarm}}{88}{figure.caption.54}%
+\contentsline {figure}{\numberline {34}{\ignorespaces Tương tác tiếp nhận dữ liệu, đánh giá rủi ro và sinh đề xuất}}{88}{figure.caption.55}%
+\contentsline {figure}{\numberline {35}{\ignorespaces Tương tác sinh đề xuất công việc định kỳ}}{89}{figure.caption.56}%
+\contentsline {figure}{\numberline {36}{\ignorespaces Tương tác lập lịch và phê duyệt kế hoạch}}{89}{figure.caption.57}%
+\contentsline {figure}{\numberline {37}{\ignorespaces Quá trình huấn luyện ConvNeXt-Base}}{100}{figure.caption.64}%
+\contentsline {figure}{\numberline {38}{\ignorespaces Số tham số và độ chính xác}}{100}{figure.caption.65}%

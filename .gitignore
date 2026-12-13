@@ -1,0 +1,29 @@
+# LaTeX build files
+report/build/
+report/*.aux
+report/*.bbl
+report/*.bcf
+report/*.blg
+report/*.fdb_latexmk
+report/*.fls
+report/*.log
+report/*.out
+report/*.run.xml
+report/*.synctex.gz
+report/*.toc
+
+# Python
+__pycache__/
+.venv/
+*.py[cod]
+
+# Node
+node_modules/
+dist/
+services/core-service/target/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+

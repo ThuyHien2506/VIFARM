@@ -1,0 +1,382 @@
+\section{Hiện thực và kiểm thử}
+
+\subsection{Môi trường hiện thực và triển khai}
+
+% Trình bày môi trường phát triển và triển khai hệ thống:
+% - Cấu hình phần cứng.
+% - Hệ điều hành.
+% - Ngôn ngữ lập trình và phiên bản framework.
+% - Hệ quản trị cơ sở dữ liệu.
+% - Công cụ phát triển và kiểm thử.
+% - Môi trường huấn luyện và suy luận mô hình AI.
+% - Môi trường đóng gói và triển khai.
+%
+% Bổ sung bảng tổng hợp cấu hình môi trường.
+% Không trình bày lại lý do lựa chọn công nghệ ở Chương 5.
+
+
+Phần mô hình ảnh được viết bằng Python, dùng PyTorch và thư viện timm. Việc huấn luyện được thực hiện trên máy thuê có hai GPU RTX 5090. Thời gian suy luận được đo trên máy cá nhân có CPU Ryzen 7 7435HS và GPU RTX 4060 Laptop, với PyTorch 2.5.1, torchvision 0.20.1 và timm 1.0.31.
+
+
+\subsection{Hiện thực hệ thống}
+
+\subsubsection{Hiện thực Core Service}
+
+% Trình bày cấu trúc mã nguồn và cách tổ chức
+% các module nghiệp vụ trong Core Service.
+%
+% Tập trung vào các thành phần chính:
+% - Quản lý trang trại, khu vực và vụ trồng.
+% - Quản lý tài khoản và nguồn lực.
+% - Tiếp nhận và xử lý dữ liệu.
+% - Đánh giá rủi ro.
+% - Rule Engine và cơ chế sinh đề xuất.
+% - Tính điểm ưu tiên.
+% - Lập lịch và tái lập lịch.
+% - Phê duyệt và quản lý thực hiện công việc.
+% - Truy vết và giải thích quyết định.
+% - Phân tích kịch bản What-if.
+%
+% Minh họa cấu trúc mã nguồn, API tiêu biểu
+% và cách hiện thực những nghiệp vụ quan trọng.
+% Không trình bày lại toàn bộ công thức ở Chương 5.
+
+
+\subsubsection{Hiện thực AI Service}
+
+% Trình bày quá trình hiện thực thành phần phân tích ảnh:
+% - Tổ chức và tiền xử lý dữ liệu ảnh.
+% - Quy trình huấn luyện và lựa chọn mô hình.
+% - Lưu trữ và nạp mô hình.
+% - Tiền xử lý ảnh đầu vào khi suy luận.
+% - Hiệu chỉnh độ tin cậy của dự đoán.
+% - API phân tích hình ảnh.
+% - Cơ chế giao tiếp với Core Service.
+%
+% Kết quả thực nghiệm và so sánh hiệu năng
+% các mô hình được trình bày tại Chương 7.
+
+
+Mã nguồn phần ảnh gồm các tệp cấu hình và các script cho từng bước, được tóm tắt trong Bảng~\ref{tab:img-code}. Danh sách lớp, nguồn ảnh, tỷ lệ chia và tham số huấn luyện được khai báo trong tệp cấu hình nên có thể thay đổi mà không cần sửa mã.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Tệp} & \textbf{Chức năng} \\ \hline
+\texttt{build\_manifest.py} & Quét ảnh gốc, tính mã băm MD5 và pHash của từng ảnh. \\ \hline
+\texttt{dedupe.py} & Gom ảnh trùng và gần trùng thành cụm. \\ \hline
+\texttt{split.py} & Chia các tập dữ liệu, giữ ảnh cùng cụm trong một tập và bỏ cụm có nhãn mâu thuẫn. \\ \hline
+\texttt{train.py} & Huấn luyện một mô hình theo hai giai đoạn, dừng sớm và lưu mô hình tốt nhất. \\ \hline
+\texttt{run\_all.py} & Chạy lần lượt các mô hình trên nhiều GPU và chạy tiếp mô hình bị gián đoạn. \\ \hline
+\texttt{measure\_lr.py} & Tìm nhiệt độ $T$, tính ECE và bảng LR từ logits đã lưu. \\ \hline
+\texttt{bench\_infer.py} & Đo thời gian tiền xử lý và suy luận từng ảnh. \\ \hline
+\end{tabularx}
+\caption{Mã nguồn phần ảnh}
+\label{tab:img-code}
+\end{table}
+
+Tệp mô hình lưu trọng số cùng tên kiến trúc, danh sách lớp, kích thước ảnh và thông số chuẩn hóa. Nhờ đó bước suy luận dựng lại được mô hình và tiền xử lý ảnh giống lúc đánh giá: thu nhỏ, cắt giữa về $224\times224$ rồi chuẩn hóa. Mô hình ConvNeXt-Base được lưu ở độ chính xác 16 bit để giảm dung lượng. Logits trên các tập đánh giá cũng được lưu lại để hiệu chỉnh và phân tích mà không cần chạy lại mô hình.
+
+API phân tích ảnh và phần giao tiếp với Core Service chưa được hiện thực trong giai đoạn này.
+
+
+\subsubsection{Hiện thực cơ sở dữ liệu}
+
+% Trình bày cách hiện thực mô hình dữ liệu
+% đã thiết kế tại Chương 5:
+% - Tổ chức cơ sở dữ liệu PostgreSQL.
+% - Migration và khởi tạo dữ liệu.
+% - Hiện thực khóa và ràng buộc toàn vẹn.
+% - Lưu trữ cấu hình linh hoạt bằng JSONB.
+% - Lưu trữ và quản lý tệp hình ảnh.
+% - Hiện thực giao dịch giữ chỗ và tiêu hao nguồn lực.
+%
+% Bổ sung hình ảnh hoặc bảng minh họa khi cần thiết.
+% Lược đồ và thuộc tính chi tiết trình bày tại Phụ lục C.
+
+
+\subsubsection{Hiện thực giao diện người dùng}
+
+\noindent\textbf{Giao diện Web dành cho Người quản lý.}
+
+% Bổ sung hình ảnh giao diện và mô tả
+% các chức năng tiêu biểu:
+% - Dashboard tổng quan trang trại.
+% - Quản lý khu vực canh tác và vụ trồng.
+% - Quản lý nguồn lực.
+% - Theo dõi và đánh giá rủi ro.
+% - Cấu hình mẫu công việc và Rule Engine.
+% - Cấu hình ma trận thiệt hại và trọng số ưu tiên.
+% - Quản lý đề xuất công việc.
+% - Lập lịch, phê duyệt và tái lập lịch.
+% - Truy vết và giải thích quyết định.
+% - Phân tích kịch bản What-if.
+% - Báo cáo quản trị.
+
+\noindent\textbf{Giao diện Mobile dành cho Công nhân.}
+
+% Bổ sung hình ảnh giao diện và mô tả
+% các chức năng tiêu biểu:
+% - Điểm danh.
+% - Xem danh sách công việc được phân công.
+% - Xem thông tin chi tiết công việc.
+% - Xác nhận bắt đầu và kết thúc công việc.
+% - Ghi nhận sự cố và tiêu hao nguồn lực.
+% - Chụp và tải ảnh lá cây.
+% - Ghi nhận thông tin quan sát.
+% - Tra cứu lịch sử công việc.
+
+
+\subsubsection{Tích hợp và triển khai hệ thống}
+
+% Trình bày quá trình tích hợp các thành phần:
+% - Kết nối Web và Mobile với Core Service.
+% - Giao tiếp giữa Core Service và AI Service.
+% - Tích hợp dịch vụ dữ liệu thời tiết.
+% - Tiếp nhận dữ liệu cảm biến giả lập qua MQTT.
+% - Tích hợp cơ sở dữ liệu và dịch vụ lưu trữ tệp.
+% - Xử lý tác vụ bất đồng bộ và sự kiện.
+% - Cấu hình môi trường và Docker Compose.
+%
+% Bổ sung sơ đồ triển khai thực tế nếu cần,
+% không lặp lại sơ đồ kiến trúc tổng thể ở Chương 5.
+
+
+\subsection{Kiểm thử hệ thống}
+
+\subsubsection{Phương pháp và phạm vi kiểm thử}
+
+Quá trình kiểm thử được xây dựng dựa trên các yêu cầu
+chức năng (FR), quy tắc nghiệp vụ (BR) và yêu cầu phi
+chức năng (NFR) đã xác định tại Chương~4. Mục tiêu
+của kiểm thử là xác minh tính đúng đắn của các thành phần,
+khả năng đáp ứng yêu cầu và tính nhất quán của hệ thống
+trong quá trình vận hành.
+
+Phạm vi kiểm thử bao gồm ba cấp độ chính:
+
+\begin{itemize}
+    \item \textbf{Kiểm thử đơn vị (Unit Testing):}
+    Kiểm tra các thành phần xử lý độc lập, tập trung
+    vào logic nghiệp vụ, công thức tính toán, điều kiện
+    thực thi quy tắc và các trường hợp biên.
+
+    \item \textbf{Kiểm thử tích hợp (Integration Testing):}
+    Kiểm tra sự tương tác giữa các module nghiệp vụ,
+    cơ sở dữ liệu, AI Service và các dịch vụ tích hợp
+    bên ngoài.
+
+    \item \textbf{Kiểm thử hệ thống (System Testing):}
+    Kiểm tra các chức năng và quy trình nghiệp vụ hoàn chỉnh
+    từ góc độ người sử dụng, đồng thời xác minh khả năng
+    đáp ứng các yêu cầu phi chức năng.
+\end{itemize}
+
+Các ca kiểm thử được thiết kế với dữ liệu hợp lệ,
+dữ liệu không hợp lệ, giá trị biên và các tình huống
+ngoại lệ. Kết quả mong đợi được xác định dựa trên
+đặc tả yêu cầu và quy tắc nghiệp vụ tương ứng,
+làm cơ sở đối chiếu với kết quả thực tế.
+
+% Bổ sung công cụ, framework và môi trường kiểm thử.
+% Điều chỉnh các cấp độ kiểm thử theo phạm vi thực hiện.
+
+
+\subsubsection{Kiểm thử chức năng và quy tắc nghiệp vụ}
+
+Các tình huống kiểm thử tập trung vào những chức năng
+quản lý và các thành phần hỗ trợ ra quyết định có ảnh hưởng
+trực tiếp đến hoạt động vận hành của hệ thống.
+Bảng~\ref{tab:vf-test-design} trình bày các nhóm tình huống
+kiểm thử trọng tâm và kết quả mong đợi tương ứng.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {@{}p{0.22\textwidth}p{0.36\textwidth}X@{}}
+        \toprule
+
+        \textbf{Nhóm chức năng} &
+        \textbf{Tình huống kiểm thử} &
+        \textbf{Kết quả mong đợi} \\
+
+        \midrule
+
+        Quản lý dữ liệu nghiệp vụ &
+        Tạo và cập nhật khu vực, vụ trồng, tài khoản,
+        nguồn lực và các cấu hình nghiệp vụ. &
+        Dữ liệu được ghi nhận đúng;
+        các ràng buộc và điều kiện hợp lệ
+        được duy trì. \\
+
+        Tiếp nhận dữ liệu và đánh giá rủi ro &
+        Dữ liệu thiếu, sai đơn vị, quá hạn hoặc đến lặp;
+        ảnh không sử dụng được nhưng dữ liệu môi trường
+        vẫn hợp lệ. &
+        Xác định đúng trạng thái dữ liệu và nguồn bằng chứng;
+        không diễn giải dữ liệu thiếu thành
+        chỉ số mối nguy bằng không. \\
+
+        Rule Engine và đề xuất công việc &
+        Luật thỏa mãn hoặc không thỏa mãn điều kiện;
+        đánh giá lại sự kiện; thay đổi phiên bản luật;
+        gộp và tách đề xuất. &
+        Sinh đề xuất đúng điều kiện, không tạo trùng lặp;
+        bảo toàn phiên bản luật và thông tin
+        công việc thành phần. \\
+
+        Tính điểm ưu tiên &
+        Ma trận AHP không nhất quán;
+        thiếu dữ liệu tiêu chí;
+        thay đổi trọng số và cửa sổ thời gian. &
+        Chỉ sử dụng bộ trọng số hợp lệ;
+        tính đúng điểm ưu tiên và xác định đúng
+        trạng thái thiếu dữ liệu. \\
+
+        Lập lịch và tái lập lịch &
+        Thiếu nguồn lực, công việc ghim,
+        cửa sổ thời gian không hợp lệ,
+        công việc quá hạn và bộ giải hết
+        giới hạn tìm kiếm. &
+        Tuân thủ các ràng buộc bắt buộc;
+        phân biệt công việc không khả thi,
+        không được lựa chọn và kết quả
+        chưa xác định. \\
+
+        Phê duyệt và thực hiện công việc &
+        Phê duyệt kế hoạch, tự động duyệt việc khẩn,
+        hủy công việc, ghi nhận kết quả thực hiện
+        và tiêu hao nguồn lực. &
+        Chuyển trạng thái đúng điều kiện;
+        giữ chỗ, giải phóng và ghi nhận
+        tiêu hao nguồn lực nhất quán. \\
+
+        Truy vết và giải thích quyết định &
+        Tra cứu quyết định sau khi dữ liệu,
+        phiên bản luật hoặc trọng số thay đổi. &
+        Truy xuất đúng dữ liệu, cấu hình
+        và kết quả tương ứng với thời điểm
+        ra quyết định. \\
+
+        Phân tích What-if &
+        Thay đổi giả định về nguồn lực
+        hoặc điều kiện thời tiết. &
+        Cung cấp kết quả mô phỏng và thông tin
+        so sánh; không thay đổi kế hoạch
+        và nguồn lực vận hành thực tế. \\
+
+        \bottomrule
+    \end{tabularx}
+
+    \caption{Các nhóm tình huống kiểm thử chức năng
+    và quy tắc nghiệp vụ}
+    \label{tab:vf-test-design}
+\end{table}
+
+Đặc tả chi tiết các ca kiểm thử, bao gồm mã yêu cầu
+liên quan, điều kiện thực hiện, dữ liệu đầu vào
+và kết quả mong đợi, được trình bày tại Phụ lục~D.
+
+% Bổ sung kết quả kiểm thử chức năng.
+% Trình bày một số ca kiểm thử tiêu biểu.
+% Bổ sung hình ảnh, log hoặc bằng chứng kiểm thử.
+
+
+\subsubsection{Kiểm thử tích hợp}
+
+Kiểm thử tích hợp tập trung vào sự tương tác giữa
+các thành phần và khả năng duy trì tính nhất quán
+của dữ liệu trong những quy trình nghiệp vụ liên tục.
+
+Các luồng kiểm thử trọng tâm bao gồm:
+
+\begin{itemize}
+    \item Tiếp nhận dữ liệu quan trắc và thời tiết,
+    đánh giá rủi ro và kích hoạt Rule Engine.
+
+    \item Tải ảnh lá cây, phân tích tại AI Service
+    và sử dụng kết quả trong quá trình đánh giá rủi ro.
+
+    \item Tổng hợp đề xuất, tính điểm ưu tiên,
+    lập lịch và phê duyệt kế hoạch.
+
+    \item Phân công công việc, giữ chỗ nguồn lực,
+    thực hiện công việc và ghi nhận tiêu hao thực tế.
+
+    \item Cập nhật điều kiện vận hành và thực hiện
+    tái lập lịch.
+
+    \item Thực hiện phân tích What-if và truy vết
+    kết quả quyết định.
+\end{itemize}
+
+Bên cạnh các luồng xử lý thông thường, kiểm thử tích hợp
+xem xét những tình huống như phản hồi đến muộn,
+sự kiện được gửi lại, tác vụ xử lý thất bại,
+yêu cầu phê duyệt đồng thời và thay đổi trạng thái
+nguồn lực trong quá trình lập lịch.
+
+Các tình huống này nhằm kiểm tra khả năng xử lý ngoại lệ,
+hạn chế cập nhật trùng lặp và bảo đảm tính nhất quán
+giữa trạng thái công việc, kế hoạch và nguồn lực.
+
+% Bổ sung các kịch bản kiểm thử tích hợp chi tiết.
+% Trình bày dữ liệu thử, kết quả và bằng chứng thực hiện.
+
+
+\subsubsection{Kiểm thử yêu cầu phi chức năng}
+
+Các yêu cầu phi chức năng được kiểm thử dựa trên
+những tiêu chí kiểm chứng đã xác định tại Chương~4.
+Phạm vi kiểm thử tập trung vào các khía cạnh sau:
+
+\begin{itemize}
+    \item \textbf{Hiệu năng:}
+    Kiểm tra thời gian phản hồi và thời gian xử lý
+    của các chức năng theo những điều kiện tải
+    và kích thước dữ liệu xác định.
+
+    \item \textbf{Tính nhất quán và độ tin cậy:}
+    Kiểm tra khả năng duy trì trạng thái dữ liệu
+    khi phát sinh thao tác đồng thời, yêu cầu gửi lặp
+    hoặc lỗi trong quá trình xử lý giao dịch.
+
+    \item \textbf{Bảo mật và phân quyền:}
+    Kiểm tra quyền truy cập chức năng và dữ liệu
+    theo vai trò người dùng và phạm vi trang trại.
+
+    \item \textbf{Khả năng sử dụng:}
+    Xem xét mức độ thuận tiện khi thực hiện
+    các thao tác nghiệp vụ và khả năng tiếp nhận
+    thông tin phản hồi từ hệ thống.
+\end{itemize}
+
+Đối với kiểm thử hiệu năng, các phép đo cần xác định
+cấu hình phần cứng, môi trường thực hiện, kích thước
+dữ liệu, số lần đo và điều kiện tải. Kết quả được
+đối chiếu với ngưỡng tương ứng của từng yêu cầu,
+bao gồm phân vị 95 (P95) đối với những yêu cầu
+sử dụng chỉ số này.
+
+% Bổ sung phương pháp và công cụ đo.
+% Bổ sung bảng kết quả kiểm thử theo từng mã NFR.
+% Đối chiếu kết quả thực tế với ngưỡng yêu cầu.
+% Phân tích các trường hợp chưa đáp ứng.
+
+
+\subsubsection{Tổng hợp kết quả kiểm thử}
+
+% Bổ sung bảng tổng hợp kết quả kiểm thử:
+% - Nhóm chức năng.
+% - Tổng số ca kiểm thử.
+% - Số ca đạt (Passed).
+% - Số ca không đạt (Failed).
+% - Số ca chưa thực hiện (Not Executed).
+% - Tỷ lệ đạt.
+%
+% Tổng hợp mức độ đáp ứng FR, BR và NFR.
+% Phân tích các lỗi phát hiện trong quá trình kiểm thử.
+% Trình bày kết quả kiểm thử lại sau khi khắc phục.
+% Đưa ra nhận xét chung về chất lượng hệ thống.

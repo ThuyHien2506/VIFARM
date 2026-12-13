@@ -1,0 +1,84 @@
+\section{Công trình và hệ thống liên quan}
+
+\subsection{Các công trình khoa học liên quan}
+
+Các công trình được khảo sát theo những vấn đề trực tiếp liên quan đến đề tài: quản lý thông tin trang trại, biểu diễn tri thức canh tác, lập kế hoạch tác nghiệp và giải thích khuyến nghị.
+
+\noindent\textbf{Quản lý thông tin trang trại.}
+
+Tummers và cộng sự \cite{tummers2019} thực hiện tổng quan có hệ thống về FMIS trên 38 công trình, xác định 81 chức năng thuộc nhiều nhóm nghiệp vụ, từ quản lý dữ liệu đến lập kế hoạch và hỗ trợ quyết định. Kết quả cho thấy vai trò của FMIS trong việc tổ chức thông tin phục vụ quản lý sản xuất. ViFarm kế thừa hướng tiếp cận này để xây dựng nền tảng dữ liệu về khu vực canh tác, công việc và nguồn lực phục vụ DSS.
+
+\noindent\textbf{Biểu diễn tri thức và quy tắc canh tác.}
+
+Shaffer và Brodahl \cite{shaffer1998} nghiên cứu cơ chế quản lý dựa trên quy tắc trong mô phỏng nông nghiệp, cho phép biểu diễn hoạt động quản lý theo trạng thái của hệ thống thay vì chỉ dựa trên lịch cố định. Công trình là cơ sở tham khảo cho việc biểu diễn điều kiện và hành động canh tác dưới dạng quy tắc có thể điều chỉnh. ViFarm áp dụng hướng tiếp cận này vào bài toán hình thành đề xuất công việc tại trang trại.
+
+\noindent\textbf{Lập kế hoạch tác nghiệp nông nghiệp.}
+
+Nilsson và Zhou \cite{nilsson2020} giới thiệu công cụ hỗ trợ lập kế hoạch hoạt động trên đồng ruộng, tập trung vào phân vùng và tối ưu tuyến di chuyển trong canh tác có kiểm soát đường đi của máy móc. Công trình minh họa khả năng ứng dụng tối ưu hóa vào quyết định tác nghiệp. Trong ViFarm, đối tượng lập lịch là tập công việc chăm sóc có thời hạn, mức ưu tiên và nhu cầu nguồn lực khác nhau.
+
+\noindent\textbf{Giải thích khuyến nghị trong DSS nông nghiệp.}
+
+Greer và cộng sự \cite{greer1994} nghiên cứu việc giải thích và biện minh cho khuyến nghị trong DSS nông nghiệp. Hướng nghiên cứu này nhấn mạnh vai trò của việc cung cấp cơ sở để người sử dụng hiểu và đánh giá kết quả. ViFarm kế thừa định hướng giải thích, tập trung vào khả năng truy vết từ dữ liệu đầu vào đến quy tắc sinh việc, điểm ưu tiên và kết quả lập lịch.
+
+\noindent\textbf{Nhận diện bệnh cây từ ảnh lá.}
+
+Mohanty và cộng sự \cite{mohanty2016} huấn luyện mạng nơ-ron tích chập trên bộ ảnh PlantVillage gồm 14 loài cây và 26 bệnh, đạt độ chính xác 99,35\% trên tập kiểm tra cùng nguồn. Khi đánh giá trên ảnh thu thập từ nguồn khác, độ chính xác giảm còn khoảng 31\%. Too và cộng sự \cite{too2019} so sánh việc tinh chỉnh nhiều kiến trúc học sâu trên cùng bộ dữ liệu và cho thấy các mạng sâu hiện đại đều đạt kết quả rất cao trong điều kiện ảnh phòng thí nghiệm. Các kết quả này cho thấy học sâu phù hợp với bài toán phân loại bệnh từ ảnh lá, nhưng chủ yếu được kiểm chứng trên ảnh chụp lá đơn trên nền đồng nhất.
+
+Để tiếp cận điều kiện thực tế, Singh và cộng sự \cite{singh2020plantdoc} xây dựng bộ PlantDoc gồm ảnh thu thập từ môi trường canh tác với nền phức tạp và nhiều lá trong cùng khung hình. Mô hình huấn luyện trên ảnh phòng thí nghiệm cho kết quả thấp trên bộ ảnh này. Gehlot và cộng sự \cite{gehlot2023tomatovillage} công bố bộ Tomato-Village gồm ảnh lá cà chua chụp tại ruộng, phục vụ đánh giá mô hình trong điều kiện gần với sản xuất. Hướng nghiên cứu này chỉ ra khó khăn chung là sự chênh lệch phân phối giữa ảnh huấn luyện và ảnh thực tế. Kết quả của đề tài cũng phản ánh hiện tượng trên khi độ chính xác giảm từ 88,7\% trên tập kiểm định xuống 57,6\% trên tập PlantDoc, chi tiết tại Mục~\ref{sec:eval-image}.
+
+Các công trình về ảnh tập trung vào chất lượng nhận diện trên bộ dữ liệu ảnh; kết quả này chưa đủ để quyết định công việc ngoài ruộng. Trong thiết kế ViFarm, dự đoán ảnh là một nguồn bằng chứng bổ sung. Điểm môi trường được phân mức và ánh xạ sang giá trị khởi tạo, còn tỷ số khả dĩ của ảnh được ước lượng theo bệnh để tạo chỉ số mối nguy sau dung hợp. Giá trị này chưa phải xác suất bệnh đã hiệu chuẩn. Khi bằng chứng ảnh không dùng được, nhánh đánh giá môi trường vẫn giữ kết quả và trạng thái dữ liệu riêng.
+
+\subsection{Các hệ thống và phần mềm hiện có}
+
+Đề tài lựa chọn DSSAT, AgroDSS và farmOS làm các hệ thống tham chiếu, tương ứng với ba hướng tiếp cận: mô phỏng cây trồng, phân tích dữ liệu hỗ trợ quyết định và quản lý hoạt động trang trại.
+
+\noindent\textbf{Decision Support System for Agrotechnology Transfer (DSSAT).}
+
+Decision Support System for Agrotechnology Transfer (DSSAT) là bộ phần mềm mô phỏng hệ thống cây trồng, sử dụng dữ liệu thời tiết, đất, giống và biện pháp quản lý để đánh giá sinh trưởng, phát triển và năng suất. Hệ thống hỗ trợ so sánh các kịch bản canh tác và đánh giá tác động của những chiến lược quản lý khác nhau \cite{jones2003}. Mô-đun tưới cho phép thiết lập điều kiện kích hoạt tưới tự động và giới hạn lượng nước tưới trong mô phỏng \cite{dssatIrrigation}.
+
+\noindent\textbf{AgroDSS.}
+
+AgroDSS là hệ thống hỗ trợ quyết định trên nền tảng đám mây do Rupnik và cộng sự \cite{rupnik2019} giới thiệu. Người dùng cung cấp dữ liệu để thực hiện các phương pháp khai phá dữ liệu, gồm dự báo có giải thích và đánh giá độ chính xác, phân cụm và phân rã chuỗi thời gian, phát hiện thay đổi cấu trúc. Công trình minh họa ứng dụng thông qua phân tích dữ liệu quần thể dịch hại.
+
+\noindent\textbf{farmOS.}
+
+farmOS là nền tảng quản lý trang trại mã nguồn mở trên web. Mô hình dữ liệu gồm Assets, Logs, Quantities và Plans, hỗ trợ liên kết đối tượng quản lý với hoạt động và dữ liệu đo lường \cite{farmosModel}. Logs có thể ghi nhận công việc dự kiến hoặc đã thực hiện \cite{farmosLogs} và có cờ Priority \cite{farmosFields}. Mô hình dữ liệu cũng hỗ trợ các bản ghi kế hoạch \cite{farmosModel}, và hệ thống hỗ trợ theo dõi tồn kho \cite{farmosInventory}.
+
+\subsection{Đánh giá và so sánh}
+
+Các tiêu chí được xây dựng dựa trên mục tiêu, dữ liệu đầu vào, phương pháp xử lý và kết quả hỗ trợ quyết định của các hệ thống. Bảng so sánh mô tả năng lực được công bố trong tài liệu tương ứng, không đánh giá theo sự hiện diện hay vắng mặt của từng tính năng. Cột ViFarm phản ánh phạm vi thiết kế đề xuất, chưa phải kết quả thực nghiệm. Các hàng so sánh mô tả vai trò của từng hệ thống trong chuỗi dữ liệu đến hành động; chúng không tạo thành bảng xếp hạng chất lượng phần mềm.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Tiêu chí} & \textbf{DSSAT \cite{jones2003}, \cite{dssatIrrigation}} & \textbf{AgroDSS \cite{rupnik2019}} & \textbf{farmOS \cite{farmosModel,farmosLogs,farmosFields,farmosInventory}} & \textbf{ViFarm (đề xuất)} \\ \hline
+\textbf{Trọng tâm} & Mô phỏng cây trồng & Khai phá dữ liệu nông nghiệp & Quản lý trang trại & Quyết định tác nghiệp \\ \hline
+\textbf{Dữ liệu đầu vào} & Khí tượng, đất, giống, quản lý & Dữ liệu người dùng cung cấp & Tài sản, nhật ký, đo lường & Khí tượng, đất, ảnh lá, nguồn lực \\ \hline
+\textbf{Phương pháp xử lý} & Mô hình mô phỏng cây trồng & Dự báo, phân cụm, phân rã chuỗi thời gian, phát hiện thay đổi cấu trúc & Mô hình dữ liệu Assets, Logs, Quantities, Plans & CNN, dung hợp, ECA, MCDM, CP-SAT \\ \hline
+\textbf{Đánh giá tình trạng} & Sinh trưởng, năng suất, cân bằng nước & Phân tích biến động; minh họa quần thể dịch hại & Ghi nhận và theo dõi trạng thái, quan trắc & Bệnh hại, thiếu nước, stress nhiệt \\ \hline
+\textbf{Cấu hình và quản lý hoạt động} & Tham số mô phỏng; điều kiện tưới tự động & Cung cấp dữ liệu và chọn công cụ phân tích & Nhật ký công việc, cờ ưu tiên, bản ghi kế hoạch & Luật sinh việc, phiên bản, mẫu việc, trọng số; lập lịch \\ \hline
+\textbf{Thông tin nguồn lực} & Nước, dinh dưỡng và giới hạn tưới trong mô phỏng & Phân tích tập dữ liệu đầu vào & Tài sản, thiết bị, tồn kho, lượng sử dụng & Nhân công, thiết bị, vật tư, nước; phân bổ theo ràng buộc \\ \hline
+\textbf{Diễn giải và truy xuất} & Chỉ tiêu và kết quả mô phỏng & Giải thích dự báo và đánh giá độ chính xác & Nhật ký và trạng thái công việc & Truy vết dữ liệu, rủi ro, luật, điểm và lịch \\ \hline
+\textbf{Kết quả hỗ trợ quyết định} & Kết quả mô phỏng, so sánh kịch bản & Dự báo và phân tích biến động & Thông tin quản lý, công việc và lịch sử & Danh sách ưu tiên, lịch đề xuất và kết quả What-if \\ \hline
+\end{tabularx}
+\caption{So sánh các hệ thống hỗ trợ quản lý và ra quyết định trong nông nghiệp}
+\label{tab:system_comparison}
+\end{table}
+
+DSSAT cung cấp năng lực mô phỏng nông học và phân tích kịch bản quản lý, trong đó có quy tắc tưới và giới hạn nước. AgroDSS tập trung vào phân tích dữ liệu, dự báo và diễn giải mô hình. farmOS hỗ trợ tổ chức dữ liệu, theo dõi nguồn lực, công việc và lịch sử vận hành. Các hệ thống khác nhau về đối tượng ra quyết định và dạng kết quả cung cấp, do đó không thể đánh giá mức độ phù hợp chỉ bằng số lượng tính năng.
+
+Trong phạm vi tài liệu khảo sát, chưa ghi nhận đầy đủ một quy trình thống nhất liên kết đánh giá nhiều nhóm mối nguy với sinh công việc bằng luật có thể cấu hình, tổng hợp công việc định kỳ và tồn đọng, xếp hạng đa tiêu chí và lập lịch theo khả năng đáp ứng đồng thời của nhân công, thiết bị, vật tư và nước. Tương tự, giải thích mô hình dự báo, truy xuất lịch sử hoạt động và mô phỏng kịch bản nông học cần được phân biệt với truy vết quyết định tác nghiệp và phân tích thay đổi lịch khi nguồn lực biến động. Nhận định này giới hạn ở tài liệu được khảo sát, không phủ nhận khả năng mở rộng của các hệ thống hoặc sự tồn tại của các giải pháp khác. Khoảng trống được dùng để xác định phạm vi tích hợp của ViFarm, còn mức cải thiện thực tế phải được kiểm chứng bằng ca vận hành và số đo ở giai đoạn đánh giá.
+
+\subsection{Khoảng trống và định vị đề tài}
+
+\textbf{Thứ nhất, liên kết đánh giá rủi ro với điều phối tác nghiệp.} Đề tài tập trung vào chuyển đổi thông tin về mối nguy thành đề xuất công việc, kết hợp với công việc định kỳ và tồn đọng để đánh giá ưu tiên và lập lịch khả thi trong điều kiện cạnh tranh nguồn lực.
+
+\textbf{Thứ hai, khả năng cấu hình tri thức nghiệp vụ.} Đề tài xem xét cơ chế cho phép người quản lý thiết lập điều kiện sinh công việc, kiểm tra tính hợp lệ, quản lý phiên bản và truy vết quy tắc được áp dụng, nhằm điều chỉnh tri thức mà không phải sửa mã xử lý cốt lõi.
+
+\textbf{Thứ ba, khả năng giải thích quyết định và phân tích kịch bản tác nghiệp.} Đề tài hướng đến giải thích cơ sở hình thành đề xuất, mức độ ưu tiên và kết quả lập lịch; đồng thời cho phép so sánh phương án khi giả định về nguồn lực hoặc môi trường thay đổi.
+
+ViFarm được định vị là DSS có thể cấu hình và giải thích được, kết hợp các chức năng FMIS cần thiết cho điều phối công việc canh tác cà chua ngoài trời tại Lâm Đồng. Hệ thống đề xuất tích hợp đánh giá bệnh hại, thiếu nước và stress nhiệt với luật sinh công việc ECA, phương pháp đánh giá đa tiêu chí và lập lịch dưới ràng buộc nhân công, thiết bị, vật tư và nước. Người quản lý có thể truy vết quyết định, phân tích What-if và xem xét phương án trước khi phê duyệt.
+
+Đóng góp dự kiến của đề tài nằm ở việc tích hợp các phương pháp trên thành quy trình hỗ trợ quyết định tác nghiệp thống nhất, không nhằm thay thế mô hình mô phỏng sinh trưởng dài hạn hoặc xây dựng FMIS toàn diện. Mức độ đáp ứng của hệ thống cần được kiểm chứng trong giai đoạn hiện thực và đánh giá.

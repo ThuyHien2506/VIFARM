@@ -1,0 +1,79 @@
+\thispagestyle {empty}
+\babel@toc {vietnamese}{}\relax 
+\contentsline {table}{\numberline {2.1}{\ignorespaces Các giai đoạn phát triển của cây trồng theo FAO-56}}{6}{table.caption.9}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Các đại lượng quan trắc phục vụ đánh giá mối nguy}}{7}{table.caption.10}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Tổng hợp phương pháp đánh giá mối nguy}}{10}{table.caption.11}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Thang đo so sánh cặp AHP}}{20}{table.caption.13}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces Giá trị RI tham khảo theo kích thước ma trận}}{21}{table.caption.14}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces So sánh các hệ thống hỗ trợ quản lý và ra quyết định trong nông nghiệp}}{28}{table.caption.15}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Quy trình nghiệp vụ tổng quan}}{30}{table.caption.16}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Tiêu chí kiểm chứng yêu cầu phi chức năng}}{42}{table.caption.17}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Các lựa chọn công nghệ chính cho ViFarm}}{58}{table.caption.34}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Dữ liệu đầu vào và kiểm tra trước khi đánh giá rủi ro}}{62}{table.caption.38}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Ánh xạ đầu ra nông học thành chỉ số mối nguy trong ViFarm}}{64}{table.caption.39}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Điều kiện sử dụng bằng chứng trong dung hợp Bayes--LR}}{65}{table.caption.40}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Minh họa biểu diễn luật dựa trên rủi ro bằng Decision Table.}}{69}{table.caption.43}%
+\contentsline {table}{\numberline {6.1}{\ignorespaces Mã nguồn phần ảnh}}{91}{table.caption.58}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Các nhóm tình huống kiểm thử chức năng và quy tắc nghiệp vụ}}{93}{table.caption.59}%
+\contentsline {table}{\numberline {7.1}{\ignorespaces Các nhóm tiêu chí đánh giá hệ thống ViFarm}}{96}{table.caption.60}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Dữ liệu ảnh}}{97}{table.caption.61}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Tham số huấn luyện}}{98}{table.caption.62}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Kết quả các mô hình}}{99}{table.caption.63}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Kết quả theo nguồn ảnh}}{101}{table.caption.66}%
+\contentsline {table}{\numberline {7.6}{\ignorespaces Kết quả theo lớp}}{101}{table.caption.67}%
+\contentsline {table}{\numberline {7.7}{\ignorespaces Ma trận nhầm lẫn rút gọn}}{102}{table.caption.68}%
+\contentsline {table}{\numberline {7.8}{\ignorespaces Kết quả theo ngưỡng từ chối}}{103}{table.caption.69}%
+\contentsline {table}{\numberline {7.9}{\ignorespaces ECE và NLL trước và sau hiệu chỉnh}}{103}{table.caption.70}%
+\contentsline {table}{\numberline {7.10}{\ignorespaces Thời gian xử lý một ảnh}}{103}{table.caption.71}%
+\contentsline {table}{\numberline {7.11}{\ignorespaces LR theo bệnh và mức bằng chứng}}{105}{table.caption.72}%
+\contentsline {table}{\numberline {7.12}{\ignorespaces Kiểm chứng chéo LR}}{105}{table.caption.73}%
+\contentsline {table}{\numberline {7.13}{\ignorespaces Điểm dung hợp theo $p_0$}}{106}{table.caption.74}%
+\contentsline {table}{\numberline {7.14}{\ignorespaces LR mức Rõ theo ngưỡng ảnh}}{106}{table.caption.75}%
+\contentsline {table}{\numberline {A.1}{\ignorespaces Đặc tả Use Case Khôi phục mật khẩu.}}{117}{table.A.1}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Đặc tả Use Case Đăng ký tài khoản Người quản lý.}}{118}{table.A.2}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Đặc tả Use Case Tạo tài khoản Công nhân.}}{119}{table.A.3}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Đặc tả Use Case Kích hoạt tài khoản.}}{120}{table.A.4}%
+\contentsline {table}{\numberline {A.5}{\ignorespaces Đặc tả Use Case Thêm khu vực canh tác.}}{121}{table.A.5}%
+\contentsline {table}{\numberline {A.6}{\ignorespaces Đặc tả Use Case Bắt đầu vụ trồng.}}{122}{table.A.6}%
+\contentsline {table}{\numberline {A.7}{\ignorespaces Đặc tả Use Case Kết thúc vụ trồng.}}{123}{table.A.7}%
+\contentsline {table}{\numberline {A.8}{\ignorespaces Đặc tả Use Case Xác nhận chuyển giai đoạn sinh trưởng.}}{124}{table.A.8}%
+\contentsline {table}{\numberline {A.9}{\ignorespaces Đặc tả Use Case Thiết lập lịch làm việc.}}{125}{table.A.9}%
+\contentsline {table}{\numberline {A.10}{\ignorespaces Đặc tả Use Case Điều chỉnh lượng nước thực tế.}}{126}{table.A.10}%
+\contentsline {table}{\numberline {A.11}{\ignorespaces Đặc tả Use Case Ghi nhận nhập kho vật tư.}}{127}{table.A.11}%
+\contentsline {table}{\numberline {A.12}{\ignorespaces Đặc tả Use Case Kiểm kê vật tư.}}{128}{table.A.12}%
+\contentsline {table}{\numberline {A.13}{\ignorespaces Đặc tả Use Case Tiếp nhận dữ liệu quan trắc.}}{129}{table.A.13}%
+\contentsline {table}{\numberline {A.14}{\ignorespaces Đặc tả Use Case Tải ảnh lá cây.}}{130}{table.A.14}%
+\contentsline {table}{\numberline {A.15}{\ignorespaces Đặc tả Use Case Cấu hình ma trận thiệt hại.}}{132}{table.A.15}%
+\contentsline {table}{\numberline {A.16}{\ignorespaces Đặc tả Use Case Tiếp nhận dữ liệu thời tiết.}}{133}{table.A.16}%
+\contentsline {table}{\numberline {A.17}{\ignorespaces Đặc tả Use Case Tạo mẫu công việc.}}{134}{table.A.17}%
+\contentsline {table}{\numberline {A.18}{\ignorespaces Đặc tả Use Case Thiết lập việc định kỳ.}}{134}{table.A.18}%
+\contentsline {table}{\numberline {A.19}{\ignorespaces Đặc tả Use Case Tạo luật sinh việc.}}{136}{table.A.19}%
+\contentsline {table}{\numberline {A.20}{\ignorespaces Đặc tả Use Case Thiết lập trọng số ưu tiên.}}{137}{table.A.20}%
+\contentsline {table}{\numberline {A.21}{\ignorespaces Đặc tả Use Case Lập kế hoạch làm việc.}}{138}{table.A.21}%
+\contentsline {table}{\numberline {A.22}{\ignorespaces Đặc tả Use Case Bổ sung công việc thủ công.}}{141}{table.A.22}%
+\contentsline {table}{\numberline {A.23}{\ignorespaces Đặc tả Use Case Xem giải thích từng công việc.}}{141}{table.A.23}%
+\contentsline {table}{\numberline {A.24}{\ignorespaces Đặc tả Use Case Tái lập lịch.}}{142}{table.A.24}%
+\contentsline {table}{\numberline {A.25}{\ignorespaces Đặc tả Use Case Hủy việc chưa thực hiện.}}{144}{table.A.25}%
+\contentsline {table}{\numberline {A.26}{\ignorespaces Đặc tả Use Case Cấu hình tự động duyệt việc khẩn.}}{145}{table.A.26}%
+\contentsline {table}{\numberline {A.27}{\ignorespaces Đặc tả Use Case Điểm danh đầu ngày.}}{146}{table.A.27}%
+\contentsline {table}{\numberline {A.28}{\ignorespaces Đặc tả Use Case Xác nhận bắt đầu công việc.}}{146}{table.A.28}%
+\contentsline {table}{\numberline {A.29}{\ignorespaces Đặc tả Use Case Xác nhận kết thúc công việc.}}{147}{table.A.29}%
+\contentsline {table}{\numberline {A.30}{\ignorespaces Đặc tả Use Case Mô phỏng lịch với giả định mới.}}{149}{table.A.30}%
+\contentsline {table}{\numberline {A.31}{\ignorespaces Đặc tả Use Case Xem truy vết quyết định của công việc.}}{151}{table.A.31}%
+\contentsline {table}{\numberline {A.32}{\ignorespaces Đặc tả Use Case Xem báo cáo nút thắt lập lịch.}}{151}{table.A.32}%
+\contentsline {table}{\numberline {B.1}{\ignorespaces Các nhóm logic cần truy vết khi hiện thực}}{153}{table.caption.78}%
+\contentsline {table}{\numberline {B.2}{\ignorespaces Các mẫu luật sinh công việc theo mô hình ECA.}}{153}{table.caption.79}%
+\contentsline {table}{\numberline {D.1}{\ignorespaces Các ca kiểm thử cốt lõi ở mức thiết kế}}{167}{table.D.1}%
+\contentsline {table}{\numberline {E.1}{\ignorespaces Tham số tham chiếu và trạng thái cấu hình đánh giá mối nguy}}{169}{table.caption.80}%
+\contentsline {table}{\numberline {E.2}{\ignorespaces Tham số mặc định cho kịch bản đánh giá thiếu nước}}{170}{table.caption.81}%
+\contentsline {table}{\numberline {F.1}{\ignorespaces So sánh các phương án kiến trúc tổng thể.}}{172}{table.F.1}%
+\contentsline {table}{\numberline {F.2}{\ignorespaces So sánh các phương án kiến trúc phục vụ nhiều ứng dụng khách.}}{173}{table.F.2}%
+\contentsline {table}{\numberline {F.3}{\ignorespaces So sánh các phương án kiến trúc nội bộ.}}{173}{table.F.3}%
+\contentsline {table}{\numberline {F.4}{\ignorespaces So sánh các cơ chế giao tiếp giữa các thành phần.}}{174}{table.F.4}%
+\contentsline {table}{\numberline {F.5}{\ignorespaces So sánh các nền tảng phát triển Core Service.}}{175}{table.F.5}%
+\contentsline {table}{\numberline {F.6}{\ignorespaces Khảo sát các công nghệ tổ chức module và xử lý sự kiện.}}{175}{table.F.6}%
+\contentsline {table}{\numberline {F.7}{\ignorespaces So sánh các công nghệ truy cập dữ liệu.}}{176}{table.F.7}%
+\contentsline {table}{\numberline {F.8}{\ignorespaces So sánh các phương án xác thực và phân quyền.}}{176}{table.F.8}%
+\contentsline {table}{\numberline {F.9}{\ignorespaces So sánh các phương án thực thi luật nghiệp vụ.}}{178}{table.F.9}%
+\contentsline {table}{\numberline {F.10}{\ignorespaces So sánh các bộ giải tối ưu hóa lập lịch.}}{179}{table.F.10}%
+\contentsline {table}{\numberline {F.11}{\ignorespaces So sánh các hệ quản trị cơ sở dữ liệu.}}{182}{table.F.11}%

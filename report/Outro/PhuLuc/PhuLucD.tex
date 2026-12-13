@@ -1,0 +1,29 @@
+\section{Ma trận kiểm thử cốt lõi dự kiến}
+\label{app:vf-test-matrix}
+
+Ma trận này chọn các luồng rủi ro và nguồn lực quan trọng để truy vết từ yêu cầu và quy tắc Chương~4 sang ca kiểm thử thiết kế; chưa bao phủ toàn bộ FR/BR. Chưa có kết quả chạy tích hợp; khi triển khai, mỗi ca cần bổ sung dữ liệu thử, phiên bản phần mềm, bằng chứng và trạng thái đạt/không đạt. Các phép đo NFR được báo cáo cùng môi trường và kích thước dữ liệu.
+
+\begin{longtable}{@{}p{0.10\textwidth}p{0.17\textwidth}p{0.37\textwidth}p{0.27\textwidth}@{}}
+\toprule
+\textbf{Ca} & \textbf{Truy vết} & \textbf{Dữ kiện và thao tác} & \textbf{Kết quả mong đợi} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ca} & \textbf{Truy vết} & \textbf{Dữ kiện và thao tác} & \textbf{Kết quả mong đợi} \\
+\midrule
+\endhead
+T01 & FR-22 & Gửi ảnh hợp lệ và ảnh lỗi định dạng. & Chỉ ảnh đọc được mới có kết quả; ảnh lỗi có trạng thái riêng. \\
+T02 & FR-06, FR-21 & Quan trắc thiếu, quá hạn hoặc sai đơn vị. & Không biến dữ liệu thiếu thành điểm rủi ro bằng không. \\
+T03 & BR-40 & Đánh giá lại cùng sự kiện khi việc còn mở. & Không tạo đề xuất trùng; lưu dấu vết cập nhật. \\
+T04 & BR-25, BR-26 & Gộp việc tương thích rồi tách. & Kiểm tra tương thích vật tư và khôi phục định mức từng việc. \\
+T05 & BR-19, BR-20 & Duyệt rồi hủy việc chưa thực hiện. & Giữ chỗ được giải phóng, không ghi hoàn kho giả. \\
+T06 & BR-27, BR-32 & Tái lập lịch khi có việc quá hạn và việc đang làm. & Xét lại việc hợp lệ; giữ nguyên việc đang làm và đã xong. \\
+T07 & FR-30, BR-33 & Điểm vượt ngưỡng nhưng loại việc chưa bật tự duyệt. & Đề xuất chờ Người quản lý, không tự phê duyệt. \\
+T08 & FR-31, BR-33, BR-35 & Bật tự duyệt nhưng thiếu nguồn lực hoặc chưa hết thời gian chờ. & Không phê duyệt, không giữ chỗ nguồn lực. \\
+T09 & FR-32, BR-34 & Chạy What-if với giả định nguồn lực khác kế hoạch. & Có kết quả so sánh; lịch và sổ nguồn lực thực tế không đổi. \\
+T10 & NFR-01--NFR-03 & Đo thời gian đánh giá một sự kiện với tối đa 1.000 luật, giới hạn giải lịch 10 giây và P95 suy luận một ảnh. & Báo thời gian và phân vị cùng cấu hình, không suy từ một lần chạy. \\
+\bottomrule
+\caption{Các ca kiểm thử cốt lõi ở mức thiết kế}\label{tab:vf-test-matrix}
+\end{longtable}
+
+Trường hợp bộ giải hết thời gian mà chưa xác định được nghiệm phải được ghi riêng với vô nghiệm. Với T07 và T08, ngưỡng điểm chỉ là bước lọc; cấu hình theo loại việc, thời gian chờ và ràng buộc vận hành mới quyết định phê duyệt. Việc kiểm thử độ tin cậy của cơ chế từ chối ảnh ngoài phạm vi cần tập ảnh có nhãn phù hợp; kết quả lớp khác hiện tại chưa đủ để kết luận.
