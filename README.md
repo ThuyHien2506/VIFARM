@@ -79,11 +79,26 @@ Tỷ lệ dưới đây là ước lượng theo mức hoàn thành các luồng
 Cần Docker Desktop có Docker Compose. Từ thư mục gốc:
 
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 docker compose -f infra/compose/docker-compose.yml up --build -d
 ```
 
 Trên volume PostgreSQL mới, Docker chạy `infra/db/reset-schema.sql` một lần. Core Service dùng profile `dev` mặc định, tạo Manager mẫu và dữ liệu demo khi thông tin `VIFARM_DEV_EMAIL`/`VIFARM_DEV_PASSWORD` có trong `.env`.
+
+### Kết nối database Docker bằng pgAdmin
+
+pgAdmin không tự hiển thị database trong Docker. Tạo một kết nối server mới trong pgAdmin, không dùng nhầm kết nối PostgreSQL cài sẵn trên máy:
+
+| Trường trong pgAdmin | Giá trị |
+|---|---|
+| Name | `ViFarm Docker` |
+| Host name/address | `127.0.0.1` |
+| Port | Giá trị `POSTGRES_PORT` trong `.env` (mặc định `5432`) |
+| Maintenance database | Giá trị `POSTGRES_DB` trong `.env` (mặc định `vifarm`) |
+| Username | Giá trị `POSTGRES_USER` trong `.env` |
+| Password | Giá trị `POSTGRES_PASSWORD` trong `.env` |
+
+Sau khi kết nối, mở `Databases → vifarm → Query Tool` để xem hoặc truy vấn dữ liệu. Nếu dùng Docker Compose, không cần chạy thủ công các lệnh tạo/reset database bên dưới.
 
 - Health: <http://127.0.0.1:8080/api/health>
 - Swagger UI: <http://127.0.0.1:8080/swagger-ui.html>
@@ -101,7 +116,9 @@ npm run dev
 
 > **Cảnh báo:** các cách reset dưới đây xóa toàn bộ dữ liệu database/schema mục tiêu. Chỉ dùng cho development.
 
-### Dùng pgAdmin
+### Khởi tạo hoặc reset thủ công bằng pgAdmin
+
+Chỉ dùng cách này khi không khởi tạo database bằng Docker Compose. Không chạy các bước reset nếu chỉ muốn kết nối pgAdmin để xem database Docker.
 
 1. Dừng Core Service. Mở Query Tool kết nối tới database `postgres`, bật Auto-commit. Trong [create-database.sql](infra/db/create-database.sql), chọn và chạy riêng câu `DROP DATABASE`, sau đó chọn và chạy riêng câu `CREATE DATABASE`. Sửa tên database/owner nếu `.env` không dùng `vifarm`.
 2. Mở kết nối mới tới database `vifarm` bằng role sở hữu database, rồi chạy [reset-schema.sql](infra/db/reset-schema.sql). File này xóa và tạo lại schema `public`.
