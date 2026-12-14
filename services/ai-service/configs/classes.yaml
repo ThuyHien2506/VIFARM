@@ -1,0 +1,108 @@
+# 10 lớp + đổi tên lớp
+classes: [late_blight, early_blight, bacterial_spot, tylcv, spider_mite, leaf_mold, septoria, target_spot, healthy, other]
+
+sources:
+  pv:
+    root: data/raw/pv/repo/raw/color
+    folders:
+      Tomato___Late_blight: late_blight
+      Tomato___Early_blight: early_blight
+      Tomato___Bacterial_spot: bacterial_spot
+      Tomato___Tomato_Yellow_Leaf_Curl_Virus: tylcv
+      Tomato___Spider_mites Two-spotted_spider_mite: spider_mite
+      Tomato___Leaf_Mold: leaf_mold
+      Tomato___Septoria_leaf_spot: septoria
+      Tomato___Target_Spot: target_spot
+      Tomato___healthy: healthy
+      Tomato___Tomato_mosaic_virus: other
+
+  pv_other:
+    root: data/raw/pv/repo/raw/color
+    folders:
+      Apple___healthy: other
+      Corn_(maize)___healthy: other
+      Grape___healthy: other
+      Pepper,_bell___healthy: other
+      Potato___healthy: other
+      Strawberry___healthy: other
+
+  # lá trên giấy trắng
+  bd1:
+    root: data/raw/bd1
+    folders:
+      Late_Blight: late_blight
+      Early_Blight: early_blight
+      Bacterial_Spot: bacterial_spot
+      Tomato_Leaf_Curl_Virus: tylcv
+      Spider_Mites: spider_mite
+      Leaf_Mold: leaf_mold
+      Healthy: healthy
+      Cercospora_Leaf_Mold: other
+      Leaf_Miner: other
+      Insect_Damage: other
+
+  # lá trên giấy trắng, chia lại
+  tv:
+    root: data/raw/tv/repo/Variant-a(Multiclass Classification)
+    parents: [train, val, test]
+    folders:
+      Late_blight: late_blight
+      Early_blight: early_blight
+      Healthy: healthy
+      Leaf Miner: other
+      Magnesium Deficiency: other
+      Nitrogen Deficiency: other
+      Pottassium Deficiency: other
+      Spotted Wilt Virus: other
+
+  # ảnh ruộng, chỉ lấy ảnh gốc
+  pk:
+    root: data/raw/pk/Tomato Dataset/Dataset (raw)
+    folders:
+      Tomato_leaf_late_blight: late_blight
+      Tomato_Early_blight_leaf: early_blight
+      Tomato_leaf_yellow_curl_virus: tylcv
+      Tomato_mold_leaf: leaf_mold
+      Tomato_Septoria_leaf_spot: septoria
+      Tomato_Healthy_leaf: healthy
+
+  pd:
+    root: data/raw/pd/repo
+    parents: [train, test]
+    folders:
+      Tomato leaf late blight: late_blight
+      Tomato Early blight leaf: early_blight
+      Tomato leaf bacterial spot: bacterial_spot
+      Tomato leaf yellow virus: tylcv
+      Tomato two spotted spider mites leaf: spider_mite
+      Tomato mold leaf: leaf_mold
+      Tomato Septoria leaf spot: septoria
+      Tomato leaf: healthy
+      Tomato leaf mosaic virus: other
+
+  # ô cắt từ ảnh nhà kính
+  wur:
+    root: data/interim/wur_patches
+    crop_from: data/raw/wur/ImageDataset
+    crop_csv: data/raw/wur/ImageDataset/annotations_spidermitedamage_20180619.csv
+    folders:
+      damaged: spider_mite
+      healthy: healthy
+
+  # chưa có data
+  ld:
+    root: data/raw/ld
+    folders: &same
+      late_blight: late_blight
+      early_blight: early_blight
+      bacterial_spot: bacterial_spot
+      tylcv: tylcv
+      spider_mite: spider_mite
+      leaf_mold: leaf_mold
+      septoria: septoria
+      target_spot: target_spot
+      healthy: healthy
+      other: other
+  ku:
+    root: data/raw/ku
+    folders: *same

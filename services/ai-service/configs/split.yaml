@@ -1,0 +1,18 @@
+seed: 42
+
+dedupe:
+  max_distance: 6        # ngưỡng pHash
+  max_pixel_diff: 10     # ngưỡng lệch điểm ảnh
+
+# tỷ lệ chia; cap: tối đa mỗi lớp
+# pk: ảnh ruộng duy nhất để train
+sources:
+  pv:       {ratios: {train: 1.0}, cap: 1000}
+  pv_other: {ratios: {train: 0.8, val: 0.1, calib: 0.1}, cap: 200}
+  bd1:      {ratios: {train: 0.8, val: 0.2}}
+  tv:       {ratios: {train: 0.8, val: 0.2}}
+  wur:      {ratios: {train: 0.8, val: 0.2}}
+  pk:       {ratios: {train: 0.6, val: 0.2, calib: 0.2}}
+  pd:       {ratios: {lr_test: 1.0}}
+  ld:       {ratios: {lr_test: 1.0}}
+  ku:       {ratios: {lr_test: 1.0}}

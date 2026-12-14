@@ -1,0 +1,32 @@
+seed: 42
+img_size: 224
+resize_short: 288        # thu nhỏ ảnh trước
+num_workers: 12          # số worker
+head_epochs: 2           # gđ 1: train head
+finetune_epochs: 15      # gđ 2: train hết
+patience: 5              # early stopping
+lr_head: 1.0e-3
+
+# nhẹ -> nặng
+# accum: khi thiếu VRAM
+models:
+  mobilenetv3_large: {timm: mobilenetv3_large_100.ra_in1k, batch: 64, accum: 1, lr: 1.0e-4, wd: 1.0e-4}
+  efficientnet_b0:   {timm: efficientnet_b0.ra_in1k, batch: 64, accum: 1, lr: 1.0e-4, wd: 1.0e-4}
+  densenet121:       {timm: densenet121.ra_in1k, batch: 64, accum: 1, lr: 1.0e-4, wd: 1.0e-4}
+  resnet50:          {timm: resnet50.a1_in1k, batch: 64, accum: 1, lr: 1.0e-4, wd: 1.0e-4}
+  efficientnet_b3:   {timm: efficientnet_b3.ra2_in1k, batch: 64, accum: 1, lr: 1.0e-4, wd: 1.0e-4}
+  efficientnetv2_s:  {timm: tf_efficientnetv2_s.in21k_ft_in1k, batch: 64, accum: 1, lr: 1.0e-4, wd: 1.0e-4}
+  deit3_small:       {timm: deit3_small_patch16_224.fb_in22k_ft_in1k, batch: 64, accum: 1, lr: 3.0e-5, wd: 0.05}
+  dinov2_small:      {timm: vit_small_patch14_dinov2.lvd142m, batch: 64, accum: 1, lr: 2.0e-5, wd: 0.05, fixed_size: true}
+  convnext_tiny:     {timm: convnext_tiny.fb_in22k_ft_in1k, batch: 64, accum: 1, lr: 5.0e-5, wd: 0.05}
+  swin_tiny:         {timm: swin_tiny_patch4_window7_224.ms_in22k_ft_in1k, batch: 64, accum: 1, lr: 5.0e-5, wd: 0.05}
+  maxvit_tiny:       {timm: maxvit_tiny_tf_224.in1k, batch: 64, accum: 1, lr: 5.0e-5, wd: 0.05}
+  vit_base:          {timm: vit_base_patch16_224.augreg_in21k_ft_in1k, batch: 64, accum: 1, lr: 2.0e-5, wd: 0.05}
+  clip_vit_base:     {timm: vit_base_patch16_clip_224.laion2b_ft_in12k_in1k, batch: 64, accum: 1, lr: 1.0e-5, wd: 0.05}
+  dinov2_base:       {timm: vit_base_patch14_dinov2.lvd142m, batch: 64, accum: 1, lr: 1.0e-5, wd: 0.05, fixed_size: true}
+  eva02_base:        {timm: eva02_base_patch14_224.mim_in22k, batch: 64, accum: 1, lr: 1.0e-5, wd: 0.05}
+  swin_base:         {timm: swin_base_patch4_window7_224.ms_in22k_ft_in1k, batch: 64, accum: 1, lr: 3.0e-5, wd: 0.05}
+  convnext_base:     {timm: convnext_base.fb_in22k_ft_in1k, batch: 64, accum: 1, lr: 3.0e-5, wd: 0.05}
+  convnextv2_base:   {timm: convnextv2_base.fcmae_ft_in22k_in1k, batch: 64, accum: 1, lr: 3.0e-5, wd: 0.05}
+  convnext_large:    {timm: convnext_large.fb_in22k_ft_in1k, batch: 48, accum: 1, lr: 2.0e-5, wd: 0.05}
+  dinov2_large:      {timm: vit_large_patch14_dinov2.lvd142m, batch: 32, accum: 2, lr: 5.0e-6, wd: 0.05, fixed_size: true, grad_ckpt: true}

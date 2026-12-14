@@ -1,0 +1,97 @@
+# nguồn ảnh
+# tải ngày 2026-10-24
+
+pv:
+  name: PlantVillage (chỉ phần cà chua, ảnh màu)
+  url: https://github.com/spMohanty/PlantVillage-Dataset
+  path: raw/pv/repo/raw/color/Tomato___*
+  version: git clone --depth 1, nhánh master
+  license: CC BY-SA 3.0 (theo bài báo gốc; một số bản sao ghi CC0, cần kiểm tra lại)
+  cite: Hughes & Salathé, arXiv:1511.08060, 2015
+  role: train
+  images: 18160 (10 lớp)
+
+pv_other:
+  name: PlantVillage, lá khỏe của cây khác (táo, ngô, nho, ớt chuông, khoai tây, dâu)
+  url: https://github.com/spMohanty/PlantVillage-Dataset
+  path: raw/pv/repo/raw/color/{Apple,Corn_(maize),Grape,Pepper,_bell,Potato,Strawberry}___healthy
+  license: như pv
+  role: negatives (lớp "khác", chọn ngưỡng loại ảnh lạ)
+  images: 5316
+  note: tải ngày 2026-11-29; ảnh phòng thí nghiệm, không phải ảnh nền ngoài ruộng
+
+pk:
+  name: Tomato Leaf Disease Classification Dataset in Pakistan
+  url: https://data.mendeley.com/datasets/3mbnb82mxd/2
+  doi: 10.17632/3mbnb82mxd.2
+  license: CC BY 4.0
+  role: train, val, calib
+  images: 830 ảnh gốc trong "Dataset (raw)" (6 lớp); phần "Augmented Dataset" (7.200) là ảnh tăng cường từ chính 830 ảnh này
+  note: dùng version 2 (file zip ~726 MB); CHỈ dùng "Dataset (raw)", bỏ "Augmented Dataset" để tránh rò rỉ giữa các tập
+  checked: "kiểm tra 2026-11-29, nhiều ảnh là bản sao của PlantDoc (290 file trùng hệt md5, 303 ảnh bị bỏ vì gần trùng lr_test); tên file cho thấy ảnh lấy từ web"
+
+ku:
+  name: KUTomaDATA
+  url: không có trang tải công khai, cần email nhóm tác giả bài TomFormer (arXiv:2312.16331)
+  role: lr_test
+  status: chưa có
+
+pd:
+  name: PlantDoc (chỉ phần cà chua)
+  url: https://github.com/pratikkayal/PlantDoc-Dataset
+  version: commit 5467f6012d78d1c446145d5f582da6096f852ae8 (2021-05-02)
+  license: CC BY 4.0 (LICENSE.txt trong repo)
+  cite: Singh et al., PlantDoc, CODS-COMAD 2020 (arXiv:1911.10317)
+  role: lr_test
+  images: 746 (8 lớp + lớp nhện đỏ chỉ có 2 ảnh)
+  note: 20 file có ký tự ? trong tên đã được lấy ra bằng git cat-file và đổi ký tự lạ thành _
+
+bd1:
+  name: Tomato leaf diseases (Khagan, Charabag, Bangladesh; iPhone 11)
+  url: https://data.mendeley.com/datasets/93h9p62kg4/1
+  doi: 10.17632/93h9p62kg4.1
+  license: CC BY 4.0
+  role: train, val
+  note: tên thư mục lớp suy ra từ số ảnh trong mô tả dataset (thư mục trên Mendeley không có tên);
+        tên file có tiền tố 8 ký tự của file id vì dataset có nhiều file trùng tên
+  checked: "kiểm tra 2026-11-29, ảnh mẫu là lá hái đặt trên giấy trắng, không phải ảnh nền ruộng"
+
+bd2:
+  name: Tomato Leaf Dataset (Dinajpur, Thakurgaon, Kushtia, Bangladesh)
+  url: https://data.mendeley.com/datasets/bpfd9cns5g/2
+  doi: 10.17632/bpfd9cns5g.2
+  license: CC BY 4.0
+  role: "chưa dùng"
+  note: 731 ảnh chính không chia thư mục theo lớp; phần annot_* là ảnh + nhãn YOLO (txt)
+
+wur:
+  name: Tomato plant spider mite damage images (Wageningen, nhà kính ở Bỉ)
+  url: https://data.4tu.nl/datasets/2f504942-4d23-462f-a3a9-ded817017bbb
+  doi: 10.4121/uuid:a85de29f-ee38-4af4-a6c0-6107e42c5cef
+  license: CC0 1.0
+  role: "train, val (ô damaged là nhện đỏ, ô healthy là lá khỏe)"
+  file: data.zip, 810931928 bytes, md5 4eca5f641c796e88cef120e1468ee021
+  status: đã tải 2026-11-29, md5 khớp, đã giải nén vào raw/wur/ImageDataset
+  images: "823 ảnh; nhãn nằm trong annotations_spidermitedamage_20180619.csv (1.114 ô 299x299 trên 78 ảnh: 521 damaged, 593 healthy; cột use = train/test)"
+  note: dùng bằng cách cắt ô theo (xmin, ymin); ô của cùng một ảnh phải nằm chung một tập
+
+gtld:
+  name: GTLD
+  url: https://data.mendeley.com/datasets/2bdfjb99k5/1
+  doi: 10.17632/2bdfjb99k5.1
+  license: CC BY 4.0
+  role: negatives
+  status: trên Mendeley chỉ có 7 ảnh mẫu, không có bộ đầy đủ
+
+tv:
+  name: Tomato-Village, Variant-a (Multiclass Classification)
+  url: https://github.com/mamta-joshi-gehlot/Tomato-Village
+  license: repo không ghi giấy phép, cần hỏi tác giả trước khi công bố kết quả
+  cite: Gehlot et al., Multimedia Systems, 2023 (doi 10.1007/s00530-023-01158-y)
+  role: "train, val (mốc sương, đốm vòng, lá khỏe; các lớp còn lại vào lớp khác)"
+  checked: "kiểm tra 2026-11-29, ảnh mẫu là lá hái đặt trên giấy trắng, nhiều ảnh đã được xoay sẵn"
+
+ld:
+  name: Ảnh tự chụp ở Lâm Đồng
+  role: lr_test
+  status: chưa thu thập
