@@ -8,4 +8,8 @@
         <property name="message"
                   value="Use ASCII English in Java source; keep localized text outside source code."/>
     </module>
+    <module name="TreeWalker">
+        <module name="UnusedImports"/>
+        <module name="SimplifyBooleanReturn"/>
+    </module>
 </module>

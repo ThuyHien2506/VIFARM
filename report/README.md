@@ -1,61 +1,31 @@
-# Báo cáo ViFarm
+# Biên dịch báo cáo ViFarm
 
-Thư mục này chứa source LaTeX của báo cáo đồ án ViFarm, gồm tám chương, phần mở đầu, tài liệu tham khảo, phụ lục và hình minh họa. Tệp chính là `main.tex`; các nội dung chương nằm trong `Contents/`, hình trong `Images/`.
+Nguồn LaTeX chính là `main.tex`; nội dung nằm trong `Intro/`, `Contents/`, `Outro/`, hình ở `Images/`, tài liệu tham khảo ở `references.bib`. Chạy lệnh từ **thư mục `report/`** để đường dẫn `\input`, hình và BibTeX hoạt động đúng.
 
-## Cài công cụ
+## Cần cài gì?
 
-Chọn một trong hai bộ phân phối LaTeX sau:
-
-- **MiKTeX** trên Windows: cài MiKTeX và bật tùy chọn tự cài package còn thiếu. Cập nhật các package trong MiKTeX Console nếu gặp lỗi package.
-- **TeX Live**: cài bản đầy đủ hoặc bảo đảm các package mà source sử dụng đã được cài.
-
-Để dùng lệnh build bên dưới, cần có:
-
-- XeLaTeX để biên dịch tiếng Việt và nội dung báo cáo.
-- BibTeX để tạo danh mục tài liệu tham khảo.
-- `latexmk` để tự chạy các lượt biên dịch cần thiết và cập nhật tham chiếu.
-
-Mở PowerShell và kiểm tra các lệnh đã có trong `PATH`:
+Trên Windows, cài [MiKTeX](https://miktex.org/howto/install-miktex), mở **MiKTeX Console** để hoàn tất thiết lập/cập nhật và bật cài gói còn thiếu tự động. Cần các lệnh `latexmk`, `xelatex` và `bibtex` trong PATH. Có thể kiểm tra:
 
 ```powershell
-xelatex --version
-bibtex --version
-latexmk -version
+Get-Command latexmk, xelatex, bibtex
 ```
 
-Nếu một lệnh chưa được nhận diện, hãy kiểm tra cài đặt LaTeX và cấu hình `PATH`, sau đó mở lại terminal.
+File này dùng `babel` tiếng Việt với font encoding `T5`, `newtxtext/newtxmath`, `tikz`, `algorithm2e`, `IEEEtran.bst` cùng các gói liệt kê ở đầu `main.tex`. MiKTeX có thể tải gói thiếu khi biên dịch; nếu gặp lỗi `*.sty not found` hoặc `IEEEtran.bst not found`, cài gói đó bằng MiKTeX Console rồi chạy lại. Trình soạn thảo như VS Code là tùy chọn, không bắt buộc để biên dịch.
 
-## Biên dịch báo cáo
-
-Chạy các lệnh sau từ thư mục gốc repository:
+## Lệnh biên dịch
 
 ```powershell
-Set-Location report
-New-Item -ItemType Directory -Force build | Out-Null
-latexmk -xelatex -interaction=nonstopmode -file-line-error -synctex=1 -outdir=build main.tex
+cd D:\DACN\report
+latexmk -pdfxe -bibtex -interaction=nonstopmode -file-line-error -outdir=build main.tex
 ```
 
-PDF được tạo tại `report/build/main.pdf`. Thư mục `build/` chứa các tệp trung gian và đã được loại khỏi Git.
+`latexmk` tự gọi XeLaTeX, BibTeX và chạy lại số lần cần thiết cho mục lục, trích dẫn và tham chiếu. PDF nằm ở `report/build/main.pdf`. Báo cáo này dùng **BibTeX**, không dùng Biber. Khi đổi `references.bib`, chạy lại chính lệnh trên.
 
-`latexmk` sẽ gọi XeLaTeX và BibTeX theo nhu cầu để cập nhật mục lục, trích dẫn và danh mục tài liệu tham khảo. Khi sửa nội dung, chạy lại cùng lệnh để cập nhật PDF.
+## Lưu ý khi gặp lỗi
 
-## Biên dịch thủ công
+- Nếu MiKTeX báo *fresh TeX installation*, mở MiKTeX Console hoàn tất setup và cập nhật trước khi thử lại.
+- Nếu không tìm thấy ảnh hoặc `references.bib`, kiểm tra đang đứng trong `report/` và giữ nguyên cấu trúc thư mục.
+- `Citation ... undefined` nghĩa là khóa `\cite{...}` chưa có trong `references.bib` hoặc BibTeX chưa chạy xong. Build cũ trong repo còn **6 khóa thiếu**: `lecun2015`, `kamilaris2018`, `dosovitskiy2021`, `liu2021swin`, `keeney1976`, `marler2004`. PDF có thể được tạo nhưng các trích dẫn đó chưa đúng; cần bổ sung nguồn trước khi nộp.
+- Các file trong `build/` là sản phẩm biên dịch. Không chỉnh tay PDF rồi trông đợi thay đổi quay lại `.tex`.
 
-Nếu không dùng được `latexmk`, có thể chạy từ thư mục `report`:
-
-```powershell
-New-Item -ItemType Directory -Force build | Out-Null
-xelatex -interaction=nonstopmode -file-line-error -output-directory=build main.tex
-bibtex build/main
-xelatex -interaction=nonstopmode -file-line-error -output-directory=build main.tex
-xelatex -interaction=nonstopmode -file-line-error -output-directory=build main.tex
-```
-
-Các lượt XeLaTeX sau BibTeX cập nhật trích dẫn và tham chiếu chéo.
-
-## Lưu ý
-
-- Giữ nguyên cấu trúc thư mục tương đối vì `main.tex` nạp nội dung và hình từ các thư mục con.
-- Hình logo bìa hiện được tham chiếu tại `Images/hcmut.png`.
-- Không chỉnh sửa hoặc đưa các tệp sinh trong `build/` vào source; chỉnh sửa các tệp `.tex`, `.bib` và hình nguồn tương ứng.
-- Nếu bản PDF hiển thị dấu tiếng Việt hoặc trích dẫn chưa cập nhật, xem thông báo lỗi trong output của XeLaTeX/BibTeX rồi chạy lại sau khi khắc phục.
+Tài liệu MiKTeX: [cài đặt](https://miktex.org/howto/install-miktex), [quản lý gói](https://miktex.org/howto/miktex-console). Tài liệu `latexmk`: [CTAN](https://ctan.org/pkg/latexmk).

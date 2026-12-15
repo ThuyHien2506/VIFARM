@@ -14,3 +14,8 @@ spring:
       ddl-auto: validate
   jackson:
     time-zone: UTC
+vifarm:
+  mqtt:
+    enabled: ${VIFARM_MQTT_ENABLED:false}
+    url: ${VIFARM_MQTT_URL:tcp://localhost:1883}
+    topic: ${VIFARM_MQTT_TOPIC:vifarm/observations}

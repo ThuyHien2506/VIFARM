@@ -1,161 +1,85 @@
 # ViFarm
 
-ViFarm là hệ thống hỗ trợ Manager theo dõi dữ liệu canh tác, đánh giá rủi ro và lập kế hoạch công việc cho trang trại cà chua ngoài trời tại Lâm Đồng.
+ViFarm là hệ thống hỗ trợ Người quản lý theo dõi trang trại cà chua ngoài trời tại Lâm Đồng, đánh giá rủi ro từ dữ liệu canh tác và chuẩn bị công việc. Source hiện là **MVP đang phát triển**, chưa hoàn thành luồng quy tắc → đề xuất → lập lịch → phê duyệt.
 
-## MVP giai đoạn 1
+## Xem nhanh trạng thái hiện tại
 
-MVP hướng đến Web desktop cho Manager, thiết kế khoảng 1440 px, gồm năm màn hình:
+| Phần | Đã có trong source | Còn thiếu hoặc cần kiểm chứng |
+| --- | --- | --- |
+| Web | Trang giới thiệu, đăng nhập Manager, khung điều hướng, màn Tổng quan, Rủi ro và Dữ liệu quan trắc/thời tiết/ảnh | Quy tắc, đề xuất, lập lịch và duyệt chưa có màn hoạt động; một số mục menu bị khóa |
+| Tài khoản | Spring Security HTTP Basic, `GET /api/auth/me`, seed Manager trong profile `dev` | Web đang lưu Basic Authorization trong `localStorage`, chỉ phù hợp demo nội bộ; cần đổi sang phiên an toàn trước khi triển khai thật |
+| Dữ liệu canh tác | API trang trại/lô/vụ/giai đoạn, nguồn IoT, quan trắc, trạng thái nguồn và lỗi tiếp nhận | Chưa kiểm thử đầy đủ thiết bị/MQTT/PostgreSQL trong môi trường triển khai |
+| Thời tiết và rủi ro | Đồng bộ và đọc dự báo Open-Meteo; đánh giá stress nhiệt và một số mối nguy bệnh, API tổng hợp rủi ro | Công thức/độ phủ và kết quả bệnh cần đối chiếu tiếp với báo cáo và dữ liệu thực địa |
+| Ảnh lá | Endpoint nhận kết quả ảnh giả lập và endpoint chuyển ảnh đến AI Service; có `services/ai-service/src/serve.py` | Web không có luồng upload ảnh trong MVP; AI Service và tích hợp suy luận chưa được kiểm thử end-to-end ở đây |
+| Demo | Seed Manager, trang trại, ba lô, vụ, nguồn, tài nguyên và một số quan trắc/đánh giá mẫu; Excel IoT có các kịch bản 72 giờ | Số liệu seed dùng để xem giao diện, không phải kết quả đánh giá được tính lại từ quan trắc |
 
-1. **Đăng nhập:** email và mật khẩu; dùng tài khoản Manager được cấp sẵn.
-2. **Dữ liệu và rủi ro:** chọn trang trại, lô, vụ trồng, giai đoạn và thời điểm; xem dữ liệu IoT, dự báo Open-Meteo, kết quả ảnh gửi qua API, H/I/R và dữ liệu dùng để đánh giá.
-3. **Quy tắc:** xem, tạo, sửa và đánh giá lại quy tắc trong bộ điều kiện được hỗ trợ.
-4. **Đề xuất:** lọc công việc theo lô/trạng thái, xem nguồn sinh, mức rủi ro, hạn và điểm SAW theo bốn tiêu chí.
-5. **Lập lịch và phê duyệt:** xem lịch, nhân công, thiết bị, vật tư, khoảng thời gian phun; tạo phương án, xem việc chưa xếp và lý do, rồi phê duyệt kế hoạch.
+MVP dự kiến gồm năm màn: **Đăng nhập**, **Dữ liệu và rủi ro**, **Quy tắc**, **Đề xuất**, **Lập lịch và phê duyệt**. Đợt này chỉ dùng tài khoản Manager được cấp sẵn; không làm Mobile/Worker, đăng ký/khôi phục mật khẩu, upload ảnh trên Web, What-if, màn chỉnh AHP, tự động duyệt hay tự động tái lập lịch. Khi tới SAW, dùng bộ trọng số mặc định từ khảo sát chuyên gia; source hiện chưa seed bộ trọng số này.
 
-Không thuộc giai đoạn này: giao diện Mobile/Worker, upload ảnh trên Web, đăng ký/khôi phục mật khẩu, What-if, AHP, tự động phê duyệt và tái lập lịch tự động. Ảnh và dữ liệu IoT có thể được giả lập qua API/Postman. Dữ liệu thiếu phải được thể hiện rõ, không thay bằng giá trị 0.
+## Chạy nhanh trên Windows
 
-## Cấu trúc source
-
-```text
-ViFarm/
-├── apps/
-│   └── web/
-├── services/
-│   └── core-service/
-│       ├── config/checkstyle/
-│       ├── src/
-│       │   ├── main/
-│       │   │   ├── java/vn/vifarm/core/
-│       │   │   │   ├── auth/
-│       │   │   │   └── farm/
-│       │   │   └── resources/
-│       │   │       ├── application.yml
-│       │   │       └── db/dev/seed.sql
-│       │   └── test/
-│       ├── Dockerfile
-│       └── pom.xml
-├── infra/
-│   ├── compose/
-│   ├── db/
-│   └── mosquitto/
-├── scripts/
-├── docs/
-├── report/
-├── .env.example
-└── README.md
-```
-
-| Thành phần | Chức năng |
-|---|---|
-| `apps/web` | Ứng dụng React; hiện giữ nền để tích hợp thiết kế Figma. |
-| `services/core-service` | REST API Spring Boot; hiện có các module `auth` và `farm`. |
-| `infra` | Cấu hình Docker Compose, database và MQTT tùy chọn. |
-| `scripts` | Script khởi tạo database và kiểm tra API. |
-| `docs`, `report` | Ghi chú thiết kế và báo cáo LaTeX. |
-
-## Trạng thái hiện thực
-
-Tỷ lệ dưới đây là ước lượng theo mức hoàn thành các luồng MVP trên source hiện tại, không phải kết quả nghiệm thu.
-
-| Luồng | Tiến độ | Hiện trạng |
-|---|---:|---|
-| Đăng nhập Manager | 20% | Backend có HTTP Basic và seed tài khoản dev; chưa có màn hình Web. |
-| Dữ liệu và rủi ro | 10% | Có API nền cho trang trại, khu vực và vụ trồng; chưa có dữ liệu đầu vào, tính rủi ro hoặc UI. |
-| Quy tắc | 0% | Chưa hiện thực. |
-| Đề xuất và SAW | 0% | Chưa hiện thực. |
-| Lập lịch và phê duyệt | 0% | Chưa hiện thực. |
-| Web desktop | 5% | Có nền React/Vite và trang giữ chỗ. |
-| Database và môi trường dev | 70% | Có schema SQL, reset script và dữ liệu mẫu cơ bản; chưa có API cho toàn bộ bảng/nghiệp vụ. |
-
-## Công nghệ
-
-- **Web:** React, TypeScript, Vite.
-- **Backend:** Java 21, Spring Boot, Spring Security, Spring Data JPA, Spring Modulith, Swagger/OpenAPI.
-- **Database:** PostgreSQL; schema được quản lý bằng SQL script, Hibernate chỉ kiểm tra schema (`validate`).
-- **Local environment:** Docker Compose.
-
-## Khởi động bằng Docker Compose
-
-Cần Docker Desktop có Docker Compose. Từ thư mục gốc:
+Cần Docker Desktop, Java 21, Maven, Node.js/npm. Từ `D:\DACN`:
 
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-docker compose -f infra/compose/docker-compose.yml up --build -d
+docker compose -f infra/compose/docker-compose.yml up --build -d postgres core
 ```
 
-Trên volume PostgreSQL mới, Docker chạy `infra/db/reset-schema.sql` một lần. Core Service dùng profile `dev` mặc định, tạo Manager mẫu và dữ liệu demo khi thông tin `VIFARM_DEV_EMAIL`/`VIFARM_DEV_PASSWORD` có trong `.env`.
+Trên **volume PostgreSQL mới**, Docker chạy `infra/db/reset-schema.sql` khi tạo volume và backend profile `dev` nạp dữ liệu mẫu. Nếu volume đã tồn tại từ trước lúc thêm bảng `observation_ingest_issue`, áp dụng [migration](infra/db/migrations/2026-12-15-observation-ingest-issue.sql) lên DB hiện có trước khi khởi động core; `ddl-auto: validate` sẽ không tự tạo bảng.
 
-### Kết nối database Docker bằng pgAdmin
+Mở terminal khác để chạy Web:
 
-pgAdmin không tự hiển thị database trong Docker. Tạo một kết nối server mới trong pgAdmin, không dùng nhầm kết nối PostgreSQL cài sẵn trên máy:
+```powershell
+Set-Location D:\DACN\apps\web
+npm.cmd ci
+npm.cmd run dev
+```
 
-| Trường trong pgAdmin | Giá trị |
-|---|---|
-| Name | `ViFarm Docker` |
-| Host name/address | `127.0.0.1` |
-| Port | Giá trị `POSTGRES_PORT` trong `.env` (mặc định `5432`) |
-| Maintenance database | Giá trị `POSTGRES_DB` trong `.env` (mặc định `vifarm`) |
-| Username | Giá trị `POSTGRES_USER` trong `.env` |
-| Password | Giá trị `POSTGRES_PASSWORD` trong `.env` |
+Mở <http://127.0.0.1:5173/>. Trang đầu có nút **Đăng nhập**; tài khoản demo lấy từ `VIFARM_DEV_EMAIL` và `VIFARM_DEV_PASSWORD` trong `.env`. Nút **Đăng ký** hiện chưa khả dụng. Chỉ muốn xem giao diện thì chạy Web là đủ; muốn đăng nhập và xem dữ liệu thật cần PostgreSQL và core đang chạy.
 
-Sau khi kết nối, mở `Databases → vifarm → Query Tool` để xem hoặc truy vấn dữ liệu. Nếu dùng Docker Compose, không cần chạy thủ công các lệnh tạo/reset database bên dưới.
-
-- Health: <http://127.0.0.1:8080/api/health>
-- Swagger UI: <http://127.0.0.1:8080/swagger-ui.html>
+- API health: <http://127.0.0.1:8080/api/health>
+- Swagger: <http://127.0.0.1:8080/swagger-ui.html>
 - OpenAPI JSON: <http://127.0.0.1:8080/v3/api-docs>
 
-Để chạy Web trong terminal riêng:
+Nếu cổng `5432`, `8080` hoặc `5173` đang bận, xem `.env` và cấu hình Vite trước khi khởi động. Xem [hướng dẫn hạ tầng](infra/README.md) để kết nối pgAdmin hoặc reset DB development. **Reset xóa dữ liệu**; không cần reset để chỉ xem DB Docker.
+
+## Phát dữ liệu IoT demo
+
+Muốn chạy MQTT, đặt `VIFARM_MQTT_ENABLED=true` trong `.env`, rồi khởi động broker và core:
 
 ```powershell
+docker compose -f infra/compose/docker-compose.yml --profile iot up --build -d
+```
+
+Cài thư viện Python từ `services/iot-gateway/requirements.txt`, đặt hai biến `VIFARM_DEV_EMAIL` và `VIFARM_DEV_PASSWORD` trong terminal chạy simulator, sau đó chạy từ thư mục gốc:
+
+```powershell
+python services/iot-gateway/simulator.py services/iot-gateway/scenarios/dev_heat_stress_72h.xlsx --shift-to-now
+```
+
+Simulator đọc Excel, chuẩn hóa đơn vị được hỗ trợ rồi gửi MQTT. `--shift-to-now` đưa mốc quan trắc mới nhất về hiện tại; `--interval-seconds 1` dùng khi muốn phát từng bản tin chậm hơn. Các file `dev_heat_stress_safe_72h.xlsx`, `dev_heat_stress_cold_72h.xlsx` và `dev_heat_stress_insufficient.xlsx` dành cho ca đối chứng. Không phải chờ 72 giờ khi demo.
+
+## Cấu trúc chính
+
+```text
+apps/web/                  React + TypeScript + Vite, UI Manager
+services/core-service/     Spring Boot, JPA, Modulith, Swagger
+services/iot-gateway/      Excel → MQTT simulator và kịch bản
+services/ai-service/       Train/evaluate model và FastAPI suy luận
+infra/                     Docker Compose, PostgreSQL schema/migration, Mosquitto
+docs/                      Phân tích và kế hoạch hiện thực MVP
+report/                    Báo cáo LaTeX
+```
+
+Chi tiết phạm vi và API dự kiến: [MVP_IMPLEMENTATION_HANDOFF.md](docs/MVP_IMPLEMENTATION_HANDOFF.md). Cách biên dịch báo cáo: [report/README.md](report/README.md).
+
+## Kiểm tra source
+
+```powershell
+mvn -f services/core-service/pom.xml test
 Set-Location apps/web
-npm ci
-npm run dev
+npm.cmd run build
 ```
 
-## Khởi tạo hoặc reset database
+Ở lần kiểm tra gần nhất, **14 test backend qua** và Web build qua; Biome còn một cảnh báo `noDescendingSpecificity` trong `src/style.css`. Các lệnh này kiểm tra code/build, chưa thay thế kiểm thử trực tiếp luồng Web → API → PostgreSQL → MQTT/AI.
 
-> **Cảnh báo:** các cách reset dưới đây xóa toàn bộ dữ liệu database/schema mục tiêu. Chỉ dùng cho development.
-
-### Khởi tạo hoặc reset thủ công bằng pgAdmin
-
-Chỉ dùng cách này khi không khởi tạo database bằng Docker Compose. Không chạy các bước reset nếu chỉ muốn kết nối pgAdmin để xem database Docker.
-
-1. Dừng Core Service. Mở Query Tool kết nối tới database `postgres`, bật Auto-commit. Trong [create-database.sql](infra/db/create-database.sql), chọn và chạy riêng câu `DROP DATABASE`, sau đó chọn và chạy riêng câu `CREATE DATABASE`. Sửa tên database/owner nếu `.env` không dùng `vifarm`.
-2. Mở kết nối mới tới database `vifarm` bằng role sở hữu database, rồi chạy [reset-schema.sql](infra/db/reset-schema.sql). File này xóa và tạo lại schema `public`.
-3. Khởi động Core Service với profile `dev` để tạo Manager và dữ liệu mẫu.
-
-Không chạy hai câu lệnh tạo database cùng lúc trong một batch/transaction: PostgreSQL không cho `DROP DATABASE` hoặc `CREATE DATABASE` chạy trong transaction block. PostgreSQL cũng không tự chuyển kết nối sang database vừa tạo, nên bước tạo database và bước tạo schema cần chạy ở hai kết nối riêng.
-
-### Dùng PowerShell
-
-Tạo `.env`, bảo đảm PostgreSQL đang chạy, sau đó chạy từ thư mục gốc:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/reset-db.ps1
-```
-
-Script yêu cầu xác nhận trước khi xóa database. Dùng `-Force` chỉ khi chủ động bỏ qua xác nhận. Cần `psql`, Java 21 và Maven trong `PATH`; role quản trị cần quyền `CREATEDB`.
-
-Seed dev gồm một Manager, trang trại, khu vực, vụ cà chua, nguồn giả lập và ba quan trắc mẫu. Giá trị quan trắc chỉ phục vụ kiểm thử, không phải khuyến nghị nông học.
-
-## Kiểm tra
-
-```powershell
-mvn -f services/core-service/pom.xml verify
-```
-
-```powershell
-Set-Location apps/web
-npm ci
-npm run build
-```
-
-## Quy ước code
-
-> **Code language rule:** Source-code identifiers, comments, log messages, API field names, and technical documentation in code MUST be written in English. User-facing text and the project report may be written in Vietnamese.
-
-Checkstyle tự động kiểm tra mã Java (bao gồm mã test) không chứa ký tự ngoài ASCII. Quy tắc này hỗ trợ giữ mã nguồn bằng tiếng Anh, không phải công cụ nhận diện ngôn ngữ; nội dung tiếng Việt dành cho giao diện hoặc báo cáo. `mvn verify` chạy kiểm tra này cùng test và build.
-
-## Báo cáo LaTeX
-
-Xem [report/README.md](report/README.md) để cài công cụ và biên dịch báo cáo.
+**Quy ước code:** tên biến, class, API, comment và log viết tiếng Anh; nội dung giao diện và tài liệu dự án có thể viết tiếng Việt. Java Checkstyle và script `scripts/lint-code-language.mjs` kiểm tra quy ước ký tự trong source.

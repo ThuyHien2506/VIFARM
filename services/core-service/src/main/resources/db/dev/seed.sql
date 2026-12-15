@@ -52,23 +52,226 @@ WHERE farm.name = 'ViFarm Dev Farm'
   AND app_user.username LIKE 'dev-manager-%'
 ON CONFLICT (farm_id, name) DO NOTHING;
 
-WITH sample_observations (message_id, metric, value, unit) AS (
-  VALUES
-    ('dev-seed-air-temperature', 'air_temperature', 29.5::numeric, 'degC'),
-    ('dev-seed-relative-humidity', 'relative_humidity', 68.0::numeric, 'percent'),
-    ('dev-seed-soil-moisture', 'soil_moisture', 0.24::numeric, 'm3/m3')
-)
-INSERT INTO observation (
-  source_id, zone_id, message_id, metric, value, unit, observed_at
-)
-SELECT data_source.id, zone.id, sample.message_id, sample.metric,
-       sample.value, sample.unit, date_trunc('hour', CURRENT_TIMESTAMP)
-FROM sample_observations sample
-JOIN data_source ON data_source.name = 'Dev Sensor Simulator'
-JOIN farm ON farm.id = data_source.farm_id
-JOIN zone ON zone.farm_id = farm.id AND zone.name = 'Dev Zone A'
+INSERT INTO damage_matrix_version (farm_id, version_no, status, effective_from, damage_rates)
+SELECT farm.id, 1, 'ACTIVE', now(),
+  '[
+    {"hazardType":"HEAT_STRESS","growthStage":"INITIAL","impactIndex":0.50},
+    {"hazardType":"HEAT_STRESS","growthStage":"DEVELOPMENT","impactIndex":0.70},
+    {"hazardType":"HEAT_STRESS","growthStage":"MID_SEASON","impactIndex":0.90},
+    {"hazardType":"HEAT_STRESS","growthStage":"LATE_SEASON","impactIndex":0.65}
+  ]'::jsonb
+FROM farm
 JOIN manager ON manager.user_id = farm.manager_id
 JOIN app_user ON app_user.id = manager.user_id
 WHERE farm.name = 'ViFarm Dev Farm'
   AND app_user.username LIKE 'dev-manager-%'
-ON CONFLICT (source_id, message_id) DO NOTHING;
+  AND NOT EXISTS (
+    SELECT 1
+    FROM damage_matrix_version dmv
+    WHERE dmv.farm_id = farm.id
+      AND dmv.status = 'ACTIVE'
+  );
+
+-- Additional demo zones and crop cycles for Overview & Risk pages
+INSERT INTO zone (farm_id, name, area)
+SELECT farm.id, z.name, z.area
+FROM farm
+JOIN manager ON manager.user_id = farm.manager_id
+JOIN app_user ON app_user.id = manager.user_id
+CROSS JOIN (VALUES ('Khu B', 120.00::numeric), ('Khu C', 150.00::numeric)) AS z(name, area)
+WHERE farm.name = 'ViFarm Dev Farm'
+  AND app_user.username LIKE 'dev-manager-%'
+  AND NOT EXISTS (
+    SELECT 1 FROM zone existing_zone WHERE existing_zone.farm_id = farm.id AND existing_zone.name = z.name
+  );
+
+INSERT INTO crop_cycle (zone_id, cultivar, planting_date, current_stage)
+SELECT zone.id, 'Tomato',
+  CASE WHEN zone.name = 'Khu B' THEN CURRENT_DATE - 21 ELSE CURRENT_DATE - 42 END,
+  CASE WHEN zone.name = 'Khu B' THEN 'DEVELOPMENT' ELSE 'MID_SEASON' END
+FROM zone
+JOIN farm ON farm.id = zone.farm_id
+JOIN manager ON manager.user_id = farm.manager_id
+JOIN app_user ON app_user.id = manager.user_id
+WHERE farm.name = 'ViFarm Dev Farm'
+  AND zone.name IN ('Khu B', 'Khu C')
+  AND app_user.username LIKE 'dev-manager-%'
+  AND NOT EXISTS (
+    SELECT 1 FROM crop_cycle existing_cycle WHERE existing_cycle.zone_id = zone.id AND existing_cycle.status = 'ACTIVE'
+  )
+ON CONFLICT DO NOTHING;
+
+-- Demo water source, equipment, and materials
+INSERT INTO water_source (farm_id, name, unit, status, flow_rate)
+SELECT farm.id, 'Main Irrigation Tank', 'L', 'ACTIVE', 2400.000
+FROM farm
+JOIN manager ON manager.user_id = farm.manager_id
+JOIN app_user ON app_user.id = manager.user_id
+WHERE farm.name = 'ViFarm Dev Farm'
+  AND app_user.username LIKE 'dev-manager-%'
+ON CONFLICT (farm_id, name) DO NOTHING;
+
+INSERT INTO equipment (farm_id, name, equipment_type, total_quantity, active_quantity, status)
+SELECT farm.id, eq.name, eq.etype, eq.total_qty, eq.active_qty, 'ACTIVE'
+FROM farm
+JOIN manager ON manager.user_id = farm.manager_id
+JOIN app_user ON app_user.id = manager.user_id
+CROSS JOIN (VALUES
+  ('Sprayer 01', 'SPRAYER', 2, 2),
+  ('Drip Pump 02', 'PUMP', 2, 1)
+) AS eq(name, etype, total_qty, active_qty)
+WHERE farm.name = 'ViFarm Dev Farm'
+  AND app_user.username LIKE 'dev-manager-%'
+ON CONFLICT (farm_id, name) DO NOTHING;
+
+INSERT INTO material (farm_id, name, material_type, unit, status, is_pesticide)
+SELECT farm.id, m.name, m.mtype, m.unit, 'ACTIVE', false
+FROM farm
+JOIN manager ON manager.user_id = farm.manager_id
+JOIN app_user ON app_user.id = manager.user_id
+CROSS JOIN (VALUES
+  ('NPK 20-20-15', 'FERTILIZER', 'kg'),
+  ('Trichoderma Bio', 'BIO_AGENT', 'L')
+) AS m(name, mtype, unit)
+WHERE farm.name = 'ViFarm Dev Farm'
+  AND app_user.username LIKE 'dev-manager-%'
+ON CONFLICT (farm_id, name) DO NOTHING;
+
+-- Demo 7-day observations for Monitoring charts & sparklines (only when zone has no observations yet)
+INSERT INTO observation (source_id, zone_id, message_id, metric, value, unit, observed_at, received_at, quality_status)
+SELECT ds.id, z.id,
+  'seed-' || z.name || '-' || d.day_offset || '-' || m.metric,
+  m.metric,
+  m.base_val + (d.day_offset * m.step_val),
+  m.unit,
+  now() - (d.day_offset || ' days')::interval,
+  now() - (d.day_offset || ' days')::interval,
+  'VALID'
+FROM zone z
+JOIN farm f ON f.id = z.farm_id
+JOIN manager mgr ON mgr.user_id = f.manager_id
+JOIN app_user au ON au.id = mgr.user_id
+JOIN data_source ds ON ds.farm_id = f.id AND ds.name = 'Dev Sensor Simulator'
+CROSS JOIN generate_series(0, 6) AS d(day_offset)
+CROSS JOIN (VALUES
+  ('air_temperature', 25.5::numeric, 0.8::numeric, 'degC'),
+  ('relative_humidity', 82.0::numeric, 1.5::numeric, '%'),
+  ('soil_moisture_20cm', 0.125::numeric, 0.004::numeric, 'm3/m3'),
+  ('soil_moisture_40cm', 0.148::numeric, 0.003::numeric, 'm3/m3'),
+  ('precipitation', 2.4::numeric, 0.5::numeric, 'mm')
+) AS m(metric, base_val, step_val, unit)
+WHERE f.name = 'ViFarm Dev Farm'
+  AND au.username LIKE 'dev-manager-%'
+  AND NOT EXISTS (
+    SELECT 1 FROM observation existing_obs
+    WHERE existing_obs.zone_id = z.id
+      AND existing_obs.metric = m.metric
+  )
+ON CONFLICT DO NOTHING;
+
+-- Demo 7-day hazard assessments for Risk & Overview pages (only when cycle has no assessments yet)
+INSERT INTO hazard_assessment (
+  cycle_id, damage_version_id, hazard_type, assessed_at,
+  hazard_index, impact_index, risk_index, risk_level, assessment_status,
+  input_snapshot, parameter_snapshot, missing_inputs, calculation_trace
+)
+SELECT cc.id, dmv.id, 'HEAT_STRESS',
+  now() - (d.day_offset || ' days')::interval,
+  CASE WHEN z.name = 'Khu C' THEN 0.78000 WHEN z.name = 'Khu B' THEN 0.55000 ELSE 0.25000 END,
+  CASE WHEN z.name = 'Khu C' THEN 0.90000 WHEN z.name = 'Khu B' THEN 0.70000 ELSE 0.50000 END,
+  CASE WHEN z.name = 'Khu C' THEN 0.70200 WHEN z.name = 'Khu B' THEN 0.38500 ELSE 0.12500 END,
+  CASE WHEN z.name = 'Khu C' THEN 'HIGH' WHEN z.name = 'Khu B' THEN 'MEDIUM' ELSE 'LOW' END,
+  'SUCCEEDED',
+  '[]'::jsonb,
+  '{"configVersion":"heat-v1"}'::jsonb,
+  '[]'::jsonb,
+  '{"observationCount":72,"coveredHours":72.0,"dominantBranch":"HOT","dhHot":28.5,"dhCold":0.0}'::jsonb
+FROM crop_cycle cc
+JOIN zone z ON z.id = cc.zone_id
+JOIN farm f ON f.id = z.farm_id
+JOIN manager mgr ON mgr.user_id = f.manager_id
+JOIN app_user au ON au.id = mgr.user_id
+LEFT JOIN damage_matrix_version dmv ON dmv.farm_id = f.id AND dmv.status = 'ACTIVE'
+CROSS JOIN generate_series(0, 6) AS d(day_offset)
+WHERE f.name = 'ViFarm Dev Farm'
+  AND cc.status = 'ACTIVE'
+  AND au.username LIKE 'dev-manager-%'
+  AND NOT EXISTS (
+    SELECT 1 FROM hazard_assessment existing_ha WHERE existing_ha.cycle_id = cc.id
+  );
+
+-- Demo workers (3 ACTIVE, 1 INACTIVE)
+INSERT INTO app_user (username, email, password_hash, full_name, account_status)
+SELECT w.uname, w.email, '$2a$10$demoPlaceholderHashNotForLogin0000000000000000000000', w.fname, 'ACTIVE'
+FROM (VALUES
+  ('dev-worker-1', 'worker1@vifarm.local', 'Nguyen Van An'),
+  ('dev-worker-2', 'worker2@vifarm.local', 'Tran Thi Binh'),
+  ('dev-worker-3', 'worker3@vifarm.local', 'Le Minh Cuong'),
+  ('dev-worker-4', 'worker4@vifarm.local', 'Pham Quoc Khoa')
+) AS w(uname, email, fname)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO worker (user_id, farm_id, employment_status)
+SELECT u.id, f.id, CASE WHEN u.username = 'dev-worker-4' THEN 'INACTIVE' ELSE 'ACTIVE' END
+FROM app_user u
+JOIN farm f ON f.name = 'ViFarm Dev Farm'
+JOIN manager m ON m.user_id = f.manager_id
+JOIN app_user mu ON mu.id = m.user_id AND mu.username LIKE 'dev-manager-%'
+WHERE u.username IN ('dev-worker-1', 'dev-worker-2', 'dev-worker-3', 'dev-worker-4')
+ON CONFLICT (user_id) DO NOTHING;
+
+-- Demo pending task proposals (2 PENDING)
+INSERT INTO task_proposal (
+  cycle_id, created_by_manager_id, source_type, task_type, title,
+  earliest_start_at, latest_end_at, due_at, duration_minutes, worker_count, status
+)
+SELECT cc.id, f.manager_id, 'MANUAL', p.ttype, p.title,
+  now() + interval '1 hour', now() + interval '6 hours', now() + interval '8 hours',
+  60, 1, 'PENDING'
+FROM crop_cycle cc
+JOIN zone z ON z.id = cc.zone_id
+JOIN farm f ON f.id = z.farm_id
+JOIN manager m ON m.user_id = f.manager_id
+JOIN app_user mu ON mu.id = m.user_id AND mu.username LIKE 'dev-manager-%'
+CROSS JOIN (VALUES
+  ('Khu C', 'IRRIGATION', 'Tuoi bo sung Khu C'),
+  ('Dev Zone A', 'SHADING', 'Che luoi chong nang Khu A')
+) AS p(zname, ttype, title)
+WHERE f.name = 'ViFarm Dev Farm'
+  AND z.name = p.zname
+  AND cc.status = 'ACTIVE'
+  AND NOT EXISTS (
+    SELECT 1 FROM task_proposal tp WHERE tp.cycle_id = cc.id AND tp.title = p.title
+  );
+
+-- Demo tasks for Today's Progress (2 COMPLETED, 1 IN_PROGRESS, 1 INCOMPLETE, 1 SCHEDULED)
+INSERT INTO task (
+  cycle_id, task_type, title, due_at, status, approval_source,
+  started_by_worker_id, actual_started_at, finished_by_worker_id, actual_finished_at, incomplete_reason
+)
+SELECT cc.id, t.ttype, t.title, now() + interval '4 hours', t.tstatus, 'MANUAL',
+  CASE WHEN t.tstatus IN ('COMPLETED','IN_PROGRESS','INCOMPLETE') THEN w.user_id ELSE NULL END,
+  CASE WHEN t.tstatus IN ('COMPLETED','IN_PROGRESS','INCOMPLETE') THEN now() - interval '2 hours' ELSE NULL END,
+  CASE WHEN t.tstatus IN ('COMPLETED','INCOMPLETE') THEN w.user_id ELSE NULL END,
+  CASE WHEN t.tstatus IN ('COMPLETED','INCOMPLETE') THEN now() - interval '30 minutes' ELSE NULL END,
+  CASE WHEN t.tstatus = 'INCOMPLETE' THEN 'Thieu nhan cong ho tro' ELSE NULL END
+FROM crop_cycle cc
+JOIN zone z ON z.id = cc.zone_id
+JOIN farm f ON f.id = z.farm_id
+JOIN manager m ON m.user_id = f.manager_id
+JOIN app_user mu ON mu.id = m.user_id AND mu.username LIKE 'dev-manager-%'
+JOIN worker w ON w.farm_id = f.id AND w.employment_status = 'ACTIVE'
+JOIN app_user wu ON wu.id = w.user_id AND wu.username = 'dev-worker-1'
+CROSS JOIN (VALUES
+  ('Dev Zone A', 'INSPECTION', 'Kiem tra am dat Khu A', 'COMPLETED'),
+  ('Khu B', 'IRRIGATION', 'Tuoi nho giot Khu B', 'COMPLETED'),
+  ('Khu C', 'PRUNING', 'Tia canh ca chua Khu C', 'IN_PROGRESS'),
+  ('Khu B', 'SPRAYING', 'Phun che pham Khu B', 'INCOMPLETE'),
+  ('Dev Zone A', 'FERTILIZING', 'Bon phan goc Khu A', 'SCHEDULED')
+) AS t(zname, ttype, title, tstatus)
+WHERE f.name = 'ViFarm Dev Farm'
+  AND z.name = t.zname
+  AND cc.status = 'ACTIVE'
+  AND NOT EXISTS (
+    SELECT 1 FROM task existing_t WHERE existing_t.cycle_id = cc.id AND existing_t.title = t.title
+  );

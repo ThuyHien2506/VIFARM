@@ -191,6 +191,16 @@ CREATE TABLE observation (
 );
 CREATE INDEX ix_observation_zone_metric_time
   ON observation(zone_id, metric, observed_at DESC);
+CREATE TABLE observation_ingest_issue (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  reported_source_id uuid,
+  reported_zone_id uuid,
+  message_id varchar(160),
+  reason_code varchar(48) NOT NULL,
+  received_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX ix_observation_ingest_issue_source_time
+  ON observation_ingest_issue(reported_source_id, received_at DESC);
 CREATE TABLE forecast (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   source_id uuid NOT NULL REFERENCES data_source(id),

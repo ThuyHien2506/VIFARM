@@ -138,7 +138,7 @@ Dựa trên tình trạng nguồn lực, số lượng thực tế và lượng 
 
 \noindent\textbf{Tiếp nhận dữ liệu và đánh giá rủi ro}\par\nopagebreak
 
-ViFarm tiếp nhận dữ liệu khí tượng từ Dịch vụ thời tiết và dữ liệu quan trắc từ IoT Gateway Simulator. Bên cạnh các nguồn dữ liệu này, Người quản lý và Công nhân có thể tải hình ảnh lá cây lên hệ thống và xem kết quả phân loại ảnh tương ứng.
+ViFarm tiếp nhận dữ liệu khí tượng từ Dịch vụ thời tiết và dữ liệu quan trắc từ IoT Gateway Simulator. Công nhân chụp hoặc chọn ảnh lá cây trên ứng dụng Mobile và gửi lên hệ thống để phân loại. Người quản lý xem kết quả phân loại và dữ liệu dùng để đánh giá rủi ro trên ứng dụng Web.
 
 Người quản lý có thể theo dõi dữ liệu thời tiết, dữ liệu quan trắc và kết quả đánh giá rủi ro tại các khu vực canh tác. Hệ thống đồng thời cho phép Người quản lý cấu hình ma trận thiệt hại nhằm xác định mức độ ảnh hưởng của từng mối nguy đối với các giai đoạn sinh trưởng của cây trồng.
 
@@ -371,7 +371,7 @@ DFD mức 1 tại Hình~\ref{fig:vf-model-flow} thể hiện dữ liệu bàn gi
 
 \subsubsection{Tiếp nhận và tiền xử lý dữ liệu}
 
-Bước kiểm tra dữ liệu trong Hình~\ref{fig:activity_data_risk} sử dụng các nhóm dữ liệu ở Bảng~\ref{tab:vf-design-input}. Mỗi bản ghi có nguồn, đơn vị nếu áp dụng, thời điểm quan trắc hoặc chụp, thời điểm tiếp nhận, phạm vi gắn kết và trạng thái chất lượng. Các ngưỡng thời gian sử dụng dữ liệu được cấu hình theo đại lượng. Bản ghi đến lặp theo định danh nguồn được tiếp nhận một lần về mặt nghiệp vụ. Bản ghi sai đơn vị, thiếu trường bắt buộc hoặc không ánh xạ được khu vực phải được nhận diện trước khi tính điểm.
+Bước kiểm tra dữ liệu trong Hình~\ref{fig:activity_data_risk} sử dụng các nhóm dữ liệu ở Bảng~\ref{tab:vf-design-input}. Mỗi bản ghi có nguồn, đơn vị nếu áp dụng, thời điểm quan trắc hoặc chụp, thời điểm tiếp nhận, phạm vi gắn kết và trạng thái chất lượng. Các ngưỡng thời gian sử dụng dữ liệu được cấu hình theo đại lượng. Bản ghi đến lặp theo định danh nguồn được tiếp nhận một lần về mặt nghiệp vụ. Bản ghi sai đơn vị, thiếu trường bắt buộc hoặc không ánh xạ được khu vực phải được nhận diện trước khi tính điểm. Với bản tin quan trắc bị từ chối, hệ thống chỉ lưu mã lỗi, thời điểm tiếp nhận và các định danh nguồn, khu vực, bản tin nếu đọc được; không lưu nội dung thô. Người quản lý có thể tra cứu thời điểm nhận dữ liệu hợp lệ gần nhất và số bản tin hợp lệ hoặc bị từ chối theo từng nguồn trong 24 giờ gần nhất.
 
 \begin{table}[H]
 \centering\small
@@ -1321,7 +1321,7 @@ Cơ sở dữ liệu ViFarm tổ chức thông tin theo quá trình từ canh t�
     \label{fig:vf-erd-farm}
 \end{figure}
 
-Dữ liệu quan trắc và dự báo gắn với \texttt{DataSource}, qua đó giữ được nguồn và thời điểm của từng dữ kiện. Ảnh lá thuộc vụ trồng và người tải lên; kết quả phân tích ảnh có thể được dùng cùng dữ liệu môi trường khi đánh giá mối nguy. Mỗi \texttt{HazardAssessment} ghi chỉ số rủi ro, căn cứ đầu vào và phiên bản ma trận thiệt hại đã áp dụng, giúp giải thích kết quả ngay cả khi cấu hình về sau thay đổi.
+Dữ liệu quan trắc và dự báo gắn với \texttt{DataSource}, qua đó giữ được nguồn và thời điểm của từng dữ kiện. Bảng phụ \texttt{ObservationIngestIssue} ghi mã lỗi và các định danh đọc được của bản tin quan trắc bị từ chối; định danh nguồn không có khóa ngoại vì bản tin có thể khai báo nguồn chưa đăng ký. Ảnh lá thuộc vụ trồng và người tải lên; kết quả phân tích ảnh có thể được dùng cùng dữ liệu môi trường khi đánh giá mối nguy. Mỗi \texttt{HazardAssessment} ghi chỉ số rủi ro, căn cứ đầu vào và phiên bản ma trận thiệt hại đã áp dụng, giúp giải thích kết quả ngay cả khi cấu hình về sau thay đổi.
 
 \begin{figure}[H]
     \centering

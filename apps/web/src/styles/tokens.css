@@ -1,0 +1,38 @@
+:root {
+  --vf-font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --vf-canvas: #f7f9f6;
+  --vf-surface: #ffffff;
+  --vf-border: #dde5de;
+  --vf-control: #819487;
+  --vf-action: #246b45;
+  --vf-action-hover: #174a32;
+  --vf-on-action: #ffffff;
+  --vf-sidebar-bg: #174a32;
+  --vf-sidebar-text: #f3f8f4;
+  --vf-sidebar-group: #afcdb9;
+  --vf-highlight: #cfe4d3;
+  --vf-text: #1f2937;
+  --vf-muted-text: #667085;
+  --vf-error: #b42318;
+  --vf-error-fg: #b42318;
+  --vf-error-bg: #fef3f2;
+  --vf-warning-fg: #7a5000;
+  --vf-warning-bg: #fef3c7;
+  --vf-success-fg: #246b45;
+  --vf-success-bg: #e7f0e8;
+  --vf-neutral-fg: #475467;
+  --vf-neutral-bg: #f2f4f7;
+
+  --vf-space-4: 4px;
+  --vf-space-8: 8px;
+  --vf-space-12: 12px;
+  --vf-space-16: 16px;
+  --vf-space-24: 24px;
+  --vf-space-32: 32px;
+
+  --vf-radius-4: 4px;
+  --vf-radius-8: 8px;
+  --vf-topbar-height: 64px;
+  --vf-control-height: 48px;
+}
