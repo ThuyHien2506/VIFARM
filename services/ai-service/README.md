@@ -60,7 +60,21 @@ Xem `/health`: `modelLoaded: true` là đang dùng mô hình thật. Chưa đặ
 
 ## Dữ liệu
 
-Gom từ nhiều bộ public, link và giấy phép ở `configs/sources.yaml`. Ảnh gốc khoảng 7 GB nên không để trên git.
+Gom từ nhiều bộ public, ảnh gốc khoảng 7 GB nên không để trên git.
+
+| Mã | Bộ dữ liệu | Link | Giấy phép |
+|---|---|---|---|
+| pv, pv_other | PlantVillage | https://github.com/spMohanty/PlantVillage-Dataset | CC BY-SA 3.0 |
+| pk | Tomato Leaf Disease (Pakistan) | https://data.mendeley.com/datasets/3mbnb82mxd/2 | CC BY 4.0 |
+| ku | KUTomaDATA | email tác giả bài TomFormer (arXiv:2312.16331) | |
+| pd | PlantDoc | https://github.com/pratikkayal/PlantDoc-Dataset | CC BY 4.0 |
+| bd1 | Tomato leaf diseases (Bangladesh) | https://data.mendeley.com/datasets/93h9p62kg4/1 | CC BY 4.0 |
+| bd2 | Tomato Leaf Dataset (Bangladesh) | https://data.mendeley.com/datasets/bpfd9cns5g/2 | CC BY 4.0 |
+| wur | Spider mite damage (Wageningen) | https://data.4tu.nl/datasets/2f504942-4d23-462f-a3a9-ded817017bbb | CC0 1.0 |
+| gtld | GTLD | https://data.mendeley.com/datasets/2bdfjb99k5/1 | CC BY 4.0 |
+| tv | Tomato-Village | https://github.com/mamta-joshi-gehlot/Tomato-Village | không ghi |
+
+Chi tiết từng bộ ở `configs/sources.yaml`.
 
 `data/manifest.csv` ghi từng ảnh: nguồn, nhãn, tập (train / val / calib / lr_test). Tải ảnh gốc về `data/raw/<mã nguồn>/` là dựng lại đúng bộ dữ liệu đã dùng.
 
