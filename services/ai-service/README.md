@@ -46,6 +46,14 @@ out = pred(Image.open(path))
 uvicorn serve:app --app-dir src --port 8000
 ```
 
+Hoặc chạy bằng Docker cùng cả hệ thống (từ thư mục gốc repo):
+
+```bash
+docker compose -f infra/compose/docker-compose.yml up --build -d ai
+```
+
+Thư mục `models/` được gắn vào container, nên đặt `best_fp16.pt` vào là dùng, không cần build lại (chỉ cần `restart ai`). Core gọi AI qua `http://ai:8000`.
+
 `serve.py` dùng `Predictor` trong `predict.py` nên xử lý ảnh giống lúc train. `/predict` trả thêm `evidence` (mức bằng chứng và LR của 4 bệnh).
 
 Xem `/health`: `modelLoaded: true` là đang dùng mô hình thật. Chưa đặt trọng số thì `modelVersion` có chữ `dev-fallback`, kết quả là giả.

@@ -24,6 +24,14 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 docker compose -f infra/compose/docker-compose.yml up --build -d postgres core
 ```
 
+Chạy thêm AI Service (không có thì core dùng kết quả giả):
+
+```powershell
+docker compose -f infra/compose/docker-compose.yml up --build -d ai
+```
+
+AI Service cần trọng số ở `services/ai-service/models/convnext_base/best_fp16.pt`, link tải trong [README AI](services/ai-service/README.md). Thiếu file thì AI trả kết quả giả, `modelVersion` có chữ `dev-fallback`.
+
 Trên **volume PostgreSQL mới**, Docker chạy `infra/db/reset-schema.sql` khi tạo volume và backend profile `dev` nạp dữ liệu mẫu. Nếu volume đã tồn tại từ trước lúc thêm bảng `observation_ingest_issue`, áp dụng [migration](infra/db/migrations/2026-12-15-observation-ingest-issue.sql) lên DB hiện có trước khi khởi động core; `ddl-auto: validate` sẽ không tự tạo bảng.
 
 Mở terminal khác để chạy Web:

@@ -36,11 +36,23 @@ services:
       VIFARM_MQTT_ENABLED: ${VIFARM_MQTT_ENABLED:-false}
       VIFARM_MQTT_URL: ${VIFARM_MQTT_URL:-tcp://mqtt:1883}
       VIFARM_MQTT_TOPIC: ${VIFARM_MQTT_TOPIC:-vifarm/observations}
+      VIFARM_AI_URL: ${VIFARM_AI_URL:-http://ai:8000}
     ports:
       - "${CORE_SERVICE_PORT:-8080}:8080"
     depends_on:
       postgres:
         condition: service_healthy
+
+  ai:
+    build:
+      context: ../../services/ai-service
+    restart: unless-stopped
+    environment:
+      VIFARM_AI_DEV_FALLBACK: ${VIFARM_AI_DEV_FALLBACK:-true}
+    ports:
+      - "${AI_SERVICE_PORT:-8000}:8000"
+    volumes:
+      - ../../services/ai-service/models:/app/models:ro
 
   mqtt:
     image: eclipse-mosquitto:2
