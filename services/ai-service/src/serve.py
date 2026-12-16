@@ -25,8 +25,9 @@ CLASSES = [
     "other",
 ]
 
-MODEL_CKPT = os.getenv("VIFARM_AI_CKPT", "outputs/runs/convnext_base/best.pt")
-CALIB_JSON = os.getenv("VIFARM_AI_CALIB", "outputs/runs/convnext_base/calib_lr.json")
+MODEL_CKPT = os.getenv("VIFARM_AI_CKPT", "models/convnext_base/best_fp16.pt")
+CALIB_JSON = os.getenv("VIFARM_AI_CALIB", "models/convnext_base/calib_lr.json")
+SERVICE_ROOT = Path(__file__).resolve().parents[1]
 MODEL_NAME = os.getenv("VIFARM_AI_MODEL", "convnext_base")
 DEV_FALLBACK = os.getenv("VIFARM_AI_DEV_FALLBACK", "true").lower() == "true"
 
@@ -35,8 +36,7 @@ app = FastAPI(title="ViFarm AI Service", version="0.1.0")
 _runtime: dict[str, Any] = {
     "loaded": False,
     "temperature": 1.0,
-    "model": None,
-    "transform": None,
+    "predictor": None,
     "device": "cpu",
     "model_version": f"{MODEL_NAME}-unloaded",
 }
@@ -51,37 +51,26 @@ def _softmax(logits: np.ndarray, temperature: float) -> np.ndarray:
 
 @app.on_event("startup")
 def load_model() -> None:
-    calib_path = Path(CALIB_JSON)
+    calib_path = SERVICE_ROOT / CALIB_JSON
     if calib_path.is_file():
         data = json.loads(calib_path.read_text(encoding="utf-8"))
         _runtime["temperature"] = float(data.get("temperature", 1.0))
 
-    ckpt_path = Path(MODEL_CKPT)
+    ckpt_path = SERVICE_ROOT / MODEL_CKPT
     if not ckpt_path.is_file():
         _runtime["model_version"] = f"{MODEL_NAME}-dev-fallback" if DEV_FALLBACK else f"{MODEL_NAME}-missing"
         return
 
-    import timm
+    import sys
+
     import torch
-    from torchvision import transforms
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from predict import Predictor   # same preprocessing as training
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = timm.create_model(MODEL_NAME, pretrained=False, num_classes=len(CLASSES))
-    state = torch.load(ckpt_path, map_location=device)
-    if isinstance(state, dict) and "model" in state:
-        state = state["model"]
-    model.load_state_dict(state)
-    model.to(device).eval()
-
-    _runtime["model"] = model
+    _runtime["predictor"] = Predictor(device=device, ckpt=ckpt_path, calib=calib_path)
     _runtime["device"] = device
-    _runtime["transform"] = transforms.Compose(
-        [
-            transforms.Resize((224, 224)),
-            transforms.ToTensor(),
-            transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
-        ]
-    )
     _runtime["loaded"] = True
     _runtime["model_version"] = f"{MODEL_NAME}-calib-v1"
 
@@ -120,18 +109,17 @@ async def predict(file: UploadFile = File(...)) -> dict[str, Any]:
     if not raw:
         raise HTTPException(status_code=400, detail="Empty image file")
     try:
-        image = Image.open(io.BytesIO(raw)).convert("RGB")
+        image = Image.open(io.BytesIO(raw))
+        image.verify()
+        image = Image.open(io.BytesIO(raw))
     except Exception as exc:
         raise HTTPException(status_code=400, detail="Invalid image format") from exc
 
-    if _runtime["loaded"] and _runtime["model"] is not None:
-        import torch
-
-        tensor = _runtime["transform"](image).unsqueeze(0).to(_runtime["device"])
-        with torch.no_grad():
-            logits = _runtime["model"](tensor).squeeze(0).cpu().numpy()
-        probs = _softmax(logits, _runtime["temperature"])
-        class_scores = {cls: round(float(probs[idx]), 5) for idx, cls in enumerate(CLASSES)}
+    evidence = None
+    if _runtime["loaded"] and _runtime["predictor"] is not None:
+        out = _runtime["predictor"](image)
+        class_scores = {cls: round(float(out["probs"][cls]), 5) for cls in CLASSES}
+        evidence = out["evidence"]
     elif DEV_FALLBACK:
         class_scores = _fallback_scores(file.filename or "leaf.jpg")
     else:
@@ -144,5 +132,6 @@ async def predict(file: UploadFile = File(...)) -> dict[str, Any]:
         "predictedClass": predicted_class,
         "confidence": confidence,
         "classScores": class_scores,
+        "evidence": evidence,
         "inferredAt": datetime.now(timezone.utc).isoformat(),
     }

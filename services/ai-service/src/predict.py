@@ -18,16 +18,18 @@ DISEASES = ['tylcv', 'late_blight', 'septoria', 'early_blight']   # 4 bệnh dù
 
 
 class Predictor:
-    def __init__(self, model_dir='models/convnext_base', device='cpu'):
+    def __init__(self, model_dir='models/convnext_base', device='cpu', ckpt=None, calib=None):
         d = ROOT / model_dir
-        ck = torch.load(d / 'best_fp16.pt', map_location='cpu', weights_only=False)
+        ckpt = ROOT / ckpt if ckpt else d / 'best_fp16.pt'
+        calib = ROOT / calib if calib else d / 'calib_lr.json'
+        ck = torch.load(ckpt, map_location='cpu', weights_only=False)
         self.classes = ck['classes']
         self.model = timm.create_model(ck['timm'], pretrained=False, num_classes=len(self.classes))
         self.model.load_state_dict({k: v.float() for k, v in ck['model'].items()})
         self.model.eval().to(device)
         self.device = device
         self.tf = eval_transform(ck['img_size'], ck['mean'], ck['std'])
-        cal = json.loads((d / 'calib_lr.json').read_text(encoding='utf-8'))
+        cal = json.loads(Path(calib).read_text(encoding='utf-8'))
         self.t = cal['temperature']
         self.ro, self.nghi = cal['thresholds']['Rõ'], cal['thresholds']['Nghi ngờ']
         self.lr = cal['lr']['val']

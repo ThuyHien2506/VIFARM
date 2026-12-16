@@ -42,13 +42,13 @@ out = pred(Image.open(path))
 
 ## API
 
-Chạy `serve.py` với trọng số đã tải:
-
 ```bash
-export VIFARM_AI_CKPT=models/convnext_base/best_fp16.pt
-export VIFARM_AI_CALIB=models/convnext_base/calib_lr.json
 uvicorn serve:app --app-dir src --port 8000
 ```
+
+`serve.py` dùng `Predictor` trong `predict.py` nên xử lý ảnh giống lúc train. `/predict` trả thêm `evidence` (mức bằng chứng và LR của 4 bệnh).
+
+Xem `/health`: `modelLoaded: true` là đang dùng mô hình thật. Chưa đặt trọng số thì `modelVersion` có chữ `dev-fallback`, kết quả là giả.
 
 ## Dữ liệu
 
