@@ -1,27 +1,76 @@
 # AI Service
 
 Nhận diện bệnh lá cà chua (10 lớp), hiệu chỉnh xác suất và tính LR.
-Phần này mới có code train và đánh giá, chưa có API.
+Có code train, đánh giá, dự đoán và API (`src/serve.py`).
 
 ## Cài đặt
 
-PyTorch (CUDA), torchvision, timm, scikit-learn, numpy, pandas, pillow, pyyaml, matplotlib
+Python 3.12
 
-## Chạy
+```bash
+pip install -r requirements.txt
+```
 
-Đặt ảnh vào `data/raw/<mã nguồn>/` (xem `configs/classes.yaml`), rồi chạy trong thư mục này:
+Có GPU thì cài torch bản CUDA theo pytorch.org.
+
+## Trọng số
+
+Tải `best_fp16.pt` (175 MB): https://drive.google.com/file/d/1QHXUcClMEAqp5yznxdpDGNcQqG5QsEW2/view?usp=sharing
+
+Đặt vào `models/convnext_base/best_fp16.pt`. Cùng thư mục đã có `calib_lr.json` (T, ngưỡng, bảng LR).
+
+## Dự đoán
+
+```bash
+python src/predict.py anh1.jpg anh2.jpg
+```
+
+Ra JSON:
+
+- `label`, `prob`: lớp có xác suất cao nhất
+- `probs`: xác suất 10 lớp, đã hiệu chỉnh bằng T
+- `evidence`: 4 bệnh dùng bằng chứng ảnh (tylcv, late_blight, septoria, early_blight), mỗi bệnh có `level` (Rõ / Nghi ngờ / Không thấy) và `LR`
+
+Dùng trong code:
+
+```python
+from PIL import Image
+from predict import Predictor
+pred = Predictor()            # nạp mô hình 1 lần
+out = pred(Image.open(path))
+```
+
+## API
+
+Chạy `serve.py` với trọng số đã tải:
+
+```bash
+export VIFARM_AI_CKPT=models/convnext_base/best_fp16.pt
+export VIFARM_AI_CALIB=models/convnext_base/calib_lr.json
+uvicorn serve:app --app-dir src --port 8000
+```
+
+## Dữ liệu
+
+Gom từ nhiều bộ public, link và giấy phép ở `configs/sources.yaml`. Ảnh gốc khoảng 7 GB nên không để trên git.
+
+`data/manifest.csv` ghi từng ảnh: nguồn, nhãn, tập (train / val / calib / lr_test). Tải ảnh gốc về `data/raw/<mã nguồn>/` là dựng lại đúng bộ dữ liệu đã dùng.
+
+Lưu ý: KUTomaDATA phải email xin tác giả, Tomato-Village không ghi giấy phép.
+
+## Train lại
 
 ```bash
 python src/data/build_manifest.py
 python src/data/dedupe.py
 python src/data/split.py
-python src/run_all.py                              # train hết, hoặc: src/train.py --model convnext_base
-python src/test_plantdoc.py                        # test PlantDoc
-python src/measure_lr.py --run outputs/runs/convnext_base
-python src/bench_infer.py --ckpt outputs/runs/convnext_base/best.pt
+python src/run_all.py                    # train hết, hoặc: src/train.py --model convnext_base
+python src/test_plantdoc.py
+python src/measure_lr.py
+python src/bench_infer.py
 ```
 
-Data và trọng số không để trên git.
+Kết quả ra `outputs/runs/<model>/`.
 
 ## Kết quả ConvNeXt-Base
 
@@ -29,3 +78,5 @@ Data và trọng số không để trên git.
 |---|---|
 | val | 88,7% |
 | test PlantDoc | 57,6% |
+
+CPU: P95 khoảng 216 ms/ảnh.

@@ -63,7 +63,7 @@ def lr_table(p, y, k):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--run', default='outputs/remote/runs/convnext_base')
+    ap.add_argument('--run', default='outputs/runs/convnext_base')
     run = Path(ap.parse_args().run)
     d = {s: np.load(run / f'logits_{s}.npz', allow_pickle=True) for s in ('calib', 'val', 'test')}
     t = fit_t(d['calib']['logits'], d['calib']['labels'])

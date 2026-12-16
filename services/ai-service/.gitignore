@@ -1,0 +1,4 @@
+data/*
+!data/manifest.csv
+outputs/
+*.pt

@@ -26,7 +26,7 @@ def cpu_name():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--ckpt', default='outputs/remote/runs/convnext_base/best_fp16.pt')
+    ap.add_argument('--ckpt', default='outputs/runs/convnext_base/best.pt')
     ap.add_argument('--n', type=int, default=200)
     a = ap.parse_args()
     ck = torch.load(ROOT / a.ckpt, map_location='cpu', weights_only=False)

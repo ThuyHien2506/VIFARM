@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--run', default='outputs/remote/runs/convnext_base')
+    ap.add_argument('--run', default='outputs/runs/convnext_base')
     run = ROOT / ap.parse_args().run
     src = pd.read_csv(ROOT / 'data' / 'manifest.csv').set_index('path').source
     rows = []
