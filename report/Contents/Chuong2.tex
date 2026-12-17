@@ -111,14 +111,17 @@ Mô hình Wallin \cite{ucipmWallin} đánh giá điều kiện thuận lợi cho
 \end{equation}
 Trong đó $H_k$ và $T_{\text{RH}, k}$ lần lượt biểu diễn thời lượng và nhiệt độ trung bình của khoảng ẩm cao $k$ được đánh giá. Ký hiệu trên mô tả cơ chế tra bảng, không thay thế quy tắc xác định các khoảng ẩm liên tục trong tài liệu mô hình. Việc áp dụng trên cà chua cần xem xét sự khác biệt về cây ký chủ và điều kiện canh tác; SV không phải xác suất nhiễm bệnh.
 
-\noindent\textit{Bệnh đốm lá vi khuẩn và xoăn vàng lá -- Phương pháp dựa trên tri thức}\par\nopagebreak
-Đánh giá dựa trên tri thức biểu diễn các yếu tố liên quan đến mối nguy bằng tập quy tắc. Đốm lá vi khuẩn liên quan đến nhiệt độ, thời gian lá ướt và lượng mưa; xoăn vàng lá cần xem xét tác nhân truyền bệnh, đặc biệt là bọ phấn trắng \cite{lamdong1972}.
+\noindent\textit{Bệnh đốm lá vi khuẩn -- Phương pháp dựa trên tri thức}\par\nopagebreak
+Đánh giá dựa trên tri thức biểu diễn các yếu tố liên quan đến mối nguy bằng tập quy tắc. Đốm lá vi khuẩn liên quan đến nhiệt độ, thời gian lá ướt và lượng mưa.
 
 Noisy-OR biểu diễn ảnh hưởng của nhiều nguyên nhân đến một kết quả dưới giả định độc lập về cơ chế tác động của các nguyên nhân \cite{pearl1988}. Trong trường hợp không xét nguyên nhân tiềm ẩn khác, dạng chuẩn có thể viết:
 \begin{equation}
 P(Y = 1 \mid A) = 1 - \prod_{\ell \in A} (1 - q_\ell)
 \end{equation}
 Trong đó $Y$ là biến nhị phân biểu diễn kết quả, $A$ là tập nguyên nhân đang hoạt động và $q_\ell$ là xác suất cơ chế của nguyên nhân $\ell$ kích hoạt kết quả. Khi cấu trúc này được sử dụng với mức thỏa mãn quy tắc và hệ số đóng góp do chuyên gia quy ước, đầu ra chỉ là điểm heuristic, không phải xác suất đã hiệu chuẩn. Các điều kiện tương quan có thể dẫn đến tính lặp bằng chứng. Phương pháp xây dựng chỉ số cụ thể được trình bày tại Mục~\ref{sec:vf-risk-design}.
+
+\noindent\textit{Bệnh xoăn vàng lá}\par\nopagebreak
+Xoăn vàng lá do virus TYLCV gây ra và lây truyền qua bọ phấn trắng \cite{lamdong1972}. Nhiệt độ và độ ẩm không trực tiếp quyết định sự phát sinh bệnh, nên các điều kiện thời tiết không đủ để đánh giá mối nguy này. Đánh giá theo tác nhân truyền bệnh cần dữ liệu theo dõi mật độ bọ phấn, chẳng hạn số đếm trên bẫy dính vàng. Trong phạm vi đề tài, xoăn vàng lá không được tính chỉ số mối nguy; kết quả nhận diện từ ảnh được dùng để nhắc người quản lý kiểm tra tại ruộng.
 
 \noindent\textbf{b) Thiếu nước}\par\nopagebreak
 FAO-56 đánh giá stress nước thông qua tổng lượng nước hữu dụng (TAW), lượng nước dễ khai thác (RAW) và lượng nước suy giảm vùng rễ ($D_r$) \cite{allen1998}:
@@ -163,7 +166,7 @@ Hai biểu thức trên định nghĩa mức phơi nhiễm nhiệt, không phả
 Đốm lá & TOM-CAST & DSV tích lũy \\ \hline
 Mốc sương & Wallin & SV tích lũy \\ \hline
 Đốm lá vi khuẩn & Đánh giá dựa trên luật & Điểm thuận lợi môi trường \\ \hline
-Xoăn vàng lá & Đánh giá dựa trên luật & Điểm đánh giá bằng chứng \\ \hline
+Xoăn vàng lá & Nhận diện từ ảnh & Cảnh báo cần kiểm tra \\ \hline
 Thiếu nước & FAO-56 & Hệ số stress nước \\ \hline
 Stress nhiệt & Degree-hours & Mức phơi nhiễm nhiệt \\ \hline
 \end{tabularx}

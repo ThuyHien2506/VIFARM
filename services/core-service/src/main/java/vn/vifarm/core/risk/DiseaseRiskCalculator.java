@@ -13,7 +13,6 @@ final class DiseaseRiskCalculator {
     static final double SUSPECT_THRESHOLD = 0.30;
 
     private static final Map<String, String> HAZARD_TO_CLASS = Map.of(
-        "YELLOW_LEAF_CURL", "tylcv",
         "LATE_BLIGHT", "late_blight",
         "EARLY_BLIGHT", "early_blight",
         "LEAF_SPOT", "septoria"
@@ -21,7 +20,6 @@ final class DiseaseRiskCalculator {
 
     // Exact LR values from Chuong7.tex Table tab:img-lr: [CLEAR, SUSPECT, NONE]
     private static final Map<String, double[]> LR_TABLE = Map.of(
-        "YELLOW_LEAF_CURL", new double[] {72.5, 4.26, 0.06},
         "LATE_BLIGHT", new double[] {37.6, 4.58, 0.13},
         "EARLY_BLIGHT", new double[] {16.1, 5.42, 0.32},
         "LEAF_SPOT", new double[] {6.65, 2.03, 0.14}
@@ -144,9 +142,6 @@ final class DiseaseRiskCalculator {
     }
 
     private static boolean isFavorable(String hazardType, double tempC, double rhPct) {
-        if ("YELLOW_LEAF_CURL".equals(hazardType)) {
-            return tempC >= 24.0 && rhPct <= 75.0;
-        }
         return rhPct >= 80.0 && tempC >= 15.0 && tempC <= 30.0;
     }
 

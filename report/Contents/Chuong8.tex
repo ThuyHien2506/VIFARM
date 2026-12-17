@@ -17,7 +17,7 @@
 % và mức độ đáp ứng mục tiêu của đề tài.
 
 
-Về phân tích ảnh, nhóm đã huấn luyện và so sánh 20 kiến trúc trên cùng dữ liệu, sau đó chọn ConvNeXt-Base. Mô hình đạt độ chính xác 88,7\% trên tập kiểm định và 57,6\% trên tập kiểm thử PlantDoc. Temperature Scaling giảm ECE từ 0,076 xuống 0,027 trên tập kiểm định và từ 0,290 xuống 0,183 trên tập kiểm thử. Bảng LR của bốn bệnh đã được ước lượng để dung hợp với điểm môi trường. Thời gian suy luận P95 trên CPU là 216 ms, đáp ứng NFR-03.
+Về phân tích ảnh, nhóm đã huấn luyện và so sánh 20 kiến trúc trên cùng dữ liệu, sau đó chọn ConvNeXt-Base. Mô hình đạt độ chính xác 88,7\% trên tập kiểm định và 57,6\% trên tập kiểm thử PlantDoc. Temperature Scaling giảm ECE từ 0,076 xuống 0,027 trên tập kiểm định và từ 0,290 xuống 0,183 trên tập kiểm thử. Bảng LR của ba bệnh mốc sương, đốm lá và đốm vòng đã được ước lượng để dung hợp với điểm môi trường; xoăn vàng lá chỉ dùng kết quả ảnh để nhắc kiểm tra. Thời gian suy luận P95 trên CPU là 216 ms, đáp ứng NFR-03.
 
 Về Decision Engine, đề tài đã thiết kế cách tính điểm ưu tiên bằng AHP, SAW và mức khẩn cấp theo cửa sổ thời gian, cùng mô hình lập lịch và tái lập lịch trên CP-SAT. Phần này chưa được hiện thực và đánh giá bằng thực nghiệm.
 
@@ -97,7 +97,7 @@ Trên cơ sở các phương pháp và mô hình được nghiên cứu,
 \end{itemize}
 
 
-Với phần phân tích ảnh, kết quả hiện tại được dùng làm mốc so sánh cho giai đoạn sau. Hướng tiếp theo là bổ sung ảnh chụp ngoài ruộng, thử phương pháp phát hiện ảnh ngoài phạm vi và đánh giá LR trên một tập ảnh độc lập. Ngoài ra có thể thử mô hình ngôn ngữ đa phương thức qua API và so sánh trên cùng tập kiểm thử.
+Với phần phân tích ảnh, kết quả hiện tại được dùng làm mốc so sánh cho giai đoạn sau. Hướng tiếp theo là bổ sung ảnh chụp ngoài ruộng, thử phương pháp phát hiện ảnh ngoài phạm vi và đánh giá LR trên một tập ảnh độc lập. Với xoăn vàng lá, có thể theo dõi mật độ bọ phấn trắng bằng bẫy dính vàng và dùng quan sát này để xây dựng cảnh báo theo tác nhân truyền bệnh. Ngoài ra có thể thử mô hình ngôn ngữ đa phương thức qua API và so sánh trên cùng tập kiểm thử.
 
 
 \subsection{Kế hoạch thực hiện Đồ án tốt nghiệp}
