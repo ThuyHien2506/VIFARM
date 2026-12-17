@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import vi from '../../locales/vi.json';
 import { StateNotice } from '../../shared/components/StateNotice';
 import {
@@ -19,7 +20,7 @@ import {
 } from './api';
 
 type RiskPageProps = {
-  authorization: string;
+  csrfToken: string;
   farmId: string;
   timezone: string;
 };
@@ -41,7 +42,7 @@ function RiskLevelBars({
           <span className="bar b2" />
           <span className="bar b3" />
         </span>
-        <span className="vf-risk-label-muted">{vi.riskPage.insufficient}</span>
+        <span className="vf-risk-label-muted">{status === 'FAILED' ? vi.riskPage.failed : vi.riskPage.insufficient}</span>
       </span>
     );
   }
@@ -69,62 +70,33 @@ function cellToneClass(
   return 'is-low';
 }
 
-export function RiskPage({ authorization, farmId, timezone }: RiskPageProps) {
-  const [zones, setZones] = useState<Zone[]>([]);
+export function RiskPage({ csrfToken, farmId, timezone }: RiskPageProps) {
   const [zoneFilter, setZoneFilter] = useState('');
   const [hazardFilter, setHazardFilter] = useState('');
   const [daysFilter, setDaysFilter] = useState<RangeOption>(7);
 
-  const [summary, setSummary] = useState<FarmRiskSummary | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [selectedRowId, setSelectedRowId] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!farmId) {
-      setZones([]);
-      setZoneFilter('');
-      return;
-    }
-    let active = true;
-    fetchZones(farmId, authorization)
-      .then((list) => {
-        if (!active) return;
-        setZones(list);
-      })
-      .catch(() => {
-        if (active) setError(vi.dataRisk.loadError);
-      });
-    return () => {
-      active = false;
-    };
-  }, [farmId, authorization]);
-
-  const loadSummary = useCallback(async () => {
-    if (!farmId) {
-      setSummary(null);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    setError('');
-    try {
-      const data = await fetchFarmRiskSummary(farmId, authorization, {
+  const zonesQuery = useQuery({
+    queryKey: ['farms', farmId, 'zones', csrfToken],
+    queryFn: () => fetchZones(farmId, csrfToken),
+    enabled: Boolean(farmId),
+    staleTime: 60_000,
+  });
+  const zones: Zone[] = zonesQuery.data ?? [];
+  const summaryQuery = useQuery({
+    queryKey: ['farms', farmId, 'risk-summary', zoneFilter, hazardFilter, daysFilter, csrfToken],
+    queryFn: () => fetchFarmRiskSummary(farmId, csrfToken, {
         zoneId: zoneFilter || undefined,
         hazardType: hazardFilter || undefined,
         days: daysFilter,
-      });
-      setSummary(data);
-    } catch {
-      setError(vi.dataRisk.loadError);
-    } finally {
-      setLoading(false);
-    }
-  }, [farmId, authorization, zoneFilter, hazardFilter, daysFilter]);
-
-  useEffect(() => {
-    void loadSummary();
-  }, [loadSummary]);
+      }),
+    enabled: Boolean(farmId),
+    refetchInterval: 60_000,
+  });
+  const summary: FarmRiskSummary | null = summaryQuery.data ?? null;
+  const loading = Boolean(farmId) && summaryQuery.isPending;
+  const error = zonesQuery.isError || summaryQuery.isError ? vi.dataRisk.loadError : '';
+  const loadSummary = () => summaryQuery.refetch();
 
   const matrixZones = useMemo(() => {
     if (!summary) return [];
@@ -179,6 +151,25 @@ export function RiskPage({ authorization, farmId, timezone }: RiskPageProps) {
   );
 
   const counts = summary?.counts ?? { high: 0, medium: 0, low: 0, insufficient: 0 };
+
+  const evidenceDetails = selectedRow?.hazardType === 'HEAT_STRESS' ? [
+    [vi.dataRisk.observationCount, selectedRow.evidence.observationCount],
+    [vi.dataRisk.coveredHours, selectedRow.evidence.coveredHours == null ? null : `${selectedRow.evidence.coveredHours} / 72 h`],
+    [vi.dataRisk.dominantBranch, selectedRow.evidence.dominantBranch],
+    [vi.dataRisk.dhHot, selectedRow.evidence.dhHot],
+    [vi.dataRisk.dhCold, selectedRow.evidence.dhCold],
+  ] : selectedRow?.hazardType === 'WATER_DEFICIT' ? [
+    [vi.riskPage.rootDepletion, selectedRow.evidence.depletionMm],
+    [vi.riskPage.availableWater, selectedRow.evidence.tawMm],
+    [vi.riskPage.waterStress, selectedRow.evidence.ks],
+  ] : selectedRow ? [
+    [vi.riskPage.completeHours, selectedRow.evidence.completeHours],
+    [vi.riskPage.environmentLevel, selectedRow.evidence.environmentLevel],
+    [vi.riskPage.environmentScore, selectedRow.evidence.s7],
+    [vi.riskPage.leafWetMethod, selectedRow.evidence.leafWetnessMethod],
+    [vi.riskPage.estimatedHours, selectedRow.evidence.estimatedLeafWetHours],
+    [vi.riskPage.imageUsed, selectedRow.evidence.imageUsed === true ? vi.common.yes : vi.common.no],
+  ] : [];
 
   return (
     <div className="vf-page-stack">
@@ -246,10 +237,10 @@ export function RiskPage({ authorization, farmId, timezone }: RiskPageProps) {
           </span>
           <button
             type="button"
-            className={`vf-refresh-icon-btn ${loading ? 'is-spinning' : ''}`}
+            className={`vf-refresh-icon-btn ${summaryQuery.isFetching ? 'is-spinning' : ''}`}
             aria-label={vi.common.refresh}
             title={vi.common.refresh}
-            disabled={loading}
+            disabled={summaryQuery.isFetching}
             onClick={() => void loadSummary()}
           >
             <svg
@@ -403,6 +394,9 @@ export function RiskPage({ authorization, farmId, timezone }: RiskPageProps) {
                 <span>
                   <i className="vf-dot is-insufficient" /> {vi.riskPage.insufficient}
                 </span>
+                <span>
+                  <i className="vf-dot is-no-data" /> {vi.riskPage.noAssessment}
+                </span>
               </div>
 
               {summary.dailyTrend.length === 0 ? (
@@ -513,7 +507,7 @@ export function RiskPage({ authorization, farmId, timezone }: RiskPageProps) {
                         const cell = summary.dailyMatrix.find(
                           (item) => item.hazardType === h && item.date === d
                         );
-                        const lvl = cell?.level ?? 'INSUFFICIENT_DATA';
+                        const lvl = cell?.level ?? 'NO_ASSESSMENT';
                         const cls =
                           lvl === 'HIGH'
                             ? 'is-high'
@@ -521,12 +515,12 @@ export function RiskPage({ authorization, farmId, timezone }: RiskPageProps) {
                               ? 'is-medium'
                               : lvl === 'LOW'
                                 ? 'is-low'
-                                : 'is-insufficient';
+                                : lvl === 'INSUFFICIENT_DATA' ? 'is-insufficient' : 'is-no-data';
                         return (
                           <div
                             key={d}
                             className={`vf-heatmap-block ${cls}`}
-                            title={`${formatHazardType(h)} (${d})`}
+                            title={`${formatHazardType(h)} (${d}): ${cell ? cell.level === 'INSUFFICIENT_DATA' ? vi.riskPage.insufficient : formatRiskLevel(cell.level) : vi.riskPage.noAssessment}`}
                           />
                         );
                       })}
@@ -604,32 +598,9 @@ export function RiskPage({ authorization, farmId, timezone }: RiskPageProps) {
                   </ul>
                 )}
                 <dl className="vf-evidence-grid">
-                  <div>
-                    <dt>{vi.dataRisk.observationCount}</dt>
-                    <dd>{String(selectedRow.evidence.observationCount ?? vi.common.emDash)}</dd>
-                  </div>
-                  <div>
-                    <dt>{vi.dataRisk.coveredHours}</dt>
-                    <dd>{String(selectedRow.evidence.coveredHours ?? vi.common.emDash)} / 72 h</dd>
-                  </div>
-                  <div>
-                    <dt>{vi.dataRisk.dominantBranch}</dt>
-                    <dd>{String(selectedRow.evidence.dominantBranch ?? vi.common.emDash)}</dd>
-                  </div>
-                  <div>
-                    <dt>{vi.dataRisk.dhHot}</dt>
-                    <dd>
-                      {String(selectedRow.evidence.dhHot ?? vi.common.emDash)}{' '}
-                      {vi.common.degreeHoursUnit}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>{vi.dataRisk.dhCold}</dt>
-                    <dd>
-                      {String(selectedRow.evidence.dhCold ?? vi.common.emDash)}{' '}
-                      {vi.common.degreeHoursUnit}
-                    </dd>
-                  </div>
+                  {evidenceDetails.filter(([, value]) => value !== null && value !== undefined).map(([label, value]) => (
+                    <div key={String(label)}><dt>{String(label)}</dt><dd>{String(value)}</dd></div>
+                  ))}
                 </dl>
               </div>
             )}

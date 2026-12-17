@@ -221,7 +221,7 @@ kể cả trường hợp công việc chưa hoàn thành.
 \subsubsubsection{Quản lý quy tắc và đề xuất công việc}
 \begin{itemize}
     \item \textbf{BR-21:} Mẫu công việc thuộc nhóm Phun bắt buộc được cấu hình thuộc tính nhạy cảm với mưa. Khi thuộc tính này được kích hoạt, thời gian thuốc cần khô trước khi mưa và ngưỡng xác suất mưa phải được khai báo đầy đủ.
-    \item \textbf{BR-22:} Luật rủi ro được xét theo chu kỳ một giờ, khi người quản lý làm mới danh sách, hoặc sau thay đổi giai đoạn và dữ kiện có liên quan. Một lần xét có thể dùng nhiều kết quả đánh giá mối nguy; mỗi hành động của phiên bản luật khớp có thể sinh một đề xuất riêng.
+    \item \textbf{BR-22:} Hệ thống đánh giá các mối nguy và xét luật hai lần mỗi ngày, lúc 06:00 và 14:00 theo múi giờ trang trại. Người quản lý có thể yêu cầu đánh giá ngay; bản tin quan trắc mới không tự kích hoạt một lượt đánh giá. Thay đổi giai đoạn sinh trưởng, ma trận thiệt hại hoặc cấu hình luật được xét lại theo dữ liệu còn hiệu lực. Hệ thống đối chiếu nhu cầu đang xử lý trước khi tạo đề xuất để tránh sinh trùng.
     \item \textbf{BR-23:} Bộ trọng số được xác định bằng phương pháp AHP chỉ được đưa vào sử dụng khi tỷ số nhất quán CR nhỏ hơn 0,1.
     \item \textbf{BR-24:} Chỉ đề xuất cùng khu vực, cùng thao tác hoặc nhóm hành vi tương thích, có cửa sổ giao nhau và định mức có thể hợp nhất mới được đề nghị gộp; cùng một mối nguy và cùng phạm vi không cộng trùng diện tích hoặc lượng nước của một thao tác.
     \item \textbf{BR-25:} Không tự động gộp hai đề xuất phun dùng sản phẩm thuốc khác nhau thành một lượt xử lý; các vật tư khác loại chỉ được dùng chung nếu thao tác cụ thể cho phép và người quản lý xác nhận.
@@ -284,6 +284,11 @@ Các yêu cầu phi chức năng được xác định nhằm bảo đảm hệ 
     \item \textbf{NFR-13 -- Khả năng bảo trì và mở rộng:} Các thành phần xử lý của hệ thống phải được phân tách theo trách nhiệm, tạo điều kiện cập nhật và mở rộng chức năng mà hạn chế ảnh hưởng đến các thành phần khác.
 \end{itemize}
 
+\subsubsubsection{Độ mới dữ liệu quan trắc}
+\begin{itemize}
+    \item \textbf{NFR-14 -- Độ mới dữ liệu quan trắc trên Web:} Khi màn quan trắc đang mở và kết nối hoạt động bình thường, số đo hợp lệ đã được Core Service lưu phải xuất hiện trên giao diện trong tối đa 60 giây.
+\end{itemize}
+
 \begin{table}[H]
 \centering
 \begin{tabularx}{\textwidth}{|l|X|}
@@ -301,6 +306,7 @@ NFR-10 & Hệ thống phản ánh đúng trạng thái khi nguồn dữ liệu h
 NFR-11 & Các luồng nghiệp vụ có thể thực hiện trên thiết bị tương ứng với từng nhóm người dùng. \\ \hline
 NFR-12 & Nội dung giải thích phản ánh đúng cơ sở hình thành quyết định. \\ \hline
 NFR-13 & Các thành phần được phân tách trách nhiệm trong thiết kế và hiện thực hệ thống. \\ \hline
+NFR-14 & Số đo mới đã lưu xuất hiện trên màn quan trắc đang mở trong tối đa 60 giây. \\ \hline
 \end{tabularx}
 \caption{Tiêu chí kiểm chứng yêu cầu phi chức năng}
 \label{tab:nfr_verification}

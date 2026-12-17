@@ -176,9 +176,9 @@ Các vị trí trong bảng là **bố cục nghiệp vụ để chia component*
 
 **Route gợi ý:** `/login`, `/data-risk`, `/rules`, `/proposals`, `/scheduling`. Query string giữ `farmId`, `zoneId`, `cycleId`, `asOf` nếu cần chia sẻ link; kiểm tra quyền ở backend. Chọn `asOf` cố định trong lúc xem một kết quả để IoT đến thêm không làm số liệu trên nhiều panel lệch nhau. Gọi API theo ngữ cảnh, cho thấy loading/empty/error riêng. `null` hiển thị “Chưa có dữ liệu” hoặc lý do cụ thể, không định dạng thành `0`.
 
-**Auth hiện tại:** backend dùng HTTP Basic. Trước khi code màn đăng nhập, chốt cách giữ credential phía Web và đổi sang cơ chế phiên/token nếu cần; không lưu mật khẩu trong `localStorage`. Logout phải xóa trạng thái/credential phía client. UI chỉ giấu chức năng theo vai trò; backend vẫn kiểm tra quyền từng ID.
+**Auth hiện tại:** Core quản lý phiên phía máy chủ; Web nhận cookie `JSESSIONID` `HttpOnly` và giữ CSRF token trong bộ nhớ để gửi kèm yêu cầu thay đổi dữ liệu. Bật `VIFARM_SESSION_COOKIE_SECURE` khi triển khai qua HTTPS. Web không lưu mật khẩu hay mã phiên trong `localStorage`; logout hủy phiên và xóa cache phía client. HTTP Basic vẫn dành cho các client tích hợp. Backend tiếp tục kiểm tra vai trò và quyền trên từng tài nguyên.
 
-**Có cần thư viện?** Router và thư viện query/form chỉ thêm khi bắt đầu có nhiều route/API/form thực tế. Có thể dùng React Router và TanStack Query, nhưng đây là đề xuất chứ source chưa cài. Không cần Redux cho năm màn hình; state server ở query cache, ngữ cảnh lọc ở URL/feature, form state trong form. Chưa cần component library trước khi xem Figma.
+**Dữ liệu phía Web:** TanStack Query đã được dùng để lưu đệm và tải lại dữ liệu server trên các màn Tổng quan, Rủi ro và Quan trắc. Sau thao tác cập nhật, Web làm mới các truy vấn liên quan; màn Quan trắc kiểm tra phiên bản dữ liệu mỗi 30 giây và chỉ tải lại chuỗi số đo khi có dữ liệu mới, đáp ứng NFR-14. Chưa cần Redux; trạng thái bộ lọc và biểu mẫu tiếp tục do từng màn hình quản lý.
 
 ## 8. Seed và kịch bản demo
 

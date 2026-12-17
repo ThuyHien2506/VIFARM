@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { LandingPage } from '../features/auth/LandingPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import {
   type ManagerSession,
-  clearStoredSession,
-  loadStoredSession,
-  saveStoredSession,
+  restoreManagerSession,
+  signOutManager,
 } from '../features/auth/api';
 import { MonitoringPage } from '../features/data-risk/MonitoringPage';
 import { OverviewPage } from '../features/data-risk/OverviewPage';
@@ -13,6 +13,8 @@ import { RiskPage } from '../features/data-risk/RiskPage';
 import { type Farm, fetchFarms } from '../features/farm-context/api';
 import vi from '../locales/vi.json';
 import { AppShell, type NavItem } from '../shared/components/AppShell';
+import { StateNotice } from '../shared/components/StateNotice';
+import { ApiError } from '../shared/api/http';
 import { formatDateTime } from '../shared/utils/format';
 
 type AuthedNavId = 'overview' | 'risk' | 'observations';
@@ -45,10 +47,15 @@ function navFromPath(pathname: string): AuthedNavId {
 }
 
 export function App() {
-  const [session, setSession] = useState<ManagerSession | null>(() => loadStoredSession());
+  const queryClient = useQueryClient();
+  const [session, setSession] = useState<ManagerSession | null>(null);
+  const [authReady, setAuthReady] = useState(false);
   const [pathname, setPathname] = useState(() => window.location.pathname);
+  const [authRestoreError, setAuthRestoreError] = useState('');
   const [farms, setFarms] = useState<Farm[]>([]);
   const [selectedFarmId, setSelectedFarmId] = useState('');
+  const [signOutPending, setSignOutPending] = useState(false);
+  const [signOutError, setSignOutError] = useState('');
 
   const navigate = useCallback((nextPath: string, replace = false) => {
     if (window.location.pathname !== nextPath) {
@@ -68,7 +75,37 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (session && (pathname === '/' || pathname === '/login')) {
+    let active = true;
+    void restoreManagerSession().then((restored) => {
+      if (active) {
+        setSession(restored);
+        setAuthRestoreError('');
+      }
+    }).catch(() => {
+      if (active) {
+        setSession(null);
+        setAuthRestoreError(vi.login.serviceUnavailable);
+        navigate('/login', true);
+      }
+    }).finally(() => {
+      if (active) setAuthReady(true);
+    });
+    const onExpired = () => {
+      queryClient.clear();
+      setSession(null);
+      setAuthRestoreError('');
+      setSignOutError('');
+      navigate('/login', true);
+    };
+    window.addEventListener('vifarm:session-expired', onExpired);
+    return () => {
+      active = false;
+      window.removeEventListener('vifarm:session-expired', onExpired);
+    };
+  }, [navigate, queryClient]);
+
+  useEffect(() => {
+    if (session && pathname === '/login') {
       navigate('/overview', true);
     }
   }, [session, pathname, navigate]);
@@ -80,7 +117,7 @@ export function App() {
       return;
     }
     let active = true;
-    fetchFarms(session.authorization)
+    fetchFarms(session.csrfToken)
       .then((list) => {
         if (!active) return;
         setFarms(list);
@@ -96,15 +133,24 @@ export function App() {
     };
   }, [session]);
 
+  if (!authReady) return <StateNotice kind="loading" message={vi.common.loading} />;
+
+  if (pathname === '/') {
+    return <LandingPage signedIn={session !== null}
+      onSignIn={() => navigate(session ? '/overview' : '/login')} />;
+  }
+
   if (!session) {
     return pathname === '/login' ? (
       <LoginPage
         onSuccess={(newSession) => {
-          saveStoredSession(newSession);
+          setAuthRestoreError('');
+          setSignOutError('');
           setSession(newSession);
           navigate('/overview');
         }}
         onBack={() => navigate('/')}
+        initialError={authRestoreError}
       />
     ) : (
       <LandingPage onSignIn={() => navigate('/login')} />
@@ -149,27 +195,36 @@ export function App() {
       managerName={session.profile.fullName || vi.nav.defaultManager}
       signOutLabel={vi.login.signOut}
       onSignOut={() => {
-        clearStoredSession();
-        setSession(null);
-        navigate('/');
+        if (signOutPending) return;
+        setSignOutPending(true);
+        setSignOutError('');
+        void signOutManager(session.csrfToken).then(() => {
+          queryClient.clear();
+          setSession(null);
+          navigate('/');
+        }).catch((cause) => {
+          if (cause instanceof ApiError && cause.status === 401) return;
+          setSignOutError(vi.login.signOutFailed);
+        }).finally(() => setSignOutPending(false));
       }}
     >
+      {signOutError && <StateNotice kind="error" message={signOutError} />}
       {activeNavId === 'overview' ? (
         <OverviewPage
-          authorization={session.authorization}
+          csrfToken={session.csrfToken}
           farmId={selectedFarmId}
           timezone={timezone}
           onNavigate={(target) => navigate(NAV_PATHS[target])}
         />
       ) : activeNavId === 'risk' ? (
         <RiskPage
-          authorization={session.authorization}
+          csrfToken={session.csrfToken}
           farmId={selectedFarmId}
           timezone={timezone}
         />
       ) : (
         <MonitoringPage
-          authorization={session.authorization}
+          csrfToken={session.csrfToken}
           farmId={selectedFarmId}
           timezone={timezone}
         />

@@ -1,7 +1,7 @@
 \section{Tham số đánh giá mối nguy}
 \label{app:vf-hazard-parameters}
 
-Bảng~\ref{tab:vf-hazard-parameters} phân biệt giá trị tham chiếu từ tài liệu, giá trị khởi tạo của thiết kế và tham số chưa xác lập. Các mốc chuẩn hóa và ngưỡng phân mức được lưu theo mối nguy và phiên bản cấu hình. Giá trị tham chiếu về nông học được sử dụng đúng với đại lượng và điều kiện đo tương ứng.
+Bảng~\ref{tab:vf-hazard-parameters} phân biệt giá trị tham chiếu từ tài liệu, giá trị khởi tạo của thiết kế và tham số chưa xác lập. Công thức, cửa sổ và ngưỡng đánh giá thuộc phiên bản mô hình do hệ thống quản lý; Người quản lý cấu hình luật sinh việc, không sửa tham số mô hình trong phạm vi hiện thực này. Mỗi kết quả đánh giá lưu phiên bản và tham số đã dùng để truy vết. Giá trị tham chiếu về nông học được sử dụng đúng với đại lượng và điều kiện đo tương ứng.
 
 \begin{table}[H]
 \centering\small
@@ -9,8 +9,10 @@ Bảng~\ref{tab:vf-hazard-parameters} phân biệt giá trị tham chiếu từ 
 \toprule
 \textbf{Nhóm} & \textbf{Tham số và ý nghĩa} & \textbf{Giá trị hoặc trạng thái} \\
 \midrule
-Bệnh hại & Cửa sổ tích lũy và mốc chuẩn hóa DSV, SV; hệ số nhóm bằng chứng cho Noisy-OR. & Chưa xác lập theo từng bệnh. Cấu hình ghi nguồn và độ phủ quan trắc tối thiểu. \\
-Dung hợp Bayes--LR & Hai mốc điểm môi trường, hai ngưỡng điểm ảnh theo bệnh và bảng LR theo mức bằng chứng. & $p_0=0{,}15$, $0{,}50$, $0{,}85$ lần lượt là điểm khởi tạo cho ba mức môi trường. Hai ngưỡng điểm ảnh $0{,}3$ và $0{,}8$ được đặt trước khi đo; LR của bốn bệnh dùng ảnh đã ước lượng trên tập PlantDoc và trình bày ở Bảng~\ref{tab:img-lr}. Hai mốc phân mức điểm môi trường và hiệu chuẩn ở ruộng chưa xác lập. LR này lấy từ cùng tập dùng báo cáo kiểm thử ảnh, chưa kiểm chứng độc lập chuỗi dung hợp tại Lâm Đồng. \\
+Bệnh hại dùng DSV/SV & Tổng của bảy kỳ 24 giờ ($S_7$). & 0--10: Thấp; 11--17: Trung bình; 18--28: Cao. Thiếu một kỳ thì chưa phân mức; phun không đặt lại $S_7$. \\
+Đốm lá vi khuẩn & Khoảng lá ướt liên tục dài nhất và nhiệt độ trung bình trong 48 giờ gần nhất. & Cao: $\geq24$ giờ ở $24$--$30^\circ\mathrm{C}$; Trung bình: $\geq6$ giờ ở $20$--$30^\circ\mathrm{C}$ nhưng chưa đạt Cao; còn lại: Thấp khi đủ dữ liệu. $H$ theo ba mức: $0{,}15/0{,}50/0{,}85$. \\
+Ước lượng lá ướt & Dùng RH quan trắc tại khu vực khi thiếu số đo lá ướt theo giờ. & RH $\geq90\%$: 60 phút ướt; RH thấp hơn: 0 phút. Ưu tiên số đo trực tiếp và ghi phương pháp đã dùng. \\
+Dung hợp Bayes--LR & Điểm khởi tạo theo mức môi trường, hai ngưỡng điểm ảnh và bảng LR. & $p_0=0{,}15$, $0{,}50$, $0{,}85$ ứng với ba mức môi trường. Hai ngưỡng ảnh $0{,}3$ và $0{,}8$ được đặt trước khi đo; LR của ba bệnh được dung hợp đã ước lượng trên tập PlantDoc và trình bày ở Bảng~\ref{tab:img-lr}. Chuỗi dung hợp cần được đối chiếu thêm với dữ liệu thực địa. \\
 Ảnh lá trong dung hợp & Cửa sổ sử dụng lại kết quả ảnh làm bằng chứng cho mối nguy bệnh. & 48 giờ kể từ thời điểm chụp là cấu hình khởi tạo của thiết kế, chưa được hiệu chuẩn tại ruộng. Ảnh quá hạn không tham gia lần đánh giá mới; kết quả ảnh và các lần đánh giá đã dùng ảnh vẫn được lưu để truy vết. \\
 Thiếu nước & $\theta_{\mathrm{FC}}$, $\theta_{\mathrm{WP}}$, $Z_r(d)$ và $p$ của mô hình FAO-56. & Bộ tham số mặc định và giới hạn sử dụng trình bày tại Bảng~\ref{tab:vf-water-parameters}. \\
 Stress nhiệt & Ngưỡng nóng $T_{\mathrm{high}}$, ngưỡng lạnh $T_{\mathrm{low}}$, cửa sổ tích lũy $W$ và các mốc chuẩn hóa theo nhánh. & $T_{\mathrm{high}}=35^\circ\mathrm{C}$, $T_{\mathrm{low}}=15^\circ\mathrm{C}$ tham chiếu quy trình Lâm Đồng; $W=72\,\mathrm{h}$ là cấu hình khởi tạo có tham khảo nghiên cứu về đợt nóng kéo dài ba ngày trên cà chua ngoài trời \cite{campillo2025}. Các mốc chuẩn hóa được cấu hình theo nhánh và cửa sổ tích lũy. \\
@@ -47,4 +49,4 @@ $\theta_v(t)$ & Không có giá trị mặc định cho đánh giá thực tế.
 
 Nghiên cứu tại Đơn Dương báo cáo thành phần cơ giới 47,6\% cát, 35,7\% limon và 16,7\% sét; số liệu giữ nước được dẫn lại từ Dang (2020) \cite{dinh2023tomato}. Quy trình trồng cà chua của Lâm Đồng yêu cầu tầng canh tác dày và thoát nước tốt nhưng không công bố độ sâu rễ hữu hiệu theo ngày. Do đó, khoảng $Z_{r,\max}$ theo FAO-56 và lịch $Z_r(d)$ do nhóm chọn có tư cách nguồn khác nhau.
 
-Khi có kết quả phân tích đất của ruộng, người dùng nhập $\theta_{\mathrm{FC},i}$, $\theta_{\mathrm{WP},i}$, khoảng độ sâu và phương pháp đo cho từng tầng $i$. Hệ thống thay các giá trị đất mặc định trong phạm vi tầng đã có mẫu; phần tầng chưa có mẫu phải được chỉ rõ và không được trình bày là đã cá thể hóa. Có thể cấu hình lại giới hạn tầng rễ có thể khai thác, $Z_r(d)$ và $p$ nếu có căn cứ thực địa. Các giá trị đầu vào và phiên bản cấu hình được lưu cùng kết quả để phục vụ truy vết.
+Khi có kết quả xác định khả năng giữ nước của đất, người quản lý nhập $\theta_{\mathrm{FC},i}$, $\theta_{\mathrm{WP},i}$, khoảng độ sâu, nguồn và ngày lấy mẫu cho từng tầng $i$. Hồ sơ đã nhập được dùng nguyên bộ; chỉ khi chưa có hồ sơ mới dùng bộ tham khảo. Hồ sơ nhập thiếu tầng trong vùng rễ cho kết quả \textit{Chưa đủ dữ liệu}, không ghép với tầng tham khảo. Mỗi lần đánh giá lưu số đo, tham số đất và phiên bản mô hình đã dùng để phục vụ truy vết.

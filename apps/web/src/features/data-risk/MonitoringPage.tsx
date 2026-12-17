@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import vi from '../../locales/vi.json';
 import { Button } from '../../shared/components/Button';
 import { SelectField } from '../../shared/components/SelectField';
@@ -17,22 +18,32 @@ import {
   type LeafImageObservation,
   type Observation,
   type SourceStatus,
+  type SensorChannel,
   type WeatherForecast,
   fetchLeafImages,
+  fetchLeafImageFile,
+  fetchObservationVersion,
   fetchObservations,
+  fetchSensorChannels,
   fetchSourcesStatus,
   fetchWeather,
   syncWeather,
 } from './api';
 
 type MonitoringPageProps = {
-  authorization: string;
+  csrfToken: string;
   farmId: string;
   timezone: string;
 };
 
 type MonitoringTabId = 'field' | 'forecast' | 'visual';
 type TimeWindow = '24h' | '7d' | '30d';
+const EMPTY_ZONES: Zone[] = [];
+const EMPTY_SOURCES: SourceStatus[] = [];
+const EMPTY_OBSERVATIONS: Observation[] = [];
+const EMPTY_CHANNELS: SensorChannel[] = [];
+const EMPTY_FORECASTS: WeatherForecast[] = [];
+const EMPTY_IMAGES: LeafImageObservation[] = [];
 
 function computeRange(windowKey: TimeWindow): { from: string; to: string } {
   const now = new Date();
@@ -106,8 +117,8 @@ function SoilMoistureChart({
   const padB = 26;
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
-  const yMin = 0.06;
-  const yMax = 0.18;
+  const yMin = 0;
+  const yMax = Math.max(0.5, ...series20.map((item) => item.value), ...series40.map((item) => item.value));
 
   const yPos = (val: number) => {
     const clamped = Math.max(yMin, Math.min(yMax, val));
@@ -129,9 +140,7 @@ function SoilMoistureChart({
 
   const pts20 = toPoints(series20);
   const pts40 = toPoints(series40);
-  const ticksY = [0.06, 0.09, 0.12, 0.15, 0.18];
-  const fcY = yPos(0.15);
-  const irrY = yPos(0.118);
+  const ticksY = Array.from({ length: 6 }, (_, index) => (yMax * index) / 5);
 
   const labelSource = pts20.length >= pts40.length ? pts20 : pts40;
   const labelIndices =
@@ -146,14 +155,6 @@ function SoilMoistureChart({
       role="img"
       aria-label={vi.monitoring.soilChartAria}
     >
-      <rect
-        x={padL}
-        y={fcY}
-        width={plotW}
-        height={Math.max(0, irrY - fcY)}
-        fill="#e7f0e8"
-        opacity="0.65"
-      />
       {ticksY.map((t) => {
         const y = yPos(t);
         return (
@@ -165,24 +166,6 @@ function SoilMoistureChart({
           </g>
         );
       })}
-      <line
-        x1={padL}
-        y1={fcY}
-        x2={padL + plotW}
-        y2={fcY}
-        stroke="#246b45"
-        strokeWidth="1.5"
-        strokeDasharray="4 4"
-      />
-      <line
-        x1={padL}
-        y1={irrY}
-        x2={padL + plotW}
-        y2={irrY}
-        stroke="#b42318"
-        strokeWidth="1.5"
-        strokeDasharray="4 4"
-      />
       {pts40.length > 1 && (
         <polyline
           fill="none"
@@ -368,93 +351,113 @@ function WeatherComboChart({
   );
 }
 
-export function MonitoringPage({ authorization, farmId, timezone }: MonitoringPageProps) {
+export function MonitoringPage({ csrfToken, farmId, timezone }: MonitoringPageProps) {
+  const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState<MonitoringTabId>('field');
-  const [zones, setZones] = useState<Zone[]>([]);
   const [zoneId, setZoneId] = useState('');
   const [timeWindow, setTimeWindow] = useState<TimeWindow>('7d');
-
-  const [sources, setSources] = useState<SourceStatus[]>([]);
-  const [observations, setObservations] = useState<Observation[]>([]);
-  const [forecasts, setForecasts] = useState<WeatherForecast[]>([]);
-  const [leafImages, setLeafImages] = useState<LeafImageObservation[]>([]);
+  const [imageUrls, setImageUrls] = useState<Record<string, string>>({});
   const [forecastMetricFilter, setForecastMetricFilter] = useState('');
-
-  const [loading, setLoading] = useState(true);
   const [syncingWeather, setSyncingWeather] = useState(false);
-  const [error, setError] = useState('');
+  const [actionError, setActionError] = useState('');
+
+  const zonesQuery = useQuery({
+    queryKey: ['farms', farmId, 'zones', csrfToken],
+    queryFn: () => fetchZones(farmId, csrfToken),
+    enabled: Boolean(farmId),
+    staleTime: 60_000,
+  });
+  const zones = zonesQuery.data ?? EMPTY_ZONES;
+  const sourcesQuery = useQuery({
+    queryKey: ['farms', farmId, 'sources', csrfToken],
+    queryFn: () => fetchSourcesStatus(farmId, csrfToken),
+    enabled: Boolean(farmId) && activeTab === 'field',
+    refetchInterval: 60_000,
+  });
+  const sources = sourcesQuery.data ?? EMPTY_SOURCES;
+  const versionQuery = useQuery({
+    queryKey: ['zones', zoneId, 'observations-version', csrfToken],
+    queryFn: () => fetchObservationVersion(zoneId, csrfToken),
+    enabled: Boolean(zoneId) && activeTab === 'field',
+    refetchInterval: 30_000,
+  });
+  const observationsQuery = useQuery({
+    queryKey: ['zones', zoneId, 'observations', timeWindow, versionQuery.data?.lastReceivedAt, csrfToken],
+    queryFn: () => fetchObservations(zoneId, csrfToken, { ...computeRange(timeWindow), limit: 5000 }),
+    enabled: Boolean(zoneId) && activeTab === 'field' && versionQuery.isSuccess,
+    refetchOnWindowFocus: false,
+  });
+  const observations = observationsQuery.data ?? EMPTY_OBSERVATIONS;
+  const channelsQuery = useQuery({
+    queryKey: ['zones', zoneId, 'sensor-channels', csrfToken],
+    queryFn: () => fetchSensorChannels(zoneId, csrfToken),
+    enabled: Boolean(zoneId) && activeTab === 'field',
+    staleTime: 60_000,
+  });
+  const sensorChannels = channelsQuery.data ?? EMPTY_CHANNELS;
+  const forecastsQuery = useQuery({
+    queryKey: ['zones', zoneId, 'weather', timeWindow, forecastMetricFilter, csrfToken],
+    queryFn: () => fetchWeather(zoneId, csrfToken, {
+      metric: forecastMetricFilter || undefined,
+      ...computeRange(timeWindow),
+    }),
+    enabled: Boolean(zoneId) && activeTab === 'forecast',
+  });
+  const forecasts = forecastsQuery.data ?? EMPTY_FORECASTS;
+  const leafImagesQuery = useQuery({
+    queryKey: ['zones', zoneId, 'leaf-images', timeWindow, csrfToken],
+    queryFn: () => fetchLeafImages(zoneId, csrfToken, computeRange(timeWindow)),
+    enabled: Boolean(zoneId) && activeTab === 'visual',
+    refetchInterval: 30_000,
+  });
+  const leafImages = leafImagesQuery.data ?? EMPTY_IMAGES;
+  const loading = Boolean(zoneId) && (activeTab === 'field'
+    ? versionQuery.isPending || observationsQuery.isPending
+    : activeTab === 'forecast' ? forecastsQuery.isPending : leafImagesQuery.isPending);
+  const activeQueries = activeTab === 'field'
+    ? [zonesQuery, sourcesQuery, versionQuery, observationsQuery, channelsQuery]
+    : activeTab === 'forecast' ? [zonesQuery, forecastsQuery] : [zonesQuery, leafImagesQuery];
+  const error = actionError || (activeQueries.some((query) => query.isError)
+    ? vi.dataRisk.loadError : '');
 
   useEffect(() => {
-    if (!farmId) {
-      setZones([]);
-      setZoneId('');
-      setSources([]);
-      return;
+    if (!farmId) setZoneId('');
+    else if (zonesQuery.isSuccess) {
+      setZoneId((previous) => previous && zones.some((zone) => zone.id === previous)
+        ? previous : (zones[0]?.id ?? ''));
     }
-    let active = true;
-    Promise.all([fetchZones(farmId, authorization), fetchSourcesStatus(farmId, authorization)])
-      .then(([zoneList, sourceList]) => {
-        if (!active) return;
-        setZones(zoneList);
-        setZoneId((prev) =>
-          prev && zoneList.some((z) => z.id === prev) ? prev : (zoneList[0]?.id ?? '')
-        );
-        setSources(sourceList);
-      })
-      .catch(() => {
-        if (active) setError(vi.dataRisk.loadError);
-      });
+  }, [farmId, zonesQuery.isSuccess, zones]);
+
+  useEffect(() => {
+    if (activeTab !== 'visual') return;
+    let disposed = false;
+    const created: string[] = [];
+    void Promise.all(leafImages.filter((image) => image.fileUri.startsWith('stored/')).map(async (image) => {
+      try {
+        const blob = await fetchLeafImageFile(image.id);
+        if (!blob || disposed) return null;
+        const url = URL.createObjectURL(blob);
+        created.push(url);
+        return [image.id, url] as const;
+      } catch { return null; }
+    })).then((items) => {
+      if (!disposed) setImageUrls(Object.fromEntries(items.filter((item) => item !== null)));
+    });
     return () => {
-      active = false;
+      disposed = true;
+      created.forEach((url) => { URL.revokeObjectURL(url); });
     };
-  }, [farmId, authorization]);
-
-  const loadData = useCallback(async () => {
-    if (!zoneId) {
-      setObservations([]);
-      setForecasts([]);
-      setLeafImages([]);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    setError('');
-    const { from, to } = computeRange(timeWindow);
-    try {
-      if (activeTab === 'field') {
-        const list = await fetchObservations(zoneId, authorization, { from, to });
-        setObservations(list);
-      } else if (activeTab === 'forecast') {
-        const list = await fetchWeather(zoneId, authorization, {
-          metric: forecastMetricFilter || undefined,
-          from,
-          to,
-        });
-        setForecasts(list);
-      } else {
-        const list = await fetchLeafImages(zoneId, authorization, { from, to });
-        setLeafImages(list);
-      }
-    } catch {
-      setError(vi.dataRisk.loadError);
-    } finally {
-      setLoading(false);
-    }
-  }, [zoneId, authorization, timeWindow, activeTab, forecastMetricFilter]);
-
-  useEffect(() => {
-    void loadData();
-  }, [loadData]);
+  }, [activeTab, leafImages]);
 
   const handleSyncWeather = async () => {
     if (!zoneId) return;
     setSyncingWeather(true);
-    setError('');
+    setActionError('');
     try {
-      await syncWeather(zoneId, authorization);
-      await loadData();
+      await syncWeather(zoneId, csrfToken);
+      await queryClient.invalidateQueries({ queryKey: ['zones', zoneId, 'weather'] });
     } catch {
-      setError(vi.dataRisk.actionError);
+      setActionError(vi.dataRisk.actionError);
     } finally {
       setSyncingWeather(false);
     }
@@ -477,20 +480,43 @@ export function MonitoringPage({ authorization, farmId, timezone }: MonitoringPa
 
   const tempSeries = byMetric.get('air_temperature') ?? [];
   const humSeries = byMetric.get('relative_humidity') ?? [];
-  const rainSeries = byMetric.get('precipitation') ?? byMetric.get('rainfall') ?? [];
-  const soil20Series = byMetric.get('soil_moisture_20cm') ?? byMetric.get('soil_moisture') ?? [];
-  const soil40Series = byMetric.get('soil_moisture_40cm') ?? [];
+  const allRainSeries = byMetric.get('rainfall_1h') ?? [];
+  const rainSeries = allRainSeries.filter((item) => item.sourceId === allRainSeries[0]?.sourceId);
+  const soilChannels = sensorChannels.filter((channel) => channel.metric === 'soil_moisture'
+    && channel.status === 'ACTIVE' && channel.depthFromM !== null)
+    .sort((a, b) => (a.depthFromM ?? 0) - (b.depthFromM ?? 0));
+  const soilMeasurements = byMetric.get('soil_moisture') ?? [];
+  const soil20Series = soilMeasurements.filter((item) => item.sensorChannelId === soilChannels[0]?.id);
+  const soil40Series = soilMeasurements.filter((item) => item.sensorChannelId === soilChannels[1]?.id);
+  const depthLabel = (channel: SensorChannel | undefined) => channel?.depthFromM !== null
+    && channel?.depthFromM !== undefined && channel.depthToM !== null
+    ? `${Math.round(channel.depthFromM * 100)}-${Math.round(channel.depthToM * 100)} cm`
+    : vi.monitoring.noSoilChannel;
 
   const latestTemp = tempSeries[0] ?? null;
   const latestHum = humSeries[0] ?? null;
-  const latestRain = rainSeries[0] ?? null;
-  const latestSoil20 = soil20Series[0] ?? null;
+  const rain24h = rainSeries.filter((item) => new Date(item.observedAt).getTime() >= Date.now() - 24 * 3600_000);
+  const rainByHour = new Map<string, number>();
+  rain24h.forEach((item) => {
+    if (!rainByHour.has(item.observedAt)) rainByHour.set(item.observedAt, item.value);
+  });
+  const rain24hTotal = rainByHour.size ? [...rainByHour.values()].reduce((sum, value) => sum + value, 0) : null;
+  const rain24hComplete = rainByHour.size >= 24;
 
   const estimatedWetHours = useMemo(() => {
-    if (humSeries.length === 0) return null;
-    const recent24 = humSeries.slice(0, 24);
-    return recent24.filter((h) => h.value >= 85).length;
-  }, [humSeries]);
+    const cutoff = Date.now() - 24 * 3600_000;
+    const direct = byMetric.get('leaf_wetness_1h') ?? [];
+    const wetByHour = new Map<string, { minutes: number; estimated: boolean }>();
+    humSeries.filter((h) => new Date(h.observedAt).getTime() >= cutoff).reverse().forEach((h) => {
+      wetByHour.set(h.observedAt, { minutes: h.value >= 90 ? 60 : 0, estimated: true });
+    });
+    direct.filter((h) => new Date(h.observedAt).getTime() >= cutoff).reverse().forEach((h) => {
+      wetByHour.set(h.observedAt, { minutes: h.value, estimated: false });
+    });
+    if (wetByHour.size === 0) return null;
+    return { hours: [...wetByHour.values()].reduce((sum, h) => sum + h.minutes, 0) / 60,
+      estimated: [...wetByHour.values()].some((h) => h.estimated), covered: wetByHour.size };
+  }, [humSeries, byMetric]);
 
   const lastUpdatedAt = validObs[0]?.observedAt ?? forecasts[0]?.issuedAt ?? null;
   const sparkValues = (list: Observation[]) =>
@@ -596,7 +622,7 @@ export function MonitoringPage({ authorization, farmId, timezone }: MonitoringPa
 
       {activeTab === 'field' && (
         <>
-          <div className="vf-kpi-grid vf-kpi-grid--5">
+          <div className="vf-kpi-grid">
             <div className="vf-spark-card">
               <span className="vf-spark-title">{vi.monitoring.tempTitle}</span>
               <div className="vf-spark-value-row">
@@ -624,46 +650,34 @@ export function MonitoringPage({ authorization, farmId, timezone }: MonitoringPa
             <div className="vf-spark-card">
               <span className="vf-spark-title">{vi.monitoring.rain24hTitle}</span>
               <div className="vf-spark-value-row">
-                <strong>{latestRain ? formatCommaNumber(latestRain.value, 1) : vi.common.emDash}</strong>
+                <strong>{rain24hTotal !== null ? formatCommaNumber(rain24hTotal, 1) : vi.common.emDash}</strong>
                 <span>mm</span>
               </div>
               <Sparkline values={sparkValues(rainSeries)} stroke="#4b83e6" />
               <div className="vf-spark-foot-split">
                 <span>
-                  {latestRain
-                    ? `${vi.monitoring.rainLastPrefix} ${formatTimeOnly(latestRain.observedAt, timezone)}`
-                    : vi.monitoring.noRainStation}
+                  {rain24hComplete ? vi.monitoring.rainComplete
+                    : `${vi.monitoring.rainPartialPrefix} ${rainByHour.size}/24 ${vi.monitoring.hoursUnit}`}
                 </span>
-                {!latestRain && <span className="vf-status-error">{vi.monitoring.disconnected}</span>}
               </div>
             </div>
 
             <div className="vf-spark-card">
               <div className="vf-spark-title-row">
                 <span className="vf-spark-title">{vi.monitoring.leafWetTitle}</span>
-                <span className="vf-tag-est">{vi.monitoring.estimated}</span>
+                {estimatedWetHours?.estimated && <span className="vf-tag-est">{vi.monitoring.estimated}</span>}
               </div>
               <div className="vf-spark-value-row">
-                <strong>{estimatedWetHours !== null ? estimatedWetHours : vi.common.emDash}</strong>
+                <strong>{estimatedWetHours ? formatCommaNumber(estimatedWetHours.hours, 1) : vi.common.emDash}</strong>
                 <span>{vi.monitoring.hoursUnit}</span>
               </div>
               <Sparkline values={sparkValues(humSeries)} />
               <span className="vf-spark-foot">
-                {latestHum ? formatTimeOnly(latestHum.observedAt, timezone) : vi.monitoring.noReading}
+                {estimatedWetHours?.covered === 24 ? vi.monitoring.leafWet24h
+                  : `${vi.monitoring.leafWetPartialPrefix} ${estimatedWetHours?.covered ?? 0}/24 ${vi.monitoring.hoursUnit}`}
               </span>
             </div>
 
-            <div className="vf-spark-card">
-              <span className="vf-spark-title">{vi.monitoring.soil20Title}</span>
-              <div className="vf-spark-value-row">
-                <strong>{latestSoil20 ? formatCommaNumber(latestSoil20.value, 2) : vi.common.emDash}</strong>
-                <span>{vi.common.soilMoistureUnit}</span>
-              </div>
-              <Sparkline values={sparkValues(soil20Series)} />
-              <span className="vf-spark-foot">
-                {latestSoil20 ? formatTimeOnly(latestSoil20.observedAt, timezone) : vi.monitoring.noReading}
-              </span>
-            </div>
           </div>
 
           <div className="vf-soil-sensor-row">
@@ -674,22 +688,32 @@ export function MonitoringPage({ authorization, farmId, timezone }: MonitoringPa
               </div>
               <div className="vf-legend-inline vf-legend-inline--left">
                 <span>
-                  <i className="vf-line-swatch is-green" /> {vi.monitoring.soil20Legend}
+                  <i className="vf-line-swatch is-green" /> {depthLabel(soilChannels[0])}
                 </span>
                 <span>
-                  <i className="vf-line-swatch is-blue" /> {vi.monitoring.soil40Legend}
-                </span>
-                <span>
-                  <i className="vf-line-swatch is-green-dashed" /> {vi.monitoring.soilFieldCap}
-                </span>
-                <span>
-                  <i className="vf-line-swatch is-red-dashed" /> {vi.monitoring.soilIrrigate}
+                  <i className="vf-line-swatch is-blue" /> {depthLabel(soilChannels[1])}
                 </span>
               </div>
+              {soilChannels.length > 2 && <p className="vf-muted-text">{vi.monitoring.soilChartFirstTwo}</p>}
               {soil20Series.length === 0 && soil40Series.length === 0 ? (
                 <StateNotice kind="empty" message={vi.monitoring.noSoilData} />
               ) : (
                 <SoilMoistureChart series20={soil20Series} series40={soil40Series} timezone={timezone} />
+              )}
+              {soilChannels.length > 0 && (
+                <div className="vf-table-wrap">
+                  <table className="vf-table vf-table--clean">
+                    <thead><tr><th>{vi.monitoring.soilLayer}</th><th>{vi.dataRisk.valueCol}</th><th>{vi.dataRisk.observedAt}</th></tr></thead>
+                    <tbody>{soilChannels.map((channel) => {
+                      const latest = soilMeasurements.find((item) => item.sensorChannelId === channel.id);
+                      return <tr key={channel.id}>
+                        <td>{depthLabel(channel)}</td>
+                        <td>{latest ? `${formatCommaNumber(latest.value, 3)} ${vi.common.soilMoistureUnit}` : vi.common.emDash}</td>
+                        <td>{latest ? formatDateTime(latest.observedAt, timezone) : vi.monitoring.noReading}</td>
+                      </tr>;
+                    })}</tbody>
+                  </table>
+                </div>
               )}
             </section>
 
@@ -714,7 +738,7 @@ export function MonitoringPage({ authorization, farmId, timezone }: MonitoringPa
                         </div>
                         <span className={`vf-sensor-status ${isOnline ? 'is-online' : 'is-offline'}`}>
                           <i className="vf-status-dot" />
-                          {isOnline ? vi.monitoring.online : vi.monitoring.disconnected}
+                          {isOnline ? vi.monitoring.recentData : vi.monitoring.noRecentData}
                         </span>
                       </div>
                     );
@@ -843,7 +867,9 @@ export function MonitoringPage({ authorization, farmId, timezone }: MonitoringPa
                   {leafImages.map((img) => (
                     <tr key={img.id}>
                       <td>{formatDateTime(img.capturedAt, timezone)}</td>
-                      <td>{img.fileUri}</td>
+                      <td>{imageUrls[img.id]
+                        ? <a href={imageUrls[img.id]} target="_blank" rel="noreferrer"><img src={imageUrls[img.id]} alt={vi.monitoring.leafImageAlt} style={{ width: 72, height: 52, objectFit: 'cover' }} /></a>
+                        : vi.monitoring.imageUnavailable}</td>
                       <td>
                         <StatusBadge
                           label={img.processingStatus}

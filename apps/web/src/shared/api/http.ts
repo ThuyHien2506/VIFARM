@@ -7,13 +7,22 @@ export class ApiError extends Error {
   }
 }
 
+export function notifySessionExpired(path: string, status: number): void {
+  if (status === 401 && path !== '/api/auth/me') {
+    window.dispatchEvent(new Event('vifarm:session-expired'));
+  }
+}
+
 export async function apiRequest<T>(
   path: string,
-  authorization: string,
+  csrfToken: string,
   options: RequestInit = {}
 ): Promise<T> {
   const headers = new Headers(options.headers);
-  headers.set('Authorization', authorization);
+  const method = (options.method ?? 'GET').toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
+    headers.set('X-CSRF-TOKEN', csrfToken);
+  }
   if (options.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
@@ -23,6 +32,7 @@ export async function apiRequest<T>(
     response = await fetch(path, {
       ...options,
       headers,
+      credentials: 'same-origin',
       cache: 'no-store',
     });
   } catch {
@@ -30,6 +40,7 @@ export async function apiRequest<T>(
   }
 
   if (!response.ok) {
+    notifySessionExpired(path, response.status);
     let message = `HTTP ${response.status}`;
     try {
       const text = await response.text();

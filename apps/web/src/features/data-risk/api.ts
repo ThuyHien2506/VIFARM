@@ -1,4 +1,4 @@
-import { apiRequest } from '../../shared/api/http';
+import { apiRequest, notifySessionExpired } from '../../shared/api/http';
 
 export type SourceStatus = {
   sourceId: string;
@@ -17,6 +17,7 @@ export type Observation = {
   id: string;
   sourceId: string;
   zoneId: string;
+  sensorChannelId: string | null;
   messageId: string;
   metric: string;
   value: number;
@@ -25,6 +26,35 @@ export type Observation = {
   receivedAt: string;
   qualityStatus: string;
 };
+
+export function fetchObservationVersion(zoneId: string, csrfToken: string): Promise<{ lastReceivedAt: string | null }> {
+  return apiRequest<{ lastReceivedAt: string | null }>(
+    `/api/zones/${zoneId}/observations/version`, csrfToken
+  );
+}
+
+export type SensorChannel = {
+  id: string;
+  channelKey: string;
+  metric: string;
+  depthFromM: number | null;
+  depthToM: number | null;
+  status: string;
+};
+
+export function fetchSensorChannels(zoneId: string, csrfToken: string): Promise<SensorChannel[]> {
+  return apiRequest<SensorChannel[]>(`/api/zones/${zoneId}/sensor-channels`, csrfToken);
+}
+
+export async function fetchLeafImageFile(imageId: string): Promise<Blob | null> {
+  const response = await fetch(`/api/leaf-images/${imageId}/file`, {
+    credentials: 'same-origin',
+  });
+  notifySessionExpired(`/api/leaf-images/${imageId}/file`, response.status);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`Image retrieval failed: ${response.status}`);
+  return response.blob();
+}
 
 export type LeafImageObservation = {
   id: string;
@@ -127,14 +157,14 @@ export type FarmRiskSummary = {
   }>;
 };
 
-export function fetchSourcesStatus(farmId: string, authorization: string): Promise<SourceStatus[]> {
-  return apiRequest<SourceStatus[]>(`/api/farms/${farmId}/sources/status`, authorization);
+export function fetchSourcesStatus(farmId: string, csrfToken: string): Promise<SourceStatus[]> {
+  return apiRequest<SourceStatus[]>(`/api/farms/${farmId}/sources/status`, csrfToken);
 }
 
 export function fetchObservations(
   zoneId: string,
-  authorization: string,
-  options?: string | { metric?: string; from?: string; to?: string }
+  csrfToken: string,
+  options?: string | { metric?: string; from?: string; to?: string; limit?: number }
 ): Promise<Observation[]> {
   const params = new URLSearchParams();
   if (typeof options === 'string') {
@@ -143,17 +173,18 @@ export function fetchObservations(
     if (options?.metric) params.set('metric', options.metric);
     if (options?.from) params.set('from', options.from);
     if (options?.to) params.set('to', options.to);
+    if (options?.limit) params.set('limit', String(options.limit));
   }
   const query = params.toString();
   return apiRequest<Observation[]>(
     `/api/zones/${zoneId}/observations${query ? `?${query}` : ''}`,
-    authorization
+    csrfToken
   );
 }
 
 export function fetchLeafImages(
   zoneId: string,
-  authorization: string,
+  csrfToken: string,
   options?: { from?: string; to?: string }
 ): Promise<LeafImageObservation[]> {
   const params = new URLSearchParams();
@@ -162,22 +193,24 @@ export function fetchLeafImages(
   const query = params.toString();
   return apiRequest<LeafImageObservation[]>(
     `/api/zones/${zoneId}/leaf-images${query ? `?${query}` : ''}`,
-    authorization
+    csrfToken
   );
 }
 
 export async function analyzeLeafImage(
   cycleId: string,
   file: File,
-  authorization: string
+  csrfToken: string
 ): Promise<LeafImageObservation> {
   const formData = new FormData();
   formData.append('file', file);
   const response = await fetch(`/api/cycles/${cycleId}/leaf-images/analyze`, {
     method: 'POST',
-    headers: { Authorization: authorization },
+    credentials: 'same-origin',
+    headers: { 'X-CSRF-TOKEN': csrfToken },
     body: formData,
   });
+  notifySessionExpired(`/api/cycles/${cycleId}/leaf-images/analyze`, response.status);
   if (!response.ok) {
     throw new Error(`Analyze failed: ${response.status}`);
   }
@@ -188,9 +221,9 @@ export function runHazardAssessment(
   cycleId: string,
   hazardType: string,
   asOfIso: string,
-  authorization: string
+  csrfToken: string
 ): Promise<RiskAssessment> {
-  return apiRequest<RiskAssessment>(`/api/cycles/${cycleId}/assessments`, authorization, {
+  return apiRequest<RiskAssessment>(`/api/cycles/${cycleId}/assessments`, csrfToken, {
     method: 'POST',
     body: JSON.stringify({ asOf: asOfIso, hazardType }),
   });
@@ -198,7 +231,7 @@ export function runHazardAssessment(
 
 export function fetchWeather(
   zoneId: string,
-  authorization: string,
+  csrfToken: string,
   options?: string | { metric?: string; from?: string; to?: string }
 ): Promise<WeatherForecast[]> {
   const params = new URLSearchParams();
@@ -212,19 +245,19 @@ export function fetchWeather(
   const query = params.toString();
   return apiRequest<WeatherForecast[]>(
     `/api/zones/${zoneId}/weather${query ? `?${query}` : ''}`,
-    authorization
+    csrfToken
   );
 }
 
-export function syncWeather(zoneId: string, authorization: string): Promise<WeatherSyncResult> {
-  return apiRequest<WeatherSyncResult>(`/api/zones/${zoneId}/weather/sync`, authorization, {
+export function syncWeather(zoneId: string, csrfToken: string): Promise<WeatherSyncResult> {
+  return apiRequest<WeatherSyncResult>(`/api/zones/${zoneId}/weather/sync`, csrfToken, {
     method: 'POST',
   });
 }
 
 export function fetchFarmRiskSummary(
   farmId: string,
-  authorization: string,
+  csrfToken: string,
   options?: { zoneId?: string; hazardType?: string; days?: number | null }
 ): Promise<FarmRiskSummary> {
   const params = new URLSearchParams();
@@ -234,7 +267,7 @@ export function fetchFarmRiskSummary(
   const query = params.toString();
   return apiRequest<FarmRiskSummary>(
     `/api/farms/${farmId}/risk-summary${query ? `?${query}` : ''}`,
-    authorization
+    csrfToken
   );
 }
 
@@ -278,18 +311,18 @@ export type FarmOverview = {
   }>;
 };
 
-export function fetchFarmOverview(farmId: string, authorization: string): Promise<FarmOverview> {
-  return apiRequest<FarmOverview>(`/api/farms/${farmId}/overview`, authorization);
+export function fetchFarmOverview(farmId: string, csrfToken: string): Promise<FarmOverview> {
+  return apiRequest<FarmOverview>(`/api/farms/${farmId}/overview`, csrfToken);
 }
 
 export function updateCycleStage(
   cycleId: string,
   stage: string,
-  authorization: string
+  csrfToken: string
 ): Promise<{ id: string; currentStage: string }> {
   return apiRequest<{ id: string; currentStage: string }>(
     `/api/cycles/${cycleId}/stage`,
-    authorization,
+    csrfToken,
     {
       method: 'PATCH',
       body: JSON.stringify({ stage }),
@@ -301,9 +334,9 @@ export function createZoneCycle(
   zoneId: string,
   cultivar: string,
   plantingDate: string,
-  authorization: string
+  csrfToken: string
 ): Promise<{ id: string }> {
-  return apiRequest<{ id: string }>(`/api/zones/${zoneId}/cycles`, authorization, {
+  return apiRequest<{ id: string }>(`/api/zones/${zoneId}/cycles`, csrfToken, {
     method: 'POST',
     body: JSON.stringify({ cultivar, plantingDate }),
   });
@@ -311,17 +344,17 @@ export function createZoneCycle(
 
 export function fetchAssessments(
   cycleId: string,
-  authorization: string
+  csrfToken: string
 ): Promise<RiskAssessment[]> {
-  return apiRequest<RiskAssessment[]>(`/api/cycles/${cycleId}/assessments`, authorization);
+  return apiRequest<RiskAssessment[]>(`/api/cycles/${cycleId}/assessments`, csrfToken);
 }
 
 export function runHeatStressAssessment(
   cycleId: string,
   asOfIso: string,
-  authorization: string
+  csrfToken: string
 ): Promise<RiskAssessment> {
-  return apiRequest<RiskAssessment>(`/api/cycles/${cycleId}/assessments`, authorization, {
+  return apiRequest<RiskAssessment>(`/api/cycles/${cycleId}/assessments`, csrfToken, {
     method: 'POST',
     body: JSON.stringify({ asOf: asOfIso, hazardType: 'HEAT_STRESS' }),
   });

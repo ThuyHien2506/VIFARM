@@ -33,14 +33,36 @@ class ObservationController {
                             Instant lastObservedAt, Instant lastValidReceivedAt,
                             long validCount24h, long rejectedCount24h,
                             Instant lastRejectedAt, String lastRejectReason) {}
-    record ObservationView(UUID id, UUID sourceId, UUID zoneId, String messageId,
+    record ObservationView(UUID id, UUID sourceId, UUID zoneId, UUID sensorChannelId, String messageId,
                            String metric, BigDecimal value, String unit,
                            Instant observedAt, Instant receivedAt, String qualityStatus) {}
+    record ObservationVersionView(Instant lastReceivedAt) {}
+    record SensorChannelView(UUID id, UUID sourceId, UUID zoneId, String channelKey,
+                             String metric, String unit, BigDecimal installationDepthM,
+                             BigDecimal depthFromM, BigDecimal depthToM, String status) {}
     record LeafImageView(UUID id, UUID cycleId, String fileUri,
                          Instant capturedAt, Instant uploadedAt,
                          String processingStatus, String modelVersion,
                          String predictedClass, BigDecimal confidence,
                          Instant inferredAt) {}
+
+    @GetMapping("/zones/{zoneId}/sensor-channels")
+    @Transactional(readOnly = true)
+    @Operation(summary = "List sensor channels and representative depths for a zone")
+    List<SensorChannelView> sensorChannels(@PathVariable UUID zoneId, Principal principal) {
+        requireOwnedZone(zoneId, principal);
+        @SuppressWarnings("unchecked")
+        List<Object[]> rows = entityManager.createNativeQuery(
+            "SELECT id, source_id, zone_id, channel_key, metric, unit, installation_depth_m, "
+                + "depth_from_m, depth_to_m, status FROM sensor_channel WHERE zone_id = :zoneId "
+                + "ORDER BY depth_from_m NULLS FIRST, channel_key")
+            .setParameter("zoneId", zoneId).getResultList();
+        return rows.stream().map(r -> new SensorChannelView(
+            UUID.fromString(r[0].toString()), UUID.fromString(r[1].toString()),
+            UUID.fromString(r[2].toString()), r[3].toString(), r[4].toString(),
+            r[5].toString(), (BigDecimal) r[6], (BigDecimal) r[7],
+            (BigDecimal) r[8], r[9].toString())).toList();
+    }
 
     @GetMapping("/farms/{farmId}/sources")
     @Transactional(readOnly = true)
@@ -111,15 +133,31 @@ class ObservationController {
             lastIssue == null ? null : lastIssue.reasonCode);
     }
 
+    @GetMapping("/zones/{zoneId}/observations/version")
+    @Transactional(readOnly = true)
+    @Operation(summary = "Get the latest accepted observation receipt time for a zone")
+    ObservationVersionView observationVersion(@PathVariable UUID zoneId, Principal principal) {
+        requireOwnedZone(zoneId, principal);
+        Instant lastReceivedAt = entityManager.createQuery(
+            "SELECT MAX(o.receivedAt) FROM Observation o WHERE o.zoneId = :zoneId "
+                + "AND o.qualityStatus = 'VALID'", Instant.class)
+            .setParameter("zoneId", zoneId).getSingleResult();
+        return new ObservationVersionView(lastReceivedAt);
+    }
+
     @GetMapping("/zones/{zoneId}/observations")
     @Transactional(readOnly = true)
-    @Operation(summary = "List up to 200 observations for a zone, newest first")
+    @Operation(summary = "List observations for a zone, newest first")
     List<ObservationView> observations(@PathVariable UUID zoneId,
                                        @RequestParam(required = false) String metric,
                                        @RequestParam(required = false) Instant from,
                                        @RequestParam(required = false) Instant to,
+                                       @RequestParam(defaultValue = "200") int limit,
                                        Principal principal) {
         requireOwnedZone(zoneId, principal);
+        if (limit < 1 || limit > 5000) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "limit must be between 1 and 5000");
+        }
         if (from != null && to != null && from.isAfter(to)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "from must not exceed to");
         }
@@ -148,9 +186,9 @@ class ObservationController {
             query.setParameter("toTime", to);
         }
         return query
-            .setMaxResults(200)
+            .setMaxResults(limit)
             .getResultStream()
-            .map(o -> new ObservationView(o.id, o.sourceId, o.zoneId, o.messageId,
+            .map(o -> new ObservationView(o.id, o.sourceId, o.zoneId, o.sensorChannelId, o.messageId,
                 o.metric, o.value, o.unit, o.observedAt, o.receivedAt, o.qualityStatus))
             .toList();
     }

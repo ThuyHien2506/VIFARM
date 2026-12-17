@@ -96,29 +96,23 @@ TOM-CAST là mô hình cảnh báo bệnh trên cà chua phát triển từ hệ
 \text{DSV}_{\text{acc}} &= \sum_{d \in D} \text{DSV}_d
 \end{aligned}
 \end{equation}
-Trong đó $W_d$ là thời gian lá ướt trong ngày $d$ (giờ), $T_{\text{wet}, d}$ là nhiệt độ trung bình trong thời gian lá ướt ($^\circ\text{C}$), $D$ là tập ngày thuộc khoảng tích lũy. Hàm $f_{\text{TOMCAST}}$ là ký hiệu biểu diễn phép tra bảng, không phải hàm giải tích nguyên bản của mô hình. DSV tích lũy phản ánh sự tích tụ điều kiện thuận lợi cho bệnh, không trực tiếp biểu diễn xác suất nhiễm bệnh.
+Trong đó $W_d$ là thời gian lá ướt trong ngày $d$ (giờ), $T_{\text{wet}, d}$ là nhiệt độ trung bình trong thời gian lá ướt ($^\circ\text{C}$), còn $D$ là tập ngày thuộc khoảng tích lũy. TOM-CAST dùng tổng DSV từ đầu vụ và tổng sau lần phun để định thời điểm xử lý \cite{hazzardTomcast}; hệ thống FAST cũng theo dõi tổng của bảy ngày gần nhất \cite{madden1978}. Hàm $f_{\text{TOMCAST}}$ biểu diễn phép tra bảng, không phải hàm giải tích của mô hình. DSV đo mức thuận lợi của thời tiết, không phải xác suất nhiễm bệnh.
 
-Ngoài đốm vòng, TOM-CAST cũng được sử dụng để định thời điểm phun phòng bệnh đốm lá do nấm \textit{Septoria lycopersici} trên cà chua \cite{boucherTomcast}.
-Trong đề tài, đốm lá dùng cùng cơ chế tra bảng và tích lũy DSV như trên, với mốc chuẩn hóa và cửa sổ tích lũy được cấu hình riêng.
+Ngoài đốm vòng, TOM-CAST cũng được sử dụng để định thời điểm phun phòng bệnh đốm lá do nấm \textit{Septoria lycopersici} trên cà chua \cite{hazzardTomcast}.
+Trong đề tài, đốm lá dùng cùng bảng tra DSV; cách chọn khoảng tổng hợp để đánh giá mối nguy được trình bày ở Chương~5.
 
 \noindent\textit{Bệnh mốc sương -- Mô hình Wallin}\par\nopagebreak
-Mô hình Wallin \cite{ucipmWallin} đánh giá điều kiện thuận lợi cho bệnh mốc sương trên khoai tây dựa trên thời gian duy trì độ ẩm tương đối từ 90\% trở lên và nhiệt độ trung bình trong thời kỳ đó. Theo bảng mô hình được tổng hợp bởi University of California IPM, các tổ hợp nhiệt độ và thời gian ẩm cao được quy thành chỉ số mức độ nghiêm trọng (SV), sau đó tích lũy theo thời gian. Có thể biểu diễn cơ chế tra bảng và tích lũy dưới dạng:
+Mô hình Wallin \cite{ucipmWallin} đánh giá điều kiện thuận lợi cho bệnh mốc sương dựa trên thời gian duy trì độ ẩm tương đối từ 90\% trở lên và nhiệt độ trung bình trong thời kỳ đó. Bảng được University of California IPM trình bày cho khoai tây; công trình Wallin ban đầu cũng đề cập cà chua. Các tổ hợp nhiệt độ và thời gian ẩm cao được quy thành chỉ số mức độ nghiêm trọng (SV), rồi tích lũy theo thời gian:
 \begin{equation}
 \begin{aligned}
-\text{SV}_k &= f_{\text{Wallin}}(H_k, T_{\text{RH}, k}) \\
-\text{SV}_{\text{acc}} &= \sum_{k \in D} \text{SV}_k
+\text{SV}_d &= f_{\text{Wallin}}(H_d, T_{\text{RH}, d}) \\
+\text{SV}_{\text{acc}} &= \sum_{d \in D} \text{SV}_d
 \end{aligned}
 \end{equation}
-Trong đó $H_k$ và $T_{\text{RH}, k}$ lần lượt biểu diễn thời lượng và nhiệt độ trung bình của khoảng ẩm cao $k$ được đánh giá. Ký hiệu trên mô tả cơ chế tra bảng, không thay thế quy tắc xác định các khoảng ẩm liên tục trong tài liệu mô hình. Việc áp dụng trên cà chua cần xem xét sự khác biệt về cây ký chủ và điều kiện canh tác; SV không phải xác suất nhiễm bệnh.
+Trong đó $H_d$ là số giờ có độ ẩm tương đối từ 90\% trở lên trong kỳ 24 giờ $d$, còn $T_{\text{RH}, d}$ là nhiệt độ trung bình trong những giờ đó. ViFarm quy mỗi kỳ thành một SV từ 0 đến 4 theo bảng Wallin, đồng thời dùng ngày chuyển cây ra ruộng làm mốc theo dõi tổng vụ. Cách phân kỳ và áp dụng cho cà chua tại Lâm Đồng chưa được kiểm chứng thực địa; SV không phải xác suất nhiễm bệnh.
 
-\noindent\textit{Bệnh đốm lá vi khuẩn và xoăn vàng lá -- Phương pháp dựa trên tri thức}\par\nopagebreak
-Đánh giá dựa trên tri thức biểu diễn các yếu tố liên quan đến mối nguy bằng tập quy tắc. Đốm lá vi khuẩn liên quan đến nhiệt độ, thời gian lá ướt và lượng mưa; xoăn vàng lá cần xem xét tác nhân truyền bệnh, đặc biệt là bọ phấn trắng \cite{lamdong1972}.
-
-Noisy-OR biểu diễn ảnh hưởng của nhiều nguyên nhân đến một kết quả dưới giả định độc lập về cơ chế tác động của các nguyên nhân \cite{pearl1988}. Trong trường hợp không xét nguyên nhân tiềm ẩn khác, dạng chuẩn có thể viết:
-\begin{equation}
-P(Y = 1 \mid A) = 1 - \prod_{\ell \in A} (1 - q_\ell)
-\end{equation}
-Trong đó $Y$ là biến nhị phân biểu diễn kết quả, $A$ là tập nguyên nhân đang hoạt động và $q_\ell$ là xác suất cơ chế của nguyên nhân $\ell$ kích hoạt kết quả. Khi cấu trúc này được sử dụng với mức thỏa mãn quy tắc và hệ số đóng góp do chuyên gia quy ước, đầu ra chỉ là điểm heuristic, không phải xác suất đã hiệu chuẩn. Các điều kiện tương quan có thể dẫn đến tính lặp bằng chứng. Phương pháp xây dựng chỉ số cụ thể được trình bày tại Mục~\ref{sec:vf-risk-design}.
+\noindent\textit{Bệnh đốm lá vi khuẩn -- Phương pháp dựa trên tri thức}\par\nopagebreak
+Quy trình kỹ thuật của Lâm Đồng ghi nhận bệnh đốm lá vi khuẩn phát triển mạnh quanh $30^\circ\mathrm{C}$ \cite{lamdong1972}. Trên cà chua, điều kiện $24$--$30^\circ\mathrm{C}$ kèm lá ướt kéo dài ít nhất 24 giờ được xem là thuận lợi cho bệnh \cite{worldvegBacterialSpot}. Thực nghiệm của Marcuzzo và cộng sự cũng cho thấy mức độ bệnh thay đổi theo nhiệt độ và thời gian lá ướt \cite{marcuzzo2009}. Hai đại lượng này được dùng để phân mức điều kiện môi trường tại Mục~\ref{sec:vf-risk-design}.
 
 \noindent\textbf{b) Thiếu nước}\par\nopagebreak
 FAO-56 đánh giá stress nước thông qua tổng lượng nước hữu dụng (TAW), lượng nước dễ khai thác (RAW) và lượng nước suy giảm vùng rễ ($D_r$) \cite{allen1998}:

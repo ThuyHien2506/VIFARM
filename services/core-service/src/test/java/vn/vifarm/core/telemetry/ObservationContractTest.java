@@ -32,10 +32,25 @@ class ObservationContractTest {
     }
 
     @Test
+    void soilObservationCarriesTheRegisteredChannelKey() throws Exception {
+        String json = """
+            {"sourceId":"00000000-0000-0000-0000-000000000001",
+             "zoneId":"00000000-0000-0000-0000-000000000002",
+             "messageId":"soil-1","metric":"soil_moisture",
+             "value":0.11,"unit":"m3/m3",
+             "observedAt":"2026-12-15T08:00:00+07:00",
+             "channelKey":"soil-10cm"}
+            """;
+        ObservationMessage message = new ObjectMapper().findAndRegisterModules()
+            .readValue(json, ObservationMessage.class);
+        assertEquals("soil-10cm", message.channelKey());
+    }
+
+    @Test
     void invalidMetricUnitIsRejectedBeforeStorage() {
         ObservationIngestService service = new ObservationIngestService(mock(EntityManager.class));
         ObservationMessage message = new ObservationMessage(UUID.randomUUID(), UUID.randomUUID(),
-            "sample-2", "air_temperature", new BigDecimal("29.5"), "percent", Instant.now());
+            "sample-2", "air_temperature", new BigDecimal("29.5"), "percent", Instant.now(), null);
         assertThrows(IllegalArgumentException.class, () -> service.ingest(message));
     }
 
@@ -46,10 +61,27 @@ class ObservationContractTest {
         UUID zone = UUID.randomUUID();
         assertThrows(IllegalArgumentException.class, () -> service.ingest(
             new ObservationMessage(source, zone, "missing", "relative_humidity",
-                null, "percent", Instant.now())));
+                null, "percent", Instant.now(), null)));
         assertThrows(IllegalArgumentException.class, () -> service.ingest(
             new ObservationMessage(source, zone, "over-range", "relative_humidity",
-                new BigDecimal("130"), "percent", Instant.now())));
+                new BigDecimal("130"), "percent", Instant.now(), null)));
+    }
+
+    @Test
+    void invalidHourlyLeafAndRainMeasurementsAreRejectedBeforeStorage() {
+        ObservationIngestService service = new ObservationIngestService(mock(EntityManager.class));
+        UUID source = UUID.randomUUID();
+        UUID zone = UUID.randomUUID();
+        Instant hourEnd = Instant.parse("2026-12-17T08:00:00Z");
+        assertThrows(IngestRejectedException.class, () -> service.ingest(
+            new ObservationMessage(source, zone, "leaf-61", "leaf_wetness_1h",
+                new BigDecimal("61"), "min", hourEnd, "leaf-channel")));
+        assertThrows(IngestRejectedException.class, () -> service.ingest(
+            new ObservationMessage(source, zone, "rain-negative", "rainfall_1h",
+                new BigDecimal("-1"), "mm", hourEnd, null)));
+        assertThrows(IngestRejectedException.class, () -> service.ingest(
+            new ObservationMessage(source, zone, "rain-unaligned", "rainfall_1h",
+                new BigDecimal("2"), "mm", hourEnd.plusSeconds(60), null)));
     }
 
     @Test
@@ -59,10 +91,10 @@ class ObservationContractTest {
         UUID zone = UUID.randomUUID();
         assertThrows(IllegalArgumentException.class, () -> service.ingest(
             new ObservationMessage(source, zone, "future", "air_temperature",
-                new BigDecimal("30"), "degC", Instant.now().plusSeconds(600))));
+                new BigDecimal("30"), "degC", Instant.now().plusSeconds(600), null)));
         assertThrows(IllegalArgumentException.class, () -> service.ingest(
             new ObservationMessage(source, zone, "unknown-source", "air_temperature",
-                new BigDecimal("30"), "degC", Instant.now())));
+                new BigDecimal("30"), "degC", Instant.now(), null)));
     }
 
     @Test

@@ -36,7 +36,7 @@ class RiskController {
     private record CycleContext(UUID cycleId, UUID zoneId, UUID farmId, String currentStage) {}
 
     @PostMapping("/cycles/{cycleId}/assessments")
-    @Operation(summary = "Run risk assessment for HEAT_STRESS or image-supported disease hazard")
+    @Operation(summary = "Run risk assessment for HEAT_STRESS, WATER_DEFICIT or supported disease")
     RiskService.AssessmentView assess(@PathVariable UUID cycleId,
                                       @RequestBody(required = false) AssessRequest body,
                                       Principal principal) {
@@ -46,6 +46,10 @@ class RiskController {
         Instant asOf = body != null && body.asOf() != null ? body.asOf() : Instant.now();
         if (HeatStressCalculator.HAZARD_TYPE.equals(hazardType)) {
             return riskService.assessHeatStress(
+                context.cycleId(), context.zoneId(), context.farmId(), context.currentStage(), asOf);
+        }
+        if (WaterDeficitCalculator.HAZARD_TYPE.equals(hazardType)) {
+            return riskService.assessWaterDeficit(
                 context.cycleId(), context.zoneId(), context.farmId(), context.currentStage(), asOf);
         }
         if (DiseaseRiskCalculator.supports(hazardType)) {

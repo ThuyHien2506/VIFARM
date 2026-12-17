@@ -574,7 +574,7 @@ Quyền truy cập trong ViFarm phụ thuộc vào vai trò
 và phạm vi trang trại. Spring Security được lựa chọn
 để tích hợp trực tiếp cơ chế xác thực và phân quyền
 với Core Service mà không cần vận hành
-một hệ thống quản lý danh tính riêng. Sự đánh đổi là nhóm phát triển cần hiện thực
+một hệ thống quản lý danh tính riêng. Trên Web, Core Service quản lý phiên đăng nhập; trình duyệt giữ mã phiên trong cookie HttpOnly và gửi CSRF token với yêu cầu thay đổi dữ liệu. Cookie dùng thuộc tính Secure khi triển khai qua HTTPS. Sự đánh đổi là nhóm phát triển cần hiện thực
 và kiểm thử các luồng quản lý tài khoản,
 kích hoạt tài khoản và khôi phục mật khẩu.
 
@@ -842,7 +842,7 @@ Material UI và Ant Design cung cấp nhiều component có sẵn, còn Tailwind
 Các phương án được xem xét gồm ứng dụng native, Flutter, React Native kết hợp Expo và PWA. React Native kết hợp Expo được chọn trong thiết kế ứng dụng Công nhân vì tận dụng kiến thức React, hỗ trợ API thiết bị để chụp ảnh và cho phép chia sẻ kiểu dữ liệu, mã giao tiếp API với Web. Giao diện Mobile vẫn phải phát triển riêng; phạm vi hiện thực thực tế được trình bày ở Chương~6.
 
 \subsubsection*{Quản lý và cập nhật dữ liệu phía Client}
-So với tự quản lý trạng thái bằng Fetch API hoặc Axios, SWR và TanStack Query hỗ trợ lưu đệm và tải lại dữ liệu từ máy chủ. ViFarm chọn TanStack Query để quản lý dữ liệu từ Core Service trên Web và Mobile, đặc biệt khi thao tác phê duyệt hoặc cập nhật nguồn lực ảnh hưởng nhiều màn hình. Giao diện chủ động tải lại sau thao tác và Polling có chọn lọc cho tiến trình kéo dài; SSE hoặc WebSocket chỉ cần xem xét khi xuất hiện yêu cầu cập nhật với độ trễ thấp. Trạng thái nghiệp vụ có hiệu lực vẫn do Core Service xác nhận.
+So với tự quản lý trạng thái bằng Fetch API hoặc Axios, SWR và TanStack Query hỗ trợ lưu đệm và tải lại dữ liệu từ máy chủ. ViFarm chọn TanStack Query cho Web để quản lý dữ liệu từ Core Service, nhất là khi thao tác phê duyệt hoặc cập nhật nguồn lực ảnh hưởng nhiều màn hình. Giao diện tải lại dữ liệu liên quan sau thao tác và khi người dùng quay lại. Khi màn quan trắc đang mở, Web kiểm tra dấu thời gian tiếp nhận mới nhất mỗi 30 giây và chỉ tải lại chuỗi số đo nếu dữ liệu thay đổi, đáp ứng NFR-14. Các tác vụ kéo dài có thể dùng polling cho trạng thái xử lý; SSE hoặc WebSocket được xem xét khi cần độ trễ thấp hơn. Trạng thái nghiệp vụ có hiệu lực vẫn do Core Service xác nhận.
 
 Đối với kết nối gián đoạn, thiết kế Online-first giữ việc kiểm tra trạng thái công việc và nguồn lực tại máy chủ. Giao diện thông báo mất kết nối, giữ dữ liệu đang nhập trong phiên và cho phép gửi lại; thay đổi nghiệp vụ chỉ có hiệu lực sau khi Core Service xác nhận. Offline-first đòi hỏi thêm đồng bộ và giải quyết xung đột nên chưa được lựa chọn.
 

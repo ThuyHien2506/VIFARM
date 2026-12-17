@@ -8,13 +8,14 @@ import vi from '../../locales/vi.json';
 type LoginPageProps = {
   onSuccess: (session: ManagerSession) => void;
   onBack: () => void;
+  initialError?: string;
 };
 
-export function LoginPage({ onSuccess, onBack }: LoginPageProps) {
+export function LoginPage({ onSuccess, onBack, initialError = '' }: LoginPageProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(initialError);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

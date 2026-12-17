@@ -12,6 +12,10 @@ WHERE app_user.username LIKE 'dev-manager-%'
       AND existing_farm.name = 'ViFarm Dev Farm'
   );
 
+UPDATE farm SET latitude = 11.750000, longitude = 108.500000
+WHERE name = 'ViFarm Dev Farm' AND latitude IS NULL AND longitude IS NULL
+  AND manager_id IN (SELECT id FROM app_user WHERE username LIKE 'dev-manager-%');
+
 INSERT INTO zone (farm_id, name, area)
 SELECT farm.id, 'Dev Zone A', 100.00
 FROM farm
@@ -52,13 +56,48 @@ WHERE farm.name = 'ViFarm Dev Farm'
   AND app_user.username LIKE 'dev-manager-%'
 ON CONFLICT (farm_id, name) DO NOTHING;
 
+-- Reference soil parameters for the demo zone; VWC itself always comes from observations.
+INSERT INTO zone_soil_layer
+  (zone_id, depth_from_m, depth_to_m, field_capacity, wilting_point, parameter_source)
+SELECT z.id, layer.depth_from_m, layer.depth_to_m, 0.15, 0.07,
+       'Dinh 2023, Don Duong reference; simulated across root layers'
+FROM zone z JOIN farm f ON f.id = z.farm_id
+JOIN manager m ON m.user_id = f.manager_id
+JOIN app_user u ON u.id = m.user_id
+CROSS JOIN (VALUES (0.000::numeric, 0.200::numeric),
+                   (0.200::numeric, 0.800::numeric)) AS layer(depth_from_m, depth_to_m)
+WHERE f.name = 'ViFarm Dev Farm' AND z.name = 'Dev Zone A'
+  AND u.username LIKE 'dev-manager-%'
+  AND NOT EXISTS (SELECT 1 FROM zone_soil_layer existing WHERE existing.zone_id = z.id)
+ON CONFLICT (zone_id, depth_from_m) DO NOTHING;
+
+INSERT INTO sensor_channel
+  (source_id, zone_id, channel_key, metric, unit, installation_depth_m, depth_from_m, depth_to_m)
+SELECT ds.id, z.id, c.channel_key, 'soil_moisture', 'm3/m3',
+       c.installation_depth_m, c.depth_from_m, c.depth_to_m
+FROM zone z JOIN farm f ON f.id = z.farm_id
+JOIN manager m ON m.user_id = f.manager_id
+JOIN app_user u ON u.id = m.user_id
+JOIN data_source ds ON ds.farm_id = f.id AND ds.name = 'Dev Sensor Simulator'
+CROSS JOIN (VALUES
+  ('soil-10cm', 0.100::numeric, 0.000::numeric, 0.200::numeric),
+  ('soil-40cm', 0.400::numeric, 0.200::numeric, 0.800::numeric)
+) AS c(channel_key, installation_depth_m, depth_from_m, depth_to_m)
+WHERE f.name = 'ViFarm Dev Farm' AND z.name = 'Dev Zone A'
+  AND u.username LIKE 'dev-manager-%'
+ON CONFLICT (source_id, channel_key) DO NOTHING;
+
 INSERT INTO damage_matrix_version (farm_id, version_no, status, effective_from, damage_rates)
 SELECT farm.id, 1, 'ACTIVE', now(),
   '[
     {"hazardType":"HEAT_STRESS","growthStage":"INITIAL","impactIndex":0.50},
     {"hazardType":"HEAT_STRESS","growthStage":"DEVELOPMENT","impactIndex":0.70},
     {"hazardType":"HEAT_STRESS","growthStage":"MID_SEASON","impactIndex":0.90},
-    {"hazardType":"HEAT_STRESS","growthStage":"LATE_SEASON","impactIndex":0.65}
+    {"hazardType":"HEAT_STRESS","growthStage":"LATE_SEASON","impactIndex":0.65},
+    {"hazardType":"WATER_DEFICIT","growthStage":"INITIAL","impactIndex":0.50},
+    {"hazardType":"WATER_DEFICIT","growthStage":"DEVELOPMENT","impactIndex":0.70},
+    {"hazardType":"WATER_DEFICIT","growthStage":"MID_SEASON","impactIndex":0.90},
+    {"hazardType":"WATER_DEFICIT","growthStage":"LATE_SEASON","impactIndex":0.65}
   ]'::jsonb
 FROM farm
 JOIN manager ON manager.user_id = farm.manager_id
@@ -102,6 +141,74 @@ WHERE farm.name = 'ViFarm Dev Farm'
 ON CONFLICT DO NOTHING;
 
 -- Demo water source, equipment, and materials
+-- Khu B intentionally has no deep channel, demonstrating incomplete root coverage.
+INSERT INTO zone_soil_layer
+  (zone_id, depth_from_m, depth_to_m, field_capacity, wilting_point, parameter_source)
+SELECT z.id, layer.depth_from_m, layer.depth_to_m, 0.15, 0.07,
+       'Dinh 2023, Don Duong reference; simulated across root layers'
+FROM zone z JOIN farm f ON f.id = z.farm_id
+JOIN manager m ON m.user_id = f.manager_id
+JOIN app_user u ON u.id = m.user_id
+CROSS JOIN (VALUES (0.000::numeric, 0.200::numeric),
+                   (0.200::numeric, 0.800::numeric)) AS layer(depth_from_m, depth_to_m)
+WHERE f.name = 'ViFarm Dev Farm' AND z.name = 'Khu B'
+  AND u.username LIKE 'dev-manager-%'
+  AND NOT EXISTS (SELECT 1 FROM zone_soil_layer existing WHERE existing.zone_id = z.id)
+ON CONFLICT (zone_id, depth_from_m) DO NOTHING;
+
+INSERT INTO sensor_channel
+  (source_id, zone_id, channel_key, metric, unit, installation_depth_m, depth_from_m, depth_to_m)
+SELECT ds.id, z.id, 'khu-b-soil-10cm', 'soil_moisture', 'm3/m3',
+       0.100, 0.000, 0.200
+FROM zone z JOIN farm f ON f.id = z.farm_id
+JOIN manager m ON m.user_id = f.manager_id
+JOIN app_user u ON u.id = m.user_id
+JOIN data_source ds ON ds.farm_id = f.id AND ds.name = 'Dev Sensor Simulator'
+WHERE f.name = 'ViFarm Dev Farm' AND z.name = 'Khu B'
+  AND u.username LIKE 'dev-manager-%'
+ON CONFLICT (source_id, channel_key) DO NOTHING;
+
+-- Khu C has a developed root zone, so both sensors contribute to the demo result.
+INSERT INTO zone_soil_layer
+  (zone_id, depth_from_m, depth_to_m, field_capacity, wilting_point, parameter_source)
+SELECT z.id, layer.depth_from_m, layer.depth_to_m, 0.15, 0.07,
+       'Dinh 2023, Don Duong reference; simulated across root layers'
+FROM zone z JOIN farm f ON f.id = z.farm_id
+JOIN manager m ON m.user_id = f.manager_id
+JOIN app_user u ON u.id = m.user_id
+CROSS JOIN (VALUES (0.000::numeric, 0.200::numeric),
+                   (0.200::numeric, 0.800::numeric)) AS layer(depth_from_m, depth_to_m)
+WHERE f.name = 'ViFarm Dev Farm' AND z.name = 'Khu C'
+  AND u.username LIKE 'dev-manager-%'
+  AND NOT EXISTS (SELECT 1 FROM zone_soil_layer existing WHERE existing.zone_id = z.id)
+ON CONFLICT (zone_id, depth_from_m) DO NOTHING;
+
+INSERT INTO sensor_channel
+  (source_id, zone_id, channel_key, metric, unit, installation_depth_m, depth_from_m, depth_to_m)
+SELECT ds.id, z.id, c.channel_key, 'soil_moisture', 'm3/m3',
+       c.installation_depth_m, c.depth_from_m, c.depth_to_m
+FROM zone z JOIN farm f ON f.id = z.farm_id
+JOIN manager m ON m.user_id = f.manager_id
+JOIN app_user u ON u.id = m.user_id
+JOIN data_source ds ON ds.farm_id = f.id AND ds.name = 'Dev Sensor Simulator'
+CROSS JOIN (VALUES
+  ('khu-c-soil-10cm', 0.100::numeric, 0.000::numeric, 0.200::numeric),
+  ('khu-c-soil-40cm', 0.400::numeric, 0.200::numeric, 0.800::numeric)
+) AS c(channel_key, installation_depth_m, depth_from_m, depth_to_m)
+WHERE f.name = 'ViFarm Dev Farm' AND z.name = 'Khu C'
+  AND u.username LIKE 'dev-manager-%'
+ON CONFLICT (source_id, channel_key) DO NOTHING;
+
+INSERT INTO sensor_channel (source_id, zone_id, channel_key, metric, unit)
+SELECT ds.id, z.id, 'khu-c-leaf-wetness', 'leaf_wetness_1h', 'min'
+FROM zone z JOIN farm f ON f.id = z.farm_id
+JOIN manager m ON m.user_id = f.manager_id
+JOIN app_user u ON u.id = m.user_id
+JOIN data_source ds ON ds.farm_id = f.id AND ds.name = 'Dev Sensor Simulator'
+WHERE f.name = 'ViFarm Dev Farm' AND z.name = 'Khu C'
+  AND u.username LIKE 'dev-manager-%'
+ON CONFLICT (source_id, channel_key) DO NOTHING;
+
 INSERT INTO water_source (farm_id, name, unit, status, flow_rate)
 SELECT farm.id, 'Main Irrigation Tank', 'L', 'ACTIVE', 2400.000
 FROM farm
@@ -144,8 +251,8 @@ SELECT ds.id, z.id,
   m.metric,
   m.base_val + (d.day_offset * m.step_val),
   m.unit,
-  now() - (d.day_offset || ' days')::interval,
-  now() - (d.day_offset || ' days')::interval,
+  date_trunc('hour', now()) - (d.day_offset || ' days')::interval,
+  date_trunc('hour', now()) - (d.day_offset || ' days')::interval,
   'VALID'
 FROM zone z
 JOIN farm f ON f.id = z.farm_id
@@ -155,10 +262,10 @@ JOIN data_source ds ON ds.farm_id = f.id AND ds.name = 'Dev Sensor Simulator'
 CROSS JOIN generate_series(0, 6) AS d(day_offset)
 CROSS JOIN (VALUES
   ('air_temperature', 25.5::numeric, 0.8::numeric, 'degC'),
-  ('relative_humidity', 82.0::numeric, 1.5::numeric, '%'),
+  ('relative_humidity', 82.0::numeric, 1.5::numeric, 'percent'),
   ('soil_moisture_20cm', 0.125::numeric, 0.004::numeric, 'm3/m3'),
   ('soil_moisture_40cm', 0.148::numeric, 0.003::numeric, 'm3/m3'),
-  ('precipitation', 2.4::numeric, 0.5::numeric, 'mm')
+  ('rainfall_1h', 2.4::numeric, 0.5::numeric, 'mm')
 ) AS m(metric, base_val, step_val, unit)
 WHERE f.name = 'ViFarm Dev Farm'
   AND au.username LIKE 'dev-manager-%'

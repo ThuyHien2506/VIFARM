@@ -37,6 +37,8 @@ export function formatRiskLevel(level: string | null | undefined): string {
 }
 
 export function formatMissingReason(reason: string): string {
+  if (reason.startsWith('MISSING_VWC_')) return `${vi.missingReasons.MISSING_VWC_PREFIX} ${reason.slice(12)} m.`;
+  if (reason.startsWith('VWC_OUTSIDE_MODEL_RANGE_')) return `${vi.missingReasons.VWC_OUTSIDE_MODEL_RANGE_PREFIX} ${reason.slice(24)} m.`;
   const labels = vi.missingReasons as Record<string, string>;
   return labels[reason] ?? reason;
 }

@@ -4,6 +4,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.persistence.EntityManager;
 import java.security.Principal;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
@@ -57,6 +59,33 @@ class WeatherController {
         }
         UUID farmId = requireOwnedZoneFarmId(zoneId, principal);
         return weatherService.listForecasts(farmId, metric, from, to);
+    }
+
+    @GetMapping("/zones/{zoneId}/weather/history")
+    @Operation(summary = "Get Open-Meteo hourly historical reanalysis; not an IoT observation")
+    List<WeatherService.HistoricalView> history(@PathVariable UUID zoneId,
+                                                @RequestParam LocalDate from,
+                                                @RequestParam LocalDate to,
+                                                @RequestParam(required = false) Double latitude,
+                                                @RequestParam(required = false) Double longitude,
+                                                Principal principal) {
+        UUID farmId = requireOwnedZoneFarmId(zoneId, principal);
+        if (from.isAfter(to) || ChronoUnit.DAYS.between(from, to) > 30) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                "Historical range must be between 1 and 31 days");
+        }
+        Object[] coordinates = (Object[]) entityManager.createNativeQuery(
+            "SELECT latitude, longitude FROM farm WHERE id = :farmId")
+            .setParameter("farmId", farmId).getSingleResult();
+        Double lat = latitude != null ? latitude
+            : coordinates[0] == null ? null : ((Number) coordinates[0]).doubleValue();
+        Double lon = longitude != null ? longitude
+            : coordinates[1] == null ? null : ((Number) coordinates[1]).doubleValue();
+        if (lat == null || lon == null || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                "Farm coordinates or valid latitude and longitude are required");
+        }
+        return weatherService.historicalWeather(lat, lon, from, to);
     }
 
     private UUID requireOwnedZoneFarmId(UUID zoneId, Principal principal) {

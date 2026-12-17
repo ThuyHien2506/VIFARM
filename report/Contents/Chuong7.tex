@@ -499,9 +499,8 @@ canh tác thực tế.
 
 Kết quả trên là một trong những cơ sở xác định
 phạm vi sử dụng hình ảnh tại
-Mục~\ref{sec:vf-risk-design}. Bốn bệnh gồm
-xoăn vàng lá, mốc sương, đốm lá và đốm vòng
-được sử dụng bằng chứng hình ảnh trong quá trình
+Mục~\ref{sec:vf-risk-design}. Mốc sương, đốm lá và
+đốm vòng được sử dụng bằng chứng hình ảnh trong quá trình
 dung hợp đánh giá mối nguy. Đối với đốm lá vi khuẩn,
 hệ thống chỉ sử dụng dữ liệu môi trường
 trong mô hình đánh giá tương ứng.
@@ -722,7 +721,7 @@ trong môi trường sử dụng thực tế.
 
 Do đó, ViFarm lựa chọn các giá trị LR
 ước lượng từ tập PlantDoc làm tham số khởi tạo
-cho cơ chế dung hợp dữ liệu.
+cho cơ chế dung hợp dữ liệu của ba bệnh có nhánh môi trường.
 Kết quả được trình bày tại Bảng~\ref{tab:img-lr}.
 
 \begin{table}[H]
@@ -731,27 +730,22 @@ Kết quả được trình bày tại Bảng~\ref{tab:img-lr}.
     \begin{tabular}{|l|c|c|c|}
 \hline
 \textbf{Bệnh} & \textbf{Rõ} & \textbf{Nghi ngờ} & \textbf{Không thấy dấu hiệu} \\ \hline
-Xoăn vàng lá & 72,5 [32,3; 162,9] & 4,26 [2,51; 7,23] & 0,06 [0,02; 0,15] \\ \hline
 Mốc sương & 37,6 [20,0; 70,7] & 4,58 [2,78; 7,54] & 0,13 [0,08; 0,22] \\ \hline
 Đốm vòng & 16,1 [7,6; 34,0] & 5,42 [3,71; 7,91] & 0,32 [0,22; 0,48] \\ \hline
 Đốm lá & 6,65 [5,09; 8,70] & 2,03 [1,32; 3,11] & 0,14 [0,09; 0,22] \\ \hline
-Đốm lá vi khuẩn & Không xác định & Không xác định & 1,00 [0,98; 1,01] \\ \hline
 \end{tabular}
     \caption{LR theo bệnh và mức bằng chứng}
     \label{tab:img-lr}
 \end{table}
 
-Ở mức bằng chứng Rõ, xoăn vàng lá và mốc sương
-có giá trị LR lớn nhất. Đốm lá có LR thấp nhất
-trong bốn bệnh sử dụng bằng chứng hình ảnh,
+Ở mức bằng chứng Rõ, mốc sương có giá trị LR lớn nhất.
+Đốm lá có LR thấp nhất trong ba bệnh được đo LR từ ảnh,
 phù hợp với hiện tượng ảnh đốm lá vi khuẩn
 thường bị nhận nhầm thành đốm lá.
 
-Đối với đốm lá vi khuẩn, không có ảnh nào
-trong tập kiểm thử đạt $p_k\geq0{,}3$.
-Giá trị LR ở mức Không thấy dấu hiệu bằng 1,
-cho thấy bằng chứng này không làm thay đổi
-điểm mối nguy ban đầu trong mô hình dung hợp.
+Đốm lá vi khuẩn không được dùng làm bằng chứng ảnh
+trong mô hình dung hợp do không có ảnh nào của lớp này
+được nhận diện đúng trên tập kiểm thử.
 
 
 \subsubsection{Kiểm chứng LR trên ảnh để riêng}
@@ -771,20 +765,17 @@ giá trị càng thấp càng tốt.
 \hline
 \multirow{2}{*}{\textbf{Bệnh}} & \multicolumn{3}{c|}{\textbf{Log loss}} & \multicolumn{2}{c|}{\textbf{Brier}} \\ \cline{2-6}
  & \textbf{Chỉ $p_0$} & \textbf{Có ảnh} & \textbf{LR tập kiểm định} & \textbf{Chỉ $p_0$} & \textbf{Có ảnh} \\ \hline
-Xoăn vàng lá & 0,336 & 0,117 & 0,285 & 0,094 & 0,031 \\ \hline
 Mốc sương & 0,428 & 0,193 & 0,224 & 0,130 & 0,052 \\ \hline
 Đốm lá & 0,510 & 0,328 & 0,744 & 0,164 & 0,102 \\ \hline
 Đốm vòng & 0,303 & 0,224 & 0,240 & 0,082 & 0,063 \\ \hline
-Đốm lá vi khuẩn & 0,423 & 0,423 & 1,016 & 0,128 & 0,128 \\ \hline
 \end{tabular}
 \caption{Kiểm chứng chéo LR}
 \label{tab:img-lr-cv}
 \end{table}
 
-Với bốn bệnh dùng ảnh, LR đo từ một nửa vẫn cải thiện kết
+Với ba bệnh được dung hợp, LR đo từ một nửa vẫn cải thiện kết
 quả trên nửa còn lại. LR lấy từ tập kiểm định kém hơn, với
-đốm lá còn tệ hơn không dùng ảnh. Đốm lá vi khuẩn không
-được cải thiện nên hệ thống không dùng ảnh cho bệnh này.
+đốm lá còn tệ hơn không dùng ảnh.
 Phép kiểm tra vẫn nằm trong cùng một nguồn ảnh, chưa thay
 được cho đánh giá trên ảnh chụp tại Lâm Đồng.
 
@@ -796,8 +787,8 @@ các giá trị LR đã xác định.
 
 Với điểm khởi tạo $p_0=0{,}5$ và bằng chứng ảnh
 ở mức Rõ, điểm mối nguy sau dung hợp của
-xoăn vàng lá, mốc sương, đốm vòng và đốm lá
-lần lượt là 0,986; 0,974; 0,942 và 0,869.
+mốc sương, đốm vòng và đốm lá lần lượt là
+0,974; 0,942 và 0,869.
 
 Khi bằng chứng ảnh ở mức Không thấy dấu hiệu,
 điểm mối nguy của đốm vòng giảm còn 0,244
@@ -844,7 +835,6 @@ Bảng~\ref{tab:img-sens-p0}.
 \hline
 \multirow{2}{*}{\textbf{Bệnh}} & \multicolumn{3}{c|}{\textbf{Ảnh mức Rõ}} & \multicolumn{3}{c|}{\textbf{Ảnh không thấy dấu hiệu}} \\ \cline{2-7}
  & \textbf{0,15} & \textbf{0,50} & \textbf{0,85} & \textbf{0,15} & \textbf{0,50} & \textbf{0,85} \\ \hline
-Xoăn vàng lá & 0,927 & 0,986 & 0,998 & 0,010 & 0,056 & 0,252 \\ \hline
 Mốc sương & 0,869 & 0,974 & 0,995 & 0,023 & 0,117 & 0,429 \\ \hline
 Đốm lá & 0,540 & 0,869 & 0,974 & 0,024 & 0,123 & 0,443 \\ \hline
 Đốm vòng & 0,740 & 0,942 & 0,989 & 0,054 & 0,244 & 0,646 \\ \hline
@@ -853,8 +843,8 @@ Mốc sương & 0,869 & 0,974 & 0,995 & 0,023 & 0,117 & 0,429 \\ \hline
 \label{tab:img-sens-p0}
 \end{table}
 
-Với xoăn vàng lá và mốc sương, một ảnh mức Rõ đủ đưa điểm
-lên cao dù môi trường ở mức thấp. Ngược lại, khi môi trường
+Với mốc sương, một ảnh mức Rõ đưa điểm lên cao
+dù môi trường ở mức thấp. Ngược lại, khi môi trường
 ở mức cao mà ảnh không thấy dấu hiệu, điểm của đốm vòng vẫn
 là 0,646. Ảnh vì vậy có ảnh hưởng khác nhau giữa các bệnh.
 
@@ -866,7 +856,6 @@ Tiếp theo, hai ngưỡng điểm ảnh được thay đổi và LR mức Rõ
 \begin{tabular}{|l|c|c|c|}
 \hline
 \textbf{Bệnh} & \textbf{0,2 và 0,7} & \textbf{0,3 và 0,8} & \textbf{0,4 và 0,9} \\ \hline
-Xoăn vàng lá & 47,8 & 72,5 & 366,7 \\ \hline
 Mốc sương & 32,4 & 37,6 & 50,7 \\ \hline
 Đốm lá & 6,25 & 6,65 & 7,48 \\ \hline
 Đốm vòng & 18,7 & 16,1 & 55,4 \\ \hline
@@ -875,8 +864,8 @@ Mốc sương & 32,4 & 37,6 & 50,7 \\ \hline
 \label{tab:img-sens-thr}
 \end{table}
 
-LR của đốm lá và mốc sương thay đổi ít. Xoăn vàng lá và
-đốm vòng thay đổi mạnh ở ngưỡng 0,9 do còn rất ít ảnh ở
+LR của đốm lá và mốc sương thay đổi ít. Đốm vòng
+thay đổi mạnh ở ngưỡng 0,9 do còn rất ít ảnh ở
 mức Rõ. Cấu hình 0,3 và 0,8 được giữ nguyên.
 
 % Phân tích ảnh hưởng của:

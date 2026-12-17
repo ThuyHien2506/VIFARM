@@ -169,7 +169,7 @@ export function RiskTab({
                         label={
                           item.status === 'SUCCEEDED'
                             ? vi.dataRisk.succeeded
-                            : vi.dataRisk.insufficientData
+                            : item.status === 'FAILED' ? vi.riskPage.failed : vi.dataRisk.insufficientData
                         }
                         tone={toneForStatus(item.status)}
                       />

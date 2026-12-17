@@ -4,16 +4,17 @@ import vi from '../../locales/vi.json';
 
 type LandingPageProps = {
   onSignIn: () => void;
+  signedIn?: boolean;
 };
 
-export function LandingPage({ onSignIn }: LandingPageProps) {
+export function LandingPage({ onSignIn, signedIn = false }: LandingPageProps) {
   return (
     <div className="landing-page">
       <TopBar
         actions={
           <>
             <Button variant="secondary" onClick={onSignIn}>
-              {vi.login.signIn}
+              {signedIn ? vi.landing.openDashboard : vi.login.signIn}
             </Button>
             <Button
               variant="secondary"

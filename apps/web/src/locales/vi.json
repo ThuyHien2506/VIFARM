@@ -11,7 +11,9 @@
     "degCUnit": "°C",
     "soilMoistureUnit": "m³/m³",
     "riskFormula": "R = H × I",
-    "degreeHoursUnit": "°C·h"
+    "degreeHoursUnit": "°C·h",
+    "yes": "Có",
+    "no": "Không"
   },
   "nav": {
     "ariaLabel": "Điều hướng chính",
@@ -35,7 +37,7 @@
     "settings": "Cấu hình",
     "account": "Tài khoản",
     "dataRisk": "Dữ liệu và rủi ro",
-    "dataRiskSubtitle": "Theo dõi quan trắc IoT, dự báo Open-Meteo và đánh giá stress nhiệt 72 giờ.",
+    "dataRiskSubtitle": "Theo dõi dữ liệu tại ruộng, dự báo thời tiết và kết quả đánh giá rủi ro.",
     "rules": "Quy tắc",
     "scheduling": "Lập lịch & phê duyệt"
   },
@@ -117,6 +119,8 @@
     "medium": "Trung bình",
     "low": "Thấp",
     "insufficient": "Chưa đủ dữ liệu",
+    "failed": "Đánh giá lỗi",
+    "noAssessment": "Chưa đánh giá",
     "matrixTitle": "Phân bố rủi ro hiện tại",
     "matrixSub": "Chỉ số rủi ro R = H × I tại lần đánh giá gần nhất",
     "trendTitle": "Diễn biến số đánh giá theo mức",
@@ -132,7 +136,16 @@
     "colLevel": "Mức",
     "colEvidence": "Nguồn bằng chứng",
     "colAssessedAt": "Đánh giá lúc",
-    "detailPrefix": "Chi tiết đánh giá:"
+    "detailPrefix": "Chi tiết đánh giá:",
+    "rootDepletion": "Lượng nước đã thiếu (mm)",
+    "availableWater": "Nước hữu dụng trong vùng rễ (mm)",
+    "waterStress": "Hệ số đáp ứng nước Ks",
+    "completeHours": "Số giờ có đủ dữ liệu",
+    "environmentLevel": "Mức điều kiện môi trường",
+    "environmentScore": "Tổng chỉ số môi trường 7 ngày",
+    "leafWetMethod": "Nguồn thời gian lá ướt",
+    "estimatedHours": "Số giờ lá ướt được ước lượng",
+    "imageUsed": "Có dùng bằng chứng ảnh"
   },
   "monitoring": {
     "tabsAria": "Nhóm dữ liệu quan trắc",
@@ -145,21 +158,32 @@
     "humidityTitle": "Độ ẩm không khí",
     "rain24hTitle": "Mưa 24 giờ",
     "rainLastPrefix": "Đo lần cuối",
-    "noRainStation": "Chưa có trạm mưa",
-    "disconnected": "Mất kết nối",
+    "noRainStation": "Chưa có số đo mưa",
+    "rainComplete": "Đủ 24 giờ số đo",
+    "rainIncomplete": "Chưa đủ 24 giờ số đo mưa",
+    "rainPartialPrefix": "Tổng tạm tính; có dữ liệu",
+    "disconnected": "Chưa có dữ liệu gần đây",
+    "recentData": "Có dữ liệu 24 giờ",
+    "noRecentData": "Chưa có dữ liệu 24 giờ",
     "leafWetTitle": "Lá ướt",
     "estimated": "Ước lượng",
+    "leafWet24h": "Tổng 24 giờ, ưu tiên cảm biến; thiếu thì ước lượng từ RH ≥ 90%",
+    "incomplete24h": "Chưa đủ 24 giờ dữ liệu lá ướt hoặc RH",
+    "leafWetPartialPrefix": "Tổng tạm tính; có dữ liệu",
     "hoursUnit": "giờ",
     "soil20Title": "Ẩm đất · 20 cm",
+    "soilLayer": "Tầng đất",
+    "noSoilChannel": "chưa khai báo",
     "noReading": "Chưa có số đo",
     "soilChartTitle": "Ẩm đất",
     "soilChartAria": "Biểu đồ ẩm đất",
+    "soilChartFirstTwo": "Biểu đồ hiển thị hai tầng đầu; bảng dưới liệt kê tất cả tầng đã khai báo.",
     "soil20Legend": "20 cm",
     "soil40Legend": "40 cm",
     "soilFieldCap": "Sức chứa đồng ruộng 0,15",
     "soilIrrigate": "Cần tưới 0,118",
     "noSoilData": "Chưa có dữ liệu cảm biến ẩm đất trong khoảng thời gian này.",
-    "sensorsTitle": "Cảm biến",
+    "sensorsTitle": "Nguồn dữ liệu trong trang trại",
     "receivedPrefix": "nhận",
     "online": "Hoạt động",
     "weatherChartTitle": "Nhiệt độ, độ ẩm và mưa",
@@ -168,17 +192,19 @@
     "humidityLegend": "Độ ẩm (%)",
     "rainLegend": "Mưa (mm)",
     "visualTitle": "Quan sát ảnh lá",
-    "visualSub": "Ảnh lá thu thập từ khu vực canh tác và kết quả nhận diện bệnh lá từ AI Service.",
+    "visualSub": "Ảnh lá gửi qua API và kết quả phân loại của mô hình AI. Ảnh cũ hoặc kết quả giả lập có thể không có tệp để xem.",
     "noLeafImages": "Chưa có ảnh lá nào được tải lên cho khu vực này trong khoảng thời gian đã chọn.",
     "colCapturedAt": "Thời điểm chụp",
-    "colFileUri": "Tệp ảnh",
+    "colFileUri": "Ảnh lá",
+    "leafImageAlt": "Ảnh lá đã phân tích",
+    "imageUnavailable": "Không có ảnh lưu",
     "colProcessing": "Trạng thái xử lý",
     "colPredicted": "Kết quả dự đoán",
-    "colConfidence": "Độ tin cậy",
+    "colConfidence": "Điểm phân loại của AI",
     "colModel": "Phiên bản mô hình",
     "uploadAnalyzeBtn": "Gửi ảnh phân tích AI",
     "uploadingAnalyze": "Đang phân tích ảnh...",
-    "analyzeSuccessPrefix": "Đã phân tích ảnh và cập nhật rủi ro:"
+    "analyzeSuccessPrefix": "Đã phân tích ảnh:"
   },
   "aiClasses": {
     "late_blight": "Mốc sương",
@@ -255,10 +281,10 @@
     "metricCol": "Chỉ số",
     "valueCol": "Giá trị",
     "weatherTitle": "Dự báo thời tiết Open-Meteo",
-    "weatherSubtitle": "Tách riêng thời điểm phát hành (issuedAt) và thời điểm hiệu lực (validAt).",
+    "weatherSubtitle": "Thời điểm đồng bộ dự báo và thời điểm dự báo áp dụng được hiển thị riêng.",
     "syncWeather": "Đồng bộ Open-Meteo",
     "syncingWeather": "Đang đồng bộ...",
-    "issuedAt": "Phát hành lúc",
+    "issuedAt": "Đồng bộ lúc",
     "validAt": "Hiệu lực lúc",
     "forecastListTitle": "Chuỗi dự báo theo giờ",
     "noForecasts": "Chưa có dữ liệu dự báo. Bấm Đồng bộ Open-Meteo để lấy dự báo 72 giờ."
@@ -267,6 +293,8 @@
     "air_temperature": "Nhiệt độ không khí",
     "relative_humidity": "Độ ẩm không khí",
     "soil_moisture": "Độ ẩm đất",
+    "leaf_wetness_1h": "Lá ướt trong giờ",
+    "rainfall_1h": "Mưa trong giờ",
     "precipitation": "Lượng mưa",
     "wind_speed": "Tốc độ gió"
   },
@@ -284,13 +312,24 @@
   "missingReasons": {
     "NO_TEMPERATURE_OBSERVATIONS": "Chưa có quan trắc nhiệt độ không khí hợp lệ nào trong cửa sổ 72 giờ.",
     "TEMPERATURE_COVERAGE_BELOW_THRESHOLD": "Độ phủ chuỗi nhiệt độ không khí chưa đạt ngưỡng tối thiểu (75% của 72 giờ).",
-    "NO_ENV_OBSERVATIONS": "Chưa có dữ liệu nhiệt độ và độ ẩm không khí trong 72 giờ để tính tiên nghiệm môi trường."
+    "NO_ENV_OBSERVATIONS": "Chưa có đủ dữ liệu môi trường để đánh giá bệnh.",
+    "MISSING_TEMPERATURE_HOUR": "Thiếu nhiệt độ trong cửa sổ đánh giá.",
+    "MISSING_HUMIDITY_HOUR": "Thiếu độ ẩm không khí trong cửa sổ đánh giá.",
+    "MISSING_LEAF_WETNESS_HOUR": "Thiếu số đo lá ướt và RH để ước lượng ở một hoặc nhiều giờ.",
+    "TEMPERATURE_OUTSIDE_MODEL_TABLE": "Nhiệt độ nằm ngoài bảng tính của mô hình bệnh.",
+    "SOIL_LAYER_GAP": "Các tầng đất chưa phủ đủ vùng rễ.",
+    "SOIL_LAYER_OVERLAP": "Các tầng đất bị chồng lấp.",
+    "INVALID_SOIL_LAYER": "Thông số tầng đất chưa hợp lệ.",
+    "INVALID_TAW": "Lượng nước hữu dụng tính được chưa hợp lệ.",
+    "MISSING_VWC_PREFIX": "Thiếu số đo độ ẩm đất hợp lệ tại tầng bắt đầu từ",
+    "VWC_OUTSIDE_MODEL_RANGE_PREFIX": "Độ ẩm đất nằm ngoài miền tính tại tầng bắt đầu từ"
   },
   "landing": {
     "kicker": "Hệ thống hỗ trợ ra quyết định nông nghiệp",
     "title": "ViFarm",
     "description": "Hỗ trợ đánh giá rủi ro, ưu tiên công việc và phân bổ nhân công, thiết bị, vật tư cho hoạt động canh tác cà chua trong điều kiện nguồn lực hạn chế.",
     "signUp": "Đăng ký",
+    "openDashboard": "Vào trang quản lý",
     "signUpUnavailable": "Đăng ký chưa khả dụng trong giai đoạn này"
   },
   "login": {
@@ -310,6 +349,7 @@
     "networkError": "Không thể kết nối tới máy chủ. Vui lòng thử lại.",
     "signIn": "Đăng nhập",
     "signingIn": "Đang đăng nhập...",
-    "signOut": "Đăng xuất"
+    "signOut": "Đăng xuất",
+    "signOutFailed": "Không thể đăng xuất khỏi máy chủ. Vui lòng thử lại."
   }
 }

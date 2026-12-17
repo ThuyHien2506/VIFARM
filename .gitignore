@@ -22,6 +22,10 @@ node_modules/
 dist/
 services/core-service/target/
 
+# Locally stored leaf images
+data/leaf-images/
+services/core-service/data/leaf-images/
+
 # Local configuration and secrets
 .env
 .env.*

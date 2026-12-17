@@ -23,14 +23,14 @@ export type CropCycle = {
   status: string;
 };
 
-export function fetchFarms(authorization: string): Promise<Farm[]> {
-  return apiRequest<Farm[]>('/api/farms', authorization);
+export function fetchFarms(csrfToken: string): Promise<Farm[]> {
+  return apiRequest<Farm[]>('/api/farms', csrfToken);
 }
 
-export function fetchZones(farmId: string, authorization: string): Promise<Zone[]> {
-  return apiRequest<Zone[]>(`/api/farms/${farmId}/zones`, authorization);
+export function fetchZones(farmId: string, csrfToken: string): Promise<Zone[]> {
+  return apiRequest<Zone[]>(`/api/farms/${farmId}/zones`, csrfToken);
 }
 
-export function fetchCycles(zoneId: string, authorization: string): Promise<CropCycle[]> {
-  return apiRequest<CropCycle[]>(`/api/zones/${zoneId}/cycles`, authorization);
+export function fetchCycles(zoneId: string, csrfToken: string): Promise<CropCycle[]> {
+  return apiRequest<CropCycle[]>(`/api/zones/${zoneId}/cycles`, csrfToken);
 }

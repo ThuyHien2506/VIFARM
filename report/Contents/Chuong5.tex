@@ -379,20 +379,24 @@ Bước kiểm tra dữ liệu trong Hình~\ref{fig:activity_data_risk} sử d�
 \toprule
 \textbf{Nhóm} & \textbf{Dữ liệu chính} & \textbf{Kiểm tra và cách sử dụng} \\
 \midrule
-Khí tượng & Nhiệt độ, độ ẩm tương đối, mưa và dự báo mưa & Phân biệt giờ quan trắc, giờ dự báo có hiệu lực và phiên dự báo. Dữ liệu độ ẩm có thể dùng ước lượng LWD khi thiếu phép đo trực tiếp. \\
-Độ ẩm đất & VWC theo tầng, kèm nguồn đo hoặc giả lập & Chuẩn hóa đơn vị, thời điểm và khoảng tầng mà mỗi số đo đại diện; chỉ dùng dữ liệu đủ độ phủ cho đánh giá thiếu nước. \\
-Quan sát cây trồng & Ảnh lá, quan sát hiện trường và giai đoạn sinh trưởng & Gắn theo khu vực và vụ trồng, kiểm tra thời điểm chụp và phạm vi hiệu lực của bằng chứng. \\
+Quan trắc IoT & Nhiệt độ không khí, độ ẩm tương đối; lượng mưa và gió nếu có cảm biến & Gắn nguồn và khu vực đo. Mưa được chuẩn hóa thành lượng trong giờ trước mốc quan trắc; gió là tốc độ tại thời điểm đo. \\
+Dự báo Open-Meteo & Nhiệt độ, độ ẩm tương đối, lượng mưa và tốc độ gió theo giờ & Lưu thời điểm đồng bộ và giờ có hiệu lực. Dùng để hiển thị, cảnh báo và xem xét cửa sổ tác nghiệp; không thay quan trắc đã xảy ra khi đánh giá hiện trạng. \\
+Độ ướt lá & Số phút lá ướt trong từng giờ từ cảm biến hoặc ước lượng từ RH đo tại khu vực & Ưu tiên cảm biến; nếu thiếu thì dùng phương pháp RH theo phiên bản và ghi nguồn, số giờ ước lượng. Bản tin cảm biến mang mốc kết thúc giờ đo. \\
+Độ ẩm đất & Độ ẩm thể tích (VWC) tại các tầng đất & Ghi vị trí, độ sâu đặt cảm biến, khoảng tầng đại diện, đơn vị và thời điểm đo. \\
+Canh tác và ảnh lá & Vụ trồng, giai đoạn sinh trưởng và kết quả phân loại ảnh & Gắn với khu vực, thời điểm và nguồn dữ liệu; kiểm tra tính hợp lệ trước khi dùng làm bằng chứng. \\
 \bottomrule
 \end{tabularx}
-\caption{Dữ liệu đầu vào và kiểm tra trước khi đánh giá rủi ro}
+\caption{Nhóm dữ liệu đầu vào và thông tin cần kiểm tra}
 \label{tab:vf-design-input}
 \end{table}
 
+Open-Meteo còn cung cấp chuỗi thời tiết lịch sử từ dữ liệu tái phân tích. Hệ thống tra cứu chuỗi này riêng với quan trắc IoT; trong bản hiện thực, dữ liệu lịch sử khu vực không tự thay số đo tại lô khi tính rủi ro.
+
 \subsubsection{Phân loại bệnh cây từ ảnh}
 
-Đầu vào của AI Service là ảnh lá kèm định danh yêu cầu. Kết quả trả về gồm nhãn dự đoán, điểm tin cậy, xác suất đã hiệu chỉnh của bốn bệnh dùng ảnh, trạng thái xử lý và phiên bản mô hình. Core Service ánh xạ nhãn sang danh mục mối nguy, xác định ảnh còn hiệu lực hay không và ghi nhận các trường hợp thiếu ảnh hoặc ảnh không phù hợp. Trạng thái từ chối ảnh được lưu riêng với kết quả phân loại có thể sử dụng. Điểm tin cậy của bộ phân loại mô tả dự đoán trên ảnh được gửi.
+Đầu vào của AI Service là ảnh lá kèm định danh yêu cầu. Kết quả trả về gồm nhãn dự đoán, điểm tin cậy, xác suất đã hiệu chỉnh của các lớp, trạng thái xử lý và phiên bản mô hình. Core Service ánh xạ nhãn sang danh mục mối nguy, xác định ảnh còn hiệu lực hay không và ghi nhận các trường hợp thiếu ảnh hoặc ảnh không phù hợp. Trạng thái từ chối ảnh được lưu riêng với kết quả phân loại có thể sử dụng. Điểm tin cậy của bộ phân loại mô tả dự đoán trên ảnh được gửi.
 
-Bộ phân loại có mười lớp: tám lớp bệnh và hại trên lá cà chua (mốc sương, đốm vòng, đốm lá vi khuẩn, xoăn vàng lá, nhện đỏ, mốc lá, đốm lá và đốm nâu Target Spot), lớp lá khỏe và lớp khác. Chỉ kết quả của bốn lớp xoăn vàng lá, mốc sương, đốm lá và đốm vòng được dùng làm bằng chứng ảnh trong dung hợp. Đốm lá vi khuẩn được đánh giá chỉ bằng dữ liệu môi trường, do bộ phân loại hầu như không nhận diện đúng lớp này trên ảnh kiểm thử ngoài phòng thí nghiệm. Ba lớp nhện đỏ, mốc lá và đốm nâu Target Spot không thuộc phạm vi đánh giá rủi ro; khi ảnh được dự đoán thuộc các lớp này, kết quả được hiển thị như một quan sát với trạng thái \textit{Cần kiểm tra} và không tham gia tính điểm mối nguy.
+Bộ phân loại có mười lớp: tám lớp bệnh và hại trên lá cà chua (mốc sương, đốm vòng, đốm lá vi khuẩn, xoăn vàng lá, nhện đỏ, mốc lá, đốm lá và đốm nâu Target Spot), lớp lá khỏe và lớp khác. Chỉ kết quả của ba lớp mốc sương, đốm lá và đốm vòng được dùng làm bằng chứng ảnh trong dung hợp. Đốm lá vi khuẩn được đánh giá chỉ bằng dữ liệu môi trường, do bộ phân loại hầu như không nhận diện đúng lớp này trên ảnh kiểm thử ngoài phòng thí nghiệm. Xoăn vàng lá, nhện đỏ, mốc lá và đốm nâu Target Spot chưa được tính điểm rủi ro; khi ảnh được dự đoán thuộc các lớp này, kết quả được hiển thị như một quan sát với trạng thái \textit{Cần kiểm tra} và không tham gia tính điểm mối nguy.
 
 Thiết kế sử dụng mạng nơ-ron huấn luyện trước theo hướng học chuyển giao \cite{pan2010,too2019}. Hai mươi kiến trúc được huấn luyện và so sánh trên cùng dữ liệu; mô hình được chọn theo điểm trên tập kiểm định, tập kiểm thử chỉ dùng để báo cáo. Phiên bản hiện tại sử dụng ConvNeXt-Base \cite{liu2022convnext}.
 Kết quả so sánh được trình bày tại Chương~7. Các ảnh liên quan đến cùng mẫu được giữ trong một tập để hạn chế rò rỉ giữa tập huấn luyện, hiệu chỉnh và kiểm thử. Temperature Scaling được áp dụng trên tập hiệu chỉnh để hiệu chỉnh độ tin cậy của đầu ra \cite{guo2017}. Thiết kế dự kiến gắn trạng thái không sử dụng được cho ảnh lỗi định dạng, không đọc được hoặc quá hạn. Việc dùng lớp khác và ngưỡng tin cậy để từ chối ảnh ngoài phạm vi chỉ là cơ chế cần kiểm chứng \cite{hendrycks2017}; kết quả khảo sát tại Mục~\ref{sec:img-reject} cho thấy cơ chế này chưa đủ tin cậy nên ngưỡng từ chối chưa được chọn. Vì vậy kết quả phân loại không được xem là bộ lọc đáng tin cậy cho mọi ảnh không phải lá cà chua. Macro-F1 theo nguồn ảnh và ECE trước, sau hiệu chỉnh là các tiêu chí đánh giá. Các chỉ số này là tiêu chí kiểm chứng của thiết kế.
@@ -400,9 +404,11 @@ Kết quả so sánh được trình bày tại Chương~7. Các ảnh liên qua
 \subsubsection{Đánh giá rủi ro}
 \label{sec:vf-risk-design}
 
-Các mô hình trong Chương~2 tạo ra các đầu ra khác đơn vị. Mỗi cấu hình đánh giá của ViFarm xác định cửa sổ dữ liệu, phép chuyển đầu ra thô thành điểm trên cùng thang và điều kiện có đủ bằng chứng. Với bệnh hại, TOM-CAST cung cấp chỉ số tích lũy cho đốm vòng và đốm lá, Wallin cung cấp chỉ số tích lũy cho mốc sương. Đốm lá vi khuẩn và xoăn vàng lá sử dụng điều kiện chuyên biệt và quan sát liên quan nếu có. Với thiếu nước, các đại lượng FAO-56 được dùng để xác định mức hạn chế thoát hơi nước. Stress nhiệt sử dụng mức phơi nhiễm vượt ngưỡng tích lũy.
+Các mô hình trong Chương~2 tạo ra các đầu ra khác đơn vị. Với đốm vòng và đốm lá, ViFarm tra DSV theo TOM-CAST; với mốc sương, tra SV theo Wallin. Hệ thống lưu điểm từng ngày và tổng từ đầu vụ để theo dõi. Để đánh giá theo yêu cầu hoặc định kỳ, hệ thống lấy tổng của bảy kỳ 24 giờ liên tiếp kết thúc tại thời điểm đánh giá. Tổng này không đặt lại sau khi phun, vì lần phun không thay đổi thời tiết đã quan trắc. Lịch phun được lưu riêng; ViFarm không dùng DSV/SV để tự xác định lần phun tiếp theo. Đốm lá vi khuẩn được phân mức theo nhiệt độ và thời gian lá ướt. Thiếu nước dựa trên đại lượng FAO-56, còn stress nhiệt dựa trên mức phơi nhiễm vượt ngưỡng tích lũy.
 
-Để chuyển đại lượng thô thành điểm, ViFarm dùng hàm $N(x;a,b)=\min(1,\max(0,(x-a)/(b-a)))$ với hai mốc cố định $a<b$ theo đại lượng và phiên bản cấu hình. Điều kiện đủ dữ liệu được kiểm tra trước phép chuẩn hóa. Hệ thống lưu riêng giá trị gốc, cửa sổ tổng hợp và phiên bản cấu hình để có thể tính lại cùng một kết quả.
+Với ba bệnh trên, gọi $S_7$ là tổng DSV hoặc SV của bảy kỳ đủ dữ liệu, mỗi kỳ từ 0 đến 4. Mức Thấp ứng với $S_7\leq10$, Trung bình với $11\leq S_7\leq17$ và Cao với $S_7\geq18$. Hai ranh giới tương ứng với điểm trung bình mỗi kỳ 1,5 và 2,5 trên thang 0--4. Cửa sổ bảy ngày có cơ sở từ tổng bảy ngày trong FAST và BLITECAST \cite{madden1978,ucipmWallin}; các ranh giới phân mức được dùng để hỗ trợ quyết định trong phạm vi đề tài.
+
+Công thức, khoảng tổng hợp và ngưỡng thuộc phiên bản mô hình do hệ thống quản lý; Người quản lý cấu hình luật sinh việc, không sửa tham số mô hình trong phạm vi hiện thực này. Thời điểm đánh giá được quy về giờ quan trắc hoàn tất gần nhất. Mỗi kỳ cần đủ 24 giá trị đại diện theo giờ của nhiệt độ và tín hiệu lá ướt hoặc độ ẩm tương đối tương ứng. Khi thiếu phép đo lá ướt, Core ước lượng 60 phút ướt cho giờ có RH quan trắc tại khu vực đạt từ 90\% trở lên, còn lại là 0 phút; cách dùng RH để ước lượng LWD đã được nghiên cứu nhưng cần kiểm tra theo điều kiện địa phương \cite{sentelhas2008}. Kết quả ghi rõ giờ dùng cảm biến và giờ ước lượng. Thiếu cả lá ướt lẫn RH ở một giờ thì chưa tính kỳ đó, không lấy dữ liệu thiếu làm điểm 0. Hệ thống lưu điểm từng kỳ, $S_7$, mức môi trường và phiên bản cấu hình để có thể tính lại kết quả.
 
 \begin{table}[H]
 \centering\small
@@ -410,26 +416,29 @@ Các mô hình trong Chương~2 tạo ra các đầu ra khác đơn vị. Mỗi 
 \toprule
 \textbf{Mối nguy} & \textbf{Đầu vào và phép ánh xạ} & \textbf{Xử lý dữ liệu thiếu} \\
 \midrule
-Đốm vòng, đốm lá, mốc sương & Chuẩn hóa DSV (đốm vòng, đốm lá) hoặc SV (mốc sương) tích lũy theo mốc riêng cho từng bệnh. Giữ cửa sổ tích lũy trong cấu hình. & Nếu cửa sổ thiếu quan trắc bắt buộc, trả trạng thái chưa đủ dữ liệu. \\
-Đốm lá vi khuẩn, xoăn vàng lá & Với đốm lá vi khuẩn, dùng Noisy-OR cho các nhóm bằng chứng môi trường riêng biệt. Với xoăn vàng lá, điều kiện về tác nhân truyền bệnh được đánh giá theo luật riêng. & Tín hiệu không có dữ liệu được ghi là chưa xác định. Nếu thiếu một nhóm bắt buộc, hoãn tính điểm. \\
-Thiếu nước & Dùng $H=1-K_s$ trong miền hợp lệ của mô hình FAO-56. & Thiếu tham số hoặc đầu vào ngoài miền hợp lệ được gắn trạng thái chưa đủ dữ liệu hoặc dữ liệu không hợp lệ. \\
-Stress nhiệt & Chuẩn hóa mức phơi nhiễm nóng và lạnh theo mốc riêng, lấy điểm lớn hơn trong các nhánh hợp lệ và lưu nhánh chi phối. & Kiểm tra độ phủ của chuỗi nhiệt độ trước khi tổng hợp. \\
+Đốm vòng, đốm lá & Nhiệt độ và LWD để tra DSV từng ngày; tổng bảy ngày được phân mức, ảnh hợp lệ bổ sung LR. & Thiếu đầu vào của một ngày thì chưa phân mức; thiếu ảnh vẫn dùng điểm môi trường. \\
+Mốc sương & Nhiệt độ và độ ẩm tương đối theo giờ để tra SV từng ngày; tổng bảy ngày được phân mức, ảnh hợp lệ bổ sung LR. & Thiếu đầu vào của một ngày thì chưa phân mức; thiếu ảnh vẫn dùng điểm môi trường. \\
+Đốm lá vi khuẩn & Nhiệt độ và lá ướt trong 48 giờ gần nhất để phân mức; mưa chỉ là thông tin giải thích. & Thiếu nhiệt độ hoặc lá ướt thì chưa tính; không dùng ảnh. \\
+Thiếu nước & VWC theo tầng, tham số đất và độ sâu vùng rễ; dùng $H=1-K_s$ trong miền hợp lệ của FAO-56. & Thiếu tầng hoặc tham số thì chưa tính; dữ liệu ngoài miền hợp lệ được ghi riêng. \\
+Stress nhiệt & Nhiệt độ không khí trong cửa sổ $W$; chuẩn hóa phơi nhiễm nóng và lạnh, lấy nhánh lớn hơn. & Thiếu độ phủ quan trắc thì chưa tính; không dùng ảnh. \\
 \bottomrule
 \end{tabularx}
 \caption{Ánh xạ đầu ra nông học thành chỉ số mối nguy trong ViFarm}
 \label{tab:vf-hazard-normalization}
 \end{table}
 
-Trong nhánh đốm lá vi khuẩn, một nhóm biểu diễn điều kiện nhiệt và ẩm, nhóm còn lại biểu diễn bằng chứng liên quan đến mưa. LWD đo trực tiếp và LWD ước lượng từ độ ẩm là hai cách biểu diễn cùng tín hiệu và chỉ đóng góp một lần. Với $q_g$ là mức đóng góp của nhóm hợp lệ $g$, chỉ số môi trường sử dụng $1-\prod_g(1-q_g)$. Các hệ số đóng góp là tham số cấu hình và đầu ra là điểm kinh nghiệm. Trong nhánh xoăn vàng lá, trạng thái chưa quan sát được tác nhân truyền bệnh được ghi riêng với trạng thái quan sát mà không phát hiện.
+Đối với đốm lá vi khuẩn, hệ thống xét 48 giờ gần nhất và tìm khoảng lá ướt liên tục dài nhất. Nhiệt độ dùng để phân mức là trung bình trong chính khoảng đó. Điều kiện ít nhất 24 giờ lá ướt ở $24$--$30^\circ\mathrm{C}$ được xếp Cao \cite{worldvegBacterialSpot}. Mức Trung bình áp dụng khi lá ướt từ 6 giờ ở $20$--$30^\circ\mathrm{C}$ nhưng chưa đạt mức Cao; khoảng 6 giờ được khảo sát trong nghiên cứu của Marcuzzo và cộng sự \cite{marcuzzo2009}. Các trường hợp còn lại được xếp Thấp khi dữ liệu đầy đủ.
 
-ViFarm sử dụng dung hợp muộn vì mô hình nông học và bộ phân loại ảnh tạo ra hai loại bằng chứng riêng \cite{baltrusaitis2019}. Với mối nguy bệnh, điểm môi trường được chia thành ba mức. Cấu hình khởi tạo ánh xạ các mức Thấp, Trung bình và Cao lần lượt sang $p_0=0{,}15$, $0{,}50$ và $0{,}85$. Với ảnh đủ điều kiện, ViFarm dùng $\mathrm{LR}$ theo bệnh và mức bằng chứng ảnh \cite{deeks2004}. Việc dùng LR ước lượng từ ảnh để thay cho LR có điều kiện theo môi trường dựa trên xấp xỉ rằng ảnh và môi trường độc lập có điều kiện khi đã biết trạng thái bệnh. Chất lượng ảnh và mức biểu hiện triệu chứng có thể thay đổi theo môi trường, vì vậy xấp xỉ này được xem là một giới hạn của thiết kế. Điểm mối nguy sau dung hợp được tính bằng
+Mỗi giờ trong cửa sổ cần có nhiệt độ và trạng thái lá ướt hợp lệ; một giờ được xem là ướt liên tục khi cảm biến ghi đủ 60 phút ướt. Thiếu dữ liệu thì chưa phân mức. Ba mức Thấp, Trung bình và Cao lần lượt tương ứng với $H=0{,}15$, $0{,}50$ và $0{,}85$. Lượng mưa quan trắc được lưu riêng để giải thích điều kiện phát tán, tránh tính lặp với thời gian lá ướt. $H$ là chỉ số hỗ trợ quyết định, cần đối chiếu với quan sát thực địa khi áp dụng.
+
+Dung hợp muộn được chọn vì mô hình nông học và bộ phân loại ảnh tạo ra hai loại bằng chứng riêng \cite{baltrusaitis2019}. Với ba bệnh được dung hợp, mức môi trường Thấp, Trung bình và Cao lần lượt được ánh xạ thành điểm khởi tạo $p_0=0{,}15$, $0{,}50$ và $0{,}85$. Ảnh đủ điều kiện được đưa vào qua $\mathrm{LR}$ theo bệnh và mức bằng chứng \cite{deeks2004}. Phép cập nhật giả định ảnh và môi trường độc lập có điều kiện khi đã biết trạng thái bệnh; đây là xấp xỉ cần kiểm chứng vì triệu chứng trên ảnh có thể liên quan đến điều kiện môi trường. Điểm mối nguy sau dung hợp được tính bằng
 \begin{equation}
 H = \frac{p_0\,\mathrm{LR}}{1-p_0+p_0\,\mathrm{LR}}.
 \end{equation}
 
-Khi ảnh vắng mặt hoặc bị từ chối và dữ liệu môi trường đủ, hệ thống dùng $H=p_0$ và ghi rõ nguồn bằng chứng. Với đốm lá vi khuẩn, bằng chứng ảnh không được sử dụng nên hệ thống luôn dùng $H=p_0$. Khi thiếu dữ liệu môi trường bắt buộc, kết quả được ghi là \textit{Chưa đủ dữ liệu}. Các giá trị $p_0$ là điểm khởi tạo và $H$ được diễn giải như chỉ số hỗ trợ quyết định. Diễn giải xác suất đòi hỏi hiệu chuẩn trên dữ liệu thực địa và xem xét sự phụ thuộc giữa bằng chứng ảnh và môi trường.
+Khi không có ảnh hợp lệ nhưng dữ liệu môi trường đủ, hệ thống dùng $H=p_0$ và ghi rõ nguồn bằng chứng. Đốm lá vi khuẩn không dùng ảnh; $H$ lấy trực tiếp từ mức môi trường nêu trên. Thiếu đầu vào môi trường bắt buộc thì kết quả là \textit{Chưa đủ dữ liệu}. Các giá trị $p_0$ là điểm khởi tạo của ViFarm; $H$ là chỉ số hỗ trợ quyết định, chưa phải xác suất bệnh đã hiệu chuẩn tại ruộng.
 
-Với mỗi bệnh, hai mốc môi trường $t_1<t_2$ chia điểm môi trường thành Thấp ($x<t_1$), Trung bình ($t_1\leq x<t_2$) và Cao ($x\geq t_2$). Hai ngưỡng điểm ảnh khởi tạo $0{,}3$ và $0{,}8$ chia điểm đã hiệu chỉnh của ảnh hợp lệ thành Không thấy dấu hiệu, Nghi ngờ và Rõ cho từng bệnh. LR của bốn bệnh dùng ảnh đã được ước lượng trên cùng tập PlantDoc dùng báo cáo kiểm thử ảnh ở Chương~7; các mốc điểm môi trường và hiệu chuẩn tại ruộng vẫn chưa xác lập. Mức Không thấy dấu hiệu thể hiện kết quả trên ảnh và được đánh giá riêng cho từng bệnh. Ảnh cần thuộc cùng khu vực và vụ trồng, được chụp không quá 48 giờ trước thời điểm đánh giá và thuộc phiên bản mô hình tương thích với bảng LR. Mốc 48 giờ là giá trị khởi tạo có thể điều chỉnh trong cấu hình (Phụ lục~\ref{app:vf-hazard-parameters}), không hàm ý bệnh tự hết sau khoảng thời gian này. Khi ảnh quá hạn, lần đánh giá tiếp theo không dùng LR của ảnh đó; kết quả đánh giá cũ vẫn được giữ để truy vết. Khi một khu vực có nhiều ảnh hợp lệ, mỗi bệnh lấy mức bằng chứng cao nhất trong các ảnh. Cách chọn này hạn chế bỏ sót bệnh nhưng có thể làm tăng báo nhầm khi gửi nhiều ảnh. LR được tra theo bệnh, mức bằng chứng và phiên bản hiệu chỉnh. Đây là ước lượng khởi tạo, không phải bằng chứng đánh giá độc lập của toàn bộ chuỗi dung hợp tại ruộng.
+Hai ngưỡng điểm ảnh khởi tạo $0{,}3$ và $0{,}8$ chia điểm đã hiệu chỉnh của ảnh hợp lệ thành Không thấy dấu hiệu, Nghi ngờ và Rõ cho từng bệnh. LR của ba bệnh được dung hợp được ước lượng trên tập PlantDoc dùng báo cáo kiểm thử ảnh ở Chương~7. Ảnh phải thuộc cùng khu vực và vụ trồng, được chụp không quá 48 giờ trước thời điểm đánh giá và có phiên bản mô hình tương thích với bảng LR. Khi ảnh quá hạn, lần đánh giá tiếp theo không dùng ảnh đó; các kết quả cũ vẫn được giữ để truy vết. Với nhiều ảnh hợp lệ, mỗi bệnh lấy mức bằng chứng cao nhất. Cách này hạn chế bỏ sót nhưng có thể tăng báo nhầm. LR và cửa sổ 48 giờ là cấu hình khởi tạo, chưa được kiểm chứng độc lập trên toàn bộ chuỗi dung hợp tại ruộng.
 
 \begin{table}[H]
 \centering\small
@@ -457,9 +466,9 @@ Với đất đồng nhất và một giá trị $\theta_v$ được khai báo �
 D_r(t)&=1000\sum_i(\theta_{\mathrm{FC},i}-\theta_{v,i}(t))\Delta z_i(d),\\
 \mathrm{RAW}(t)&=p\,\mathrm{TAW}(t).
 \end{align}
-Mỗi cảm biến cần khai báo độ sâu lắp đặt, khoảng tầng đại diện, đơn vị và thời điểm đo. Chỉ tính $K_s$ khi dữ liệu hợp lệ và các tầng quan trắc phủ toàn vùng rễ hiện tại. Số đo quá hạn, thiếu tầng hoặc giá trị ngoài miền hợp lệ được gắn trạng thái tương ứng để kiểm tra; không tự dùng số đo tầng nông cho tầng sâu hoặc âm thầm cắt ngưỡng $D_r$ về $[0,\mathrm{TAW}]$.
+Mỗi kênh cảm biến đất gắn với nguồn, khu vực, độ sâu lắp đặt và khoảng tầng đại diện; bản tin VWC mang mã kênh để đối chiếu trước khi lưu. Lần đánh giá dùng số đo hợp lệ mới nhất của từng tầng trong sáu giờ trước thời điểm đánh giá. Chỉ tính $K_s$ khi các tầng quan trắc phủ toàn vùng rễ hiện tại. Số đo quá hạn, thiếu tầng hoặc giá trị ngoài miền hợp lệ được gắn trạng thái tương ứng để kiểm tra; không tự dùng số đo tầng nông cho tầng sâu hoặc âm thầm cắt ngưỡng $D_r$ về $[0,\mathrm{TAW}]$.
 
-Khi người dùng có kết quả phân tích đất, $\theta_{\mathrm{FC},i}$ và $\theta_{\mathrm{WP},i}$ của những tầng đã lấy mẫu thay các giá trị mặc định tương ứng. Hệ thống ghi khoảng độ sâu, phương pháp, đơn vị và ngày lấy mẫu. Nếu thiếu dữ liệu cho một phần vùng rễ thì kết quả được đánh dấu phạm vi áp dụng, không coi toàn vùng rễ đã được cá thể hóa. Giới hạn tầng đất, lịch $Z_r(d)$ và $p$ cũng có thể cấu hình khi có căn cứ thực địa.
+Khi có kết quả xác định khả năng giữ nước của đất, người quản lý cập nhật $\theta_{\mathrm{FC},i}$, $\theta_{\mathrm{WP},i}$, khoảng độ sâu, nguồn và ngày lấy mẫu cho từng tầng. Hệ thống ưu tiên hồ sơ này; chỉ khi khu vực chưa có hồ sơ mới dùng bộ tham khảo ở Bảng~\ref{tab:vf-water-parameters} và ghi rõ nguồn mô phỏng. Hồ sơ đã nhập nhưng chưa phủ toàn vùng rễ không được ghép ngầm với bộ tham khảo; kết quả là \textit{Chưa đủ dữ liệu}. Các tham số đã dùng được chép vào từng lần đánh giá để giải thích kết quả cũ. Giới hạn tầng đất, lịch $Z_r(d)$ và $p$ thuộc cấu hình mô hình.
 
 Mưa và tưới đã xảy ra được phản ánh qua số đo độ ẩm mới sau sự kiện. Hệ thống không cộng trực tiếp lượng mưa hoặc lượng tưới vào $D_r$, cũng không dự báo độ ẩm khi chưa có số đo mới. ViFarm ánh xạ $H_{\text{thiếu nước}}=1-K_s$ và dùng $R=HI$ theo giai đoạn sinh trưởng. Đây là phép chuẩn hóa của thiết kế, không phải xác suất cây tổn thương hoặc dự báo năng suất của FAO-56.
 
@@ -473,7 +482,7 @@ Với chuỗi quan trắc được chia thành các khoảng hợp lệ $j$ có 
 \end{align}
 Hai đại lượng có đơn vị $^\circ\mathrm{C}\cdot\mathrm{h}$. Hệ thống kiểm tra đơn vị, thời điểm và độ phủ quan trắc trong cửa sổ trước khi tổng hợp. Dữ liệu không đạt điều kiện độ phủ của cấu hình được ghi là \textit{Chưa đủ dữ liệu}.
 
-Mức phơi nhiễm nóng và lạnh được chuẩn hóa riêng bằng hàm $N$ của cấu hình đánh giá. Chỉ số mối nguy $H_{\text{nhiệt}}$ là điểm lớn hơn giữa hai nhánh hợp lệ; nhánh chi phối, mức phơi nhiễm gốc, cửa sổ tích lũy và phiên bản cấu hình được lưu cùng kết quả. Khoảng $W$ có thể thay đổi theo trang trại; các mốc chuẩn hóa được xác định tương ứng với cửa sổ đang áp dụng. Mức hậu quả $I$ theo giai đoạn sinh trưởng được kết hợp để tính $R_{\text{nhiệt}}=H_{\text{nhiệt}}I$. Cửa sổ 72 giờ là tham số khởi tạo của thiết kế, còn chỉ số phơi nhiễm không trực tiếp biểu diễn mức tổn thương hay giảm năng suất.
+Mức phơi nhiễm nóng và lạnh được chuẩn hóa riêng bằng hàm $N$ của cấu hình đánh giá. Chỉ số mối nguy $H_{\text{nhiệt}}$ là điểm lớn hơn giữa hai nhánh hợp lệ; nhánh chi phối, mức phơi nhiễm gốc, cửa sổ tích lũy và phiên bản cấu hình được lưu cùng kết quả. $W$ là độ dài cửa sổ nhìn lại, không phải tần suất đánh giá. Thay đổi $W$ cần phiên bản mô hình mới với các mốc chuẩn hóa tương ứng. Mức hậu quả $I$ theo giai đoạn sinh trưởng được kết hợp để tính $R_{\text{nhiệt}}=H_{\text{nhiệt}}I$. Chỉ số phơi nhiễm không trực tiếp biểu diễn mức tổn thương hay giảm năng suất.
 
 Với mỗi nhóm mối nguy, mức hậu quả $I$ được tra theo giai đoạn sinh trưởng và chuẩn hóa về $[0,1]$. Thiết kế sử dụng $R=H I$ làm chỉ số rủi ro tổng hợp, đối chiếu với ngưỡng cảnh báo theo cấu hình. Hệ thống lưu riêng $H$, $I$, giá trị đầu vào, phiên bản cấu hình và bằng chứng để có thể truy vết hoặc đánh giá lại. Các tham số và trạng thái xác lập được tổng hợp tại \ref{app:vf-hazard-parameters}.
 
@@ -1259,7 +1268,7 @@ Trong ViFarm, đề xuất công việc và công việc đã phê duyệt đư�
 
 Đề xuất được hình thành từ luật dựa trên rủi ro, cấu hình việc định kỳ hoặc yêu cầu do Người quản lý bổ sung. Một phiên bản luật có thể có nhiều hành động; mỗi hành động khớp tạo tối đa một đề xuất cho cùng khu vực, vụ trồng và kỳ xử lý, được phân biệt bằng khóa hành động. Với việc định kỳ, hệ thống định danh riêng từng lần đến hạn và chỉ xử lý một lần. Nếu công việc tương đương từ kỳ trước vẫn còn tồn đọng, hệ thống giữ thời hạn ban đầu thay vì tạo thêm việc mới.
 
-Các luật rủi ro được kiểm tra theo chu kỳ một giờ. Khi Người quản lý mở hoặc làm mới danh sách, hệ thống cũng đối chiếu dữ liệu hiện hành trước khi hiển thị. Riêng việc định kỳ được xét theo ngày lập lịch mà Người quản lý chọn, từ hôm nay đến tối đa sáu ngày tiếp theo. Qua mỗi lần đánh giá, đề xuất còn phù hợp tiếp tục chờ phê duyệt; đề xuất mất căn cứ chuyển sang trạng thái hết hiệu lực và rời danh sách ứng viên. Việc xét lại này không tự động thay đổi công việc đã được phê duyệt. Vòng đời đề xuất được thể hiện tại Hình~\ref{fig:vf-proposal-state}.
+Mỗi ngày lúc 06:00 và 14:00 theo múi giờ trang trại, hệ thống tính lại các mối nguy rồi xét luật trên dữ liệu còn hiệu lực. Lượt chiều giúp ghi nhận điều kiện nóng phát sinh trong ngày; đây không phải cơ chế cảnh báo tức thời. Người quản lý có thể yêu cầu \textit{Đánh giá ngay} để chạy cùng quy trình. Việc mở hoặc làm mới danh sách chỉ đọc kết quả hiện có; bản tin quan trắc và kết quả ảnh mới không tự kích hoạt đánh giá. Riêng việc định kỳ được xét theo ngày lập lịch mà Người quản lý chọn, từ hôm nay đến tối đa sáu ngày tiếp theo. Qua mỗi lần xét luật, hệ thống đối chiếu nhu cầu đang xử lý để không tạo đề xuất trùng; đề xuất mất căn cứ chuyển sang trạng thái hết hiệu lực và rời danh sách ứng viên. Việc xét lại này không tự động thay đổi công việc đã được phê duyệt. Vòng đời đề xuất được thể hiện tại Hình~\ref{fig:vf-proposal-state}.
 
 \begin{figure}[H]
     \centering
@@ -1321,7 +1330,7 @@ Cơ sở dữ liệu ViFarm tổ chức thông tin theo quá trình từ canh t�
     \label{fig:vf-erd-farm}
 \end{figure}
 
-Dữ liệu quan trắc và dự báo gắn với \texttt{DataSource}, qua đó giữ được nguồn và thời điểm của từng dữ kiện. Bảng phụ \texttt{ObservationIngestIssue} ghi mã lỗi và các định danh đọc được của bản tin quan trắc bị từ chối; định danh nguồn không có khóa ngoại vì bản tin có thể khai báo nguồn chưa đăng ký. Ảnh lá thuộc vụ trồng và người tải lên; kết quả phân tích ảnh có thể được dùng cùng dữ liệu môi trường khi đánh giá mối nguy. Mỗi \texttt{HazardAssessment} ghi chỉ số rủi ro, căn cứ đầu vào và phiên bản ma trận thiệt hại đã áp dụng, giúp giải thích kết quả ngay cả khi cấu hình về sau thay đổi.
+Dữ liệu quan trắc và dự báo gắn với \texttt{DataSource}, qua đó giữ được nguồn và thời điểm của từng dữ kiện. Đối với độ ẩm đất, \texttt{ZoneSoilLayer} lưu FC/WP theo tầng, còn \texttt{SensorChannel} gắn nguồn và khu vực với độ sâu đại diện của từng kênh đo; \texttt{Observation} tham chiếu kênh đã phát bản tin. Hai bảng này bổ sung chi tiết cho nhóm dữ liệu quan trắc trong sơ đồ EER. Bảng phụ \texttt{ObservationIngestIssue} ghi mã lỗi và các định danh đọc được của bản tin bị từ chối; định danh nguồn không có khóa ngoại vì bản tin có thể khai báo nguồn chưa đăng ký. Ảnh lá thuộc vụ trồng và người tải lên; kết quả phân tích ảnh có thể được dùng cùng dữ liệu môi trường khi đánh giá mối nguy. Mỗi \texttt{HazardAssessment} ghi chỉ số rủi ro, căn cứ đầu vào và phiên bản ma trận thiệt hại đã áp dụng, giúp giải thích kết quả ngay cả khi cấu hình về sau thay đổi.
 
 \begin{figure}[H]
     \centering
@@ -1391,12 +1400,12 @@ Sơ đồ lớp cụ thể hóa cách các thành phần phối hợp. \texttt{T
     \par\smallskip{\footnotesize Xem chi tiết \href{https://drive.google.com/file/d/1Kyi1rf0syOsE1tonmcV8Ihu08JrKa_uz/view?usp=sharing}{tại đây}.}
 \end{figure}
 
-Khi có số đo cảm biến, dự báo thời tiết hoặc ảnh lá mới, Core Service tiếp nhận và kiểm tra dữ liệu trước khi đánh giá từng mối nguy. Ảnh lá được gửi đến AI Service để phân loại; kết quả trả về là một căn cứ cho bước đánh giá, không tự sinh công việc. Sau đó, Core Service xét điều kiện luật trên các mối nguy liên quan và tạo một đề xuất cho mỗi hành động thỏa điều kiện.
+Core Service tiếp nhận và kiểm tra số đo cảm biến, dự báo thời tiết và ảnh lá khi dữ liệu đến; ảnh được gửi đến AI Service để phân loại. Trong lượt đánh giá hằng ngày hoặc theo yêu cầu, Core Service lấy dữ liệu còn hiệu lực để tính từng mối nguy, xét luật và tạo đề xuất cho các hành động thỏa điều kiện. Hình~\ref{fig:vf-risk-proposal-sequence} thể hiện thứ tự các bước xử lý, không hàm ý mỗi bản tin mới đều kích hoạt đánh giá.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth,height=0.82\textheight,keepaspectratio]{Images/Chuong5/vifarm_risk_proposal_sequence.png}
-    \caption{Tương tác tiếp nhận dữ liệu, đánh giá rủi ro và sinh đề xuất}
+    \caption{Các bước tiếp nhận dữ liệu và đánh giá rủi ro trong một lượt xử lý}
     \label{fig:vf-risk-proposal-sequence}
 \end{figure}
 

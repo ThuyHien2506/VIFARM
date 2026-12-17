@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import vi from '../../locales/vi.json';
 import { Button } from '../../shared/components/Button';
 import { FormField } from '../../shared/components/FormField';
@@ -21,7 +22,7 @@ import {
 } from './api';
 
 type OverviewPageProps = {
-  authorization: string;
+  csrfToken: string;
   farmId: string;
   timezone: string;
   onNavigate: (navId: 'risk' | 'observations') => void;
@@ -43,16 +44,13 @@ function stageStepIndex(stage: string | null): number {
 }
 
 export function OverviewPage({
-  authorization,
+  csrfToken,
   farmId,
   timezone,
   onNavigate,
 }: OverviewPageProps) {
-  const [overview, setOverview] = useState<FarmOverview | null>(null);
-  const [riskSummary, setRiskSummary] = useState<FarmRiskSummary | null>(null);
-  const [sources, setSources] = useState<SourceStatus[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const queryClient = useQueryClient();
+  const [actionError, setActionError] = useState('');
 
   const [stageModal, setStageModal] = useState<{
     cycleId: string;
@@ -68,46 +66,43 @@ export function OverviewPage({
   } | null>(null);
   const [saving, setSaving] = useState(false);
 
-  const loadOverview = useCallback(async () => {
-    if (!farmId) {
-      setOverview(null);
-      setRiskSummary(null);
-      setSources([]);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    setError('');
-    try {
-      const [ov, rs, src] = await Promise.all([
-        fetchFarmOverview(farmId, authorization),
-        fetchFarmRiskSummary(farmId, authorization, { days: 7 }),
-        fetchSourcesStatus(farmId, authorization),
-      ]);
-      setOverview(ov);
-      setRiskSummary(rs);
-      setSources(src);
-    } catch {
-      setError(vi.dataRisk.loadError);
-    } finally {
-      setLoading(false);
-    }
-  }, [farmId, authorization]);
+  const overviewQuery = useQuery({
+    queryKey: ['farms', farmId, 'overview', csrfToken],
+    queryFn: () => fetchFarmOverview(farmId, csrfToken),
+    enabled: Boolean(farmId),
+    refetchInterval: 60_000,
+  });
+  const riskSummaryQuery = useQuery({
+    queryKey: ['farms', farmId, 'risk-summary', '', '', 7, csrfToken],
+    queryFn: () => fetchFarmRiskSummary(farmId, csrfToken, { days: 7 }),
+    enabled: Boolean(farmId),
+    refetchInterval: 60_000,
+  });
+  const sourcesQuery = useQuery({
+    queryKey: ['farms', farmId, 'sources', csrfToken],
+    queryFn: () => fetchSourcesStatus(farmId, csrfToken),
+    enabled: Boolean(farmId),
+    refetchInterval: 60_000,
+  });
+  const overview: FarmOverview | null = overviewQuery.data ?? null;
+  const riskSummary: FarmRiskSummary | null = riskSummaryQuery.data ?? null;
+  const sources: SourceStatus[] = sourcesQuery.data ?? [];
+  const loading = Boolean(farmId) && (overviewQuery.isPending || riskSummaryQuery.isPending || sourcesQuery.isPending);
+  const error = actionError || ([overviewQuery, riskSummaryQuery, sourcesQuery].some((query) => query.isError)
+    ? vi.dataRisk.loadError : '');
 
-  useEffect(() => {
-    void loadOverview();
-  }, [loadOverview]);
+  const refreshFarm = () => queryClient.invalidateQueries({ queryKey: ['farms', farmId] });
 
   const handleSaveStage = async () => {
     if (!stageModal) return;
     setSaving(true);
-    setError('');
+    setActionError('');
     try {
-      await updateCycleStage(stageModal.cycleId, stageModal.nextStage, authorization);
+      await updateCycleStage(stageModal.cycleId, stageModal.nextStage, csrfToken);
       setStageModal(null);
-      await loadOverview();
+      await refreshFarm();
     } catch {
-      setError(vi.dataRisk.actionError);
+      setActionError(vi.dataRisk.actionError);
     } finally {
       setSaving(false);
     }
@@ -116,18 +111,18 @@ export function OverviewPage({
   const handleCreateCycle = async () => {
     if (!cycleModal?.cultivar.trim()) return;
     setSaving(true);
-    setError('');
+    setActionError('');
     try {
       await createZoneCycle(
         cycleModal.zoneId,
         cycleModal.cultivar.trim(),
         cycleModal.plantingDate,
-        authorization
+        csrfToken
       );
       setCycleModal(null);
-      await loadOverview();
+      await refreshFarm();
     } catch {
-      setError(vi.dataRisk.actionError);
+      setActionError(vi.dataRisk.actionError);
     } finally {
       setSaving(false);
     }

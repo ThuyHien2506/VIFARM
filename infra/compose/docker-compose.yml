@@ -33,22 +33,29 @@ services:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
       VIFARM_DEV_EMAIL: ${VIFARM_DEV_EMAIL:-}
       VIFARM_DEV_PASSWORD: ${VIFARM_DEV_PASSWORD:-}
-      VIFARM_MQTT_ENABLED: ${VIFARM_MQTT_ENABLED:-false}
+      VIFARM_MQTT_ENABLED: ${VIFARM_MQTT_ENABLED:-true}
       VIFARM_MQTT_URL: ${VIFARM_MQTT_URL:-tcp://mqtt:1883}
       VIFARM_MQTT_TOPIC: ${VIFARM_MQTT_TOPIC:-vifarm/observations}
       VIFARM_AI_URL: ${VIFARM_AI_URL:-http://ai:8000}
+      VIFARM_IMAGE_STORAGE_PATH: /app/data/leaf-images
+      SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE: 10MB
+      SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE: 11MB
     ports:
       - "${CORE_SERVICE_PORT:-8080}:8080"
     depends_on:
       postgres:
         condition: service_healthy
+      mqtt:
+        condition: service_started
+    volumes:
+      - leaf_image_data:/app/data/leaf-images
 
   ai:
     build:
       context: ../../services/ai-service
     restart: unless-stopped
     environment:
-      VIFARM_AI_DEV_FALLBACK: ${VIFARM_AI_DEV_FALLBACK:-true}
+      VIFARM_AI_DEV_FALLBACK: ${VIFARM_AI_DEV_FALLBACK:-false}
     ports:
       - "${AI_SERVICE_PORT:-8000}:8000"
     volumes:
@@ -56,7 +63,6 @@ services:
 
   mqtt:
     image: eclipse-mosquitto:2
-    profiles: ["iot"]
     restart: unless-stopped
     ports:
       - "${MQTT_PORT:-1883}:1883"
@@ -65,3 +71,4 @@ services:
 
 volumes:
   postgres_data:
+  leaf_image_data:

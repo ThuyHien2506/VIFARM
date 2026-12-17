@@ -17,6 +17,8 @@ class Observation {
     UUID sourceId;
     @Column(name = "zone_id", nullable = false)
     UUID zoneId;
+    @Column(name = "sensor_channel_id")
+    UUID sensorChannelId;
     @Column(name = "message_id", nullable = false)
     String messageId;
     @Column(nullable = false)
@@ -34,10 +36,11 @@ class Observation {
 
     protected Observation() {}
 
-    Observation(ObservationMessage message) {
+    Observation(ObservationMessage message, UUID sensorChannelId) {
         id = UUID.randomUUID();
         sourceId = message.sourceId();
         zoneId = message.zoneId();
+        this.sensorChannelId = sensorChannelId;
         messageId = message.messageId();
         metric = message.metric();
         value = message.value();

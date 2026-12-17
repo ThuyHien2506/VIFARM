@@ -644,10 +644,6 @@ select {
   gap: var(--vf-space-16);
 }
 
-.vf-kpi-grid--5 {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
 .vf-summary-card {
   background: var(--vf-surface);
   border: 1px solid var(--vf-border);
@@ -701,6 +697,10 @@ select {
 .vf-dot.is-insufficient {
   background: var(--vf-neutral-fg);
   opacity: 0.45;
+}
+
+.vf-dot.is-no-data {
+  background: var(--vf-border);
 }
 
 .vf-legend-inline {
@@ -923,6 +923,11 @@ select {
 .vf-heatmap-block.is-insufficient {
   background: var(--vf-neutral-fg);
   opacity: 0.35;
+}
+
+.vf-heatmap-block.is-no-data {
+  background: var(--vf-surface);
+  border: 1px dashed var(--vf-border);
 }
 
 /* 3-bar Risk Indicator (Figma ViFarm status) */
@@ -1474,13 +1479,13 @@ select {
   transition: background-color 0.15s ease, transform 0.2s ease;
 }
 
-.vf-refresh-icon-btn:hover:not(:disabled) {
-  background: var(--vf-success-bg);
-}
-
 .vf-refresh-icon-btn:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+
+.vf-refresh-icon-btn:hover:not(:disabled) {
+  background: var(--vf-success-bg);
 }
 
 .vf-refresh-icon-btn.is-spinning svg {
@@ -1660,10 +1665,6 @@ select {
 }
 
 @media (max-width: 1100px) {
-  .vf-kpi-grid--5 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .vf-soil-sensor-row,
   .vf-two-col-charts {
     grid-template-columns: 1fr;
@@ -1696,7 +1697,6 @@ select {
   }
 
   .vf-kpi-grid,
-  .vf-kpi-grid--5,
   .vf-evidence-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

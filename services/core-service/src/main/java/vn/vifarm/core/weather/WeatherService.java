@@ -3,6 +3,7 @@ package vn.vifarm.core.weather;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.UUID;
@@ -25,6 +26,15 @@ class WeatherService {
 
     record ForecastView(UUID id, UUID sourceId, String metric, BigDecimal value, String unit,
                         Instant issuedAt, Instant validAt, String qualityStatus) {}
+    record HistoricalView(String source, String metric, BigDecimal value, String unit,
+                          Instant validAt) {}
+
+    List<HistoricalView> historicalWeather(double latitude, double longitude,
+                                           LocalDate from, LocalDate to) {
+        return client.fetchHistorical(latitude, longitude, from, to).stream()
+            .map(point -> new HistoricalView("OPEN_METEO_REANALYSIS", point.metric(),
+                point.value(), point.unit(), point.validAt())).toList();
+    }
 
     @Transactional
     SyncResult syncOpenMeteo(UUID farmId, double latitude, double longitude) {

@@ -29,7 +29,7 @@ MODEL_CKPT = os.getenv("VIFARM_AI_CKPT", "models/convnext_base/best_fp16.pt")
 CALIB_JSON = os.getenv("VIFARM_AI_CALIB", "models/convnext_base/calib_lr.json")
 SERVICE_ROOT = Path(__file__).resolve().parents[1]
 MODEL_NAME = os.getenv("VIFARM_AI_MODEL", "convnext_base")
-DEV_FALLBACK = os.getenv("VIFARM_AI_DEV_FALLBACK", "true").lower() == "true"
+DEV_FALLBACK = os.getenv("VIFARM_AI_DEV_FALLBACK", "false").lower() == "true"
 
 app = FastAPI(title="ViFarm AI Service", version="0.1.0")
 

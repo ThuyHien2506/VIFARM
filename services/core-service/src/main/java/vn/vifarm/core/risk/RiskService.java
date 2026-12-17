@@ -119,19 +119,16 @@ class RiskService {
                 ((Number) r[2]).doubleValue()))
             .toList();
 
-        ActiveDamageMatrix damageMatrix = loadActiveDamageMatrix(farmId);
+        ActiveDamageMatrix damageMatrix = loadActiveDamageMatrix(farmId, HeatStressCalculator.HAZARD_TYPE);
         HeatStressCalculator.EvaluationOutput output =
             HeatStressCalculator.evaluate(asOf, growthStage, samples, damageMatrix.stageImpacts());
 
-        List<Map<String, Object>> inputSnapshot = samples.stream()
-            .map(s -> {
-                Map<String, Object> entry = new LinkedHashMap<>();
-                entry.put("observationId", s.id());
-                entry.put("observedAt", s.observedAt().toString());
-                entry.put("valueDegC", s.valueDegC());
-                return entry;
-            })
-            .toList();
+        Map<String, Object> sampleReferences = new LinkedHashMap<>();
+        sampleReferences.put("windowStart", windowStart.toString());
+        sampleReferences.put("windowEnd", asOf.toString());
+        sampleReferences.put("observationIds", samples.stream()
+            .map(HeatStressCalculator.TemperatureSample::id).toList());
+        List<Map<String, Object>> inputSnapshot = List.of(sampleReferences);
 
         HazardAssessment saved = new HazardAssessment(
             cycleId,
@@ -155,67 +152,86 @@ class RiskService {
     @Transactional
     AssessmentView assessDisease(UUID cycleId, UUID zoneId, UUID farmId,
                                  String hazardType, String growthStage, Instant asOf) {
-        Instant windowStart = asOf.minus(Duration.ofHours(72));
+        Instant windowEnd = asOf.truncatedTo(java.time.temporal.ChronoUnit.HOURS);
+        int windowHours = "BACTERIAL_SPOT".equals(hazardType) ? 48 : 168;
+        Instant windowStart = windowEnd.minus(Duration.ofHours(windowHours));
         @SuppressWarnings("unchecked")
         List<Object[]> obsRows = entityManager.createNativeQuery(
-            "SELECT date_trunc('hour', observed_at) AS hr, "
-                + "AVG(CASE WHEN metric = 'air_temperature' THEN value END) AS avg_temp, "
-                + "AVG(CASE WHEN metric = 'relative_humidity' THEN value END) AS avg_rh "
+            "SELECT date_trunc('hour', observed_at - interval '1 microsecond') "
+                + "+ interval '1 hour' AS hr, "
+                + "AVG(CASE WHEN metric = 'air_temperature' AND unit = 'degC' THEN value END), "
+                + "AVG(CASE WHEN metric = 'relative_humidity' AND unit = 'percent' THEN value END), "
+                + "AVG(CASE WHEN metric = 'leaf_wetness_1h' AND unit = 'min' THEN value END), "
+                + "AVG(CASE WHEN metric = 'rainfall_1h' AND unit = 'mm' THEN value END) "
                 + "FROM observation "
                 + "WHERE zone_id = :zoneId AND quality_status = 'VALID' "
-                + "AND metric IN ('air_temperature', 'relative_humidity') "
-                + "AND observed_at > :windowStart AND observed_at <= :asOf "
+                + "AND metric IN ('air_temperature', 'relative_humidity', "
+                + "'leaf_wetness_1h', 'rainfall_1h') "
+                + "AND observed_at > :windowStart AND observed_at <= :windowEnd "
                 + "GROUP BY hr ORDER BY hr ASC")
             .setParameter("zoneId", zoneId)
             .setParameter("windowStart", Timestamp.from(windowStart))
-            .setParameter("asOf", Timestamp.from(asOf))
+            .setParameter("windowEnd", Timestamp.from(windowEnd))
             .getResultList();
 
         List<DiseaseRiskCalculator.EnvPoint> envPoints = obsRows.stream()
             .map(r -> new DiseaseRiskCalculator.EnvPoint(
                 toInstant(r[0]),
                 r[1] != null ? ((Number) r[1]).doubleValue() : null,
-                r[2] != null ? ((Number) r[2]).doubleValue() : null))
+                r[2] != null ? ((Number) r[2]).doubleValue() : null,
+                r[3] != null ? ((Number) r[3]).doubleValue() : null,
+                r[4] != null ? ((Number) r[4]).doubleValue() : null))
             .toList();
 
-        Instant imageCutoff = asOf.minus(Duration.ofHours(48));
-        @SuppressWarnings("unchecked")
-        List<Object[]> imgRows = entityManager.createNativeQuery(
-            "SELECT id, captured_at, model_version, predicted_class, confidence, class_scores::text "
-                + "FROM leaf_image "
-                + "WHERE cycle_id = :cycleId AND processing_status = 'SUCCEEDED' "
-                + "AND captured_at >= :cutoff AND captured_at <= :asOf "
-                + "ORDER BY captured_at DESC LIMIT 1")
-            .setParameter("cycleId", cycleId)
-            .setParameter("cutoff", Timestamp.from(imageCutoff))
-            .setParameter("asOf", Timestamp.from(asOf))
-            .getResultList();
-
-        DiseaseRiskCalculator.ImageEvidence imageEvidence = null;
-        UUID linkedImageId = null;
-        if (!imgRows.isEmpty()) {
-            Object[] ir = imgRows.getFirst();
-            linkedImageId = toUuid(ir[0]);
+        List<DiseaseRiskCalculator.ImageEvidence> images = new ArrayList<>();
+        if (!"BACTERIAL_SPOT".equals(hazardType)) {
+            Instant imageCutoff = asOf.minus(Duration.ofHours(48));
+            @SuppressWarnings("unchecked")
+            List<Object[]> imgRows = entityManager.createNativeQuery(
+                "SELECT id, captured_at, model_version, predicted_class, confidence, class_scores::text "
+                    + "FROM leaf_image "
+                    + "WHERE cycle_id = :cycleId "
+                    + "AND processing_status = 'SUCCEEDED' "
+                    + "AND captured_at >= :cutoff AND captured_at <= :asOf")
+                .setParameter("cycleId", cycleId)
+                .setParameter("cutoff", Timestamp.from(imageCutoff))
+                .setParameter("asOf", Timestamp.from(asOf))
+                .getResultList();
             String aiClass = DiseaseRiskCalculator.aiClassFor(hazardType);
-            Map<String, Object> scoresMap = parseMap(ir[5]);
-            double prob = 0.0;
-            if (scoresMap.get(aiClass) instanceof Number n) {
-                prob = n.doubleValue();
-            } else if (ir[3] != null && aiClass.equals(ir[3].toString()) && ir[4] instanceof Number n) {
-                prob = n.doubleValue();
+            for (Object[] ir : imgRows) {
+                Map<String, Object> scoresMap = parseMap(ir[5]);
+                Double prob = null;
+                if (scoresMap.get(aiClass) instanceof Number n) prob = n.doubleValue();
+                else if (ir[3] != null && aiClass.equals(ir[3].toString())
+                    && ir[4] instanceof Number n) prob = n.doubleValue();
+                if (prob != null) images.add(new DiseaseRiskCalculator.ImageEvidence(
+                    ir[0].toString(), toInstant(ir[1]),
+                    ir[2] != null ? ir[2].toString() : "",
+                    ir[3] != null ? ir[3].toString() : "", prob));
             }
-            imageEvidence = new DiseaseRiskCalculator.ImageEvidence(
-                linkedImageId.toString(),
-                toInstant(ir[1]),
-                ir[2] != null ? ir[2].toString() : "unknown",
-                ir[3] != null ? ir[3].toString() : "unknown",
-                prob
-            );
         }
 
-        ActiveDamageMatrix damageMatrix = loadActiveDamageMatrix(farmId);
+        ActiveDamageMatrix damageMatrix = loadActiveDamageMatrix(farmId, hazardType);
         DiseaseRiskCalculator.EvaluationOutput output = DiseaseRiskCalculator.evaluate(
-            hazardType, growthStage, asOf, envPoints, imageEvidence, damageMatrix.stageImpacts());
+            hazardType, growthStage, asOf, envPoints, images, damageMatrix.stageImpacts());
+        List<Object[]> sourceRows = entityManager.createNativeQuery(
+            "SELECT metric, source_id FROM observation "
+                + "WHERE zone_id = :zoneId AND quality_status = 'VALID' "
+                + "AND metric IN ('air_temperature', 'relative_humidity', "
+                + "'leaf_wetness_1h', 'rainfall_1h') "
+                + "AND observed_at > :windowStart AND observed_at <= :windowEnd "
+                + "GROUP BY metric, source_id")
+            .setParameter("zoneId", zoneId)
+            .setParameter("windowStart", Timestamp.from(windowStart))
+            .setParameter("windowEnd", Timestamp.from(windowEnd))
+            .getResultList();
+        Map<String, List<String>> inputSources = new LinkedHashMap<>();
+        for (Object[] source : sourceRows) {
+            inputSources.computeIfAbsent(source[0].toString(), ignored -> new ArrayList<>())
+                .add(source[1].toString());
+        }
+        Map<String, Object> trace = new LinkedHashMap<>(output.trace());
+        trace.put("inputSources", inputSources);
 
         HazardAssessment saved = new HazardAssessment(
             cycleId,
@@ -227,12 +243,103 @@ class RiskService {
             output.riskIndex(),
             output.riskLevel(),
             output.status(),
-            List.of(),
+            List.of(Map.of("windowStart", windowStart.toString(),
+                "windowEnd", windowEnd.toString(), "hourlyObservationCount", obsRows.size(),
+                "sources", inputSources)),
             output.parameters(),
             output.missingReasons(),
-            output.trace()
+            trace
         );
-        saved.imageId = linkedImageId;
+        if (trace.get("imageId") instanceof String imageId) {
+            saved.imageId = UUID.fromString(imageId);
+        }
+        entityManager.persist(saved);
+        return toView(saved);
+    }
+
+    @Transactional
+    AssessmentView assessWaterDeficit(UUID cycleId, UUID zoneId, UUID farmId,
+                                      String growthStage, Instant asOf) {
+        List<Object[]> cycleRows = entityManager.createNativeQuery(
+            "SELECT c.planting_date, f.timezone FROM crop_cycle c "
+                + "JOIN zone z ON z.id = c.zone_id JOIN farm f ON f.id = z.farm_id "
+                + "WHERE c.id = :cycleId")
+            .setParameter("cycleId", cycleId).getResultList();
+        Object[] cycle = cycleRows.getFirst();
+        java.time.LocalDate transplantDate = cycle[0] instanceof java.time.LocalDate date
+            ? date : cycle[0] instanceof java.sql.Date sqlDate
+                ? sqlDate.toLocalDate() : java.time.LocalDate.parse(cycle[0].toString());
+        java.time.LocalDate assessmentDate = asOf.atZone(ZoneId.of(cycle[1].toString())).toLocalDate();
+        double rootDepth = WaterDeficitCalculator.rootDepthM(transplantDate, assessmentDate);
+        Instant freshnessStart = asOf.minus(Duration.ofHours(
+            WaterDeficitCalculator.MAX_OBSERVATION_AGE_HOURS));
+
+        List<Object[]> soilRows = entityManager.createNativeQuery(
+            "SELECT depth_from_m, depth_to_m, field_capacity, wilting_point, parameter_source, sampled_at "
+                + "FROM zone_soil_layer WHERE zone_id = :zoneId ORDER BY depth_from_m")
+            .setParameter("zoneId", zoneId).getResultList();
+        boolean referenceSoilProfile = soilRows.isEmpty();
+        if (referenceSoilProfile) {
+            List<Object[]> channelDepths = entityManager.createNativeQuery(
+                "SELECT DISTINCT depth_from_m, depth_to_m FROM sensor_channel "
+                    + "WHERE zone_id = :zoneId AND metric = 'soil_moisture' "
+                    + "AND status = 'ACTIVE' AND depth_from_m IS NOT NULL "
+                    + "AND depth_to_m IS NOT NULL ORDER BY depth_from_m, depth_to_m")
+                .setParameter("zoneId", zoneId).getResultList();
+            soilRows = channelDepths.stream()
+                .map(depth -> new Object[] {depth[0], depth[1],
+                    new BigDecimal("0.15"), new BigDecimal("0.07"),
+                    "Dinh 2023, Don Duong reference; simulated", null})
+                .toList();
+        }
+        List<WaterDeficitCalculator.Layer> layers = new ArrayList<>();
+        List<Map<String, Object>> inputSnapshot = new ArrayList<>();
+        for (Object[] soil : soilRows) {
+            BigDecimal from = (BigDecimal) soil[0];
+            BigDecimal to = (BigDecimal) soil[1];
+            if (from.doubleValue() >= rootDepth) break;
+            List<Object[]> measurements = entityManager.createNativeQuery(
+                "SELECT o.id, o.value, o.observed_at, c.id FROM observation o "
+                    + "JOIN sensor_channel c ON c.id = o.sensor_channel_id "
+                    + "WHERE o.zone_id = :zoneId AND c.zone_id = :zoneId "
+                    + "AND c.metric = 'soil_moisture' AND c.unit = 'm3/m3' "
+                    + "AND c.depth_from_m = :fromDepth AND c.depth_to_m = :toDepth "
+                    + "AND o.metric = 'soil_moisture' AND o.unit = 'm3/m3' "
+                    + "AND o.quality_status = 'VALID' AND o.observed_at >= :freshnessStart "
+                    + "AND o.observed_at <= :asOf ORDER BY o.observed_at DESC, o.received_at DESC LIMIT 1")
+                .setParameter("zoneId", zoneId)
+                .setParameter("fromDepth", from).setParameter("toDepth", to)
+                .setParameter("freshnessStart", Timestamp.from(freshnessStart))
+                .setParameter("asOf", Timestamp.from(asOf)).getResultList();
+            Object[] observation = measurements.isEmpty() ? null : measurements.getFirst();
+            Double vwc = observation == null ? null : ((Number) observation[1]).doubleValue();
+            String observationId = observation == null ? null : observation[0].toString();
+            String channelId = observation == null ? null : observation[3].toString();
+            layers.add(new WaterDeficitCalculator.Layer(from.doubleValue(), to.doubleValue(),
+                ((Number) soil[2]).doubleValue(), ((Number) soil[3]).doubleValue(),
+                vwc, observationId, channelId, soil[4].toString(),
+                soil[5] == null ? null : soil[5].toString()));
+            if (observation != null) {
+                inputSnapshot.add(Map.of(
+                    "observationId", observationId, "channelId", channelId,
+                    "observedAt", toInstant(observation[2]).toString(),
+                    "value", vwc, "unit", "m3/m3"));
+            }
+        }
+
+        ActiveDamageMatrix damageMatrix = loadActiveDamageMatrix(farmId, WaterDeficitCalculator.HAZARD_TYPE);
+        WaterDeficitCalculator.EvaluationOutput output = WaterDeficitCalculator.evaluate(
+            rootDepth, growthStage, layers, damageMatrix.stageImpacts());
+        Map<String, Object> parameters = new LinkedHashMap<>(output.parameters());
+        parameters.put("transplantDate", transplantDate.toString());
+        parameters.put("maxObservationAgeHours", WaterDeficitCalculator.MAX_OBSERVATION_AGE_HOURS);
+        parameters.put("soilProfileMethod",
+            referenceSoilProfile ? "REFERENCE_SIMULATED" : "ZONE_PROFILE");
+        HazardAssessment saved = new HazardAssessment(
+            cycleId, damageMatrix.versionId(), WaterDeficitCalculator.HAZARD_TYPE, asOf,
+            output.hazardIndex(), output.impactIndex(), output.riskIndex(),
+            output.riskLevel(), output.status(), inputSnapshot, parameters,
+            output.missingReasons(), output.trace());
         entityManager.persist(saved);
         return toView(saved);
     }
@@ -271,7 +378,7 @@ class RiskService {
         );
     }
 
-    private ActiveDamageMatrix loadActiveDamageMatrix(UUID farmId) {
+    private ActiveDamageMatrix loadActiveDamageMatrix(UUID farmId, String hazardType) {
         List<Object[]> rows = entityManager.createNativeQuery(
             "SELECT id, damage_rates::text FROM damage_matrix_version "
                 + "WHERE farm_id = :farmId AND status = 'ACTIVE' LIMIT 1")
@@ -287,7 +394,7 @@ class RiskService {
             List<Map<String, Object>> rates = objectMapper.readValue(
                 row[1].toString(), new TypeReference<>() {});
             for (Map<String, Object> rate : rates) {
-                if (HeatStressCalculator.HAZARD_TYPE.equals(rate.get("hazardType"))
+                if (hazardType.equals(rate.get("hazardType"))
                     && rate.get("growthStage") != null
                     && rate.get("impactIndex") instanceof Number num) {
                     impacts.put(rate.get("growthStage").toString(), num.doubleValue());

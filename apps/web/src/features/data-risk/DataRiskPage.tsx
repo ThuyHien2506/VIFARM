@@ -29,7 +29,7 @@ import vi from '../../locales/vi.json';
 type TabId = 'risk' | 'observations' | 'weather';
 
 type DataRiskPageProps = {
-  authorization: string;
+  csrfToken: string;
 };
 
 function currentLocalDateTimeInput(): string {
@@ -47,7 +47,7 @@ function toIsoStringOrNow(localValue: string): string {
   return Number.isNaN(parsed.getTime()) ? new Date().toISOString() : parsed.toISOString();
 }
 
-export function DataRiskPage({ authorization }: DataRiskPageProps) {
+export function DataRiskPage({ csrfToken }: DataRiskPageProps) {
   const [farms, setFarms] = useState<Farm[]>([]);
   const [zones, setZones] = useState<Zone[]>([]);
   const [cycles, setCycles] = useState<CropCycle[]>([]);
@@ -81,7 +81,7 @@ export function DataRiskPage({ authorization }: DataRiskPageProps) {
     let active = true;
     setLoading(true);
     setError('');
-    fetchFarms(authorization)
+    fetchFarms(csrfToken)
       .then((list) => {
         if (!active) return;
         setFarms(list);
@@ -96,7 +96,7 @@ export function DataRiskPage({ authorization }: DataRiskPageProps) {
     return () => {
       active = false;
     };
-  }, [authorization]);
+  }, [csrfToken]);
 
   useEffect(() => {
     if (!farmId) {
@@ -107,8 +107,8 @@ export function DataRiskPage({ authorization }: DataRiskPageProps) {
     }
     let active = true;
     Promise.all([
-      fetchZones(farmId, authorization),
-      fetchSourcesStatus(farmId, authorization),
+      fetchZones(farmId, csrfToken),
+      fetchSourcesStatus(farmId, csrfToken),
     ])
       .then(([zoneList, sourceList]) => {
         if (!active) return;
@@ -122,7 +122,7 @@ export function DataRiskPage({ authorization }: DataRiskPageProps) {
     return () => {
       active = false;
     };
-  }, [farmId, authorization]);
+  }, [farmId, csrfToken]);
 
   useEffect(() => {
     if (!zoneId) {
@@ -133,7 +133,7 @@ export function DataRiskPage({ authorization }: DataRiskPageProps) {
       return;
     }
     let active = true;
-    fetchCycles(zoneId, authorization)
+    fetchCycles(zoneId, csrfToken)
       .then((cycleList) => {
         if (!active) return;
         setCycles(cycleList);
@@ -145,28 +145,28 @@ export function DataRiskPage({ authorization }: DataRiskPageProps) {
     return () => {
       active = false;
     };
-  }, [zoneId, authorization]);
+  }, [zoneId, csrfToken]);
 
   const loadObservations = useCallback(async () => {
     if (!zoneId) return;
-    const data = await fetchObservations(zoneId, authorization, obsMetricFilter || undefined);
+    const data = await fetchObservations(zoneId, csrfToken, obsMetricFilter || undefined);
     setObservations(data);
-  }, [zoneId, authorization, obsMetricFilter]);
+  }, [zoneId, csrfToken, obsMetricFilter]);
 
   const loadWeather = useCallback(async () => {
     if (!zoneId) return;
-    const data = await fetchWeather(zoneId, authorization, weatherMetricFilter || undefined);
+    const data = await fetchWeather(zoneId, csrfToken, weatherMetricFilter || undefined);
     setForecasts(data);
-  }, [zoneId, authorization, weatherMetricFilter]);
+  }, [zoneId, csrfToken, weatherMetricFilter]);
 
   const loadAssessments = useCallback(async () => {
     if (!cycleId) {
       setAssessments([]);
       return;
     }
-    const data = await fetchAssessments(cycleId, authorization);
+    const data = await fetchAssessments(cycleId, csrfToken);
     setAssessments(data);
-  }, [cycleId, authorization]);
+  }, [cycleId, csrfToken]);
 
   useEffect(() => {
     if (!zoneId) return;
@@ -187,7 +187,7 @@ export function DataRiskPage({ authorization }: DataRiskPageProps) {
     setError('');
     setRunningAssessment(true);
     try {
-      await runHeatStressAssessment(cycleId, toIsoStringOrNow(asOfLocal), authorization);
+      await runHeatStressAssessment(cycleId, toIsoStringOrNow(asOfLocal), csrfToken);
       await loadAssessments();
     } catch {
       setError(vi.dataRisk.actionError);
@@ -201,7 +201,7 @@ export function DataRiskPage({ authorization }: DataRiskPageProps) {
     setError('');
     setSyncingWeather(true);
     try {
-      await syncWeather(zoneId, authorization);
+      await syncWeather(zoneId, csrfToken);
       await loadWeather();
     } catch {
       setError(vi.dataRisk.actionError);
