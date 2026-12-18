@@ -640,7 +640,7 @@ select {
 
 .vf-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--vf-space-16);
 }
 
@@ -1116,53 +1116,103 @@ select {
   flex-direction: column;
 }
 
+.vf-sensor-panel .vf-panel-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--vf-border);
+}
+
 .vf-sensor-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
-  padding: 12px 0;
-  border-top: 1px solid var(--vf-border);
+  gap: 12px;
+  min-height: 70px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--vf-border);
+}
+
+.vf-sensor-description {
+  min-width: 0;
 }
 
 .vf-sensor-name {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--vf-text);
 }
 
 .vf-sensor-meta {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--vf-muted-text);
-  margin-top: 2px;
+  margin-top: 4px;
+  line-height: 1.35;
 }
 
 .vf-sensor-status {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  padding-top: 2px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
-.vf-sensor-status.is-online {
-  color: var(--vf-text);
+.vf-sensor-status.is-recent {
+  color: var(--vf-success-fg);
 }
 
-.vf-sensor-status.is-offline {
+.vf-sensor-status.is-stale {
   color: var(--vf-error-fg);
-  font-weight: 500;
+}
+
+.vf-sensor-status.is-missing {
+  color: var(--vf-muted-text);
 }
 
 .vf-status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: currentColor;
 }
 
-.vf-sensor-status.is-online .vf-status-dot {
-  background: var(--vf-success-fg);
+.vf-sensor-source-note {
+  padding-top: 10px;
+  font-size: 11px;
+  color: var(--vf-muted-text);
+}
+
+.vf-observation-log summary {
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.vf-observation-log-count {
+  color: var(--vf-muted-text);
+  font-weight: 400;
+}
+
+.vf-observation-log-body {
+  margin-top: 16px;
+}
+
+.vf-log-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.vf-log-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
 }
 
 /* Badges, Notices, Tables, Trace */
@@ -1221,6 +1271,97 @@ select {
 
 .vf-table-wrap {
   overflow-x: auto;
+}
+
+.vf-forecast-highlights,
+.vf-forecast-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vf-forecast-highlights > div,
+.vf-forecast-chart-card {
+  min-width: 0;
+  border: 1px solid var(--vf-border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.vf-forecast-highlights > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vf-forecast-highlights strong,
+.vf-forecast-chart-head strong {
+  font-size: 13px;
+  color: var(--vf-text);
+}
+
+.vf-forecast-highlights span,
+.vf-forecast-chart-head span {
+  font-size: 13px;
+  color: var(--vf-muted-text);
+  overflow-wrap: anywhere;
+}
+
+.vf-forecast-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.vf-forecast-charts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+
+.vf-forecast-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+
+.vf-forecast-gridline {
+  stroke: var(--vf-border);
+  stroke-width: 1;
+}
+
+.vf-forecast-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  color: var(--vf-muted-text);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.vf-forecast-axis span {
+  min-width: 0;
+}
+
+.vf-forecast-table-title {
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+
+.vf-forecast-table {
+  min-width: 690px;
+}
+
+@media (max-width: 900px) {
+  .vf-forecast-highlights,
+  .vf-forecast-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vf-log-pagination {
+    flex-wrap: wrap;
+  }
 }
 
 .vf-table {

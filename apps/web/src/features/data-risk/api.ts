@@ -35,8 +35,11 @@ export function fetchObservationVersion(zoneId: string, csrfToken: string): Prom
 
 export type SensorChannel = {
   id: string;
+  sourceId: string;
   channelKey: string;
   metric: string;
+  unit: string;
+  installationDepthM: number | null;
   depthFromM: number | null;
   depthToM: number | null;
   status: string;
@@ -78,6 +81,32 @@ export type WeatherForecast = {
   issuedAt: string;
   validAt: string;
   qualityStatus: string;
+};
+
+export type WeatherForecastPage = {
+  items: WeatherForecast[];
+  page: number;
+  size: number;
+  totalItems: number;
+  totalPages: number;
+  latestIssuedAt: string | null;
+};
+
+export type HourlyWeatherForecast = {
+  validAt: string;
+  temperature: number | null;
+  humidity: number | null;
+  precipitation: number | null;
+  windSpeed: number | null;
+};
+
+export type HourlyWeatherForecastPage = {
+  items: HourlyWeatherForecast[];
+  page: number;
+  size: number;
+  totalItems: number;
+  totalPages: number;
+  latestIssuedAt: string | null;
 };
 
 export type WeatherSyncResult = {
@@ -246,6 +275,39 @@ export function fetchWeather(
   return apiRequest<WeatherForecast[]>(
     `/api/zones/${zoneId}/weather${query ? `?${query}` : ''}`,
     csrfToken
+  );
+}
+
+export function fetchWeatherPage(
+  zoneId: string,
+  csrfToken: string,
+  options: { metric?: string; from: string; to: string; page: number; size: number }
+): Promise<WeatherForecastPage> {
+  const params = new URLSearchParams({
+    from: options.from,
+    to: options.to,
+    page: String(options.page),
+    size: String(options.size),
+  });
+  if (options.metric) params.set('metric', options.metric);
+  return apiRequest<WeatherForecastPage>(
+    `/api/zones/${zoneId}/weather/page?${params}`, csrfToken
+  );
+}
+
+export function fetchHourlyWeatherPage(
+  zoneId: string,
+  csrfToken: string,
+  options: { from: string; to: string; page: number; size: number }
+): Promise<HourlyWeatherForecastPage> {
+  const params = new URLSearchParams({
+    from: options.from,
+    to: options.to,
+    page: String(options.page),
+    size: String(options.size),
+  });
+  return apiRequest<HourlyWeatherForecastPage>(
+    `/api/zones/${zoneId}/weather/hourly/page?${params}`, csrfToken
   );
 }
 

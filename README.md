@@ -1,19 +1,20 @@
 # ViFarm
 
-ViFarm là hệ thống hỗ trợ Người quản lý theo dõi trang trại cà chua ngoài trời tại Lâm Đồng, đánh giá rủi ro từ dữ liệu canh tác và chuẩn bị công việc. Source hiện là **MVP đang phát triển**: đã có lát cắt đăng nhập, quan trắc và một số đánh giá rủi ro; luồng quy tắc → đề xuất → lập lịch → phê duyệt chưa hoàn chỉnh.
+ViFarm là hệ thống hỗ trợ Người quản lý theo dõi trang trại cà chua ngoài trời tại Lâm Đồng, đánh giá rủi ro từ dữ liệu canh tác và đề xuất công việc. **MVP hiện tại dừng ở đánh giá luật và tạo đề xuất**; lập lịch, phê duyệt và thực hiện công việc thuộc giai đoạn sau. Source đang phát triển: đăng nhập, quan trắc và đánh giá rủi ro đã có; luồng quy tắc → đề xuất chưa hoàn chỉnh.
 
 ## Xem nhanh trạng thái hiện tại
 
 | Phần | Đã có trong source | Còn thiếu hoặc cần kiểm chứng |
 | --- | --- | --- |
-| Web | Trang giới thiệu, đăng nhập Manager, Tổng quan, Rủi ro và Quan trắc; TanStack Query quản lý dữ liệu server, làm mới dữ liệu liên quan sau thao tác; màn Quan trắc kiểm tra dữ liệu mới mỗi 30 giây | Quy tắc, đề xuất, lập lịch và duyệt chưa có màn hoạt động; một số mục menu bị khóa |
+| Web | Trang giới thiệu, đăng nhập Manager, Tổng quan, Rủi ro và Quan trắc; TanStack Query quản lý dữ liệu server; màn Quan trắc kiểm tra dữ liệu mới mỗi 30 giây | Chưa có màn Quy tắc và Đề xuất hoạt động; một số mục menu bị khóa |
 | Tài khoản | Core quản lý phiên phía máy chủ; Web dùng cookie `HttpOnly`, CSRF token, không lưu thông tin xác thực trong `localStorage` và hủy phiên khi đăng xuất; HTTP Basic vẫn được hỗ trợ cho API/client tích hợp | Bật `VIFARM_SESSION_COOKIE_SECURE=true` khi triển khai qua HTTPS; chưa có kiểm thử trình duyệt end-to-end |
 | Dữ liệu canh tác | API trang trại/lô/vụ/giai đoạn, nguồn IoT, quan trắc, kênh cảm biến, trạng thái nguồn và lỗi tiếp nhận | Cần tiếp tục kiểm chứng với thiết bị thật và triển khai MQTT/PostgreSQL |
-| Thời tiết và rủi ro | Đồng bộ dự báo và đọc lịch sử Open-Meteo; đánh giá stress nhiệt, mối nguy bệnh và thiếu nước; API tổng hợp rủi ro | Ngưỡng, độ phủ và thông số đất cần tiếp tục đối chiếu báo cáo, nguồn khoa học và dữ liệu thực địa; thiếu hồ sơ đất có thể dùng giá trị tham chiếu mô phỏng |
-| Ảnh lá | Endpoint nhận kết quả ảnh giả lập và endpoint chuyển ảnh đến AI Service; có `services/ai-service/src/serve.py` | Web không có luồng upload ảnh trong MVP; AI Service và tích hợp suy luận chưa được kiểm thử end-to-end ở đây |
+| Thời tiết và rủi ro | Đồng bộ và hiển thị dự báo Open-Meteo theo giờ, đọc lịch sử thời tiết; đánh giá stress nhiệt, mối nguy bệnh và thiếu nước; API tổng hợp rủi ro | Một số ngưỡng và mốc chuẩn hóa trong code cần chốt rõ với báo cáo trước khi dùng để sinh đề xuất |
+| Ảnh lá | API nhận ảnh, lưu tệp, gọi AI Service và trả kết quả phân loại; đã thử luồng tải ảnh qua Swagger và xem kết quả trên Web. API kết quả giả lập dành cho kiểm thử có chủ ý | Ảnh được gửi qua API trong đợt này; chưa có Mobile để công nhân tải ảnh |
+| Quy tắc và đề xuất | Schema có phiên bản luật, bản ghi xét luật và đề xuất công việc | Chưa có API/màn cấu hình luật, thực thi DMN, lượt xét luật 06:00/14:00, chống sinh trùng và tạo đề xuất từ luật |
 | Demo | Seed Manager, trang trại, lô, vụ, nguồn và tài nguyên; simulator có kịch bản môi trường, bệnh và độ ẩm đất | Số liệu seed/kịch bản phục vụ phát triển và kiểm thử, không thay thế dữ liệu thực địa |
 
-MVP dự kiến gồm năm màn: **Đăng nhập**, **Dữ liệu và rủi ro**, **Quy tắc**, **Đề xuất**, **Lập lịch và phê duyệt**. Đợt này chỉ dùng tài khoản Manager được cấp sẵn; không làm Mobile/Worker, đăng ký/khôi phục mật khẩu, upload ảnh trên Web, What-if, màn chỉnh AHP, tự động duyệt hay tự động tái lập lịch. Khi tới SAW, dùng bộ trọng số mặc định từ khảo sát chuyên gia; source hiện chưa seed bộ trọng số này.
+**Đích của MVP hiện tại:** Manager đăng nhập, xem dữ liệu IoT/dự báo/ảnh và kết quả rủi ro; tạo, sửa, kiểm tra, kích hoạt luật; bấm đánh giá ngay hoặc để hệ thống xét định kỳ; xem các luật khớp và đề xuất công việc được tạo mà không sinh trùng. Phần Web tương ứng gồm **Đăng nhập**, **Dữ liệu và rủi ro**, **Quy tắc** và **Đề xuất**. Tạo đề xuất là điểm dừng của luồng này: chưa tính điểm SAW, lập lịch, phân công hay phê duyệt. Mobile/Worker, đăng ký/khôi phục mật khẩu, upload ảnh trên Web, What-if, màn chỉnh AHP và tự động tái lập lịch cũng nằm ngoài đợt này.
 
 ## Chạy nhanh trên Windows
 
@@ -24,13 +25,13 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 docker compose -f infra/compose/docker-compose.yml up --build -d postgres core
 ```
 
-Chạy thêm AI Service (không có thì core dùng kết quả giả):
+Chạy thêm AI Service để phân tích ảnh:
 
 ```powershell
 docker compose -f infra/compose/docker-compose.yml up --build -d ai
 ```
 
-AI Service cần trọng số ở `services/ai-service/models/convnext_base/best_fp16.pt`, link tải trong [README AI](services/ai-service/README.md). Thiếu file thì AI trả kết quả giả, `modelVersion` có chữ `dev-fallback`.
+AI Service cần trọng số ở `services/ai-service/models/convnext_base/best_fp16.pt`, link tải trong [README AI](services/ai-service/README.md). Kiểm tra <http://127.0.0.1:8000/health> có `modelLoaded: true` trước khi gửi ảnh. Core từ chối kết quả fallback khi mô hình chưa nạp; không dùng kết quả giả như kết quả suy luận thật.
 
 Trên **volume PostgreSQL mới**, Docker chạy `infra/db/reset-schema.sql` khi tạo volume và backend profile `dev` nạp dữ liệu mẫu. Với volume đã có sẵn, áp dụng các migration còn thiếu theo thứ tự trước khi khởi động Core:
 
@@ -83,7 +84,7 @@ docs/                      Phân tích và kế hoạch hiện thực MVP
 report/                    Báo cáo LaTeX
 ```
 
-Chi tiết phạm vi và API dự kiến: [MVP_IMPLEMENTATION_HANDOFF.md](docs/MVP_IMPLEMENTATION_HANDOFF.md). Cách biên dịch báo cáo: [report/README.md](report/README.md).
+Phân tích và API dự kiến ban đầu: [MVP_IMPLEMENTATION_HANDOFF.md](docs/MVP_IMPLEMENTATION_HANDOFF.md); tài liệu này còn mô tả các bước sau điểm dừng MVP hiện tại. Cách biên dịch báo cáo: [report/README.md](report/README.md).
 
 ## Kiểm tra source
 
@@ -95,6 +96,6 @@ Set-Location D:\DACN
 python -m unittest discover -s services\iot-gateway -p "test_*.py"
 ```
 
-Kiểm tra gần nhất (17/12/2026): **26 test Core**, **8 test IoT**, Web lint/TypeScript/production build đều qua. Smoke test `python scripts/smoke_auth.py` với Core đang chạy và `.env` hợp lệ xác nhận đăng nhập session, API được bảo vệ, CSRF, logout và hủy phiên. Chưa có kiểm thử trình duyệt end-to-end cho toàn bộ Web → API → PostgreSQL → MQTT/AI. Báo cáo LaTeX tạo được PDF nhưng còn 6 trích dẫn chưa có mục tài liệu tham khảo; xem [README biên dịch báo cáo](report/README.md).
+Lần kiểm tra gần nhất: Core test, Web lint/TypeScript/production build và smoke test `python scripts/smoke_auth.py http://127.0.0.1:8080` đều qua. Smoke test xác nhận đăng nhập session, API được bảo vệ, CSRF, phân trang dự báo theo giờ, logout và hủy phiên. Đã kiểm tra luồng ảnh Swagger → AI → Web; chưa có kiểm thử end-to-end cho toàn bộ IoT → risk → luật → đề xuất vì phần luật và đề xuất chưa hiện thực. Cách kiểm tra bản PDF xem [README biên dịch báo cáo](report/README.md).
 
 **Quy ước code:** tên biến, class, API, comment và log viết tiếng Anh; nội dung giao diện và tài liệu dự án có thể viết tiếng Việt. Java Checkstyle và script `scripts/lint-code-language.mjs` kiểm tra quy ước ký tự trong source.

@@ -29,15 +29,15 @@ def write_observations(path, hours, include_leaf, bacterial=False,
         temperature = 27 if bacterial else (24 if hour < 12 else 29)
         humidity = 94 if wet else 72
         readings = [
-            ("air_temperature", temperature, "degC", None),
-            ("rainfall_1h", 2.0 if wet and hour == 0 else 0.0, "mm", None),
+            ("air_temperature", temperature, "degC", "khu-c-air_temperature"),
+            ("rainfall_1h", 2.0 if wet and hour == 0 else 0.0, "mm", "khu-c-rainfall_1h"),
         ]
         if include_rh:
-            readings.append(("relative_humidity", humidity, "percent", None))
+            readings.append(("relative_humidity", humidity, "percent", "khu-c-relative_humidity"))
         if include_leaf and (not partial_leaf or index % 2 == 0):
             readings.append(("leaf_wetness_1h", 60 if wet else 0, "min", LEAF_CHANNEL))
         if index % 6 == 0:
-            readings.append(("wind_speed", 12, "km/h", None))
+            readings.append(("wind_speed", 12, "km/h", "khu-c-wind_speed"))
         for metric, value, unit, channel in readings:
             sheet.append((FARM, ZONE, SOURCE, f"{path.stem}-{index}-{metric}",
                           at, metric, value, unit, channel))

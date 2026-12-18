@@ -61,6 +61,40 @@ class WeatherController {
         return weatherService.listForecasts(farmId, metric, from, to);
     }
 
+    @GetMapping("/zones/{zoneId}/weather/page")
+    @Transactional(readOnly = true)
+    @Operation(summary = "Page the latest Open-Meteo forecast run for a zone's farm")
+    WeatherService.ForecastPageView page(@PathVariable UUID zoneId,
+                                        @RequestParam(required = false) String metric,
+                                        @RequestParam(required = false) Instant from,
+                                        @RequestParam(required = false) Instant to,
+                                        @RequestParam(defaultValue = "0") int page,
+                                        @RequestParam(defaultValue = "20") int size,
+                                        Principal principal) {
+        if (page < 0 || size < 1 || size > 100 ||
+            (from != null && to != null && from.isAfter(to))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid weather page or time range");
+        }
+        UUID farmId = requireOwnedZoneFarmId(zoneId, principal);
+        return weatherService.listForecastsPage(farmId, metric, from, to, page, size);
+    }
+
+    @GetMapping("/zones/{zoneId}/weather/hourly/page")
+    @Transactional(readOnly = true)
+    @Operation(summary = "Page the latest Open-Meteo forecast by hour, with metrics in one row")
+    WeatherService.HourlyForecastPageView hourlyPage(@PathVariable UUID zoneId,
+                                                      @RequestParam Instant from,
+                                                      @RequestParam Instant to,
+                                                      @RequestParam(defaultValue = "0") int page,
+                                                      @RequestParam(defaultValue = "20") int size,
+                                                      Principal principal) {
+        if (page < 0 || size < 1 || size > 100 || from.isAfter(to)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid weather page or time range");
+        }
+        UUID farmId = requireOwnedZoneFarmId(zoneId, principal);
+        return weatherService.listHourlyForecastsPage(farmId, from, to, page, size);
+    }
+
     @GetMapping("/zones/{zoneId}/weather/history")
     @Operation(summary = "Get Open-Meteo hourly historical reanalysis; not an IoT observation")
     List<WeatherService.HistoricalView> history(@PathVariable UUID zoneId,

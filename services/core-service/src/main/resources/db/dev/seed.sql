@@ -87,6 +87,36 @@ WHERE f.name = 'ViFarm Dev Farm' AND z.name = 'Dev Zone A'
   AND u.username LIKE 'dev-manager-%'
 ON CONFLICT (source_id, channel_key) DO NOTHING;
 
+-- Shared simulator measurements are separate logical channels under one source.
+INSERT INTO sensor_channel (source_id, zone_id, channel_key, metric, unit)
+SELECT ds.id, z.id, lower(replace(z.name, ' ', '-')) || '-' || c.metric,
+       c.metric, c.unit
+FROM zone z JOIN farm f ON f.id = z.farm_id
+JOIN manager m ON m.user_id = f.manager_id
+JOIN app_user u ON u.id = m.user_id
+JOIN data_source ds ON ds.farm_id = f.id AND ds.name = 'Dev Sensor Simulator'
+CROSS JOIN (VALUES
+  ('air_temperature', 'degC'),
+  ('relative_humidity', 'percent'),
+  ('rainfall_1h', 'mm'),
+  ('wind_speed', 'km/h')
+) AS c(metric, unit)
+WHERE f.name = 'ViFarm Dev Farm'
+  AND z.name = 'Dev Zone A'
+  AND u.username LIKE 'dev-manager-%'
+ON CONFLICT (source_id, channel_key) DO NOTHING;
+
+-- Attach previously ingested demo observations to their logical channels.
+UPDATE observation o SET sensor_channel_id = sc.id
+FROM sensor_channel sc
+JOIN zone z ON z.id = sc.zone_id
+JOIN farm f ON f.id = z.farm_id
+WHERE o.source_id = sc.source_id AND o.zone_id = sc.zone_id
+  AND o.metric = sc.metric AND o.unit = sc.unit
+  AND o.sensor_channel_id IS NULL
+  AND sc.metric IN ('air_temperature', 'relative_humidity', 'rainfall_1h', 'wind_speed')
+  AND f.name = 'ViFarm Dev Farm';
+
 INSERT INTO damage_matrix_version (farm_id, version_no, status, effective_from, damage_rates)
 SELECT farm.id, 1, 'ACTIVE', now(),
   '[
@@ -198,6 +228,33 @@ CROSS JOIN (VALUES
 WHERE f.name = 'ViFarm Dev Farm' AND z.name = 'Khu C'
   AND u.username LIKE 'dev-manager-%'
 ON CONFLICT (source_id, channel_key) DO NOTHING;
+
+INSERT INTO sensor_channel (source_id, zone_id, channel_key, metric, unit)
+SELECT ds.id, z.id, lower(replace(z.name, ' ', '-')) || '-' || c.metric,
+       c.metric, c.unit
+FROM zone z JOIN farm f ON f.id = z.farm_id
+JOIN manager m ON m.user_id = f.manager_id
+JOIN app_user u ON u.id = m.user_id
+JOIN data_source ds ON ds.farm_id = f.id AND ds.name = 'Dev Sensor Simulator'
+CROSS JOIN (VALUES
+  ('air_temperature', 'degC'),
+  ('relative_humidity', 'percent'),
+  ('rainfall_1h', 'mm'),
+  ('wind_speed', 'km/h')
+) AS c(metric, unit)
+WHERE f.name = 'ViFarm Dev Farm' AND z.name IN ('Khu B', 'Khu C')
+  AND u.username LIKE 'dev-manager-%'
+ON CONFLICT (source_id, channel_key) DO NOTHING;
+
+UPDATE observation o SET sensor_channel_id = sc.id
+FROM sensor_channel sc
+JOIN zone z ON z.id = sc.zone_id
+JOIN farm f ON f.id = z.farm_id
+WHERE o.source_id = sc.source_id AND o.zone_id = sc.zone_id
+  AND o.metric = sc.metric AND o.unit = sc.unit
+  AND o.sensor_channel_id IS NULL
+  AND sc.metric IN ('air_temperature', 'relative_humidity', 'rainfall_1h', 'wind_speed')
+  AND f.name = 'ViFarm Dev Farm';
 
 INSERT INTO sensor_channel (source_id, zone_id, channel_key, metric, unit)
 SELECT ds.id, z.id, 'khu-c-leaf-wetness', 'leaf_wetness_1h', 'min'

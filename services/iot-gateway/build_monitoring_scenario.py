@@ -26,12 +26,12 @@ def main():
         shallow_vwc = round(0.125 - hour * 0.00025 + (0.012 if hour >= 55 else 0), 4)
         deep_vwc = round(0.135 - hour * 0.00015 + (0.007 if hour >= 55 else 0), 4)
         readings = (
-            ("air_temperature", temperature, "degC", None),
-            ("relative_humidity", humidity, "percent", None),
-            ("rainfall_1h", rainfall, "mm", None),
+            ("air_temperature", temperature, "degC", "dev-zone-a-air_temperature"),
+            ("relative_humidity", humidity, "percent", "dev-zone-a-relative_humidity"),
+            ("rainfall_1h", rainfall, "mm", "dev-zone-a-rainfall_1h"),
             ("soil_moisture", shallow_vwc, "m3/m3", "soil-10cm"),
             ("soil_moisture", deep_vwc, "m3/m3", "soil-40cm"),
-            ("wind_speed", 10 if daytime else 5, "km/h", None),
+            ("wind_speed", 10 if daytime else 5, "km/h", "dev-zone-a-wind_speed"),
         )
         for metric, value, unit, channel in readings:
             sheet.append(("ViFarm Dev Farm", "Dev Zone A", "Dev Sensor Simulator",
