@@ -994,6 +994,7 @@ việc kiểm tra tính khả thi và các ràng buộc
 nguồn lực của công việc.
 
 \subsubsection{Tối ưu hóa lập lịch và tái lập lịch}
+\label{sec:vf-scheduling-design}
 
 Nút tối ưu ở Hình~\ref{fig:activity_scheduling_approval} nhận tập công việc ứng viên, điểm ưu tiên, thời lượng, cửa sổ được phép, các yêu cầu ghim và nguồn lực còn khả dụng. Bài toán ViFarm cho phép chọn một tập con công việc để bố trí trong ngày. Nhân công và thiết bị có giới hạn sử dụng đồng thời. Vật tư và nước được quản lý theo lượng khả dụng trong kỳ lập lịch.
 
@@ -1049,6 +1050,7 @@ Một heuristic sinh lịch tuần tự theo thứ tự giảm dần của $P_i$
 Bộ giải CP-SAT nhận thời gian và hệ số ở miền số nguyên, với giới hạn tìm kiếm 10 giây theo NFR-02. Ràng buộc~\eqref{eq:vf-nooverlap} và~\eqref{eq:vf-cumulative} được biểu diễn trực tiếp bằng ràng buộc NoOverlap và Cumulative trên biến khoảng tùy chọn của CP-SAT. Giới hạn 10 giây được chia cho các mức của hàm mục tiêu; khi một mức dừng ở trạng thái khả thi nhưng chưa chứng minh tối ưu, giá trị tìm được được giữ làm ràng buộc cho mức sau và trạng thái của từng mức được ghi vào dấu vết lập lịch. Trạng thái có nghiệm khả thi cho phép trình bày phương án đã tìm thấy. Trạng thái chưa xác định sau giới hạn thời gian được hiển thị riêng với kết luận vô nghiệm. Khi tái lập lịch, công việc đang thực hiện và đã hoàn thành được giữ nguyên, còn phần chưa thực hiện được xét lại cùng nguồn lực cập nhật và các điều kiện ghim còn hiệu lực.
 
 \subsubsection{Truy vết và giải thích quyết định}
+\label{sec:vf-traceability-design}
 
 ViFarm lưu căn cứ ở từng bước để Người quản lý truy từ lịch đã duyệt về đề xuất, điểm ưu tiên, luật và dữ liệu đầu vào.
 
@@ -1429,138 +1431,193 @@ Khi lập lịch, bộ giải chọn thời gian và công nhân cho từng vi�
 
 \subsection{Thiết kế giao diện người dùng}
 
-Giao diện người dùng của ViFarm được thiết kế trên Figma,
-bao gồm ứng dụng Web dành cho Người quản lý và ứng dụng
-Mobile dành cho Công nhân. Thiết kế hướng đến sự nhất quán
-về bố cục, màu sắc và các thành phần giao diện, đồng thời
-đáp ứng đặc điểm sử dụng của từng nhóm người dùng.
+Giao diện ViFarm được thiết kế trên Figma, gồm ứng dụng Web cho
+Người quản lý và ứng dụng Mobile cho Công nhân. Bản thiết kế
+(\href{https://www.figma.com/design/cd8xkgcVpbvxx7gKp9hHLD/ViFarm?node-id=1-2}
+{\textcolor{blue}{\underline{Figma -- ViFarm}}})
+gồm ba trang: \textit{System design} chứa hệ thống thiết kế dùng chung,
+\textit{Web} và \textit{mobile} chứa các màn hình được nhóm theo từng luồng
+nghiệp vụ. Số liệu trong các hình là dữ liệu minh họa của một trang trại
+trồng cà chua giả định với ba khu vực canh tác A, B và C.
+
+\subsubsection{Hệ thống thiết kế}
+
+Hệ thống thiết kế quy định các lựa chọn chung để
+mọi màn hình Web và Mobile nhất quán với nhau:
+
+\begin{itemize}
+    \item \textbf{Nền tảng:} bộ màu chủ đạo xanh lá, các màu cho trạng thái
+    (thành công, cảnh báo, lỗi, thông tin) và cho mức rủi ro (Thấp,
+    Trung bình, Cao, Chưa đủ dữ liệu); phông chữ Be Vietnam Pro;
+    khoảng cách theo bội số 4\,px; bộ icon Lucide. Trạng thái luôn có
+    nhãn chữ đi kèm, không chỉ phân biệt bằng màu.
+    \item \textbf{Component dùng chung:} nút, ô nhập và hộp chọn, nhãn
+    trạng thái, bảng, hộp thoại, thanh tiêu đề, thanh điều hướng,
+    hiệu ứng đang tải. Các component nghiệp vụ như dòng rủi ro,
+    điều kiện luật hay thẻ công việc được ghép từ các component này.
+\end{itemize}
 
 \subsubsection{Giao diện Web}
 
-Giao diện Web tập trung vào các chức năng quản lý trang trại,
-nguồn lực, theo dõi dữ liệu quan trắc và hỗ trợ ra quyết định.
-Các nhóm chức năng được tổ chức thông qua hệ thống điều hướng,
-giúp Người quản lý tiếp cận thông tin và thực hiện các nghiệp vụ
-tương ứng.
+Giao diện Web được thiết kế cho màn hình máy tính (khung 1440\,px)
+với một bố cục chung: thanh điều hướng bên trái chia chức năng thành
+các nhóm \textit{Theo dõi}, \textit{Công việc}, \textit{Phân tích} và
+\textit{Cấu hình}; thanh tiêu đề cho biết trang trại đang làm việc;
+vùng nội dung đặt thẻ chỉ số ở trên, bảng hoặc biểu đồ ở dưới;
+chi tiết và giải thích của một đối tượng mở trong panel bên phải
+để không rời khỏi danh sách đang xét.
 
-Đối với các chức năng hỗ trợ ra quyết định, giao diện được
-thiết kế theo trình tự từ đánh giá rủi ro, cấu hình luật,
-đề xuất công việc, tính điểm ưu tiên đến lập lịch.
-Các thông tin về dữ kiện đầu vào, phiên bản luật và đóng góp
-của các tiêu chí ưu tiên được trình bày nhằm hỗ trợ
-Người quản lý xem xét và giải thích kết quả.
+Luồng chính trên Web đi theo quy trình hỗ trợ ra quyết định:
+theo dõi dữ liệu quan trắc (Hình~\ref{fig:ui-web-monitoring})
+$\rightarrow$ xem kết quả đánh giá rủi ro và giải thích
+(Hình~\ref{fig:ui-web-risk}, \ref{fig:ui-web-risk-states})
+$\rightarrow$ cấu hình luật sinh việc (Hình~\ref{fig:ui-web-rule})
+$\rightarrow$ xem xét đề xuất và điểm ưu tiên (Hình~\ref{fig:ui-web-proposal})
+$\rightarrow$ chọn việc, lập lịch và phê duyệt
+(Hình~\ref{fig:ui-web-select}, \ref{fig:ui-web-scheduling})
+$\rightarrow$ theo dõi kế hoạch đã duyệt (Hình~\ref{fig:ui-web-plan}).
 
-Giao diện lập lịch biểu diễn phương án phân bổ trên trục
-thời gian theo các góc nhìn công việc, nhân lực, loại thiết bị
-và khu vực canh tác. Giao diện phân tích What-if hỗ trợ
-thiết lập các biến số kịch bản và so sánh kết quả mô phỏng
-với kế hoạch tham chiếu.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Images/Chuong5/ui/01-du-lieu-quan-trac.png}
+    \caption{Giao diện theo dõi dữ liệu quan trắc.}
+    \label{fig:ui-web-monitoring}
+\end{figure}
 
-Bản thiết kế giao diện Web đầy đủ được cung cấp tại:
-\href{https://www.figma.com/design/y595zFJXF61HY8JziDArt2/Untitled?node-id=0-1}
-{\textcolor{blue}{\underline{Figma -- ViFarm Web}}}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth,height=0.72\textheight,keepaspectratio]{Images/Chuong5/ui/02-rui-ro-panel.png}
+    \caption{Giao diện kết quả đánh giá rủi ro và panel giải thích.}
+    \label{fig:ui-web-risk}
+\end{figure}
 
-% Một số giao diện Web tiêu biểu được minh họa dưới đây.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Images/Chuong5/ui/03-trang-thai-thieu-du-lieu.png}
+    \caption{Panel giải thích rủi ro khi thiếu số đo (trái), không có ảnh lá (giữa)
+    và ảnh lá không xử lý được (phải).}
+    \label{fig:ui-web-risk-states}
+\end{figure}
 
-% % Thay bằng ảnh giao diện Dashboard
-% \begin{figure}[H]
-%     \centering
-%     \fbox{\rule{0pt}{6cm}\rule{0.95\textwidth}{0pt}}
-%     % \includegraphics[width=\textwidth]
-%     % {Images/Chuong5/UI_Web_Dashboard.png}
-%     \caption{Thiết kế giao diện tổng quan trang trại.}
-%     \label{fig:ui-web-dashboard}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.85\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/Chuong5/ui/04a-danh-sach-luat-4.10.png}
+        \caption{Danh sách luật sinh việc.}
+        \label{fig:ui-web-rule-list}
+    \end{subfigure}
 
-% % Thay bằng ảnh giao diện cấu hình luật
-% \begin{figure}[H]
-%     \centering
-%     \fbox{\rule{0pt}{6cm}\rule{0.95\textwidth}{0pt}}
-%     % \includegraphics[width=\textwidth]
-%     % {Images/Chuong5/UI_Web_Rule.png}
-%     \caption{Thiết kế giao diện cấu hình luật sinh công việc.}
-%     \label{fig:ui-web-rule}
-% \end{figure}
+    \vspace{6pt}
+    \begin{subfigure}{0.85\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/Chuong5/ui/04b-sua-luat-4.10b.png}
+        \caption{Sửa luật và lưu thành phiên bản mới.}
+        \label{fig:ui-web-rule-edit}
+    \end{subfigure}
+    \caption{Giao diện cấu hình luật sinh công việc.}
+    \label{fig:ui-web-rule}
+\end{figure}
 
-% % Thay bằng ảnh giao diện lập lịch
-% \begin{figure}[H]
-%     \centering
-%     \fbox{\rule{0pt}{6cm}\rule{0.95\textwidth}{0pt}}
-%     % \includegraphics[width=\textwidth]
-%     % {Images/Chuong5/UI_Web_Scheduling.png}
-%     \caption{Thiết kế giao diện lập lịch và phân bổ nguồn lực.}
-%     \label{fig:ui-web-scheduling}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Images/Chuong5/ui/05-de-xuat-8.1-panel-giai-thich.png}
+    \caption{Giao diện đề xuất công việc và panel giải thích điểm ưu tiên.}
+    \label{fig:ui-web-proposal}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Images/Chuong5/ui/06-chon-viec-nguon-luc-9.12.png}
+    \caption{Giao diện chọn công việc và tổng hợp nguồn lực trước khi lập lịch.}
+    \label{fig:ui-web-select}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Images/Chuong5/ui/07-phuong-an-9.6.png}
+    \caption{Giao diện phương án lập lịch trên trục thời gian.}
+    \label{fig:ui-web-scheduling}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Images/Chuong5/ui/08-ke-hoach-da-duyet-9.9-panel-viec.png}
+    \caption{Giao diện theo dõi kế hoạch đã duyệt.}
+    \label{fig:ui-web-plan}
+\end{figure}
 
 \subsubsection{Giao diện Mobile}
 
-Giao diện Mobile được thiết kế phù hợp với điều kiện
-sử dụng tại hiện trường, ưu tiên bố cục đơn giản,
-khả năng đọc thông tin và sự thuận tiện khi thao tác
-trên thiết bị di động.
+Giao diện Mobile được thiết kế cho điện thoại (khung 390\,px) và
+cho việc dùng tại hiện trường: bố cục một cột, chữ và nút thao tác lớn,
+thanh điều hướng dưới cùng gồm bốn mục \textit{Tổng quan},
+\textit{Công việc}, \textit{Ảnh lá} và \textit{Cá nhân}; nút thao tác
+chính được đặt ở cuối màn hình để dễ chạm bằng một tay. Khi mất kết nối,
+ứng dụng hiển thị thanh trạng thái kết nối để Công nhân biết dữ liệu
+chưa được gửi.
 
-Các chức năng chính bao gồm điểm danh, xem công việc
-được phân công, xác nhận bắt đầu và kết thúc công việc,
-ghi nhận kết quả thực hiện, lý do chưa hoàn thành và mức tiêu hao
-nguồn lực thực tế. Thông tin chi tiết công việc thể hiện
-khu vực canh tác, thời gian thực hiện, nguồn lực cần sử dụng
-và trạng thái hiện tại.
+Luồng chính trên Mobile đi theo một ca làm việc của Công nhân:
+điểm danh (Hình~\ref{fig:ui-mobile-home})
+$\rightarrow$ xem danh sách công việc được phân công
+(Hình~\ref{fig:ui-mobile-tasklist})
+$\rightarrow$ xem chi tiết và bắt đầu công việc
+(Hình~\ref{fig:ui-mobile-taskdetail})
+$\rightarrow$ xác nhận kết thúc và nhập lượng nguồn lực đã dùng
+(Hình~\ref{fig:ui-mobile-finish})
+$\rightarrow$ chụp ảnh lá và xem kết quả phân tích
+(Hình~\ref{fig:ui-mobile-leaf}, \ref{fig:ui-mobile-result}).
 
-Ứng dụng đồng thời hỗ trợ thu thập hình ảnh lá cây
-tại hiện trường, lựa chọn khu vực canh tác và theo dõi
-trạng thái xử lý hình ảnh. Khi kết nối bị gián đoạn,
-giao diện thông báo trạng thái kết nối, duy trì dữ liệu
-đang nhập trong phiên làm việc và hỗ trợ gửi lại
-khi kết nối được khôi phục.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/Chuong5/ui/m1-tong-quan.png}
+        \caption{Tổng quan và điểm danh.}
+        \label{fig:ui-mobile-home}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/Chuong5/ui/m2-danh-sach-cong-viec.png}
+        \caption{Danh sách công việc.}
+        \label{fig:ui-mobile-tasklist}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/Chuong5/ui/m3-chi-tiet-cong-viec.png}
+        \caption{Chi tiết công việc.}
+        \label{fig:ui-mobile-taskdetail}
+    \end{subfigure}
+    \caption{Giao diện tiếp nhận công việc.}
+    \label{fig:ui-mobile-task}
+\end{figure}
 
-Bản thiết kế giao diện Mobile đầy đủ được cung cấp tại:
-\href{https://www.figma.com/design/Rdxqd8ddu9sn4ucsGpyiib/ViFarm-Mobile-Operator?node-id=0-1}
-{\textcolor{blue}{\underline{Figma -- ViFarm Mobile}}}.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/Chuong5/ui/m4-xac-nhan-ket-thuc.png}
+        \caption{Xác nhận kết thúc.}
+        \label{fig:ui-mobile-finish}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/Chuong5/ui/m5-anh-la.png}
+        \caption{Ảnh lá.}
+        \label{fig:ui-mobile-leaf}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/Chuong5/ui/m6-ket-qua-phan-tich.png}
+        \caption{Kết quả phân tích ảnh lá.}
+        \label{fig:ui-mobile-result}
+    \end{subfigure}
+    \caption{Giao diện thực hiện công việc và thu thập ảnh lá.}
+    \label{fig:ui-mobile-execution}
+\end{figure}
 
-% Một số giao diện Mobile tiêu biểu được minh họa dưới đây.
-
-% % Thay bằng ảnh trang chủ, danh sách và chi tiết công việc
-% \begin{figure}[H]
-%     \centering
-%     \fbox{\rule{0pt}{8cm}\rule{0.28\textwidth}{0pt}}
-%     \hfill
-%     \fbox{\rule{0pt}{8cm}\rule{0.28\textwidth}{0pt}}
-%     \hfill
-%     \fbox{\rule{0pt}{8cm}\rule{0.28\textwidth}{0pt}}
-
-%     % \includegraphics[width=0.30\textwidth]
-%     % {Images/Chuong5/UI_Mobile_Home.png}
-%     % \hfill
-%     % \includegraphics[width=0.30\textwidth]
-%     % {Images/Chuong5/UI_Mobile_TaskList.png}
-%     % \hfill
-%     % \includegraphics[width=0.30\textwidth]
-%     % {Images/Chuong5/UI_Mobile_TaskDetail.png}
-
-%     \caption{Thiết kế giao diện tiếp nhận công việc của Công nhân.}
-%     \label{fig:ui-mobile-task}
-% \end{figure}
-
-% % Thay bằng ảnh thực hiện công việc, báo cáo và gửi ảnh lá
-% \begin{figure}[H]
-%     \centering
-%     \fbox{\rule{0pt}{8cm}\rule{0.28\textwidth}{0pt}}
-%     \hfill
-%     \fbox{\rule{0pt}{8cm}\rule{0.28\textwidth}{0pt}}
-%     \hfill
-%     \fbox{\rule{0pt}{8cm}\rule{0.28\textwidth}{0pt}}
-
-%     % \includegraphics[width=0.30\textwidth]
-%     % {Images/Chuong5/UI_Mobile_Execution.png}
-%     % \hfill
-%     % \includegraphics[width=0.30\textwidth]
-%     % {Images/Chuong5/UI_Mobile_Report.png}
-%     % \hfill
-%     % \includegraphics[width=0.30\textwidth]
-%     % {Images/Chuong5/UI_Mobile_Capture.png}
-
-%     \caption{Thiết kế giao diện thực hiện công việc
-%     và thu thập dữ liệu tại hiện trường.}
-%     \label{fig:ui-mobile-execution}
-% \end{figure}
 
