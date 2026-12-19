@@ -419,10 +419,10 @@ CREATE TABLE recurring_rule_version (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   recurring_rule_id uuid NOT NULL REFERENCES recurring_rule(id),
   version_no integer NOT NULL CHECK (version_no > 0),
-  anchor_date date NOT NULL,
+  anchor_date date,
   repeat_unit varchar(24) NOT NULL
     CHECK (repeat_unit IN ('DAY','WEEK','STAGE')),
-  repeat_interval integer NOT NULL CHECK (repeat_interval > 0),
+  repeat_interval integer CHECK (repeat_interval > 0),
   zone_scope jsonb NOT NULL DEFAULT '"ALL"'::jsonb,
   stage_scope jsonb NOT NULL DEFAULT '"ALL"'::jsonb,
   action_spec jsonb NOT NULL CHECK (jsonb_typeof(action_spec) = 'object'),
@@ -431,6 +431,8 @@ CREATE TABLE recurring_rule_version (
   status varchar(24) NOT NULL DEFAULT 'DRAFT'
     CHECK (status IN ('DRAFT','ACTIVE','RETIRED')),
   UNIQUE (recurring_rule_id, version_no),
+  CHECK (repeat_unit = 'STAGE' OR
+         (anchor_date IS NOT NULL AND repeat_interval IS NOT NULL)),
   CHECK (effective_to IS NULL OR effective_to >= effective_from)
 );
 CREATE UNIQUE INDEX uq_recurring_active_version

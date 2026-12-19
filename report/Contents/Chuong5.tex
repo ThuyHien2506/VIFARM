@@ -4,61 +4,79 @@
 
 \subsubsection{Mô hình hóa quy trình nghiệp vụ}
 
-ViFarm được mô hình hóa thành sáu quy trình nghiệp vụ chính, phản ánh chuỗi xử lý từ tiếp nhận dữ liệu đầu vào, đánh giá rủi ro, sinh đề xuất công việc, lập kế hoạch tác nghiệp đến hỗ trợ ra quyết định. Các quy trình này được biểu diễn bằng Activity Diagram nhằm làm rõ trách nhiệm của các tác nhân tham gia và cách hệ thống phối hợp xử lý trong phạm vi canh tác cà chua ngoài trời.
+Các sơ đồ hoạt động dưới đây mô tả sáu nhóm quy trình của ViFarm, từ tiếp nhận dữ liệu đến hình thành và thực hiện kế hoạch. Mỗi sơ đồ tập trung vào điểm kích hoạt, bước xử lý và kết quả của quy trình.
 
 \subsubsubsection{Quy trình tiếp nhận dữ liệu và đánh giá rủi ro}
 
-Dữ liệu thời tiết, quan trắc và ảnh lá được kiểm tra nguồn, thời điểm và chất lượng trước khi gắn với khu vực canh tác. Kết quả phân tích ảnh bổ sung bằng chứng; hệ thống đánh giá từng mối nguy trên những dữ kiện đủ tin cậy và lưu lại căn cứ để phục vụ bước sinh việc.
+Dữ liệu quan trắc, thời tiết và ảnh lá được tiếp nhận độc lập, kiểm tra rồi lưu cùng nguồn, thời điểm và khu vực áp dụng. Ảnh hợp lệ được phân tích sau khi tiếp nhận; dữ liệu mới không tự khởi chạy đánh giá rủi ro.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.9\textwidth]{Images/Chuong5/hinh_5_1_tiep_nhan_va_danh_gia_rui_ro.png}
-\caption{Quy trình tiếp nhận dữ liệu và đánh giá rủi ro.}
+\caption{Quy trình tiếp nhận dữ liệu quan trắc, thời tiết và ảnh lá.}
 \label{fig:activity_data_risk}
 \end{figure}
 
-\subsubsubsection{Quy trình cấu hình và quản lý luật sinh việc}
+Từ các dữ liệu đã tiếp nhận, hệ thống đánh giá rủi ro lúc 06:00 và 14:00 theo múi giờ trang trại, hoặc khi Người quản lý chọn \textit{Đánh giá lại ngay} hay chuẩn bị lịch. Mỗi mối nguy chỉ được tính trên dữ liệu còn hiệu lực. Nếu đủ đầu vào, hệ thống lưu kết quả và căn cứ đánh giá, kể cả khi mức rủi ro thấp; nếu chưa đủ, hệ thống ghi nhận trạng thái cùng dữ liệu còn thiếu để Người quản lý biết vì sao chưa thể tính, thay vì xem đó là không có rủi ro.
 
-Người quản lý thiết lập phạm vi, điều kiện và các hành động sinh việc của luật; mẫu công việc giúp điền sẵn thông tin và có thể được chỉnh trước khi lưu. Hệ thống kiểm tra cấu hình và chỉ dùng phiên bản luật đang hiệu lực cho các lượt xét tiếp theo.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Images/Chuong5/hinh_5_2_danh_gia_rui_ro.png}
+\caption{Quy trình đánh giá rủi ro theo lịch hoặc theo yêu cầu.}
+\label{fig:activity_risk_assessment}
+\end{figure}
+
+\subsubsubsection{Quy trình cấu hình luật rủi ro và việc định kỳ}
+
+Để chuyển kết quả đánh giá thành đề xuất công việc, Người quản lý khai báo phạm vi và điều kiện của luật. Với mỗi hành động sinh việc, họ có thể dùng mẫu công việc để điền sẵn nội dung hoặc nhập trực tiếp. Hệ thống kiểm tra cấu hình và chỉ đưa phiên bản luật vào sử dụng khi mô hình thực thi hợp lệ.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.9\textwidth]{Images/Chuong5/so_do_1_cau_hinh_luat.png}
-\caption{Quy trình cấu hình và quản lý luật sinh việc.}
+\caption{Quy trình cấu hình luật sinh việc theo rủi ro.}
 \label{fig:activity_rule_config}
 \end{figure}
 
-\subsubsubsection{Quy trình tự động duyệt công việc khẩn cấp}
-
-Người quản lý cấu hình loại việc được tự duyệt, ngưỡng điểm ưu tiên và thời gian chờ. Khi đề xuất đủ điểm, hệ thống vẫn phải kiểm tra thời gian chờ, nguồn lực và khả năng xếp lịch; chỉ trường hợp đáp ứng đầy đủ mới được phê duyệt và gửi phân công đến Công nhân. Các đề xuất khác chờ Người quản lý xem xét.
+Với việc định kỳ, Người quản lý chỉnh công việc từ mẫu hoặc khai báo trực tiếp, rồi xác định chu kỳ hay giai đoạn áp dụng. Hệ thống kiểm tra lịch và cấu hình trùng; phiên bản chưa kích hoạt không sinh việc.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.7\textwidth]{Images/Chuong5/hinh_5_5_tu_dong_duyet_viec_khan.png}
-\caption{Quy trình tự động duyệt công việc khẩn cấp.}
-\label{fig:activity_auto_approve}
+\includegraphics[width=0.85\textwidth,height=0.78\textheight,keepaspectratio]{Images/Chuong5/hinh_5_2_cau_hinh_viec_dinh_ky.png}
+\caption{Quy trình cấu hình việc định kỳ.}
+\label{fig:activity_recurring_config}
 \end{figure}
 
-\subsubsubsection{Quy trình xử lý rủi ro và sinh đề xuất công việc}
+\subsubsubsection{Quy trình sinh đề xuất công việc}
 
-Trong mỗi lượt xét, hệ thống so sánh các bản đánh giá rủi ro với luật còn hiệu lực; một luật khớp có thể sinh đề xuất theo nhiều hành động. Trước khi lưu, hệ thống kiểm tra nhu cầu tương đương đang xử lý để tránh sinh trùng. Những đề xuất có cùng thao tác, phạm vi và cửa sổ phù hợp mới được gộp, tính điểm ưu tiên và lưu căn cứ quyết định.
+Luật rủi ro được xét sau lượt đánh giá; việc định kỳ được xét lúc 06:00, khi Người quản lý đánh giá lại hoặc chuẩn bị lịch cho ngày được chọn. Hai nguồn hoạt động độc lập. Trước khi lưu đề xuất, hệ thống đối chiếu việc đang chờ và việc đã duyệt để tránh sinh trùng; đề xuất mất căn cứ được đánh dấu hết hiệu lực. Hệ thống đề nghị gộp các đề xuất còn hiệu lực và tương thích.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.7\textwidth]{Images/Chuong5/hinh_5_3_xu_ly_rui_ro_va_sinh_de_xuat.png}
-\caption{Quy trình xử lý rủi ro và sinh đề xuất công việc.}
+\includegraphics[width=0.75\textwidth,height=0.78\textheight,keepaspectratio]{Images/Chuong5/hinh_5_3_sinh_va_gop_de_xuat.png}
+\caption{Quy trình sinh và đề nghị gộp đề xuất công việc.}
 \label{fig:activity_task_generation}
 \end{figure}
 
 \subsubsubsection{Quy trình lập lịch và phê duyệt kế hoạch}
 
-Người quản lý chọn ngày, rà soát đề xuất rủi ro, việc định kỳ đến hạn và các Task cần tái lập lịch; có thể điều chỉnh định mức, ghim giờ bắt đầu hoặc công nhân. Bộ giải phân bổ thời gian và nguồn lực, đồng thời giữ lý do cho việc chưa xếp được. Người quản lý có thể yêu cầu chạy lại; chỉ phương án được phê duyệt mới trở thành lịch vận hành và được gửi đến Công nhân.
+Khi Người quản lý yêu cầu lập lịch, hệ thống cập nhật đề xuất theo Hình~\ref{fig:activity_task_generation}, rồi lấy phương án gộp và lịch đã duyệt. Rủi ro được đánh giá bằng dữ liệu hiện có; ngày được chọn dùng để lọc cửa sổ thực hiện. Người quản lý chọn, tách, thêm hoặc chỉnh việc và có thể ghim giờ, công nhân. Hệ thống kiểm tra yêu cầu ghim, giữ cố định phân công đã duyệt và lập lịch bất đồng bộ trên nguồn lực còn trống. Nếu chưa có phương án khả thi, hệ thống hiển thị trạng thái để Người quản lý chỉnh yêu cầu. Trước khi phê duyệt, hệ thống kiểm tra lại đề xuất, nguồn lực và lịch đã duyệt; chỉ phương án còn hợp lệ mới tạo công việc, phân công và gửi lịch.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.7\textwidth]{Images/Chuong5/hinh_5_4_lap_lich_va_phe_duyet.png}
 \caption{Quy trình lập lịch và phê duyệt kế hoạch.}
 \label{fig:activity_scheduling_approval}
+\end{figure}
+
+\subsubsubsection{Quy trình tự động duyệt công việc khẩn cấp}
+
+Việc khẩn chỉ được tự duyệt khi đúng loại việc, đạt ngưỡng điểm và đủ thời gian chờ đã cấu hình. Hết thời gian chờ, hệ thống kiểm tra lại căn cứ; nếu điều kiện đã mất, thời gian chờ được tính lại khi đề xuất đủ điều kiện. Công việc chỉ được xếp vào phần thời gian và nguồn lực còn trống, không đổi lịch đã duyệt. Nếu không xếp được, đề xuất chờ Người quản lý xem xét.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{Images/Chuong5/hinh_5_5_tu_dong_duyet_viec_khan.png}
+\caption{Quy trình tự động duyệt công việc khẩn cấp.}
+\label{fig:activity_auto_approve}
 \end{figure}
 
 \subsubsubsection{Quy trình phân tích kịch bản giả định}
@@ -140,7 +158,7 @@ Dựa trên tình trạng nguồn lực, số lượng thực tế và lượng 
 
 ViFarm tiếp nhận dữ liệu khí tượng từ Dịch vụ thời tiết và dữ liệu quan trắc từ IoT Gateway Simulator. Công nhân chụp hoặc chọn ảnh lá cây trên ứng dụng Mobile và gửi lên hệ thống để phân loại. Người quản lý xem kết quả phân loại và dữ liệu dùng để đánh giá rủi ro trên ứng dụng Web.
 
-Người quản lý có thể theo dõi dữ liệu thời tiết, dữ liệu quan trắc và kết quả đánh giá rủi ro tại các khu vực canh tác. Hệ thống đồng thời cho phép Người quản lý cấu hình ma trận thiệt hại nhằm xác định mức độ ảnh hưởng của từng mối nguy đối với các giai đoạn sinh trưởng của cây trồng.
+Người quản lý có thể theo dõi dữ liệu thời tiết, quan trắc và kết quả rủi ro tại từng khu vực, đồng thời yêu cầu đánh giá lại khi cần. Với mối nguy thiếu nước, Người quản lý cập nhật hồ sơ đất theo tầng để hệ thống sử dụng cùng số đo độ ẩm đất. Ma trận thiệt hại được cấu hình riêng theo mối nguy và giai đoạn sinh trưởng; các tham số của công thức đánh giá do hệ thống quản lý theo phiên bản.
 
 Thông tin về khả năng xuất hiện mối nguy và mức độ thiệt hại tương ứng là cơ sở để hệ thống xác định mức độ rủi ro, hỗ trợ nhận diện những nguy cơ có thể ảnh hưởng đến hoạt động sản xuất và cung cấp dữ liệu đầu vào cho quá trình xét luật sinh việc.
 
@@ -153,13 +171,13 @@ Thông tin về khả năng xuất hiện mối nguy và mức độ thiệt h�
 
 \noindent\textbf{Cấu hình công việc và mức ưu tiên}\par\nopagebreak
 
-Nhóm chức năng này cho phép Người quản lý thiết lập các mẫu công việc, cấu hình công việc định kỳ và xây dựng luật sinh việc phù hợp với đặc điểm canh tác của trang trại. Hệ thống hỗ trợ tra cứu, tạo mới, chỉnh sửa và xóa các cấu hình tương ứng, giúp Người quản lý chủ động điều chỉnh các thiết lập nghiệp vụ theo nhu cầu vận hành thực tế.
+Người quản lý thiết lập mẫu công việc, việc định kỳ và luật sinh việc để phù hợp với hoạt động canh tác. Các cấu hình có thể được sửa, kích hoạt hoặc vô hiệu hóa. Mẫu chưa được dùng, việc định kỳ chưa sinh đề xuất và luật chưa từng được xét có thể xóa; các phiên bản đã tham gia quyết định được giữ lại để truy vết.
 
 Bên cạnh đó, Người quản lý có thể xác định mức độ quan trọng tương đối giữa các tiêu chí đánh giá và xem bộ trọng số ưu tiên được hệ thống tính toán. Các cấu hình công việc và bộ trọng số ưu tiên là cơ sở để hệ thống hình thành đề xuất công việc, xác định mức độ ưu tiên và hỗ trợ quá trình lập lịch trong điều kiện nguồn lực hạn chế.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\textwidth]{Images/Chuong5/uc_04_mau_viec_dinh_ky_luat.png}
+    \includegraphics[width=0.8\textwidth,height=0.78\textheight,keepaspectratio]{Images/Chuong5/uc_04_mau_viec_dinh_ky_luat.png}
     \caption{Sơ đồ Use Case cấu hình công việc và mức ưu tiên.}
     \label{fig:usecase_template_rule}
 \end{figure}
@@ -350,7 +368,7 @@ Hình~\ref{fig:vf-model-flow} phân rã luồng dữ liệu thành sáu tiến t
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\linewidth,height=0.77\textheight,keepaspectratio]{Images/Chuong5/vifarm_dfd_muc_1_clean.png}
+\includegraphics[width=0.8\linewidth,height=0.77\textheight,keepaspectratio]{Images/Chuong5/vifarm_dfd_muc_1.png}
 \caption{Sơ đồ luồng dữ liệu mức 1 của luồng hỗ trợ quyết định ViFarm.}
 \label{fig:vf-model-flow}
 \end{figure}
@@ -484,81 +502,15 @@ Hai đại lượng có đơn vị $^\circ\mathrm{C}\cdot\mathrm{h}$. Hệ thố
 
 Mức phơi nhiễm nóng và lạnh được chuẩn hóa riêng bằng hàm $N$ của cấu hình đánh giá. Chỉ số mối nguy $H_{\text{nhiệt}}$ là điểm lớn hơn giữa hai nhánh hợp lệ; nhánh chi phối, mức phơi nhiễm gốc, cửa sổ tích lũy và phiên bản cấu hình được lưu cùng kết quả. $W$ là độ dài cửa sổ nhìn lại, không phải tần suất đánh giá. Thay đổi $W$ cần phiên bản mô hình mới với các mốc chuẩn hóa tương ứng. Mức hậu quả $I$ theo giai đoạn sinh trưởng được kết hợp để tính $R_{\text{nhiệt}}=H_{\text{nhiệt}}I$. Chỉ số phơi nhiễm không trực tiếp biểu diễn mức tổn thương hay giảm năng suất.
 
-Với mỗi nhóm mối nguy, mức hậu quả $I$ được tra theo giai đoạn sinh trưởng và chuẩn hóa về $[0,1]$. Thiết kế sử dụng $R=H I$ làm chỉ số rủi ro tổng hợp, đối chiếu với ngưỡng cảnh báo theo cấu hình. Hệ thống lưu riêng $H$, $I$, giá trị đầu vào, phiên bản cấu hình và bằng chứng để có thể truy vết hoặc đánh giá lại. Các tham số và trạng thái xác lập được tổng hợp tại \ref{app:vf-hazard-parameters}.
+Với mỗi mối nguy, mức hậu quả $I$ được xác định từ ma trận thiệt hại theo giai đoạn sinh trưởng và chuẩn hóa về $[0,1]$. Chỉ số rủi ro tổng hợp được tính theo $R=HI$ và đối chiếu với ngưỡng cảnh báo của mô hình. Hệ thống lưu các giá trị $H$, $I$ cùng dữ liệu đầu vào, bằng chứng và phiên bản mô hình để phục vụ truy vết và đánh giá lại. Các tham số và trạng thái xác lập được tổng hợp tại Phụ lục~\ref{app:vf-hazard-parameters}.
 
-\begin{figure}[htbp]
-\centering
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[x=1pt,y=1pt,>=stealth]
-\definecolor{vfDfdGreen}{HTML}{F2F8F1}
-\definecolor{vfDfdGreenLine}{HTML}{8DB596}
-\definecolor{vfDfdTan}{HTML}{FFF9ED}
-\definecolor{vfDfdTanLine}{HTML}{CDB486}
-\definecolor{vfDfdInk}{HTML}{253541}
-\definecolor{vfDfdArrow}{HTML}{657782}
-\fill[white] (0,0) rectangle (780,550);
-\tikzset{
-  vfProcess/.style={draw=vfDfdGreenLine,fill=vfDfdGreen,rounded corners=5pt,line width=.95pt},
-  vfStore/.style={draw=vfDfdTanLine,fill=vfDfdTan,line width=.95pt},
-  vfFlow/.style={draw=vfDfdArrow,line width=1.05pt,->},
-  vfText/.style={text=vfDfdInk,font=\sffamily\fontsize{12.8}{16}\selectfont,align=center},
-  vfNumber/.style={text=vfDfdInk,font=\sffamily\bfseries\fontsize{10.5}{12}\selectfont,anchor=north west}
-}
-% Các luồng dữ liệu vuông góc, đầu mũi tên đặt sát mép tiến trình nhận.
-\draw[vfFlow] (262,493)--(262,480)--(334,480)--(334,466);
-\draw[vfFlow] (518,493)--(518,480)--(446,480)--(446,466);
-\draw[vfDfdArrow,line width=1.05pt] (390,412)--(390,391) (140,391)--(640,391);
-\draw[vfFlow] (140,391)--(140,372);
-\draw[vfFlow] (390,391)--(390,372);
-\draw[vfFlow] (640,391)--(640,372);
-\draw[vfFlow] (140,316)--(140,290)--(232,290)--(232,274);
-\draw[vfFlow] (390,316)--(390,274);
-\draw[vfFlow] (640,316)--(640,274);
-\draw[vfFlow] (269,223)--(269,185);
-\draw[vfFlow] (640,223)--(640,185);
-\draw[vfFlow] (269,134)--(269,100)--(269,78);
-\draw[vfFlow] (640,134)--(640,100)--(550,100)--(550,78);
-% Kho dữ liệu D1, D2, D3.
-\draw[vfStore] (167,493) rectangle (357,531);
-\draw[vfStore] (423,493) rectangle (613,531);
-\draw[vfStore] (163,33) rectangle (617,78);
-\draw[vfDfdTanLine,line width=.95pt] (203,493)--(203,531) (459,493)--(459,531) (199,33)--(199,78);
-\node[vfText,font=\sffamily\bfseries\fontsize{11.5}{13}\selectfont] at (185,512) {D1};
-\node[vfText,font=\sffamily\bfseries\fontsize{11.5}{13}\selectfont] at (441,512) {D2};
-\node[vfText,font=\sffamily\bfseries\fontsize{11.5}{13}\selectfont] at (181,55.5) {D3};
-\node[vfText,font=\sffamily\fontsize{12}{14}\selectfont] at (280,512) {Dữ liệu canh tác};
-\node[vfText,font=\sffamily\fontsize{12}{14}\selectfont] at (536,512) {Cấu hình mô hình};
-\node[vfText,font=\sffamily\fontsize{12}{14}\selectfont] at (408,55.5) {Bản ghi rủi ro};
-% Các tiến trình đánh giá rủi ro.
-\draw[vfProcess] (190,412) rectangle (590,466);
-\draw[vfProcess] (38,316) rectangle (242,372);
-\draw[vfProcess] (288,316) rectangle (492,372);
-\draw[vfProcess] (538,316) rectangle (742,372);
-\draw[vfProcess] (114,223) rectangle (424,274);
-\draw[vfProcess] (538,223) rectangle (742,274);
-\draw[vfProcess] (114,134) rectangle (424,185);
-\draw[vfProcess] (538,134) rectangle (742,185);
-\node[vfNumber] at (200,456) {2.1};
-\node[vfNumber] at (48,362) {2.2};
-\node[vfNumber] at (298,362) {2.3};
-\node[vfNumber] at (548,362) {2.4};
-\node[vfNumber] at (124,264) {2.5};
-\node[vfNumber] at (548,264) {2.8};
-\node[vfNumber] at (124,175) {2.6};
-\node[vfNumber] at (548,175) {2.7};
-\node[vfText] at (390,434) {Kiểm tra dữ liệu và cấu hình};
-\node[vfText] at (140,342) {Chuẩn hóa điểm\\môi trường};
-\node[vfText] at (390,342) {Phân tích ảnh lá};
-\node[vfText] at (640,342) {Tính đại lượng stress\\Thiếu nước $\cdot$ Nhiệt};
-\node[vfText] at (269,245) {Tính mối nguy bệnh hại $H$};
-\node[vfText] at (640,245) {Xác định chỉ số mối nguy $H$};
-\node[vfText] at (269,156) {Phân mức rủi ro bệnh hại $R$};
-\node[vfText] at (640,156) {Phân mức rủi ro\\thiếu nước / nhiệt $R$};
-\end{tikzpicture}%
-}
-\caption{Sơ đồ luồng dữ liệu của tiến trình đánh giá rủi ro.}
-\label{fig:vf-risk-model-flow}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,height=0.77\textheight,keepaspectratio]{Images/Chuong5/vifarm_dfd_chi_tiet_2.png}
+    \caption{Sơ đồ luồng dữ liệu của tiến trình đánh giá rủi ro.}
+    \label{fig:vf-risk-data-flow}
 \end{figure}
+
 
 \subsubsection{Thiết kế Rule Engine sinh công việc}
 \label{sec:vf-rule-engine}
@@ -726,8 +678,10 @@ sang Decision Table. Hai hình thức xác định công việc
 \end{itemize}
 
 Core Service sử dụng Spring Task Scheduling để rà soát
-các cấu hình định kỳ vào đầu mỗi ngày. Khi Người quản lý
-lựa chọn ngày lập lịch, hệ thống kiểm tra bổ sung
+các cấu hình định kỳ lúc 06:00 mỗi ngày theo múi giờ trang trại.
+Người quản lý có thể chọn \textit{Đánh giá lại ngay} để xét lại
+việc định kỳ đến hạn trong ngày, cùng lượt đánh giá rủi ro theo yêu cầu.
+Khi Người quản lý lựa chọn ngày lập lịch, hệ thống kiểm tra bổ sung
 các công việc định kỳ đến hạn tương ứng với ngày được chọn.
 Quá trình xét luật cũng được kích hoạt khi giai đoạn
 sinh trưởng hoặc cấu hình luật định kỳ thay đổi.
@@ -1032,7 +986,7 @@ Ràng buộc~\eqref{eq:vf-window} giữ công việc trong cửa sổ thời gia
 
 Công việc ghim không bị buộc phải có $x_i=1$. Nếu hai công việc ghim xung đột, ràng buộc cứng làm bài toán vô nghiệm và người quản lý không nhận được lịch nào. Việc giữ công việc ghim được đưa vào mức đầu tiên của hàm mục tiêu.
 
-Khi tái lập lịch, công việc thuộc kế hoạch đã phê duyệt phải giữ $x_i=1$, chỉ được đổi thời điểm hoặc công nhân. Nếu không còn phương án thỏa các ràng buộc, hệ thống báo để người quản lý quyết định. Khi tự động phê duyệt công việc khẩn cấp, các phân công đã duyệt được giữ cố định và công việc khẩn cấp chỉ được xếp vào phần nguồn lực còn trống.
+Khi lập lịch thông thường, các phân công đã duyệt được giữ cố định và việc mới chỉ dùng phần nguồn lực còn trống. Khi tái lập lịch, công việc thuộc kế hoạch đã phê duyệt phải giữ $x_i=1$, chỉ công việc chưa bắt đầu mới được đổi thời điểm hoặc công nhân. Nếu không còn phương án thỏa các ràng buộc, hệ thống báo để người quản lý quyết định. Khi tự động phê duyệt công việc khẩn cấp, các phân công đã duyệt cũng được giữ cố định.
 
 \noindent\textbf{Hàm mục tiêu}\par\nopagebreak
 Một hàm mục tiêu dạng tổng điểm trừ hình phạt cho mỗi việc bị bỏ phụ thuộc vào hệ số phạt. Khi hệ số phạt lớn, bộ giải ưu tiên số lượng việc được xếp và có thể bỏ việc quan trọng nhất để xếp nhiều việc nhỏ. ViFarm vì vậy tối ưu theo thứ tự từ điển, mỗi mức giữ nguyên giá trị tối ưu của các mức trước bằng một ràng buộc bổ sung:
@@ -1270,11 +1224,11 @@ Trong ViFarm, đề xuất công việc và công việc đã phê duyệt đư�
 
 Đề xuất được hình thành từ luật dựa trên rủi ro, cấu hình việc định kỳ hoặc yêu cầu do Người quản lý bổ sung. Một phiên bản luật có thể có nhiều hành động; mỗi hành động khớp tạo tối đa một đề xuất cho cùng khu vực, vụ trồng và kỳ xử lý, được phân biệt bằng khóa hành động. Với việc định kỳ, hệ thống định danh riêng từng lần đến hạn và chỉ xử lý một lần. Nếu công việc tương đương từ kỳ trước vẫn còn tồn đọng, hệ thống giữ thời hạn ban đầu thay vì tạo thêm việc mới.
 
-Mỗi ngày lúc 06:00 và 14:00 theo múi giờ trang trại, hệ thống tính lại các mối nguy rồi xét luật trên dữ liệu còn hiệu lực. Lượt chiều giúp ghi nhận điều kiện nóng phát sinh trong ngày; đây không phải cơ chế cảnh báo tức thời. Người quản lý có thể yêu cầu \textit{Đánh giá ngay} để chạy cùng quy trình. Việc mở hoặc làm mới danh sách chỉ đọc kết quả hiện có; bản tin quan trắc và kết quả ảnh mới không tự kích hoạt đánh giá. Riêng việc định kỳ được xét theo ngày lập lịch mà Người quản lý chọn, từ hôm nay đến tối đa sáu ngày tiếp theo. Qua mỗi lần xét luật, hệ thống đối chiếu nhu cầu đang xử lý để không tạo đề xuất trùng; đề xuất mất căn cứ chuyển sang trạng thái hết hiệu lực và rời danh sách ứng viên. Việc xét lại này không tự động thay đổi công việc đã được phê duyệt. Vòng đời đề xuất được thể hiện tại Hình~\ref{fig:vf-proposal-state}.
+Mỗi ngày lúc 06:00 và 14:00 theo múi giờ trang trại, hệ thống tính lại các mối nguy rồi xét luật rủi ro trên dữ liệu còn hiệu lực; việc định kỳ đến hạn trong ngày được xét lúc 06:00. Lượt chiều giúp ghi nhận điều kiện nóng phát sinh trong ngày, không nhằm cảnh báo tức thời. Người quản lý có thể chọn \textit{Đánh giá lại ngay} để chạy cả hai luồng cho ngày hiện tại. Khi yêu cầu chuẩn bị lịch cho ngày được chọn, hệ thống đánh giá lại rủi ro theo dữ liệu hiện có và xét việc định kỳ của ngày đó; việc đổi ngày trong cùng lượt chuẩn bị chỉ lọc danh sách ứng viên. Đề xuất được xét cho ngày có cửa sổ thực hiện phù hợp, không suy diễn rủi ro của ngày tương lai. Bản tin quan trắc và kết quả ảnh mới không tự kích hoạt đánh giá. Trong mỗi lượt xét, hệ thống đối chiếu các đề xuất và công việc đang xử lý để tránh sinh trùng. Đề xuất được duy trì ở trạng thái chờ cho đến khi được phê duyệt hoặc không còn căn cứ thực hiện. Khi được phê duyệt, đề xuất trở thành cơ sở hình thành công việc; trường hợp hết hiệu lực, đề xuất được loại khỏi danh sách ứng viên. Quá trình rà soát không làm thay đổi các công việc đã được phê duyệt.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/Chuong5/so_do_trang_thai_task_proposal_gon}
+    \includegraphics[width=0.85\textwidth]{Images/Chuong5/vifarm_state_blue.png}
     \caption{Trạng thái đề xuất công việc trong ViFarm.}
     \label{fig:vf-proposal-state}
 \end{figure}
@@ -1332,18 +1286,18 @@ Cơ sở dữ liệu ViFarm tổ chức thông tin theo quá trình từ canh t�
     \label{fig:vf-erd-farm}
 \end{figure}
 
-Dữ liệu quan trắc và dự báo gắn với \texttt{DataSource}, qua đó giữ được nguồn và thời điểm của từng dữ kiện. Đối với độ ẩm đất, \texttt{ZoneSoilLayer} lưu FC/WP theo tầng, còn \texttt{SensorChannel} gắn nguồn và khu vực với độ sâu đại diện của từng kênh đo; \texttt{Observation} tham chiếu kênh đã phát bản tin. Hai bảng này bổ sung chi tiết cho nhóm dữ liệu quan trắc trong sơ đồ EER. Bảng phụ \texttt{ObservationIngestIssue} ghi mã lỗi và các định danh đọc được của bản tin bị từ chối; định danh nguồn không có khóa ngoại vì bản tin có thể khai báo nguồn chưa đăng ký. Ảnh lá thuộc vụ trồng và người tải lên; kết quả phân tích ảnh có thể được dùng cùng dữ liệu môi trường khi đánh giá mối nguy. Mỗi \texttt{HazardAssessment} ghi chỉ số rủi ro, căn cứ đầu vào và phiên bản ma trận thiệt hại đã áp dụng, giúp giải thích kết quả ngay cả khi cấu hình về sau thay đổi.
+Dữ liệu quan trắc và dự báo gắn với \texttt{DataSource} để xác định nguồn cung cấp. \texttt{SensorChannel} ghi nhận kênh đo, khu vực và tầng đất đại diện khi áp dụng; \texttt{Observation} liên kết với kênh khi cần phân biệt các phép đo. \texttt{ZoneSoilLayer} lưu sức chứa đồng ruộng và điểm héo vĩnh viễn theo tầng. Các bản tin bị từ chối được ghi riêng trong \texttt{ObservationIngestIssue} để theo dõi chất lượng tiếp nhận. Ảnh lá thuộc vụ trồng và người tải lên, có thể bổ sung bằng chứng khi đánh giá mối nguy. \texttt{HazardAssessment} lưu kết quả, căn cứ và phiên bản ma trận thiệt hại đã dùng để giải thích các lần đánh giá trước.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth,height=0.78\textheight,keepaspectratio]{Images/Chuong5/eer_risk.png}
+    \includegraphics[width=0.9\textwidth,height=0.78\textheight,keepaspectratio]{Images/Chuong5/erd_dulieu.png}
     \caption{Sơ đồ EER nhóm dữ liệu và đánh giá rủi ro}
     \label{fig:vf-erd-risk}
 \end{figure}
 
 \noindent\textbf{Cấu hình và đề xuất công việc.}
 
-\texttt{TaskTemplate} cung cấp nội dung điền sẵn, còn nội dung sau khi chỉnh được lưu trong phiên bản luật hoặc đề xuất tương ứng. \texttt{RiskRule} và \texttt{RecurringRule} giữ danh tính cấu hình; các phiên bản của chúng xác định điều kiện và hành động có hiệu lực. Một lần xét luật có thể dựa trên nhiều đánh giá mối nguy và sinh đề xuất theo từng hành động khớp. Với công việc định kỳ, khóa của kỳ đến hạn ngăn việc sinh trùng khi hệ thống xét lại cùng ngày.
+\texttt{TaskTemplate} cung cấp nội dung điền sẵn, còn nội dung sau khi chỉnh được lưu trong phiên bản luật hoặc đề xuất tương ứng. \texttt{RiskRule} và \texttt{RecurringRule} giữ danh tính cấu hình; các phiên bản của chúng xác định điều kiện và hành động có hiệu lực. Với việc định kỳ, ngày neo và khoảng lặp chỉ bắt buộc khi cấu hình theo ngày hoặc tuần; cấu hình theo giai đoạn dựa vào lần chuyển giai đoạn của vụ trồng. Một lần xét luật có thể dựa trên nhiều đánh giá mối nguy và sinh đề xuất theo từng hành động khớp. Khóa kỳ đến hạn ngăn sinh trùng khi xét lại cùng ngày.
 
 \begin{figure}[H]
     \centering
@@ -1363,7 +1317,7 @@ Dữ liệu quan trắc và dự báo gắn với \texttt{DataSource}, qua đó 
 
 \noindent\textbf{Lập lịch và thực hiện công việc.}
 
-Mỗi \texttt{ScheduleRun} xét các phương án gộp và những \texttt{Task} đã duyệt cần tái lập lịch cho một ngày. \texttt{RunCandidate} giữ kết quả xếp hoặc lý do chưa xếp của từng ứng viên; với phương án được xếp, hệ thống lưu những công nhân dự kiến tham gia. Một lần chạy được lưu thành tối đa một \texttt{PlanVersion}. Bản nháp chỉ là phương án để người quản lý xem xét. Khi phê duyệt, hệ thống kiểm tra lại điều kiện, tạo \texttt{Task} mới và ghi \texttt{Assignment} trong kế hoạch có hiệu lực. \texttt{Scenario} dùng kế hoạch làm mốc so sánh; phân bổ giả định không trở thành phân công thật. Sau khi duyệt, thông báo được gửi tới từng công nhân theo phân công; nhật ký giúp truy vết các thay đổi.
+Trong lần lập lịch thường, \texttt{ScheduleRun} xét các phương án gộp và giữ cố định lịch đã duyệt; lần tái lập lịch mới xét thêm những \texttt{Task} chưa bắt đầu cần điều chỉnh. \texttt{RunCandidate} giữ kết quả xếp hoặc lý do chưa xếp của từng ứng viên; với phương án được xếp, hệ thống lưu những công nhân dự kiến tham gia. Một lần chạy được lưu thành tối đa một \texttt{PlanVersion}. Bản nháp chỉ là phương án để người quản lý xem xét. Khi phê duyệt, hệ thống kiểm tra lại điều kiện, tạo \texttt{Task} mới và ghi \texttt{Assignment} trong kế hoạch có hiệu lực. \texttt{Scenario} dùng kế hoạch làm mốc so sánh; phân bổ giả định không trở thành phân công thật. Sau khi duyệt, thông báo được gửi tới từng công nhân theo phân công; nhật ký giúp truy vết các thay đổi.
 
 \begin{figure}[H]
     \centering
@@ -1383,35 +1337,35 @@ Mỗi \texttt{ScheduleRun} xét các phương án gộp và những \texttt{Task
 
 Trong ViFarm, một công việc chỉ được giao sau khi dữ liệu đầu vào đã được đánh giá, đề xuất được xếp lịch và phương án được phê duyệt. Thiết kế phần mềm xác định thành phần chịu trách nhiệm ở mỗi bước và giữ riêng kết quả dự kiến với phân công đang có hiệu lực.
 
-Core Service tiếp nhận yêu cầu từ ứng dụng Web của Người quản lý và ứng dụng Mobile của Công nhân qua REST API. Bên trong dịch vụ, dữ liệu được kiểm tra trước khi dùng để đánh giá rủi ro; kết quả đánh giá đi vào quá trình xét luật, tính điểm và lập lịch. Việc phê duyệt và giữ chỗ nguồn lực được xử lý cùng nghiệp vụ công việc, còn thông báo chỉ phát ra khi thay đổi đã được lưu thành công. Thành phần What-if sử dụng dữ liệu giả định nên không làm thay đổi lịch vận hành.
+Core Service tiếp nhận yêu cầu từ ứng dụng Web của Người quản lý và ứng dụng Mobile của Công nhân thông qua REST API. Các chức năng được tổ chức thành những module có trách nhiệm riêng, phối hợp thông qua giao diện nội bộ và sử dụng chung tầng lưu trữ dữ liệu. Kết quả đánh giá rủi ro là cơ sở để sinh đề xuất, xác định mức độ ưu tiên và xây dựng phương án lịch. Các nghiệp vụ phê duyệt và giữ chỗ nguồn lực được kiểm soát trong cùng giao dịch nhằm bảo đảm tính nhất quán. Phân tích What-if sử dụng lại mô hình lập lịch trên dữ liệu giả định mà không ảnh hưởng đến kế hoạch vận hành.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth,height=0.82\textheight,keepaspectratio]{Images/Chuong5/component.png}
+    \includegraphics[width=0.7\textwidth,height=0.82\textheight,keepaspectratio]{Images/Chuong5/vifarm_component.png}
     \caption{Sơ đồ thành phần của Core Service}
     \label{fig:vf-core-component}
 \end{figure}
 
-Sơ đồ lớp cụ thể hóa cách các thành phần phối hợp. \texttt{TaskController} chuyển thao tác của người dùng cho \texttt{TaskService}, trong khi \texttt{Task} kiểm tra việc chuyển trạng thái của chính nó. Ở phần đánh giá rủi ro, \texttt{RiskAssessmentService} gọi qua giao diện \texttt{RiskModel}; \texttt{TomcastModel} và \texttt{WallinModel} hiện thực những cách đánh giá khác nhau. Đây là cách áp dụng \emph{Strategy Pattern} để chọn mô hình theo mối nguy. Các giao diện \texttt{SchedulingSolver}, \texttt{ImageInferencePort} và \texttt{TaskRepository} cũng tách nghiệp vụ khỏi bộ giải lập lịch CP-SAT, lời gọi AI Service và cách lưu dữ liệu.
+Sơ đồ lớp cụ thể hóa cách các thành phần phối hợp. \texttt{Observation} nhận dạng kênh đo qua \texttt{SensorChannel}; khi đánh giá thiếu nước, hệ thống đối chiếu tầng đại diện của kênh với \texttt{ZoneSoilLayer}. \texttt{TaskController} chuyển thao tác của người dùng cho \texttt{TaskService}, trong khi \texttt{Task} kiểm tra việc chuyển trạng thái của chính nó. Ở phần đánh giá rủi ro, \texttt{RiskAssessmentService} gọi qua giao diện \texttt{RiskModel}; \texttt{TomcastModel} và \texttt{WallinModel} hiện thực những cách đánh giá khác nhau. Đây là cách áp dụng \emph{Strategy Pattern} để chọn mô hình theo mối nguy. Các giao diện \texttt{SchedulingSolver}, \texttt{ImageInferencePort} và \texttt{TaskRepository} cũng tách nghiệp vụ khỏi bộ giải lập lịch CP-SAT, lời gọi AI Service và cách lưu dữ liệu.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{Images/Chuong5/vifarm_class_aligned (1).drawio.png}
+    \includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{Images/Chuong5/classdiagram.drawio.png}
     \caption{Sơ đồ lớp của hệ thống ViFarm}
     \label{fig:vf-class-diagram}
     \par\smallskip{\footnotesize Xem chi tiết \href{https://drive.google.com/file/d/1Kyi1rf0syOsE1tonmcV8Ihu08JrKa_uz/view?usp=sharing}{tại đây}.}
 \end{figure}
 
-Core Service tiếp nhận và kiểm tra số đo cảm biến, dự báo thời tiết và ảnh lá khi dữ liệu đến; ảnh được gửi đến AI Service để phân loại. Trong lượt đánh giá hằng ngày hoặc theo yêu cầu, Core Service lấy dữ liệu còn hiệu lực để tính từng mối nguy, xét luật và tạo đề xuất cho các hành động thỏa điều kiện. Hình~\ref{fig:vf-risk-proposal-sequence} thể hiện thứ tự các bước xử lý, không hàm ý mỗi bản tin mới đều kích hoạt đánh giá.
+Quá trình tiếp nhận dữ liệu được thực hiện độc lập với quá trình đánh giá rủi ro. Dữ liệu quan trắc và thời tiết được kiểm tra trước khi lưu trữ, trong khi ảnh lá được chuyển đến AI Service để phân loại. Khi đến thời điểm đánh giá định kỳ hoặc có yêu cầu từ Người quản lý, Core Service sử dụng các dữ liệu còn hiệu lực để xác định mức rủi ro, xét luật và cập nhật danh sách đề xuất công việc.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth,height=0.82\textheight,keepaspectratio]{Images/Chuong5/vifarm_risk_proposal_sequence.png}
-    \caption{Các bước tiếp nhận dữ liệu và đánh giá rủi ro trong một lượt xử lý}
+    \caption{Tương tác tiếp nhận dữ liệu và đánh giá rủi ro}
     \label{fig:vf-risk-proposal-sequence}
 \end{figure}
 
-Với công việc định kỳ, hệ thống tự kiểm tra kỳ đến hạn cho ngày hiện tại vào đầu mỗi ngày. Khi Người quản lý lập lịch sớm cho một ngày trong tương lai, các kỳ của ngày được chọn cũng được xét; cả hai trường hợp đều đối chiếu khóa kỳ và công việc tương đương còn đang xử lý trước khi sinh đề xuất.
+Với công việc định kỳ, hệ thống tự kiểm tra kỳ đến hạn cho ngày hiện tại lúc 06:00 theo múi giờ trang trại. Nút \textit{Đánh giá lại ngay} cũng xét kỳ của ngày hiện tại; khi Người quản lý chọn ngày lập lịch trong tương lai, các kỳ của ngày đó được xét bổ sung. Các lượt kiểm tra đều đối chiếu khóa kỳ và công việc tương đương còn đang xử lý trước khi sinh đề xuất. Hình~\ref{fig:vf-recurring-proposal-sequence} minh họa lượt tự động và lượt chọn ngày; yêu cầu đánh giá lại ngay đi theo luồng xét ngày hiện tại.
 
 \begin{figure}[H]
     \centering
@@ -1420,11 +1374,14 @@ Với công việc định kỳ, hệ thống tự kiểm tra kỳ đến hạn 
     \label{fig:vf-recurring-proposal-sequence}
 \end{figure}
 
-Khi lập lịch, bộ giải chọn thời gian và công nhân cho từng việc khả thi; những việc chưa xếp được giữ cùng lý do để Người quản lý xem xét. Kết quả này chỉ là phương án nháp. Lúc phê duyệt, Core Service kiểm tra lại dữ liệu và nguồn lực; nếu còn hợp lệ, hệ thống tạo \texttt{Task}, ghi \texttt{Assignment} và giữ chỗ trong cùng giao dịch. Thông báo được gửi cho từng công nhân sau khi giao dịch thành công. Nếu điều kiện đã thay đổi, kế hoạch hiện hành không bị thay thế.
+
+Quá trình lập lịch được thực hiện bất đồng bộ để Người quản lý không phải chờ bộ giải hoàn tất trong cùng một yêu cầu. Hệ thống lưu trạng thái xử lý và kết quả để ứng dụng Web có thể truy vấn và cập nhật phương án. Những công việc chưa thể bố trí được ghi nhận cùng lý do để Người quản lý xem xét và điều chỉnh.
+
+Phương án lập lịch chỉ có hiệu lực sau khi được phê duyệt. Core Service kiểm tra lại dữ liệu và khả năng đáp ứng của nguồn lực trước khi tạo công việc, ghi nhận phân công và giữ chỗ trong cùng một giao dịch. Thông báo được gửi sau khi giao dịch thành công. Nếu phương án không còn phù hợp với điều kiện hiện tại, kế hoạch đang vận hành được giữ nguyên.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth,height=0.84\textheight,keepaspectratio]{Images/Chuong5/vifarm_schedule_approval_sequence_v2.png}
+    \includegraphics[width=0.7\textwidth,height=0.84\textheight,keepaspectratio]{Images/Chuong5/laplich.drawio.png}
     \caption{Tương tác lập lịch và phê duyệt kế hoạch}
     \label{fig:vf-scheduling-sequence}
 \end{figure}

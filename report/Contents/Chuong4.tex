@@ -105,7 +105,7 @@ Các yêu cầu chức năng của ViFarm được tổ chức thành mười nh
     \item \textbf{FR-04:} Hệ thống cho phép người quản lý xem danh mục giai đoạn sinh trưởng của cây cà chua, bao gồm Sinh dưỡng, Ra hoa, Đậu quả, Phát triển quả và Chín.
     \item \textbf{FR-05:} Hệ thống cho phép người quản lý xác nhận giai đoạn sinh trưởng thực tế của từng khu vực canh tác.
     \item \textbf{FR-06:} Hệ thống đánh giá và hiển thị kết quả rủi ro theo từng mối nguy tại mỗi khu vực canh tác, bao gồm bệnh hại, thiếu nước và stress nhiệt.
-    \item \textbf{FR-07:} Hệ thống cho phép người quản lý xem và điều chỉnh các tham số vận hành được hỗ trợ của mô hình đánh giá rủi ro tích hợp sẵn, bao gồm các tham số đặc trưng của đất, cây trồng và ngưỡng đánh giá tương ứng, không cho phép thay đổi công thức tính toán cốt lõi.
+    \item \textbf{FR-07:} Hệ thống cho phép người quản lý khai báo và cập nhật hồ sơ đất theo khu vực canh tác, gồm khoảng độ sâu, sức chứa đồng ruộng, điểm héo vĩnh viễn, nguồn và ngày lấy mẫu, để phục vụ đánh giá thiếu nước.
 \end{itemize}
 
 \subsubsubsection{Quản lý khu vực, lịch làm việc và nguồn lực}
@@ -121,9 +121,9 @@ Các yêu cầu chức năng của ViFarm được tổ chức thành mười nh
 \subsubsubsection{Quản lý mẫu công việc, công việc định kỳ và quy tắc nghiệp vụ}
 \begin{itemize}
     \item \textbf{FR-14:} Hệ thống cho phép người quản lý tạo và chỉnh sửa mẫu công việc; mẫu chưa được sử dụng có thể xóa, còn mẫu đã được dùng phải được ngừng sử dụng hoặc tạo phiên bản mới khi thay đổi nội dung.
-    \item \textbf{FR-15:} Hệ thống cho phép người quản lý thiết lập công việc định kỳ theo chu kỳ số ngày hoặc giai đoạn sinh trưởng, quản lý phiên bản cấu hình và thời điểm hiệu lực.
+    \item \textbf{FR-15:} Hệ thống cho phép người quản lý thiết lập công việc định kỳ theo chu kỳ ngày, tuần hoặc giai đoạn sinh trưởng; sửa, kích hoạt, vô hiệu hóa và xóa cấu hình chưa từng sinh đề xuất. Hệ thống quản lý phiên bản và thời điểm hiệu lực của cấu hình.
     \item \textbf{FR-16:} Hệ thống xác định kỳ đến hạn của cấu hình định kỳ cho ngày được chọn khi lập lịch và cho ngày hiện tại theo tác vụ tự động; tạo đề xuất khi đủ điều kiện và không sinh trùng cho cùng cấu hình, khu vực, vụ trồng và kỳ.
-    \item \textbf{FR-17:} Hệ thống cho phép người quản lý tạo, sửa, kích hoạt và vô hiệu hóa luật theo một hoặc nhiều mối nguy, giai đoạn và khu vực áp dụng; mỗi luật có thể khai báo nhiều hành động sinh việc. Hệ thống quản lý phiên bản, kiểm tra tính hợp lệ và trùng lặp, đồng thời hỗ trợ đánh giá lại trên dữ kiện hiện hành.
+    \item \textbf{FR-17:} Hệ thống cho phép người quản lý tạo, sửa, kích hoạt, vô hiệu hóa và xóa luật chưa từng được xét; luật đã tham gia đánh giá được giữ để truy vết. Luật có thể áp dụng theo mối nguy, giai đoạn và khu vực, đồng thời khai báo nhiều hành động sinh việc. Hệ thống quản lý phiên bản, kiểm tra tính hợp lệ và trùng lặp, hỗ trợ đánh giá lại trên dữ kiện hiện hành.
     \end{itemize}
 
 \subsubsubsection{Cấu hình mức độ thiệt hại và trọng số ưu tiên}
@@ -145,7 +145,7 @@ Các yêu cầu chức năng của ViFarm được tổ chức thành mười nh
 
 \subsubsubsection{Lập lịch và phê duyệt kế hoạch}
 \begin{itemize}
-    \item \textbf{FR-26:} Hệ thống cho phép người quản lý lập lịch cho một ngày từ hôm nay đến sáu ngày tiếp theo trên các phương án đề xuất còn hiệu lực và công việc đã duyệt cần tái lập lịch; hiển thị giờ, nguồn lực, trạng thái bộ giải và lý do chưa xếp nếu xác định được.
+    \item \textbf{FR-26:} Hệ thống cho phép người quản lý lập lịch cho một ngày từ hôm nay đến sáu ngày tiếp theo trên các phương án đề xuất còn hiệu lực, giữ cố định các phân công đã duyệt; hiển thị giờ, nguồn lực, trạng thái bộ giải và lý do chưa xếp nếu xác định được. Công việc đã duyệt cần điều chỉnh được xử lý trong luồng tái lập lịch.
     \item \textbf{FR-27:} Hệ thống cho phép người quản lý điều chỉnh số lượng nhân công, thời lượng và nhu cầu vật tư của công việc trong lần lập lịch hiện tại; bổ sung công việc thủ công, ghim thời gian thực hiện hoặc chỉ định công nhân.
     \item \textbf{FR-28:} Hệ thống cho phép người quản lý phê duyệt phương án còn hợp lệ; khi đó mới tạo Task cho ứng viên đề xuất mới, lưu phiên bản kế hoạch, phân công và giữ chỗ, rồi gửi thông báo cho công nhân liên quan.
     \item \textbf{FR-29:} Hệ thống cho phép người quản lý đối chiếu số lượng công nhân đã điểm danh với kế hoạch dự kiến và kích hoạt tái lập lịch khi có biến động về nguồn lực, điều kiện thời tiết hoặc công việc khẩn cấp.
@@ -221,7 +221,7 @@ kể cả trường hợp công việc chưa hoàn thành.
 \subsubsubsection{Quản lý quy tắc và đề xuất công việc}
 \begin{itemize}
     \item \textbf{BR-21:} Mẫu công việc thuộc nhóm Phun bắt buộc được cấu hình thuộc tính nhạy cảm với mưa. Khi thuộc tính này được kích hoạt, thời gian thuốc cần khô trước khi mưa và ngưỡng xác suất mưa phải được khai báo đầy đủ.
-    \item \textbf{BR-22:} Hệ thống đánh giá các mối nguy và xét luật hai lần mỗi ngày, lúc 06:00 và 14:00 theo múi giờ trang trại. Người quản lý có thể yêu cầu đánh giá ngay; bản tin quan trắc mới không tự kích hoạt một lượt đánh giá. Thay đổi giai đoạn sinh trưởng, ma trận thiệt hại hoặc cấu hình luật được xét lại theo dữ liệu còn hiệu lực. Hệ thống đối chiếu nhu cầu đang xử lý trước khi tạo đề xuất để tránh sinh trùng.
+    \item \textbf{BR-22:} Hệ thống đánh giá các mối nguy và xét luật rủi ro lúc 06:00 và 14:00 theo múi giờ trang trại; việc định kỳ đến hạn trong ngày được xét lúc 06:00. Người quản lý có thể chọn \textit{Đánh giá lại ngay} hoặc yêu cầu chuẩn bị lịch để đánh giá rủi ro theo dữ liệu hiện có. Khi chuẩn bị lịch, hệ thống xét thêm việc định kỳ của ngày được chọn; chọn ngày tương lai không có nghĩa là dự báo rủi ro của ngày đó. Bản tin quan trắc mới không tự kích hoạt đánh giá; khi giai đoạn sinh trưởng, ma trận thiệt hại hoặc cấu hình luật thay đổi, hệ thống xét lại phần liên quan. Các lượt xét đều đối chiếu đề xuất và công việc đang xử lý để tránh sinh trùng.
     \item \textbf{BR-23:} Bộ trọng số được xác định bằng phương pháp AHP chỉ được đưa vào sử dụng khi tỷ số nhất quán CR nhỏ hơn 0,1.
     \item \textbf{BR-24:} Chỉ đề xuất cùng khu vực, cùng thao tác hoặc nhóm hành vi tương thích, có cửa sổ giao nhau và định mức có thể hợp nhất mới được đề nghị gộp; cùng một mối nguy và cùng phạm vi không cộng trùng diện tích hoặc lượng nước của một thao tác.
     \item \textbf{BR-25:} Không tự động gộp hai đề xuất phun dùng sản phẩm thuốc khác nhau thành một lượt xử lý; các vật tư khác loại chỉ được dùng chung nếu thao tác cụ thể cho phép và người quản lý xác nhận.

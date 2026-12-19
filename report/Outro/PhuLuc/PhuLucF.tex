@@ -5,10 +5,6 @@ Phụ lục trình bày quá trình khảo sát và lựa chọn các giải ph�
 kiến trúc, nền tảng phát triển và công nghệ phục vụ xây dựng
 hệ thống ViFarm. 
 
-% ============================================================
-% F.1. TIÊU CHÍ LỰA CHỌN
-% ============================================================
-
 Các phương án được đánh giá dựa trên những tiêu chí sau:
 
 \begin{itemize}
@@ -35,11 +31,6 @@ Việc lựa chọn được thực hiện trên cơ sở cân đối giữa l�
 kỹ thuật và chi phí áp dụng trong phạm vi đề tài.
 Các nhận định về hiệu năng và mức tiêu thụ tài nguyên
 cần được kiểm chứng thông qua thực nghiệm.
-
-
-% ============================================================
-% F.2. KIẾN TRÚC PHẦN MỀM
-% ============================================================
 
 \subsection{Kiến trúc phần mềm}
 
@@ -70,16 +61,14 @@ giữa các thành phần.
 
 Layered Monolith &
 Tổ chức ứng dụng theo các tầng trong một đơn vị triển khai, thuận tiện quản lý giao dịch và vận hành. &
-Ranh giới nghiệp vụ có thể thiếu rõ ràng;
-khó triển khai và mở rộng độc lập từng thành phần. \\
+Nếu chỉ phân tầng kỹ thuật, ranh giới nghiệp vụ có thể thiếu rõ ràng; khó triển khai độc lập từng thành phần. \\
 \hline
 
 Modular Monolith &
 Phân chia ứng dụng thành các module nghiệp vụ
 có ranh giới xác định, đồng thời duy trì
 một đơn vị triển khai thống nhất. &
-Các module chia sẻ môi trường thực thi
-và vòng đời triển khai. \\
+Các module chia sẻ môi trường thực thi và vòng đời triển khai; có thể kết hợp phân tầng bên trong từng module. \\
 \hline
 
 Service-Based Architecture &
@@ -110,103 +99,11 @@ và sự phụ thuộc giữa các thành phần. \\
 \label{tab:appendix-system-architecture}
 \end{longtable}
 
-
-
-Các nghiệp vụ quản lý công việc, nguồn lực và kế hoạch
-của ViFarm có quan hệ chặt chẽ về dữ liệu và giao dịch.
-Trong khi đó, thành phần phân tích hình ảnh có đặc điểm
-tính toán, môi trường thực thi và vòng đời mô hình riêng.
-
-Service-Based Architecture được lựa chọn với hai dịch vụ
-chính: Core Service đảm nhiệm các nghiệp vụ quản lý
-và hỗ trợ ra quyết định; AI Service thực hiện phân tích hình ảnh.
-Cách phân chia này duy trì các nghiệp vụ cần tính nhất quán
-trong cùng một dịch vụ, đồng thời cho phép triển khai
-thành phần AI độc lập.
-
-So với kiến trúc nguyên khối, phương án phát sinh thêm
-giao tiếp liên dịch vụ nhưng tạo điều kiện quản lý mô hình AI
-và tài nguyên suy luận riêng biệt. So với Microservices,
-số lượng dịch vụ được giới hạn nhằm giảm chi phí
-quản lý giao dịch phân tán và vận hành.
+Các nghiệp vụ quản lý công việc, nguồn lực và kế hoạch có quan hệ chặt chẽ về dữ liệu và giao dịch, trong khi phân tích hình ảnh có môi trường thực thi và vòng đời mô hình riêng. ViFarm lựa chọn Service-Based Architecture với Core Service phụ trách quản lý và hỗ trợ ra quyết định, AI Service phụ trách phân tích hình ảnh. Phương án cho phép triển khai AI độc lập mà vẫn duy trì các nghiệp vụ cần tính nhất quán trong cùng một dịch vụ. Chi phí giao tiếp liên dịch vụ được chấp nhận để đổi lấy sự độc lập này, đồng thời giới hạn số dịch vụ nhằm giảm độ phức tạp vận hành so với Microservices.
 
 \subsubsection*{Kiến trúc phục vụ nhiều ứng dụng khách}
 
-ViFarm cung cấp ứng dụng Web và Mobile
-với các nhóm chức năng khác nhau nhưng cùng tham gia
-vào một quy trình nghiệp vụ.
-Các phương án tổ chức Back-end được xem xét
-dựa trên khả năng tái sử dụng logic nghiệp vụ,
-kiểm soát tính nhất quán của dữ liệu
-và đáp ứng nhu cầu của từng ứng dụng.
-
-\begin{longtable}{
-    |>{\raggedright\arraybackslash}p{0.23\textwidth}
-    |>{\raggedright\arraybackslash}p{0.36\textwidth}
-    |>{\raggedright\arraybackslash}p{
-        \dimexpr0.41\textwidth-6\tabcolsep
-        -4\arrayrulewidth\relax}|
-}
-\hline
-\textbf{Phương án} &
-\textbf{Ưu điểm} &
-\textbf{Hạn chế} \\
-\hline
-\endfirsthead
-
-\hline
-\textbf{Phương án} &
-\textbf{Ưu điểm} &
-\textbf{Hạn chế} \\
-\hline
-\endhead
-
-Shared Back-end &
-Các ứng dụng sử dụng chung Back-end,
-thuận tiện tái sử dụng logic nghiệp vụ,
-quản lý phân quyền và kiểm soát dữ liệu. &
-Cần thiết kế API đáp ứng nhu cầu
-của nhiều loại ứng dụng khách. \\
-\hline
-
-Separate Back-ends &
-Cho phép phát triển và triển khai
-Back-end riêng theo đặc điểm
-của từng ứng dụng. &
-Có thể phát sinh trùng lặp logic nghiệp vụ;
-cần cơ chế đồng bộ và xử lý xung đột
-nếu quản lý dữ liệu độc lập. \\
-\hline
-
-Backend for Frontend (BFF) &
-Bổ sung lớp Back-end chuyên biệt
-cho từng loại Client,
-hỗ trợ tối ưu giao tiếp
-và cấu trúc dữ liệu trả về. &
-Tăng số lượng thành phần
-cần phát triển, kiểm thử và vận hành. \\
-\hline
-
-\caption{So sánh các phương án kiến trúc
-phục vụ nhiều ứng dụng khách.}
-\label{tab:appendix-client-architecture}
-\end{longtable}
-
-Các nghiệp vụ lập kế hoạch, phân công, điểm danh,
-thực hiện công việc và cập nhật nguồn lực
-của ViFarm sử dụng chung các thực thể
-và ràng buộc nghiệp vụ.
-Đề tài lựa chọn Shared Back-end kết hợp
-cơ sở dữ liệu tập trung nhằm duy trì
-một nguồn dữ liệu nghiệp vụ thống nhất.
-
-Core Service cung cấp API cho cả Web và Mobile,
-đồng thời kiểm soát quyền truy cập,
-giao dịch và tính nhất quán của dữ liệu.
-Sự khác biệt về chức năng giữa hai ứng dụng
-được xử lý thông qua các API và cơ chế
-phân quyền tương ứng, không yêu cầu
-triển khai Back-end chuyên biệt cho từng Client.
+Các ứng dụng Web và Mobile cùng tham gia quy trình quản lý công việc, kế hoạch và nguồn lực. So với Back-end riêng cho từng ứng dụng, Shared Back-end hạn chế trùng lặp logic nghiệp vụ và nhu cầu đồng bộ dữ liệu. Mô hình Backend for Frontend (BFF) cho phép tối ưu giao tiếp theo từng ứng dụng nhưng làm tăng số thành phần cần vận hành. ViFarm lựa chọn Shared Back-end với cơ sở dữ liệu tập trung; Core Service cung cấp API và kiểm soát quyền truy cập theo chức năng của từng ứng dụng.
 
 \subsubsection*{Kiến trúc nội bộ ứng dụng}
 
@@ -261,64 +158,12 @@ và phân định trách nhiệm rõ ràng. \\
 \caption{So sánh các phương án kiến trúc nội bộ.}
 \label{tab:appendix-internal-architecture}
 \end{longtable}
-Các cơ chế đánh giá rủi ro, thực thi luật,
-tính điểm ưu tiên và lập lịch cần được kiểm thử
-độc lập với cơ sở dữ liệu và dịch vụ bên ngoài. Do đó, đề tài áp dụng các nguyên tắc của Clean Architecture
-để kiểm soát chiều phụ thuộc giữa nghiệp vụ và hạ tầng.
-Core Service được tổ chức theo các module nghiệp vụ,
-với mức độ phân lớp phù hợp độ phức tạp của từng chức năng.
 
+Các cơ chế đánh giá rủi ro, thực thi luật, tính điểm ưu tiên và lập lịch cần có khả năng kiểm thử độc lập với hạ tầng. Do đó, Core Service được tổ chức theo module nghiệp vụ và áp dụng các nguyên tắc của Clean Architecture để kiểm soát chiều phụ thuộc, với mức độ phân lớp phù hợp độ phức tạp của từng chức năng.
 
 \subsubsection*{Cơ chế giao tiếp giữa các thành phần}
 
-\begin{longtable}{
-    |>{\raggedright\arraybackslash}p{0.23\textwidth}
-    |>{\raggedright\arraybackslash}p{0.36\textwidth}
-    |>{\raggedright\arraybackslash}p{
-        \dimexpr0.41\textwidth-6\tabcolsep-4\arrayrulewidth\relax}|
-}
-\hline
-\textbf{Cơ chế} &
-\textbf{Ưu điểm} &
-\textbf{Hạn chế} \\
-\hline
-\endfirsthead
-\hline
-\textbf{Cơ chế} &
-\textbf{Ưu điểm} &
-\textbf{Hạn chế} \\
-\hline
-\endhead
-
-Request--Response &
-Giao tiếp thông qua yêu cầu và phản hồi,
-phù hợp với các thao tác cần kết quả trực tiếp. &
-Thành phần gọi phụ thuộc vào khả năng
-đáp ứng của thành phần xử lý. \\
-\hline
-
-Event-Driven Interaction &
-Các thành phần giao tiếp thông qua sự kiện,
-hỗ trợ giảm phụ thuộc trực tiếp
-và tổ chức xử lý bất đồng bộ. &
-Cần kiểm soát thứ tự xử lý, sự kiện trùng lặp,
-khôi phục lỗi và tính nhất quán. \\
-\hline
-
-\caption{So sánh các cơ chế giao tiếp giữa các thành phần.}
-\label{tab:appendix-communication}
-\end{longtable}
-
-
-
-ViFarm kết hợp Request--Response với cơ chế xử lý
-hướng sự kiện.
-Giao tiếp trực tiếp được sử dụng cho các thao tác
-truy vấn, cập nhật và yêu cầu kết quả xử lý.
-Cơ chế hướng sự kiện được áp dụng cho các luồng
-đánh giá rủi ro, sinh đề xuất và phát sinh thông báo. Các nghiệp vụ cần tính nhất quán tức thời,
-chẳng hạn phê duyệt kế hoạch và phân bổ nguồn lực,
-được kiểm soát trong phạm vi giao dịch tương ứng.
+ViFarm kết hợp Request--Response với cơ chế hướng sự kiện. Giao tiếp trực tiếp phù hợp với các yêu cầu truy vấn, cập nhật và thao tác cần phản hồi; sự kiện hỗ trợ phối hợp giữa các module và giảm phụ thuộc trực tiếp. Các lượt đánh giá rủi ro và xét luật được kích hoạt theo lịch hoặc theo yêu cầu nghiệp vụ, không mặc nhiên phát sinh khi tiếp nhận dữ liệu mới. Những nghiệp vụ cần tính nhất quán tức thời, như phê duyệt kế hoạch và phân bổ nguồn lực, được kiểm soát trong phạm vi giao dịch tương ứng. Xử lý sự kiện cần kiểm soát lỗi, thứ tự và khả năng thực thi trùng lặp.
 
 \subsection{Công nghệ Back-end}
 
@@ -383,20 +228,7 @@ dữ liệu, bảo mật và xử lý tác vụ nền. \\
 \label{tab:appendix-backend}
 \end{longtable}
 
-
-
-Python có lợi thế về khả năng thống nhất nền tảng
-tính toán và phân tích hình ảnh, trong khi Java và .NET
-cung cấp hệ sinh thái phát triển nghiệp vụ hoàn chỉnh.
-
-Đối với ViFarm, yêu cầu tổ chức các module nghiệp vụ
-độc lập và bảo đảm độ tin cậy của quá trình xử lý
-sự kiện sau giao dịch là những yếu tố được ưu tiên.
-Java 21 LTS kết hợp Spring Boot được lựa chọn nhờ
-Spring Modulith cung cấp đồng thời cơ chế kiểm tra
-ranh giới module và quản lý quá trình phát hành sự kiện
-giao dịch, giảm phạm vi tích hợp các thành phần riêng lẻ.
-
+ViFarm lựa chọn Java 21 LTS kết hợp Spring Boot, ưu tiên khả năng quản lý giao dịch, tổ chức module và xử lý sự kiện nghiệp vụ. Spring Modulith hỗ trợ kiểm tra ranh giới module và theo dõi quá trình xử lý sự kiện giao dịch, giảm công sức tích hợp các cơ chế riêng lẻ. Thành phần phân tích hình ảnh sử dụng Python được triển khai độc lập để tận dụng hệ sinh thái Deep Learning.
 
 \subsubsection*{Tổ chức module và xử lý sự kiện}
 
@@ -453,17 +285,7 @@ phân vùng và các thành phần tiêu thụ. \\
 \label{tab:appendix-event-processing}
 \end{longtable}
 
-
-
-Các luồng xử lý hướng sự kiện của ViFarm chủ yếu diễn ra
-giữa các module trong Core Service. Spring Application Events
-kết hợp Spring Modulith được lựa chọn để hỗ trợ giao tiếp
-nội bộ và kiểm soát quan hệ phụ thuộc giữa các module. Event Publication Registry của Spring Modulith hỗ trợ
-ghi nhận quá trình xử lý sự kiện giao dịch, kết hợp với
-cơ chế thực thi lại và kiểm soát trùng lặp tại ứng dụng. Phương án không yêu cầu bổ sung Message Broker riêng.
-RabbitMQ hoặc Kafka có thể được xem xét khi phát sinh
-nhu cầu truyền sự kiện giữa các dịch vụ độc lập.
-
+Các sự kiện nghiệp vụ chủ yếu được trao đổi giữa các module trong Core Service. ViFarm kết hợp Spring Application Events với Spring Modulith để kiểm soát quan hệ phụ thuộc và theo dõi quá trình xử lý sự kiện giao dịch thông qua Event Publication Registry. Cơ chế thực thi lại và kiểm soát trùng lặp vẫn cần được tổ chức tại ứng dụng. RabbitMQ và Kafka là các phương án truyền thông điệp liên tiến trình, không thay thế cơ chế tổ chức module; chúng có thể được xem xét khi phát sinh nhu cầu trao đổi sự kiện giữa các dịch vụ độc lập.
 
 \subsubsection*{Truy cập dữ liệu và quản lý giao dịch}
 
@@ -513,101 +335,19 @@ chiến lược tải dữ liệu và quan hệ thực thể. \\
 \label{tab:appendix-data-access}
 \end{longtable}
 
-
-
-Spring Data JPA được lựa chọn do phần lớn nghiệp vụ
-của ViFarm liên quan đến quản lý các thực thể
-và quan hệ giữa chúng. Các truy vấn báo cáo đặc thù
-có thể sử dụng JPQL hoặc SQL trực tiếp.
-
-Spring Transaction Management được kết hợp với cơ chế
-kiểm soát đồng thời và ràng buộc tại cơ sở dữ liệu
-để bảo đảm tính nhất quán của các nghiệp vụ
-phê duyệt kế hoạch, phân bổ và cập nhật nguồn lực.
-
+Spring Data JPA được lựa chọn để quản lý các thực thể và quan hệ nghiệp vụ; JPQL hoặc SQL trực tiếp có thể được sử dụng cho truy vấn đặc thù. Spring Transaction Management kết hợp với cơ chế kiểm soát đồng thời và ràng buộc cơ sở dữ liệu nhằm bảo đảm tính nhất quán khi phê duyệt kế hoạch, phân bổ và cập nhật nguồn lực.
 
 \subsubsection*{Xác thực và phân quyền}
 
-\begin{longtable}{
-    |>{\raggedright\arraybackslash}p{0.23\textwidth}
-    |>{\raggedright\arraybackslash}p{0.36\textwidth}
-    |>{\raggedright\arraybackslash}p{
-        \dimexpr0.41\textwidth-6\tabcolsep-4\arrayrulewidth\relax}|
-}
-\hline
-\textbf{Phương án} &
-\textbf{Ưu điểm} &
-\textbf{Hạn chế} \\
-\hline
-\endfirsthead
-\hline
-\textbf{Phương án} &
-\textbf{Ưu điểm} &
-\textbf{Hạn chế} \\
-\hline
-\endhead
+ViFarm lựa chọn quản lý xác thực trực tiếp trong Core Service bằng Spring Security thay vì triển khai hệ thống quản lý danh tính độc lập như Keycloak hoặc ZITADEL. Phương án giảm số thành phần cần vận hành, đồng thời cho phép tích hợp phân quyền theo vai trò và phạm vi trang trại với logic nghiệp vụ. Hệ thống quản lý danh tính độc lập có lợi thế về chuẩn hóa xác thực và đăng nhập một lần, nhưng vẫn cần tích hợp cơ chế phân quyền nghiệp vụ tại ứng dụng.
 
-Spring Security &
-Tích hợp cơ chế xác thực và phân quyền
-trực tiếp trong ứng dụng Spring. &
-Cần hiện thực các luồng quản lý tài khoản
-và chịu trách nhiệm cấu hình bảo mật. \\
-\hline
-
-Identity Provider
-(Keycloak, ZITADEL) &
-Quản lý danh tính tập trung,
-hỗ trợ các giao thức xác thực chuẩn
-và đăng nhập một lần (Single Sign-On -- SSO). &
-Cần tích hợp và vận hành thành phần bổ sung;
-phân quyền theo đối tượng nghiệp vụ
-vẫn thuộc trách nhiệm ứng dụng. \\
-\hline
-
-\caption{So sánh các phương án xác thực và phân quyền.}
-\label{tab:appendix-security}
-\end{longtable}
-
-
-
-Quyền truy cập trong ViFarm phụ thuộc vào vai trò
-và phạm vi trang trại. Spring Security được lựa chọn
-để tích hợp trực tiếp cơ chế xác thực và phân quyền
-với Core Service mà không cần vận hành
-một hệ thống quản lý danh tính riêng. Trên Web, Core Service quản lý phiên đăng nhập; trình duyệt giữ mã phiên trong cookie HttpOnly và gửi CSRF token với yêu cầu thay đổi dữ liệu. Cookie dùng thuộc tính Secure khi triển khai qua HTTPS. Sự đánh đổi là nhóm phát triển cần hiện thực
-và kiểm thử các luồng quản lý tài khoản,
-kích hoạt tài khoản và khôi phục mật khẩu.
-
+Ứng dụng Web sử dụng xác thực dựa trên phiên, với mã phiên lưu trong cookie HttpOnly, CSRF token cho các yêu cầu thay đổi dữ liệu và thuộc tính Secure khi triển khai qua HTTPS. Nhóm phát triển chịu trách nhiệm hiện thực và kiểm thử các luồng quản lý, kích hoạt và khôi phục tài khoản.
 
 \subsubsection*{Xử lý tác vụ bất đồng bộ và định kỳ}
 
-Spring Task Execution được sử dụng để tổ chức
-các tác vụ bất đồng bộ như lập lịch, tái lập lịch,
-phân tích What-if và gửi email.
-Trạng thái của những tác vụ cần theo dõi
-được lưu trong cơ sở dữ liệu.
+Spring Task Execution được sử dụng cho các tác vụ bất đồng bộ như lập lịch, tái lập lịch, phân tích What-if và gửi email. Trạng thái của các tác vụ cần theo dõi được lưu trong cơ sở dữ liệu.
 
-Đối với các tác vụ định kỳ, Spring Task Scheduling
-và Quartz Scheduler đều có khả năng đáp ứng.
-Quartz hỗ trợ quản lý lịch thực thi và trạng thái
-của các lần kích hoạt, trong khi Spring Task Scheduling
-thuận tiện tích hợp các tác vụ theo chu kỳ
-trong ứng dụng Spring.
-
-ViFarm lựa chọn Spring Task Scheduling để kích hoạt
-các tác vụ đồng bộ dữ liệu, đánh giá rủi ro
-và kiểm tra cấu hình công việc định kỳ đến hạn.
-Chu kỳ công việc được quản lý như dữ liệu nghiệp vụ,
-không yêu cầu tạo một Scheduled Job riêng cho mỗi cấu hình.
-
-Phương án giảm yêu cầu tích hợp thêm bộ lập lịch tác vụ,
-đổi lại cần bổ sung cơ chế xử lý lần thực thi bị bỏ lỡ,
-khôi phục lỗi và kiểm soát sinh công việc trùng lặp.
-
-
-% ============================================================
-% F.4. RULE ENGINE VÀ TỐI ƯU HÓA
-% ============================================================
+So với Quartz Scheduler, Spring Task Scheduling thuận tiện tích hợp các tác vụ theo chu kỳ trong ứng dụng Spring mà không cần quản lý thêm bộ lập lịch chuyên biệt. ViFarm sử dụng cơ chế này để đồng bộ dữ liệu, kích hoạt đánh giá rủi ro và xét công việc định kỳ đến hạn. Chu kỳ công việc được quản lý dưới dạng dữ liệu nghiệp vụ, không cần tạo một tác vụ lập lịch riêng cho từng cấu hình. Phương án cần bổ sung cơ chế xử lý lần thực thi bị bỏ lỡ, khôi phục lỗi và kiểm soát sinh công việc trùng lặp.
 
 \subsection{Công nghệ thực thi luật và tối ưu hóa lập lịch}
 
@@ -698,34 +438,9 @@ phân tích tính nhất quán của tập luật. \\
 \label{tab:appendix-rule-engine}
 \end{longtable}
 
-Drools DRL và Microsoft RulesEngine đáp ứng tốt
-yêu cầu thực thi luật động, trong khi JsonLogic
-và SpEL cho phép tái sử dụng bộ đánh giá biểu thức.
-Tuy nhiên, các phương án này vẫn cần bổ sung
-cơ chế phân tích tính nhất quán của tập luật.
-Phương án tự phát triển cho phép kiểm soát trực tiếp
-logic nghiệp vụ nhưng làm tăng phạm vi hiện thực
-và kiểm thử khi mở rộng các chức năng kiểm tra luật.
+ViFarm lựa chọn Drools DMN nhờ khả năng thực thi quyết định, kiểm tra mô hình và phân tích tĩnh Decision Table để phát hiện chồng lấn, khoảng trống trong miền điều kiện. So với các bộ đánh giá biểu thức hoặc phương án tự phát triển, Drools DMN giúp giảm phạm vi hiện thực và kiểm thử bộ phân tích luật, đồng thời có thể tích hợp trực tiếp vào Core Service trên nền tảng Java.
 
-Đề tài lựa chọn Drools DMN nhờ khả năng kết hợp
-thực thi quyết định, kiểm tra mô hình và phân tích
-tĩnh Decision Table. Việc tái sử dụng các cơ chế này
-giúp hạn chế phạm vi tự hiện thực bộ phân tích luật,
-đồng thời tạo cơ sở phát triển các chức năng
-kiểm tra cấu hình và mở rộng logic quyết định.
-Drools DMN có mã nguồn mở và có thể tích hợp
-trực tiếp vào Core Service trên nền tảng Java
-mà không cần triển khai dịch vụ thực thi riêng.
-
-Sự đánh đổi của phương án là công sức ánh xạ
-cấu hình nghiệp vụ, quản lý phiên bản mô hình
-và chuyển đổi kết quả phân tích thành cảnh báo
-phù hợp với Người quản lý. Các chức năng quản lý
-phạm vi áp dụng, phát hiện trùng lặp, kiểm soát
-xung đột nghiệp vụ, sinh đề xuất và truy vết
-vẫn được xử lý tại tầng nghiệp vụ, kết hợp
-với kết quả đánh giá và phân tích của Drools DMN.
-
+Phương án đòi hỏi ánh xạ cấu hình nghiệp vụ sang mô hình DMN, quản lý phiên bản và diễn giải kết quả phân tích phù hợp với Người quản lý. Việc kiểm soát phạm vi áp dụng, phát hiện trùng lặp và xung đột nghiệp vụ, sinh đề xuất và ghi nhận truy vết vẫn thuộc trách nhiệm của tầng nghiệp vụ.
 
 \subsubsection*{Bộ giải tối ưu hóa lập lịch}
 
@@ -791,36 +506,9 @@ trong phạm vi đề tài. \\
 \label{tab:appendix-scheduling-solver}
 \end{longtable}
 
-Các bộ giải trên đều có khả năng mô hình hóa
-bài toán lập lịch có ràng buộc nguồn lực.
-Google OR-Tools CP-SAT và IBM ILOG CP Optimizer
-cung cấp trực tiếp các cấu trúc biểu diễn
-công việc tùy chọn, phù hợp với yêu cầu
-đồng thời lựa chọn và sắp xếp công việc của ViFarm.
+ViFarm lựa chọn Google OR-Tools CP-SAT vì hỗ trợ biểu diễn công việc tùy chọn bằng Optional Interval Variable, kiểm soát xung đột thời gian và giới hạn nguồn lực bằng NoOverlap và Cumulative. Cơ chế Assumptions hỗ trợ chẩn đoán tính không khả thi khi các yêu cầu ghim lịch gây xung đột. Bộ giải có mã nguồn mở và hỗ trợ tích hợp trực tiếp vào Core Service thông qua Java API.
 
-Đề tài lựa chọn Google OR-Tools CP-SAT nhờ
-khả năng biểu diễn công việc thông qua
-Optional Interval Variable, kiểm soát xung đột
-thời gian và giới hạn nguồn lực bằng các ràng buộc
-NoOverlap và Cumulative. Cơ chế Assumptions
-còn hỗ trợ chẩn đoán tính không khả thi
-khi các yêu cầu ghim lịch gây xung đột.
-Bộ giải có mã nguồn mở và hỗ trợ tích hợp
-trực tiếp vào Core Service thông qua Java API.
-
-Hạn chế của phương án là cần chuyển đổi
-các đại lượng liên tục sang miền nguyên
-với độ chính xác phù hợp. Cơ chế Assumptions
-chỉ cung cấp một tập giả định đủ gây ra
-tính không khả thi, không bảo đảm xác định
-tập xung đột nhỏ nhất hoặc giải thích mọi
-trường hợp công việc không được lựa chọn.
-Chất lượng nghiệm và thời gian giải
-được đánh giá thông qua các kịch bản
-thực nghiệm của đề tài.
-% ============================================================
-% F.5. PHÂN TÍCH HÌNH ẢNH
-% ============================================================
+Các đại lượng liên tục cần được chuyển đổi sang miền nguyên với độ chính xác phù hợp. Assumptions chỉ cung cấp một tập giả định đủ gây ra tính không khả thi, không bảo đảm tìm được tập xung đột nhỏ nhất hoặc giải thích mọi trường hợp công việc không được lựa chọn. Chất lượng nghiệm và thời gian giải được đánh giá thông qua thực nghiệm.
 
 \subsection{Công nghệ phân tích hình ảnh}
 
@@ -836,15 +524,17 @@ FastAPI, Flask và Django REST Framework đều có thể cung cấp API suy lu�
 React, Vue.js và Angular đều đáp ứng nhu cầu xây dựng giao diện quản trị. ViFarm chọn React và TypeScript để phát triển các màn hình tương tác như cấu hình luật, xem truy vết và điều chỉnh lịch; TypeScript hỗ trợ kiểm tra cấu trúc dữ liệu giữa giao diện và Core Service. Ứng dụng quản trị sau đăng nhập sử dụng Vite theo mô hình SPA; cách tổ chức này phù hợp với REST API của Back-end độc lập và không đặt ra nhu cầu kết xuất trang phía máy chủ.
 
 \subsubsection*{Xây dựng thành phần giao diện}
-Material UI và Ant Design cung cấp nhiều component có sẵn, còn Tailwind CSS kết hợp shadcn/ui cho phép điều chỉnh trực tiếp cấu trúc và hành vi của component. ViFarm chọn phương án sau để thiết kế Rule Builder và giao diện điều chỉnh lịch; nhóm cần duy trì tính nhất quán của các component đã tùy chỉnh.
+
+Material UI và Ant Design cung cấp các thành phần giao diện có sẵn. ViFarm lựa chọn Tailwind CSS kết hợp shadcn/ui để chủ động tùy chỉnh Rule Builder và giao diện điều chỉnh lịch, đồng thời cần duy trì tính nhất quán giữa các thành phần đã tùy chỉnh.
 
 \subsubsection*{Phát triển ứng dụng Mobile}
 Các phương án được xem xét gồm ứng dụng native, Flutter, React Native kết hợp Expo và PWA. React Native kết hợp Expo được chọn trong thiết kế ứng dụng Công nhân vì tận dụng kiến thức React, hỗ trợ API thiết bị để chụp ảnh và cho phép chia sẻ kiểu dữ liệu, mã giao tiếp API với Web. Giao diện Mobile vẫn phải phát triển riêng; phạm vi hiện thực thực tế được trình bày ở Chương~6.
 
 \subsubsection*{Quản lý và cập nhật dữ liệu phía Client}
-So với tự quản lý trạng thái bằng Fetch API hoặc Axios, SWR và TanStack Query hỗ trợ lưu đệm và tải lại dữ liệu từ máy chủ. ViFarm chọn TanStack Query cho Web để quản lý dữ liệu từ Core Service, nhất là khi thao tác phê duyệt hoặc cập nhật nguồn lực ảnh hưởng nhiều màn hình. Giao diện tải lại dữ liệu liên quan sau thao tác và khi người dùng quay lại. Khi màn quan trắc đang mở, Web kiểm tra dấu thời gian tiếp nhận mới nhất mỗi 30 giây và chỉ tải lại chuỗi số đo nếu dữ liệu thay đổi, đáp ứng NFR-14. Các tác vụ kéo dài có thể dùng polling cho trạng thái xử lý; SSE hoặc WebSocket được xem xét khi cần độ trễ thấp hơn. Trạng thái nghiệp vụ có hiệu lực vẫn do Core Service xác nhận.
 
-Đối với kết nối gián đoạn, thiết kế Online-first giữ việc kiểm tra trạng thái công việc và nguồn lực tại máy chủ. Giao diện thông báo mất kết nối, giữ dữ liệu đang nhập trong phiên và cho phép gửi lại; thay đổi nghiệp vụ chỉ có hiệu lực sau khi Core Service xác nhận. Offline-first đòi hỏi thêm đồng bộ và giải quyết xung đột nên chưa được lựa chọn.
+So với tự quản lý dữ liệu bằng Fetch API hoặc Axios, SWR và TanStack Query hỗ trợ lưu đệm và tải lại dữ liệu máy chủ. ViFarm chọn TanStack Query để cập nhật dữ liệu liên quan sau các thao tác nghiệp vụ và khi người dùng quay lại màn hình. Khi màn quan trắc đang mở, Web kiểm tra dấu thời gian tiếp nhận mới nhất mỗi 30 giây và chỉ tải lại chuỗi số đo nếu có thay đổi, theo NFR-14. Trạng thái tác vụ kéo dài có thể được truy vấn định kỳ (polling); SSE hoặc WebSocket được xem xét khi cần độ trễ thấp hơn.
+
+Thiết kế Online-first duy trì quyền xác nhận trạng thái nghiệp vụ tại Core Service. Khi mất kết nối, giao diện thông báo, giữ dữ liệu đang nhập trong phiên và cho phép gửi lại. Offline-first chưa được lựa chọn do phát sinh yêu cầu đồng bộ và giải quyết xung đột.
 
 \subsubsection*{Trực quan hóa dữ liệu và kết quả lập lịch}
 Recharts được chọn cho các biểu đồ quan trắc, rủi ro và sử dụng nguồn lực vì tích hợp trực tiếp với React; Chart.js, ECharts và D3.js cũng đáp ứng nhu cầu vẽ biểu đồ nhưng cần mức độ tích hợp hoặc tùy chỉnh khác nhau.
@@ -927,21 +617,7 @@ thông qua thiết kế và logic ứng dụng. \\
 \label{tab:appendix-database}
 \end{longtable}
 
-
-
-Dữ liệu quản lý trang trại, công việc, nguồn lực
-và kế hoạch có quan hệ chặt chẽ,
-đòi hỏi kiểm soát giao dịch và tính toàn vẹn.
-Bên cạnh đó, cấu hình luật, dữ liệu truy vết
-và kịch bản What-if cần cấu trúc lưu trữ linh hoạt. PostgreSQL được lựa chọn nhờ khả năng kết hợp
-mô hình quan hệ với JSONB và các cơ chế truy vấn,
-đánh chỉ mục tương ứng. JSONB được sử dụng
-có chọn lọc cho dữ liệu bán cấu trúc,
-không thay thế các bảng quan hệ
-của nghiệp vụ cốt lõi. Đồng thời, PostgreSQL đóng vai trò là nguồn dữ liệu nghiệp vụ
-thống nhất, được truy cập thông qua Core Service
-để phục vụ cả ứng dụng Web và Mobile.
-
+ViFarm lựa chọn PostgreSQL để kết hợp mô hình quan hệ, giao dịch và ràng buộc toàn vẹn với khả năng lưu trữ linh hoạt của JSONB. Dữ liệu trang trại, công việc, nguồn lực và kế hoạch được tổ chức theo mô hình quan hệ; JSONB được sử dụng có chọn lọc cho cấu hình luật, dữ liệu truy vết và kịch bản What-if. PostgreSQL là nguồn dữ liệu nghiệp vụ thống nhất, được truy cập thông qua Core Service.
 
 \subsubsection*{Phương án lưu trữ tệp}
 Lưu ảnh trực tiếp trong cơ sở dữ liệu làm tăng dung lượng sao lưu; Object Storage thuận tiện mở rộng nhưng cần tích hợp và vận hành thêm dịch vụ. Với triển khai tập trung, ViFarm chọn File System và Docker Volume để lưu nội dung ảnh, còn PostgreSQL giữ siêu dữ liệu và tham chiếu. Hệ thống cần kiểm soát truy cập, sao lưu đồng bộ và xử lý tệp không còn tham chiếu.

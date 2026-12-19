@@ -1,61 +1,10 @@
 \section{Đặc tả Use Case chi tiết}
 \label{appendix:usecase}
 
-Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thuộc chín nhóm chức năng của hệ thống ViFarm. Các Use Case được lựa chọn nhằm làm rõ những nghiệp vụ quan trọng và các tương tác giữa tác nhân với hệ thống. Mỗi đặc tả xác định mục đích, tác nhân tham gia, tiền điều kiện, hậu điều kiện, luồng sự kiện chính, luồng thay thế và luồng ngoại lệ, làm cơ sở cho quá trình thiết kế, hiện thực và kiểm thử hệ thống.
+Phụ lục trình bày đặc tả các Use Case tiêu biểu thuộc chín nhóm chức năng của hệ thống, làm rõ trình tự tương tác giữa tác nhân và hệ thống, các điều kiện nghiệp vụ và cách xử lý tình huống thay thế, ngoại lệ.
 
 \subsection{Truy cập và quản lý tài khoản}
 
-% Giữ nội dung nghiệp vụ hiện hành.
-% ============================================================
-% UC-M1-06 -- ĐÃ SỬA
-% Hậu điều kiện, bước 11: vô hiệu hóa liên kết đặt lại mật khẩu và phiên đăng nhập cũ.
-% ĐỀ XUẤT: chính sách thu hồi phiên cần thống nhất với thiết kế xác thực.
-% ============================================================
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
-\caption{Đặc tả Use Case Khôi phục mật khẩu.}\label{tab:uc-m1-06} \\
-\hline
-\endfirsthead
-\caption[]{Đặc tả Use Case Khôi phục mật khẩu (tiếp theo).} \\
-\hline
-\endhead
-\hline
-\endfoot
-\endlastfoot
-\textbf{Use Case ID} & UC-M1-06 \\ \hline
-\textbf{Tên Use Case} & Khôi phục mật khẩu \\ \hline
-\textbf{Các tác nhân} & Người quản lý, Công nhân, Dịch vụ email \\ \hline
-\textbf{Mô tả} & Cho phép người dùng đặt lại mật khẩu thông qua email đã đăng ký. \\ \hline
-\textbf{Tiền điều kiện} & Người dùng đang ở màn hình đăng nhập. \\ \hline
-\textbf{Hậu điều kiện} & Mật khẩu mới được cập nhật, các liên kết đặt lại mật khẩu còn hiệu lực và các phiên đăng nhập cũ bị vô hiệu hóa. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người dùng nhấn nút ``Quên mật khẩu''. \\
- & 2. Hệ thống hiển thị biểu mẫu nhập email. \\
- & 3. Người dùng nhập email và gửi yêu cầu. \\
- & 4. Hệ thống kiểm tra định dạng email, tài khoản tương ứng, trạng thái xác minh email và giới hạn tần suất yêu cầu. \\
- & 5. Hệ thống tạo liên kết đặt lại mật khẩu có thời hạn, gửi liên kết qua Dịch vụ email. \\
- & 6. Hệ thống hiển thị thông báo ``Vui lòng kiểm tra email để đặt lại mật khẩu''. \\
- & 7. Người dùng mở liên kết trong email. \\
- & 8. Hệ thống kiểm tra hiệu lực liên kết và hiển thị biểu mẫu đặt lại mật khẩu. \\
- & 9. Người dùng nhập mật khẩu mới, mật khẩu xác nhận và nhấn nút cập nhật. \\
- & 10. Hệ thống kiểm tra hiệu lực liên kết, chính sách mật khẩu và sự trùng khớp của hai trường mật khẩu. \\
- & 11. Hệ thống cập nhật mật khẩu, vô hiệu hóa các liên kết đặt lại mật khẩu và các phiên đăng nhập cũ, ghi nhận sự kiện bảo mật. \\
- & 12. Hệ thống thông báo đặt lại mật khẩu thành công. \\ \hline
-\textbf{Luồng thay thế} & \textbf{A1. Gửi lại liên kết}\par 6.1. Người dùng yêu cầu gửi lại liên kết. \\
- & 6.2. Hệ thống thực hiện lại bước 4–6, liên kết cũ hết hiệu lực khi liên kết mới được cấp. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Email sai định dạng}\par Tại bước 4, hệ thống yêu cầu nhập lại email. \\
- & \textbf{E2. Email chưa đăng ký hoặc chưa xác minh}\par Tại bước 4, hệ thống không gửi email và hiển thị thông báo giống bước 6. \\
- & \textbf{E3. Vượt giới hạn yêu cầu}\par Tại bước 4, hệ thống yêu cầu thử lại sau, không tiết lộ tình trạng tài khoản. \\
- & \textbf{E4. Liên kết không còn hiệu lực}\par Tại bước 8 hoặc 10, hệ thống yêu cầu gửi yêu cầu đặt lại mật khẩu mới. \\
- & \textbf{E5. Mật khẩu không hợp lệ}\par Tại bước 10, hệ thống chỉ rõ yêu cầu chưa đạt và cho nhập lại. \\
- & \textbf{E6. Lỗi gửi email hoặc cập nhật}\par Hệ thống ghi log lỗi; phản hồi gửi email không tiết lộ tình trạng tài khoản, mật khẩu không thay đổi nếu cập nhật thất bại. \\ \hline
-\end{longtable}
-
-% Giữ nội dung nghiệp vụ hiện hành.
-% ============================================================
-% UC-M1-07 -- ĐÃ SỬA
-% A1: vô hiệu hóa liên kết cũ khi cấp lại.
-% E2: phân biệt tài khoản chờ xác minh và đã kích hoạt.
-% E4: giới hạn gửi lại; E5: xử lý lỗi email.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Đăng ký tài khoản Người quản lý.}\label{tab:uc-m1-07} \\
 \hline
@@ -67,14 +16,13 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M1-07 \\ \hline
-\textbf{Tên Use Case} & Đăng ký tài khoản Người quản lý \\ \hline
 \textbf{Các tác nhân} & Người quản lý, Dịch vụ email \\ \hline
-\textbf{Mô tả} & Cho phép Người quản lý đăng ký tài khoản để sử dụng ViFarm. \\ \hline
-\textbf{Tiền điều kiện} & Người đăng ký đang ở màn hình đăng ký. \\ \hline
+\textbf{Mô tả} & Cho phép Người quản lý đăng ký tài khoản sử dụng ViFarm. \\ \hline
+\textbf{Tiền điều kiện} & Người đăng ký đã mở màn hình đăng ký. \\ \hline
 \textbf{Hậu điều kiện} & Tài khoản Người quản lý được tạo và kích hoạt sau khi xác minh email. \\ \hline
 \textbf{Luồng sự kiện chính} & 1. Hệ thống hiển thị biểu mẫu đăng ký. \\
  & 2. Người đăng ký nhập họ và tên, email, mật khẩu và mật khẩu xác nhận. \\
- & 3. Người đăng ký nhấn nút ``Đăng ký''. \\
+ & 3. Người đăng ký chọn ``Đăng ký''. \\
  & 4. Hệ thống kiểm tra thông tin bắt buộc, định dạng và tính duy nhất của email, chính sách mật khẩu và mật khẩu xác nhận. \\
  & 5. Hệ thống tạo tài khoản chờ xác minh, ghi nhận thời điểm tạo và gửi liên kết xác minh qua Dịch vụ email. \\
  & 6. Hệ thống thông báo người đăng ký kiểm tra email. \\
@@ -90,109 +38,8 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
  & \textbf{E5. Gửi email thất bại}\par Tại bước 5, hệ thống ghi log lỗi, giữ tài khoản chờ xác minh và hỗ trợ gửi lại. \\ \hline
 \end{longtable}
 
-% M1-08: Gom nhập biểu mẫu; liên kết trang trại; Công nhân tự yêu cầu gửi lại.
-% ============================================================
-% UC-M1-08 -- ĐÃ SỬA
-% E2: bổ sung ngoại lệ email đã sử dụng; không tạo tài khoản trùng.
-% E3/E4: đánh lại số thứ tự ngoại lệ cũ.
-% ============================================================
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
-\caption{Đặc tả Use Case Tạo tài khoản Công nhân.}\label{tab:uc-m1-08} \\
-\hline
-\endfirsthead
-\caption[]{Đặc tả Use Case Tạo tài khoản Công nhân (tiếp theo).} \\
-\hline
-\endhead
-\hline
-\endfoot
-\endlastfoot
-\textbf{Use Case ID} & UC-M1-08 \\ \hline
-\textbf{Tên Use Case} & Tạo tài khoản Công nhân \\ \hline
-\textbf{Các tác nhân} & Người quản lý, Dịch vụ email \\ \hline
-\textbf{Mô tả} & Cho phép Người quản lý cấp tài khoản Công nhân cho trang trại. \\ \hline
-\textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, trang trại đang hoạt động. \\ \hline
-\textbf{Hậu điều kiện} & Tài khoản Công nhân được tạo ở trạng thái chờ kích hoạt, liên kết với trang trại và lời mời kích hoạt được gửi. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập danh sách Công nhân và nhấn nút ``Tạo tài khoản''. \\
- & 2. Hệ thống hiển thị biểu mẫu thông tin Công nhân. \\
- & 3. Người quản lý nhập họ và tên, email và xác nhận tạo tài khoản. \\
- & 4. Hệ thống kiểm tra thông tin bắt buộc, định dạng và tính duy nhất của email. \\
- & 5. Hệ thống tạo tài khoản chờ kích hoạt, liên kết với trang trại đang quản lý, lưu người tạo và thời điểm tạo. \\
- & 6. Hệ thống gửi liên kết kích hoạt có thời hạn qua Dịch vụ email. \\
- & 7. Hệ thống hiển thị tài khoản mới trong danh sách Công nhân. \\ \hline
-\textbf{Luồng thay thế} & Không có. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Thông tin không hợp lệ}\par Tại bước 4, hệ thống chỉ rõ trường cần sửa. \\
- & \textbf{E2. Email đã được sử dụng}\par Tại bước 4, hệ thống không tạo tài khoản trùng; thông báo email không thể sử dụng và cho nhập lại. \\
- & \textbf{E3. Gửi lời mời thất bại}\par Tại bước 6, hệ thống ghi log lỗi, giữ tài khoản chờ kích hoạt và thông báo chưa gửi được lời mời. Công nhân có thể yêu cầu gửi lại từ ứng dụng. \\
- & \textbf{E4. Lưu thất bại}\par Tại bước 5, hệ thống thông báo chưa thể tạo tài khoản. \\ \hline
-\end{longtable}
-
-% M1-10: Công nhân tự yêu cầu gửi lại từ Mobile; bổ sung tác nhân Dịch vụ email.
-% UC-M1-10 -- GIỮ NGUYÊN NỘI DUNG
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
-\caption{Đặc tả Use Case Kích hoạt tài khoản.}\label{tab:uc-m1-10} \\
-\hline
-\endfirsthead
-\caption[]{Đặc tả Use Case Kích hoạt tài khoản (tiếp theo).} \\
-\hline
-\endhead
-\hline
-\endfoot
-\endlastfoot
-\textbf{Use Case ID} & UC-M1-10 \\ \hline
-\textbf{Tên Use Case} & Kích hoạt tài khoản \\ \hline
-\textbf{Các tác nhân} & Công nhân, Dịch vụ email \\ \hline
-\textbf{Mô tả} & Cho phép Công nhân thiết lập mật khẩu và kích hoạt tài khoản đã được cấp. \\ \hline
-\textbf{Tiền điều kiện} & Công nhân đã được cấp tài khoản. \\ \hline
-\textbf{Hậu điều kiện} & Tài khoản được kích hoạt, email được xác minh và liên kết đã sử dụng không còn hiệu lực. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Công nhân mở liên kết kích hoạt trong email. \\
- & 2. Hệ thống kiểm tra hiệu lực liên kết và trạng thái chờ kích hoạt, hiển thị biểu mẫu thiết lập mật khẩu. \\
- & 3. Công nhân nhập mật khẩu, mật khẩu xác nhận và nhấn nút ``Kích hoạt''. \\
- & 4. Hệ thống kiểm tra lại hiệu lực liên kết, trạng thái tài khoản, chính sách mật khẩu và sự trùng khớp của hai trường mật khẩu. \\
- & 5. Hệ thống cập nhật mật khẩu, xác minh email, kích hoạt tài khoản, vô hiệu hóa các liên kết kích hoạt và ghi nhận thời điểm kích hoạt. \\
- & 6. Hệ thống thông báo kích hoạt thành công. \\ \hline
-\textbf{Luồng thay thế} & \textbf{A1. Yêu cầu gửi lại liên kết kích hoạt}\par Khi chưa nhận được email hoặc liên kết hết hạn, Công nhân chọn ``Gửi lại liên kết kích hoạt'' tại màn hình đăng nhập ứng dụng, nhập email và gửi yêu cầu. Hệ thống kiểm tra giới hạn tần suất; nếu tài khoản đang chờ kích hoạt, hệ thống cấp liên kết mới, vô hiệu hóa liên kết cũ và gửi email. Hệ thống hiển thị thông báo kiểm tra email không tiết lộ trạng thái tài khoản. Công nhân tiếp tục bước 1 khi nhận được liên kết. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Liên kết không hợp lệ hoặc hết hạn}\par Tại bước 2 hoặc 4, hệ thống không kích hoạt tài khoản và cho phép yêu cầu liên kết mới theo A1. \\
- & \textbf{E2. Mật khẩu không hợp lệ}\par Tại bước 4, hệ thống chỉ rõ yêu cầu chưa đạt và cho nhập lại. \\
- & \textbf{E3. Lưu thất bại}\par Tại bước 5, hệ thống thông báo lỗi và giữ nguyên trạng thái tài khoản. \\
- & \textbf{E4. Yêu cầu gửi lại thất bại}\par Tại A1, nếu vượt giới hạn tần suất, hệ thống yêu cầu thử lại sau. Nếu gửi email thất bại, hệ thống ghi log lỗi và giữ phản hồi chung không tiết lộ trạng thái tài khoản. \\ \hline
-\end{longtable}
-
 \subsection{Quản lý trang trại, khu vực và vụ trồng}
 
-% Giữ nội dung nghiệp vụ hiện hành.
-% UC-M2-06 -- GIỮ NGUYÊN NỘI DUNG
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
-\caption{Đặc tả Use Case Thêm khu vực canh tác.}\label{tab:uc-m2-06} \\
-\hline
-\endfirsthead
-\caption[]{Đặc tả Use Case Thêm khu vực canh tác (tiếp theo).} \\
-\hline
-\endhead
-\hline
-\endfoot
-\endlastfoot
-\textbf{Use Case ID} & UC-M2-06 \\ \hline
-\textbf{Tên Use Case} & Thêm khu vực canh tác \\ \hline
-\textbf{Các tác nhân} & Người quản lý \\ \hline
-\textbf{Mô tả} & Cho phép Người quản lý khai báo khu vực canh tác mới thuộc trang trại. \\ \hline
-\textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, trang trại đang hoạt động. \\ \hline
-\textbf{Hậu điều kiện} & Khu vực canh tác mới được lưu và hiển thị trong danh sách khu vực. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập danh sách khu vực canh tác và nhấn nút ``Thêm khu vực''. \\
- & 2. Hệ thống hiển thị biểu mẫu thêm khu vực. \\
- & 3. Người quản lý nhập tên khu vực, diện tích và lựa chọn nguồn nước chính. \\
- & 4. Người quản lý xác nhận thêm khu vực. \\
- & 5. Hệ thống kiểm tra thông tin bắt buộc, diện tích lớn hơn 0 và nguồn nước thuộc trang trại. \\
- & 6. Hệ thống lưu khu vực, người tạo và thời điểm tạo. \\
- & 7. Hệ thống thông báo thêm khu vực thành công. \\ \hline
-\textbf{Luồng thay thế} & \textbf{A1. Chưa có nguồn nước phù hợp}\par 3.1. Người quản lý nhấn nút thêm nguồn nước. \\
- & 3.2. Hệ thống thực hiện chức năng Thêm nguồn nước. \\
- & 3.3. Hệ thống cập nhật danh sách nguồn nước và giữ thông tin đã nhập; tiếp tục bước 3. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Thông tin không hợp lệ}\par Tại bước 5, hệ thống chỉ rõ trường còn thiếu, diện tích không hợp lệ hoặc nguồn nước không phù hợp và cho chỉnh sửa. \\
- & \textbf{E2. Lưu thất bại}\par Tại bước 6, hệ thống thông báo lỗi và không tạo khu vực mới. \\ \hline
-\end{longtable}
-
-% M2-10: Giữ riêng bước hệ thống đề xuất giai đoạn; nhập và xác nhận giai đoạn thực tế trong một bước.
-% UC-M2-10 -- GIỮ NGUYÊN NỘI DUNG
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Bắt đầu vụ trồng.}\label{tab:uc-m2-10} \\
 \hline
@@ -204,31 +51,23 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M2-10 \\ \hline
-\textbf{Tên Use Case} & Bắt đầu vụ trồng \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép Người quản lý khai báo vụ trồng để theo dõi quá trình sinh trưởng của cây trồng. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, khu vực đang hoạt động và chưa có vụ trồng đang diễn ra. \\ \hline
 \textbf{Hậu điều kiện} & Vụ trồng được tạo ở trạng thái đang diễn ra, ngày bắt đầu vụ trồng và giai đoạn sinh trưởng ban đầu được lưu. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chi tiết khu vực và nhấn nút ``Bắt đầu vụ trồng''. \\
- & 2. Hệ thống hiển thị biểu mẫu khai báo vụ trồng cà chua. \\
+\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chi tiết khu vực và chọn ``Bắt đầu vụ trồng''. \\
+ & 2. Hệ thống hiển thị biểu mẫu vụ trồng cà chua. \\
  & 3. Người quản lý nhập ngày bắt đầu vụ trồng. \\
  & 4. Hệ thống đề xuất giai đoạn sinh trưởng và ngày bắt đầu giai đoạn dựa trên cấu hình thời lượng. \\
  & 5. Người quản lý kiểm tra, điều chỉnh giai đoạn và ngày bắt đầu giai đoạn theo thực tế nếu cần, sau đó xác nhận lưu. \\
- & 6. Hệ thống kiểm tra các mốc ngày và xác nhận khu vực chưa có vụ trồng đang diễn ra. \\
- & 7. Hệ thống tạo vụ trồng, lưu giai đoạn ban đầu, ngày bắt đầu giai đoạn, người tạo và thời điểm tạo. \\
+ & 6. Hệ thống kiểm tra mốc ngày và xác nhận khu vực chưa có vụ trồng đang diễn ra. \\
+ & 7. Hệ thống tạo vụ trồng, lưu giai đoạn ban đầu, ngày bắt đầu giai đoạn, người và thời điểm tạo. \\
  & 8. Hệ thống thông báo thành công. \\ \hline
-\textbf{Luồng thay thế} & Không có. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Thời điểm không hợp lệ}\par Tại bước 6, ngày bắt đầu vụ trồng không được ở tương lai; ngày bắt đầu giai đoạn phải nằm từ ngày bắt đầu vụ trồng đến hiện tại. \\
  & \textbf{E2. Khu vực đã có vụ trồng đang diễn ra}\par Tại bước 6, hệ thống không tạo thêm vụ trồng và yêu cầu tải lại thông tin. \\
  & \textbf{E3. Lưu thất bại}\par Tại bước 7, hệ thống thông báo lỗi và không tạo vụ trồng. \\ \hline
 \end{longtable}
 
-% M2-12: Gom lựa chọn hình thức kết thúc vào luồng chính; đóng đề xuất chưa duyệt, không tự hủy Task đã duyệt.
-% ============================================================
-% UC-M2-12 -- ĐÃ SỬA
-% Bước 5: kiểm tra lại trạng thái và đóng đề xuất trong cùng giao dịch.
-% Tác vụ đang xử lý phải kiểm tra vụ trồng trước khi sinh đề xuất.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Kết thúc vụ trồng.}\label{tab:uc-m2-12} \\
 \hline
@@ -240,26 +79,22 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M2-12 \\ \hline
-\textbf{Tên Use Case} & Kết thúc vụ trồng \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
-\textbf{Mô tả} & Cho phép Người quản lý ghi nhận việc kết thúc một vụ trồng. \\ \hline
+\textbf{Mô tả} & Cho phép Người quản lý ghi nhận kết thúc vụ trồng. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, vụ trồng đang diễn ra. \\ \hline
-\textbf{Hậu điều kiện} & Vụ trồng đã kết thúc, lịch sử được bảo toàn, các đề xuất chưa duyệt được đóng và không phát sinh đề xuất mới cho vụ trồng. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chi tiết vụ trồng và nhấn nút ``Kết thúc vụ trồng''. \\
+\textbf{Hậu điều kiện} & Vụ trồng đã kết thúc, lịch sử được bảo toàn, đề xuất chưa duyệt được đóng và không phát sinh đề xuất mới cho vụ trồng. \\ \hline
+\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chi tiết vụ trồng và chọn ``Kết thúc vụ trồng''. \\
  & 2. Hệ thống hiển thị biểu mẫu kết thúc vụ trồng. \\
  & 3. Người quản lý nhập ngày kết thúc, chọn hình thức kết thúc thông thường hoặc kết thúc sớm, nhập lý do nếu kết thúc sớm và xác nhận. \\
- & 4. Hệ thống kiểm tra ngày kết thúc, giai đoạn cuối đối với kết thúc thông thường và các công việc đã được phê duyệt chưa kết thúc. \\
- & 5. Hệ thống kiểm tra lại trạng thái vụ trồng và các công việc liên quan, cập nhật trạng thái vụ trồng, đóng các đề xuất chưa phê duyệt và lưu thông tin kết thúc trong cùng giao dịch.\\
+ & 4. Hệ thống kiểm tra ngày kết thúc, giai đoạn cuối đối với kết thúc thông thường và công việc đã phê duyệt chưa kết thúc. \\
+ & 5. Hệ thống kiểm tra lại vụ trồng và công việc liên quan, ghi nhận ngày kết thúc và đóng đề xuất chưa duyệt.\\
  & 6. Hệ thống thông báo kết thúc vụ trồng thành công. \\ \hline
-\textbf{Luồng thay thế} & Không có. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Thông tin không hợp lệ}\par Tại bước 4, hệ thống yêu cầu ngày kết thúc không trước ngày bắt đầu và không ở tương lai; kết thúc sớm phải có lý do. \\
  & \textbf{E2. Chưa đến giai đoạn cuối}\par Tại bước 4, hệ thống yêu cầu lựa chọn hình thức phù hợp với tình trạng thực tế. \\
  & \textbf{E3. Còn công việc đã được phê duyệt chưa kết thúc}\par Tại bước 4, hệ thống hiển thị danh sách công việc cần xử lý. Người quản lý hủy công việc chưa bắt đầu; Công nhân xác nhận kết thúc đối với công việc đang thực hiện, ghi nhận kết quả Hoàn thành hoặc Chưa hoàn thành và tiêu hao thực tế. Sau đó Người quản lý thực hiện lại yêu cầu. \\
  & \textbf{E4. Lưu thất bại}\par Tại bước 5, hệ thống giữ nguyên trạng thái vụ trồng và đề xuất liên quan. \\ \hline
 \end{longtable}
 
-% M2-15: Kiểm tra cập nhật đồng thời; tính ngày chuyển dự kiến tiếp theo.
-% UC-M2-15 -- GIỮ NGUYÊN NỘI DUNG
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Xác nhận chuyển giai đoạn sinh trưởng.}\label{tab:uc-m2-15} \\
 \hline
@@ -271,25 +106,22 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M2-15 \\ \hline
-\textbf{Tên Use Case} & Xác nhận chuyển giai đoạn sinh trưởng \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép Người quản lý xác nhận cây trồng đã chuyển sang giai đoạn sinh trưởng kế tiếp. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, vụ trồng đang diễn ra và chưa ở giai đoạn cuối. \\ \hline
-\textbf{Hậu điều kiện} & Giai đoạn sinh trưởng kế tiếp được ghi nhận và sử dụng cho các lần đánh giá rủi ro, xét luật tiếp theo. \\ \hline
+\textbf{Hậu điều kiện} & Giai đoạn sinh trưởng kế tiếp được ghi nhận, làm căn cứ cho các lượt đánh giá rủi ro và xét luật tiếp theo. \\ \hline
 \textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chi tiết vụ trồng. \\
  & 2. Hệ thống hiển thị giai đoạn hiện tại, giai đoạn kế tiếp và thời điểm chuyển dự kiến. \\
- & 3. Người quản lý nhấn nút ``Chuyển giai đoạn''. \\
+ & 3. Người quản lý chọn ``Chuyển giai đoạn''. \\
  & 4. Hệ thống hiển thị thông tin chuyển giai đoạn và yêu cầu xác nhận. \\
  & 5. Người quản lý xác nhận. \\
- & 6. Hệ thống kiểm tra lại trạng thái vụ trồng và giai đoạn hiện tại, cập nhật giai đoạn kế tiếp, lưu lịch sử chuyển, người xác nhận và thời điểm xác nhận. Hệ thống tính thời điểm chuyển dự kiến tiếp theo nếu còn giai đoạn kế tiếp. \\
+ & 6. Hệ thống kiểm tra lại trạng thái vụ trồng và giai đoạn hiện tại, cập nhật giai đoạn kế tiếp, lưu lịch sử chuyển, người và thời điểm xác nhận. Hệ thống tính thời điểm chuyển dự kiến tiếp theo nếu còn giai đoạn kế tiếp. \\
  & 7. Hệ thống hiển thị giai đoạn mới và ghi nhận yêu cầu đánh giá lại rủi ro liên quan. \\ \hline
 \textbf{Luồng thay thế} & \textbf{A1. Truy cập từ thông báo}\par Tại bước 1, Người quản lý mở thông báo nhắc chuyển giai đoạn. Hệ thống chuyển đến chi tiết vụ trồng và tiếp tục bước 2. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Thông tin đã thay đổi}\par Tại bước 6, nếu trạng thái hoặc giai đoạn không còn như lúc xác nhận, hệ thống yêu cầu tải lại thông tin. \\
  & \textbf{E2. Lưu thất bại}\par Tại bước 6, hệ thống thông báo lỗi và giữ nguyên giai đoạn hiện tại. \\ \hline
 \end{longtable}
 
-% M2-17: Gom toàn bộ trường lịch hàng tuần vào một bước; lịch ngày cụ thể là luồng thay thế.
-% UC-M2-17 -- GIỮ NGUYÊN NỘI DUNG
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Thiết lập lịch làm việc.}\label{tab:uc-m2-17} \\
 \hline
@@ -301,103 +133,25 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M2-17 \\ \hline
-\textbf{Tên Use Case} & Thiết lập lịch làm việc \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép thiết lập khung thời gian làm việc chung của trang trại theo ngày. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, trang trại đang hoạt động. \\ \hline
 \textbf{Hậu điều kiện} & Lịch làm việc được lưu và sử dụng cho quá trình điểm danh, lập lịch và phân công công việc. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chức năng thiết lập lịch làm việc. \\
+\textbf{Luồng sự kiện chính} & 1. Người quản lý mở chức năng thiết lập lịch làm việc. \\
  & 2. Hệ thống hiển thị lịch hàng tuần hiện tại và biểu mẫu thiết lập. \\
- & 3. Người quản lý chọn ngày bắt đầu áp dụng, thiết lập ngày làm việc và ngày nghỉ trong tuần. Với ngày làm việc, khai báo giờ bắt đầu, giờ kết thúc, các khoảng nghỉ và số phút chốt điểm danh trước giờ bắt đầu (mặc định 15 phút). Các ngày có cùng khung giờ được thiết lập đồng thời. \\
- & 4. Người quản lý xác nhận lưu. \\
+ & 3. Người quản lý chọn ngày bắt đầu áp dụng, thiết lập ngày làm việc và ngày nghỉ trong tuần. Với ngày làm việc, khai báo giờ bắt đầu, giờ kết thúc, khoảng nghỉ và số phút chốt điểm danh trước giờ bắt đầu (mặc định 15 phút). Các ngày có cùng khung giờ được thiết lập đồng thời. \\
+ & 4. Người quản lý xác nhận. \\
  & 5. Hệ thống kiểm tra ngày áp dụng, thứ tự mốc giờ, khoảng nghỉ nằm trong khung làm việc và không chồng lấn, thời gian chốt điểm danh dương và mỗi ngày chỉ có một cấu hình mặc định. Hệ thống xác định công việc đã duyệt bị ảnh hưởng. \\
- & 6. Hệ thống lưu lịch, ngày hiệu lực, lịch sử thay đổi, người cập nhật và thời điểm cập nhật. \\
+ & 6. Hệ thống lưu lịch, ngày hiệu lực, lịch sử thay đổi, người và thời điểm cập nhật. \\
  & 7. Hệ thống hiển thị lịch đã cập nhật. \\ \hline
 \textbf{Luồng thay thế} & \textbf{A1. Thiết lập lịch cho ngày cụ thể}\par Tại bước 3, Người quản lý chọn ngày, điều chỉnh khung giờ, khoảng nghỉ và giờ chốt điểm danh hoặc đánh dấu ngày nghỉ. Lịch này ưu tiên hơn lịch hàng tuần; tiếp tục bước 4. \\
  & \textbf{A2. Ảnh hưởng đến kế hoạch đã duyệt}\par Tại bước 5, hệ thống hiển thị công việc bị ảnh hưởng và cảnh báo cần xem xét tái lập lịch. Người quản lý xác nhận thay đổi và tiếp tục bước 6; không tự thay đổi phân công đã duyệt. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Lịch không hợp lệ}\par Tại bước 5, hệ thống chỉ rõ ngày áp dụng hoặc mốc giờ vi phạm và yêu cầu chỉnh sửa. Không cho sửa lịch quá khứ hoặc lịch của ngày hiện tại đã bắt đầu làm việc. \\
+\textbf{Luồng ngoại lệ} & \textbf{E1. Lịch không hợp lệ}\par Tại bước 5, hệ thống chỉ rõ ngày áp dụng hoặc mốc giờ vi phạm và yêu cầu sửa. Không cho sửa lịch quá khứ hoặc lịch của ngày hiện tại đã bắt đầu làm việc. \\
  & \textbf{E2. Lưu thất bại}\par Tại bước 6, hệ thống thông báo lỗi và giữ nguyên lịch. \\ \hline
 \end{longtable}
 
 \subsection{Quản lý nguồn lực và tồn kho}
 
-% M3-09: Thống nhất số dư ghi sổ, giữ chỗ và thiếu hụt; giữ bước xem chênh lệch và xác nhận.
-% BR dùng chung: đối chiếu tiêu hao chưa quyết toán trước khi cập nhật số dư, tránh trừ hai lần; không tự thay đổi giữ chỗ.
-% ============================================================
-% UC-M3-09 -- ĐÃ SỬA
-% Hậu điều kiện, bước 4/7, E2: đối chiếu tiêu hao chưa quyết toán trước điều chỉnh.
-% ĐỀ XUẤT: tạm chặn điều chỉnh nếu chưa đối chiếu được, tránh trừ hai lần.
-% E3/E4: giữ kiểm tra cập nhật đồng thời và hoàn tác khi lỗi.
-% ============================================================
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
-\caption{Đặc tả Use Case Điều chỉnh lượng nước thực tế.}\label{tab:uc-m3-09} \\
-\hline
-\endfirsthead
-\caption[]{Đặc tả Use Case Điều chỉnh lượng nước thực tế (tiếp theo).} \\
-\hline
-\endhead
-\hline
-\endfoot
-\endlastfoot
-\textbf{Use Case ID} & UC-M3-09 \\ \hline
-\textbf{Tên Use Case} & Điều chỉnh lượng nước thực tế \\ \hline
-\textbf{Các tác nhân} & Người quản lý \\ \hline
-\textbf{Mô tả} & Cho phép Người quản lý cập nhật lượng nước thực tế tại nguồn nước. \\ \hline
-\textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, nguồn nước đã được khai báo. \\ \hline
-\textbf{Hậu điều kiện} & Số dư nguồn nước và giao dịch điều chỉnh được cập nhật theo kết quả đối chiếu; lượng khả dụng được tính lại, lượng giữ chỗ được bảo toàn. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chi tiết nguồn nước và nhấn nút ``Điều chỉnh''. \\
- & 2. Hệ thống hiển thị số dư ghi sổ, lượng giữ chỗ, lượng khả dụng và đơn vị tính. \\
- & 3. Người quản lý đối chiếu các giao dịch tiêu hao đã ghi nhận, nhập lượng nước đo được, thời điểm đo và lý do điều chỉnh. \\
- & 4. Hệ thống kiểm tra số lượng không âm, thời điểm đo hoặc kiểm đếm và thông tin bắt buộc; kiểm tra các giao dịch phát sinh và tiêu hao chưa được quyết toán có thể ảnh hưởng đến số liệu thực tế. \\
- & 5. Hệ thống hiển thị chênh lệch, lượng khả dụng và mức thiếu hụt dự kiến nếu có. \\
- & 6. Người quản lý xác nhận. \\
- & 7. Hệ thống kiểm tra lại số liệu và các giao dịch liên quan, cập nhật số dư, tính lại lượng khả dụng và lưu giao dịch điều chỉnh, giá trị trước và sau, lý do, người thực hiện và thời điểm. \\
- & 8. Hệ thống hiển thị kết quả. \\ \hline
-\textbf{Luồng thay thế} & \textbf{A1. Không có chênh lệch}\par Tại bước 5, hệ thống thông báo không cần điều chỉnh và kết thúc. \\
- & \textbf{A2. Thiếu hụt nguồn nước}\par Nếu số dư sau cập nhật thấp hơn lượng giữ chỗ, sau bước 7 hệ thống cảnh báo Người quản lý xem xét tái lập lịch và không phân bổ thêm nguồn lực đang thiếu hụt. Lượng giữ chỗ không tự thay đổi. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Thông tin không hợp lệ}\par Tại bước 4, hệ thống chỉ rõ trường cần sửa. \\
- & \textbf{E2. Chưa thể đối chiếu tiêu hao}\par Tại bước 4 hoặc 7, nếu còn tiêu hao thực tế chưa được ghi nhận có thể đã phản ánh trong số đo hoặc số kiểm đếm, hệ thống yêu cầu hoàn tất đối chiếu trước khi điều chỉnh để tránh trừ hai lần. \\
- & \textbf{E3. Số liệu đã thay đổi}\par Tại bước 7, nếu số dư hoặc lượng giữ chỗ đã thay đổi, hệ thống yêu cầu đối chiếu lại và không lưu kết quả cũ. \\
- & \textbf{E4. Lưu thất bại}\par Tại bước 7, hệ thống thông báo lỗi và không cập nhật một phần dữ liệu. \\ \hline
-\end{longtable}
-
-% M3-13: Bỏ quản lý theo lô; gom nhập và xác nhận, cập nhật tồn và khả dụng.
-% UC-M3-13 -- GIỮ NGUYÊN NỘI DUNG
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
-\caption{Đặc tả Use Case Ghi nhận nhập kho vật tư.}\label{tab:uc-m3-13} \\
-\hline
-\endfirsthead
-\caption[]{Đặc tả Use Case Ghi nhận nhập kho vật tư (tiếp theo).} \\
-\hline
-\endhead
-\hline
-\endfoot
-\endlastfoot
-\textbf{Use Case ID} & UC-M3-13 \\ \hline
-\textbf{Tên Use Case} & Ghi nhận nhập kho vật tư \\ \hline
-\textbf{Các tác nhân} & Người quản lý \\ \hline
-\textbf{Mô tả} & Cho phép Người quản lý ghi nhận vật tư được đưa vào kho. \\ \hline
-\textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, vật tư đã được khai báo. \\ \hline
-\textbf{Hậu điều kiện} & Giao dịch nhập kho được lưu, số dư ghi sổ tăng và lượng khả dụng được tính lại. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chi tiết vật tư và nhấn nút ``Nhập kho''. \\
- & 2. Hệ thống hiển thị biểu mẫu, thông tin vật tư, đơn vị tính và số dư ghi sổ. \\
- & 3. Người quản lý nhập số lượng, thời điểm nhập, ghi chú nếu có và xác nhận nhập kho. \\
- & 4. Hệ thống kiểm tra số lượng lớn hơn 0 và thông tin bắt buộc. \\
- & 5. Hệ thống lưu giao dịch nhập, người thực hiện, thời điểm, cập nhật số dư và tính lại lượng khả dụng trong cùng một giao dịch. \\
- & 6. Hệ thống thông báo nhập kho thành công và hiển thị số dư mới. \\ \hline
-\textbf{Luồng thay thế} & Không có. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Thông tin không hợp lệ}\par Tại bước 4, hệ thống chỉ rõ trường cần sửa. \\
- & \textbf{E2. Lưu thất bại}\par Tại bước 5, hệ thống thông báo lỗi và giữ nguyên số dư. \\ \hline
-\end{longtable}
-
-% M3-14: Thống nhất số dư ghi sổ, giữ chỗ và thiếu hụt; giữ bước xem chênh lệch và xác nhận.
-% BR dùng chung: đối chiếu tiêu hao chưa quyết toán trước khi cập nhật số dư, tránh trừ hai lần; không tự thay đổi giữ chỗ.
-% ============================================================
-% UC-M3-14 -- ĐÃ SỬA
-% Hậu điều kiện, bước 4/7, E2: đối chiếu tiêu hao chưa quyết toán trước kiểm kê.
-% ĐỀ XUẤT: tạm chặn điều chỉnh nếu chưa đối chiếu được, tránh trừ hai lần.
-% E3/E4: giữ kiểm tra cập nhật đồng thời và hoàn tác khi lỗi.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Kiểm kê vật tư.}\label{tab:uc-m3-14} \\
 \hline
@@ -409,18 +163,17 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M3-14 \\ \hline
-\textbf{Tên Use Case} & Kiểm kê vật tư \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép Người quản lý đối chiếu số lượng vật tư thực tế với số tồn theo sổ. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, vật tư đã được khai báo. \\ \hline
 \textbf{Hậu điều kiện} & Số dư vật tư và kết quả kiểm kê được cập nhật theo kết quả đối chiếu; lượng khả dụng được tính lại, lượng giữ chỗ được bảo toàn. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chi tiết vật tư và nhấn nút ``Kiểm kê''. \\
+\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chi tiết vật tư và chọn ``Kiểm kê''. \\
  & 2. Hệ thống hiển thị số dư ghi sổ, lượng giữ chỗ, lượng khả dụng và đơn vị tính. \\
  & 3. Người quản lý đối chiếu các giao dịch tiêu hao đã ghi nhận, nhập số lượng kiểm đếm, thời điểm kiểm đếm và lý do nếu có chênh lệch. \\
- & 4. Hệ thống kiểm tra số lượng không âm, thời điểm đo hoặc kiểm đếm và thông tin bắt buộc; kiểm tra các giao dịch phát sinh và tiêu hao chưa được quyết toán có thể ảnh hưởng đến số liệu thực tế. \\
+ & 4. Hệ thống kiểm tra số lượng không âm, thời điểm đo hoặc kiểm đếm và thông tin bắt buộc; kiểm tra giao dịch phát sinh và tiêu hao chưa được quyết toán có thể ảnh hưởng đến số liệu thực tế. \\
  & 5. Hệ thống hiển thị chênh lệch, lượng khả dụng và mức thiếu hụt dự kiến nếu có. \\
  & 6. Người quản lý xác nhận. \\
- & 7. Hệ thống kiểm tra lại số liệu và các giao dịch liên quan, cập nhật số dư, tính lại lượng khả dụng và lưu kết quả kiểm kê, giá trị trước và sau, lý do, người thực hiện và thời điểm. \\
+ & 7. Hệ thống kiểm tra lại số liệu và giao dịch liên quan, cập nhật số dư, tính lại lượng khả dụng và lưu kết quả kiểm kê, giá trị trước và sau, lý do, người và thời điểm thực hiện. \\
  & 8. Hệ thống hiển thị kết quả. \\ \hline
 \textbf{Luồng thay thế} & \textbf{A1. Không có chênh lệch}\par Tại bước 5, hệ thống tiếp tục ghi nhận kiểm kê nhưng không tạo giao dịch điều chỉnh tồn. \\
  & \textbf{A2. Thiếu hụt vật tư}\par Nếu số dư sau cập nhật thấp hơn lượng giữ chỗ, sau bước 7 hệ thống cảnh báo Người quản lý xem xét tái lập lịch và không phân bổ thêm nguồn lực đang thiếu hụt. Lượng giữ chỗ không tự thay đổi. \\ \hline
@@ -432,13 +185,6 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
 
 \subsection{Tiếp nhận dữ liệu và đánh giá rủi ro}
 
-% M4-01: Kết thúc sau khi lưu dữ liệu; không đánh giá rủi ro trong UC này.
-% ============================================================
-% UC-M4-01 -- ĐÃ SỬA
-% Bước 3/4: xác thực nguồn gửi, quyền gửi, chỉ số, đơn vị và thời điểm đo.
-% Bước 5/6: chống trùng theo nguồn gửi và mã bản tin; lưu thời điểm tiếp nhận.
-% A2: lưu dữ liệu đến muộn nhưng không ghi đè dữ liệu mới hơn.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Tiếp nhận dữ liệu quan trắc.}\label{tab:uc-m4-01} \\
 \hline
@@ -450,34 +196,20 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M4-01 \\ \hline
-\textbf{Tên Use Case} & Tiếp nhận dữ liệu quan trắc \\ \hline
 \textbf{Các tác nhân} & IoT Gateway Simulator \\ \hline
-\textbf{Mô tả} & Tiếp nhận dữ liệu quan trắc tại khu vực canh tác để phục vụ theo dõi và đánh giá rủi ro. \\ \hline
+\textbf{Mô tả} & Tiếp nhận dữ liệu quan trắc tại khu vực canh tác phục vụ theo dõi và đánh giá rủi ro. \\ \hline
 \textbf{Tiền điều kiện} & IoT Gateway Simulator đã được cấu hình, khu vực quan trắc đã được khai báo. \\ \hline
 \textbf{Hậu điều kiện} & Dữ liệu quan trắc hợp lệ được lưu theo khu vực, nguồn gửi và thời điểm đo. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. IoT Gateway Simulator định kỳ tạo bản tin từ kịch bản mô phỏng, gồm mã bản tin, nguồn gửi, khu vực, thời điểm đo, các chỉ số và đơn vị đo. \\
- & 2. IoT Gateway Simulator gửi bản tin đến hệ thống. \\
- & 3. Hệ thống xác thực nguồn gửi, kiểm tra quyền gửi dữ liệu cho khu vực và trạng thái hoạt động của khu vực. \\
- & 4. Hệ thống kiểm tra cấu trúc, chỉ số, đơn vị, miền giá trị và thời điểm đo. \\
- & 5. Hệ thống kiểm tra bản tin trùng theo định danh nguồn gửi và mã bản tin. \\
- & 6. Hệ thống lưu dữ liệu hợp lệ theo khu vực, nguồn gửi, thời điểm đo và thời điểm tiếp nhận, bảo đảm không lưu trùng. \\ \hline
-\textbf{Luồng thay thế} & \textbf{A1. Bản tin trùng lặp}\par Tại bước 5, hệ thống bỏ qua bản tin đã ghi nhận và không tạo bản ghi mới. \\
- & \textbf{A2. Dữ liệu đến muộn}\par Tại bước 6, dữ liệu hợp lệ đến muộn được lưu theo thời điểm đo; không ghi đè dữ liệu mới hơn hoặc mặc nhiên sử dụng làm dữ liệu hiện hành. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Bản tin không hợp lệ}\par Tại bước 3 hoặc 4, hệ thống từ chối dữ liệu và ghi log nguyên nhân. \\
- & \textbf{E2. Khu vực đã ngừng sử dụng}\par Tại bước 3, hệ thống không ghi nhận dữ liệu mới. \\
- & \textbf{E3. Mất kết nối}\par Thành phần mất kết nối thực hiện kết nối lại theo cấu hình và ghi log lỗi. \\
- & \textbf{E4. Lưu thất bại}\par Tại bước 6, hệ thống ghi log lỗi và không công bố dữ liệu chưa lưu. \\ \hline
+\textbf{Luồng sự kiện chính} & 1. Hệ thống nhận bản tin quan trắc từ IoT Gateway, gồm nguồn, khu vực, mã bản tin, thời điểm đo, chỉ số, giá trị và đơn vị. \\
+ & 2. Hệ thống xác thực nguồn gửi và kiểm tra khu vực, cấu trúc, đơn vị, miền giá trị, thời điểm đo và bản tin trùng. \\
+ & 3. Dữ liệu hợp lệ được lưu cùng thời điểm đo và thời điểm tiếp nhận; hệ thống cập nhật trạng thái nguồn. \\ \hline
+\textbf{Luồng thay thế} & \textbf{A1. Bản tin trùng}\par Hệ thống xác nhận bản tin đã được tiếp nhận, không tạo quan trắc mới. \\
+ & \textbf{A2. Dữ liệu đến muộn}\par Hệ thống lưu theo thời điểm đo nhưng không thay số đo hiện hành bằng bản ghi cũ hơn. \\ \hline
+\textbf{Luồng ngoại lệ} & \textbf{E1. Bản tin không hợp lệ}\par Hệ thống từ chối và ghi mã lỗi, thời điểm tiếp nhận cùng các định danh đọc được để tra cứu trạng thái nguồn; không lưu nội dung thô. \\
+ & \textbf{E2. Khu vực ngừng sử dụng hoặc nguồn không hợp lệ}\par Hệ thống không ghi nhận quan trắc. \\
+ & \textbf{E3. Lưu thất bại}\par Hệ thống không công bố dữ liệu chưa lưu là quan trắc hợp lệ. \\ \hline
 \end{longtable}
 
-% M4-02: Gom chọn khu vực và ảnh; xử lý bất đồng bộ, không dùng ảnh của vụ đã kết thúc để sinh việc.
-% ============================================================
-% UC-M4-02 -- ĐÃ SỬA
-% Bước 2/4: kiểm tra phạm vi truy cập và vụ trồng.
-% Bước 5/6/7: lưu ảnh và tham chiếu; phân tích bất đồng bộ, lưu phiên bản mô hình.
-% Bước 8, A1/A2: xử lý kết quả chưa đủ tin cậy và vụ trồng đã kết thúc.
-% E2/E3: dọn tệp không còn tham chiếu, thử lại tác vụ.
-% CẦN XÁC NHẬN: tiêu chí độ tin cậy theo thiết kế mô hình AI.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Tải ảnh lá cây.}\label{tab:uc-m4-02} \\
 \hline
@@ -489,7 +221,6 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M4-02 \\ \hline
-\textbf{Tên Use Case} & Tải ảnh lá cây \\ \hline
 \textbf{Các tác nhân} & Công nhân \\ \hline
 \textbf{Mô tả} & Cho phép Công nhân cung cấp hình ảnh lá cây để phân loại và hỗ trợ đánh giá rủi ro. \\ \hline
 \textbf{Tiền điều kiện} & Công nhân đã đăng nhập, khu vực có vụ trồng đang diễn ra. \\ \hline
@@ -500,50 +231,13 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
  & 4. Hệ thống kiểm tra định dạng, kích thước, khả năng đọc ảnh, quyền truy cập và trạng thái vụ trồng. \\
  & 5. Hệ thống lưu ảnh, thông tin khu vực, vụ trồng, người tải, thời điểm tải và yêu cầu phân tích; chỉ xác nhận tiếp nhận khi ảnh và thông tin tham chiếu đã được lưu thành công. \\
  & 6. Hệ thống hiển thị trạng thái chờ phân tích; Công nhân có thể rời màn hình và tra cứu trạng thái sau. \\
- & 7. Hệ thống xử lý yêu cầu phân tích bất đồng bộ, lưu kết quả phân loại, độ tin cậy, phiên bản mô hình và trạng thái xử lý. \\
- & 8. Hệ thống thông báo kết quả cho Công nhân và ghi nhận yêu cầu đánh giá lại rủi ro nếu kết quả đủ điều kiện sử dụng và vụ trồng vẫn đang diễn ra. \\ \hline
-\textbf{Luồng thay thế} & \textbf{A1. Không thể phân tích ảnh}\par Tại bước 7, nếu AI Service không trả về kết quả phân loại hợp lệ, hệ thống thông báo chưa thể phân tích ảnh và cho phép Công nhân gửi lại hoặc chụp ảnh khác. Hệ thống không sử dụng lần phân tích này làm bằng chứng đánh giá rủi ro. \\
- & \textbf{A2. Vụ trồng đã kết thúc}\par Tại bước chọn khu vực, hệ thống chỉ hiển thị các khu vực có vụ trồng đang hoạt động. \\ \hline
+ & 7. Khi phân tích xong, hệ thống lưu nhãn, độ tin cậy, phiên bản mô hình và cập nhật trạng thái để Công nhân tra cứu. \\
+ & 8. Hệ thống thông báo kết quả cho Công nhân. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Ảnh hoặc khu vực không hợp lệ}\par Tại bước 4, hệ thống chỉ rõ thông tin cần sửa. \\
- & \textbf{E2. Lưu ảnh hoặc yêu cầu phân tích thất bại}\par Tại bước 5, hệ thống không xác nhận tiếp nhận, xử lý tệp không còn tham chiếu và cho phép thử lại. \\
- & \textbf{E3. Phân tích thất bại}\par Tại bước 7, hệ thống ghi nhận lỗi và thử lại theo chính sách xử lý tác vụ; nếu không thành công, giữ ảnh, cập nhật trạng thái thất bại và thông báo cho Công nhân. \\ \hline
+ & \textbf{E2. Lưu ảnh thất bại}\par Hệ thống không xác nhận tiếp nhận và cho gửi lại. \\
+ & \textbf{E3. Không thể phân tích ảnh}\par Hệ thống giữ ảnh, hiển thị trạng thái thất bại và cho gửi ảnh khác; lần phân tích này không được dùng làm bằng chứng rủi ro. \\ \hline
 \end{longtable}
 
-% M4-03: Gom chỉnh các ô và lưu; đánh giá lại thông qua yêu cầu nội bộ.
-% UC-M4-03 -- GIỮ NGUYÊN NỘI DUNG
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
-\caption{Đặc tả Use Case Cấu hình ma trận thiệt hại.}\label{tab:uc-m4-03} \\
-\hline
-\endfirsthead
-\caption[]{Đặc tả Use Case Cấu hình ma trận thiệt hại (tiếp theo).} \\
-\hline
-\endhead
-\hline
-\endfoot
-\endlastfoot
-\textbf{Use Case ID} & UC-M4-03 \\ \hline
-\textbf{Tên Use Case} & Cấu hình ma trận thiệt hại \\ \hline
-\textbf{Các tác nhân} & Người quản lý \\ \hline
-\textbf{Mô tả} & Cho phép Người quản lý cấu hình mức độ thiệt hại của từng mối nguy theo giai đoạn sinh trưởng. \\ \hline
-\textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, trang trại đang hoạt động. \\ \hline
-\textbf{Hậu điều kiện} & Ma trận mới được lưu và áp dụng cho các lần đánh giá tiếp theo; kết quả lịch sử và kế hoạch đã duyệt không tự thay đổi. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chức năng cấu hình ma trận thiệt hại. \\
- & 2. Hệ thống hiển thị ma trận hiện hành theo mối nguy và giai đoạn sinh trưởng. \\
- & 3. Người quản lý điều chỉnh các ô cần thay đổi và xác nhận lưu. \\
- & 4. Hệ thống kiểm tra các ô bắt buộc và giá trị theo thang đo của mô hình đánh giá rủi ro. \\
- & 5. Hệ thống lưu ma trận mới, lịch sử thay đổi, người cập nhật và thời điểm cập nhật. \\
- & 6. Hệ thống hiển thị ma trận đã cập nhật và ghi nhận yêu cầu đánh giá lại rủi ro liên quan. \\ \hline
-\textbf{Luồng thay thế} & \textbf{A1. Khôi phục mặc định}\par Tại bước 3, Người quản lý chọn khôi phục mặc định. Hệ thống điền ma trận mặc định vào biểu mẫu để Người quản lý kiểm tra và xác nhận lưu. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Giá trị không hợp lệ}\par Tại bước 4, hệ thống chỉ rõ ô còn thiếu hoặc ngoài thang đo và cho chỉnh sửa. \\
- & \textbf{E2. Lưu thất bại}\par Tại bước 5, hệ thống thông báo lỗi và giữ nguyên ma trận đang áp dụng. \\ \hline
-\end{longtable}
-
-% M4-04: Tách đồng bộ thời tiết khỏi đánh giá rủi ro và xét luật.
-% ============================================================
-% UC-M4-04 -- ĐÃ SỬA
-% E1: chỉ dùng dữ liệu thời tiết cũ nếu còn đủ độ mới, biến và phạm vi thời gian.
-% Không tự giả định dữ liệu thiếu bằng 0.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Tiếp nhận dữ liệu thời tiết.}\label{tab:uc-m4-04} \\
 \hline
@@ -555,9 +249,8 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M4-04 \\ \hline
-\textbf{Tên Use Case} & Tiếp nhận dữ liệu thời tiết \\ \hline
 \textbf{Các tác nhân} & Dịch vụ thời tiết \\ \hline
-\textbf{Mô tả} & Thu thập dữ liệu thời tiết theo vị trí trang trại để phục vụ đánh giá rủi ro và lập kế hoạch. \\ \hline
+\textbf{Mô tả} & Thu thập dữ liệu thời tiết theo vị trí trang trại phục vụ đánh giá rủi ro và lập kế hoạch. \\ \hline
 \textbf{Tiền điều kiện} & Trang trại đã được khai báo vị trí địa lý, dịch vụ thời tiết đã được cấu hình. \\ \hline
 \textbf{Hậu điều kiện} & Dữ liệu thời tiết hợp lệ được lưu cùng nguồn, thời điểm thu thập và khoảng thời gian dữ liệu. \\ \hline
 \textbf{Luồng sự kiện chính} & 1. Theo chu kỳ đồng bộ, hệ thống xác định vị trí các trang trại đang hoạt động và khoảng thời gian cần thu thập. \\
@@ -567,61 +260,58 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
  & 5. Hệ thống lưu dữ liệu hợp lệ, nguồn, thời điểm thu thập và thời gian dữ liệu phản ánh, đồng thời ghi nhận kết quả đồng bộ. \\ \hline
 \textbf{Luồng thay thế} & \textbf{A1. Đồng bộ ngoài chu kỳ}\par Khi làm mới đề xuất hoặc lập kế hoạch cần dữ liệu mới hơn hoặc phạm vi dự báo chưa đủ, hệ thống thực hiện từ bước 1 đối với trang trại cần cập nhật. \\
  & \textbf{A2. Phản hồi hợp lệ một phần}\par Tại bước 4, hệ thống ghi nhận các biến hoặc khoảng thời gian còn thiếu, tiếp tục bước 5 với dữ liệu hợp lệ; không tự điền giá trị giả định. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Không thể thu thập dữ liệu}\par Tại bước 2 hoặc 3, hệ thống ghi log và thử lại theo cấu hình. Nếu vẫn thất bại, ghi nhận đồng bộ thất bại và giữ dữ liệu trước đó. Dữ liệu cũ chỉ được sử dụng nếu còn đáp ứng yêu cầu về độ mới, biến dữ liệu và phạm vi thời gian của nghiệp vụ tương ứng; nếu không, đánh dấu dữ liệu thiếu hoặc hết hiệu lực. \\
- & \textbf{E2. Phản hồi không hợp lệ}\par Tại bước 4, nếu toàn bộ phản hồi không thể sử dụng, hệ thống ghi log và không tạo bản ghi từ phản hồi đó. \\
- & \textbf{E3. Lưu thất bại}\par Tại bước 5, hệ thống ghi log lỗi và không công bố đồng bộ thành công. \\ \hline
+\textbf{Luồng ngoại lệ} & \textbf{E1. Không thể thu thập dữ liệu}\par Hệ thống ghi nhận lần đồng bộ thất bại và giữ dữ liệu trước đó; dữ liệu đã hết hiệu lực không được dùng như dự báo mới. \\
+ & \textbf{E2. Phản hồi không hợp lệ}\par Hệ thống không lưu giá trị không sử dụng được và nêu trạng thái thiếu dữ liệu. \\
+ & \textbf{E3. Lưu thất bại}\par Hệ thống không hiển thị lần đồng bộ là thành công. \\ \hline
 \end{longtable}
-% Phụ lục A.5--A.9: 16 đặc tả, nối sau A.4; không khai báo lại appendix.
-% UC-M7-03 đã gộp vào UC-M7-02. Trạng thái kết thúc: COMPLETED hoặc INCOMPLETE.
-% Bất kỳ Công nhân được phân công nào có thể xác nhận bắt đầu/kết thúc;
-% không yêu cầu đủ nhóm, không theo dõi tham gia cá nhân. Kiểm tra người xác nhận đã điểm danh.
-% Thời gian thực tế lưu riêng; không tự động tái lập lịch khi lệch giờ.
-% Cảnh báo khi phát hiện ảnh hưởng thực tế; không suy đoán thời điểm kết thúc Task quá giờ.
-% Nguồn lực nhóm đang thực hiện được xử lý thận trọng khi lập lịch; không khẳng định
-% từng Công nhân thực tế đang bận. Kiểm tra đồng thời và giữ chỗ tại thời điểm phê duyệt.
-% Tự động duyệt: ngưỡng theo loại, hết thời gian chờ, chỉ chèn vào khung khả thi
-% với đủ nguồn lực và không thay đổi bất kỳ phân công đã phê duyệt nào.
-% Các giả định còn cần kiểm chứng: L=1 cho việc định kỳ/thủ công, I do quản lý chọn;
-% định mức theo toàn Task, một ngày trong hôm nay + 6 ngày, không chia nhỏ;
-% số dư ghi sổ có thể âm để đối chiếu, khả dụng không âm; không tự phối trộn thuốc.
-% Không tự sinh lại Task chưa hoàn thành; quản lý tạo đề xuất bổ sung nếu cần.
-
-\subsection{Cấu hình công việc và mức ưu tiên}
-
-% UC-M5-01 -- GIỮ NGUYÊN NỘI DUNG
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
-\caption{Đặc tả Use Case Tạo mẫu công việc.}\label{tab:uc-m5-01} \\
+\caption{Đặc tả Use Case Đánh giá lại ngay.}\label{tab:uc-m4-05} \\
 \hline
 \endfirsthead
-\caption[]{Đặc tả Use Case Tạo mẫu công việc (tiếp theo).} \\
+\caption[]{Đặc tả Use Case Đánh giá lại ngay (tiếp theo).} \\
 \hline
 \endhead
 \hline
 \endfoot
 \endlastfoot
-\textbf{Use Case ID} & UC-M5-01 \\ \hline
-\textbf{Tên Use Case} & Tạo mẫu công việc \\ \hline
+\textbf{Use Case ID} & UC-M4-05 \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
-\textbf{Mô tả} & Cho phép Người quản lý xây dựng mẫu công việc để tái sử dụng khi cấu hình và tạo công việc. \\ \hline
-\textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, trang trại đang hoạt động. \\ \hline
-\textbf{Hậu điều kiện} & Mẫu công việc được lưu và có thể tái sử dụng. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập danh sách mẫu công việc và nhấn nút ``Tạo mẫu công việc''. \\
- & 2. Hệ thống hiển thị biểu mẫu, thay đổi các trường theo loại công việc được chọn. \\
- & 3. Người quản lý nhập tên, loại, nội dung công việc, thời lượng dự kiến, thời hạn thực hiện tương đối, số nhân công, thiết bị, lượng nước và vật tư theo đơn vị đã khai báo, các ràng buộc môi trường áp dụng: gió tối đa, mưa tối đa, khoảng nhiệt độ, khoảng độ ẩm. Đối với công việc phun thuốc, Người quản lý chọn một sản phẩm thuốc và khai báo yêu cầu lá khô trước khi phun; hệ thống hiển thị thông tin sử dụng đã khai báo của sản phẩm. \\
- & 4. Người quản lý xác nhận lưu. \\
- & 5. Hệ thống kiểm tra thông tin bắt buộc, thời lượng và thời hạn dương, số nhân công nguyên dương, định lượng không âm, đơn vị và giới hạn môi trường hợp lệ, thông tin sử dụng thuốc đầy đủ khi có phun thuốc. \\
- & 6. Hệ thống lưu mẫu, người tạo và thời điểm tạo, cập nhật danh sách mẫu công việc. \\ \hline
-\textbf{Luồng thay thế} & Không có. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Thông tin không hợp lệ}\par Tại bước 5, hệ thống chỉ rõ trường cần sửa và cho nhập lại. \\
- & \textbf{E2. Lưu thất bại}\par Tại bước 6, hệ thống thông báo lỗi và không tạo mẫu. \\ \hline
+\textbf{Mô tả} & Cập nhật kết quả rủi ro và đề xuất của ngày hiện tại theo dữ liệu đang có. \\ \hline
+\textbf{Tiền điều kiện} & Khu vực có vụ trồng đang diễn ra. \\ \hline
+\textbf{Hậu điều kiện} & Lượt đánh giá và trạng thái từng mối nguy được ghi nhận; đề xuất liên quan được đối chiếu, không sinh trùng. \\ \hline
+\textbf{Luồng sự kiện chính} & 1. Khi xem kết quả rủi ro, Người quản lý chọn \textit{Đánh giá lại ngay}. \\
+ & 2. Hệ thống lấy dữ liệu còn hiệu lực, đánh giá từng mối nguy và ghi kết quả cùng căn cứ. \\
+ & 3. Hệ thống xét luật rủi ro đang kích hoạt và việc định kỳ đến hạn trong ngày; cập nhật trạng thái đề xuất sau khi đối chiếu việc đang xử lý. \\
+ & 4. Hệ thống hiển thị kết quả mới, thời điểm đánh giá và các đề xuất có thay đổi. \\ \hline
+\textbf{Luồng thay thế} & \textbf{A1. Thiếu đầu vào của một mối nguy}\par Hệ thống ghi trạng thái chưa đủ dữ liệu và lý do; không tính điểm cho mối nguy đó. Những mối nguy đủ dữ liệu vẫn được đánh giá. \\ \hline
+\textbf{Luồng ngoại lệ} & \textbf{E1. Không thể hoàn tất lượt đánh giá}\par Hệ thống thông báo lỗi; kết quả cũ không bị trình bày như kết quả vừa cập nhật. \\ \hline
 \end{longtable}
 
-% ============================================================
-% UC-M5-02 -- ĐÃ SỬA
-% Hậu điều kiện, bước 5/6: quản lý phiên bản, chu kỳ nguyên dương, chống sinh trùng theo lần đến hạn, khu vực và vụ trồng.
-% E2: kiểm tra cấu hình trùng.
-% ĐỀ XUẤT: từ chối kích hoạt cấu hình định kỳ trùng; cần định nghĩa khóa nghiệp vụ.
-% ============================================================
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
+\caption{Đặc tả Use Case Cập nhật hồ sơ đất theo khu vực.}\label{tab:uc-m4-06} \\
+\hline
+\endfirsthead
+\caption[]{Đặc tả Use Case Cập nhật hồ sơ đất theo khu vực (tiếp theo).} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\textbf{Use Case ID} & UC-M4-06 \\ \hline
+\textbf{Các tác nhân} & Người quản lý \\ \hline
+\textbf{Mô tả} & Ghi nhận khả năng giữ nước của các tầng đất để đánh giá thiếu nước tại khu vực. \\ \hline
+\textbf{Tiền điều kiện} & Khu vực canh tác đã được khai báo. \\ \hline
+\textbf{Hậu điều kiện} & Hồ sơ hiện hành được cập nhật; lượt đánh giá trước giữ nguyên dữ liệu đã dùng. \\ \hline
+\textbf{Luồng sự kiện chính} & 1. Người quản lý chọn khu vực và mở hồ sơ đất. \\
+ & 2. Hệ thống hiển thị các tầng đất đang áp dụng và nguồn thông tin của từng tầng. \\
+ & 3. Người quản lý nhập khoảng độ sâu, sức chứa đồng ruộng, điểm héo vĩnh viễn, nguồn và ngày lấy mẫu; sau đó xác nhận. \\
+ & 4. Hệ thống kiểm tra đơn vị, miền giá trị và các tầng chồng lấn, rồi lưu hồ sơ mới cho khu vực. \\
+ & 5. Hệ thống hiển thị hồ sơ đã lưu và cảnh báo nếu các tầng chưa phủ vùng rễ cần đánh giá. \\ \hline
+\textbf{Luồng ngoại lệ} & \textbf{E1. Tầng đất không hợp lệ}\par Hệ thống chỉ rõ giá trị hoặc khoảng độ sâu cần sửa và giữ hồ sơ hiện hành. \\ \hline
+\end{longtable}
+
+\subsection{Cấu hình công việc và mức ưu tiên}
+
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Thiết lập việc định kỳ.}\label{tab:uc-m5-02} \\
 \hline
@@ -633,112 +323,50 @@ Phụ lục này trình bày đặc tả chi tiết 32 Use Case tiêu biểu thu
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M5-02 \\ \hline
-\textbf{Tên Use Case} & Thiết lập việc định kỳ \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép Người quản lý thiết lập công việc lặp lại theo chu kỳ canh tác. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, trang trại đang hoạt động. \\ \hline
 \textbf{Hậu điều kiện} & Cấu hình và phiên bản được lưu với trạng thái đã chọn, làm cơ sở xác định các lần đến hạn tiếp theo. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập danh sách việc định kỳ và nhấn nút ``Thiết lập việc định kỳ''. \\
+\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập danh sách việc định kỳ và chọn ``Thiết lập việc định kỳ''. \\
  & 2. Hệ thống hiển thị biểu mẫu, cho phép chọn mẫu hoặc khai báo trực tiếp. \\
- & 3. Người quản lý nhập hoặc điều chỉnh tên, loại, nội dung công việc, thời lượng dự kiến, thời hạn thực hiện tương đối, số nhân công, thiết bị, lượng nước và vật tư theo đơn vị đã khai báo, các ràng buộc môi trường (gió, mưa, nhiệt độ, độ ẩm và yêu cầu lá khô nếu áp dụng), mức độ ảnh hưởng nếu trì hoãn theo cùng thang mức độ thiệt hại của hệ thống; chọn tất cả hoặc các khu vực cụ thể, tất cả hoặc các giai đoạn sinh trưởng cụ thể; nhập ngày bắt đầu áp dụng, chu kỳ lặp theo ngày hoặc tuần, ngày kết thúc áp dụng nếu có và trạng thái kích hoạt. \\
- & 4. Người quản lý xác nhận lưu. \\
- & 5. Hệ thống kiểm tra yêu cầu công việc, phạm vi, mức độ ảnh hưởng, chu kỳ nguyên dương, thời hạn và thứ tự các ngày áp dụng; kiểm tra cấu hình định kỳ trùng đang có hiệu lực. \\
- & 6. Hệ thống lưu cấu hình, phiên bản, người tạo và thời điểm tạo, cập nhật danh sách việc định kỳ.  \\ \hline
-\textbf{Luồng thay thế} & \textbf{A1. Sử dụng mẫu công việc}\par Tại bước 3, Người quản lý chọn mẫu; hệ thống điền thông tin mặc định để chỉnh sửa. Mẫu gốc không thay đổi. \\ \hline
+ & 3. Người quản lý khai báo nội dung và nguồn lực cần cho công việc, phạm vi khu vực, thời hạn và mức ảnh hưởng nếu trì hoãn. Sau đó chọn lặp theo ngày hoặc tuần, hoặc phát sinh khi vụ trồng chuyển sang giai đoạn được chọn; xác định thời gian áp dụng và trạng thái kích hoạt. \\
+ & 4. Người quản lý xác nhận. \\
+ & 5. Hệ thống kiểm tra công việc, phạm vi, lịch áp dụng, chu kỳ nếu lặp theo thời gian và cấu hình trùng đang có hiệu lực. \\
+ & 6. Hệ thống lưu cấu hình, phiên bản, người và thời điểm tạo, cập nhật danh sách việc định kỳ.  \\ \hline
+\textbf{Luồng thay thế} & \textbf{A1. Sử dụng mẫu công việc}\par Người quản lý chọn mẫu để điền sẵn nội dung công việc rồi điều chỉnh; mẫu gốc không thay đổi. \\
+ & \textbf{A2. Theo giai đoạn sinh trưởng}\par Hệ thống tạo một lần đến hạn khi vụ trồng chuyển sang giai đoạn được chọn trong thời gian áp dụng. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Cấu hình không hợp lệ}\par Tại bước 5, hệ thống chỉ rõ trường cần sửa và cho nhập lại. \\
  & \textbf{E2. Cấu hình trùng}\par Tại bước 5, hệ thống thông báo cấu hình trùng đang có hiệu lực và yêu cầu điều chỉnh trước khi kích hoạt. \\
  & \textbf{E3. Lưu thất bại}\par Tại bước 6, hệ thống thông báo lỗi và không tạo cấu hình. \\ \hline
 \end{longtable}
 
-% ============================================================
-% UC-M5-03 -- ĐÃ SỬA
-% Mô tả, bước 2/3: hỗ trợ điều kiện kết hợp chỉ số của nhiều mối nguy bằng AND; chọn nhiều khu vực, giá trị phân loại và khoảng số.
-% Hậu điều kiện, bước 7: quản lý phiên bản luật và mô hình thực thi hợp lệ.
-% Bước 6, E1: kiểm tra miền giá trị và điều kiện không thể đồng thời thỏa mãn.
-% A1/A3: dùng mẫu không đổi mẫu gốc; lưu luật chưa kích hoạt.
-% A2/E2: cảnh báo chồng lấn; chặn kích hoạt trùng hoặc vi phạm ràng buộc bắt buộc.
-% E3: giữ tập luật có hiệu lực khi cập nhật mô hình thất bại.
-% ĐỀ XUẤT: chính sách chặn trùng/cảnh báo chồng lấn cần nhóm xác nhận.
-% CẦN XÁC NHẬN: danh mục chỉ số, toán tử và cách tính ưu tiên khi luật chứa nhiều mối nguy.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Tạo luật sinh việc.}\label{tab:uc-m5-03} \\
 \hline
 \endfirsthead
-
 \caption[]{Đặc tả Use Case Tạo luật sinh việc (tiếp theo).} \\
 \hline
 \endhead
-
 \hline
 \endfoot
-
 \endlastfoot
-
 \textbf{Use Case ID} & UC-M5-03 \\ \hline
-\textbf{Tên Use Case} & Tạo luật sinh việc \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
-
-\textbf{Mô tả} &
-Cho phép Người quản lý cấu hình luật sinh đề xuất công việc từ kết quả đánh giá của một hoặc nhiều mối nguy tại khu vực canh tác. \\ \hline
-
-\textbf{Tiền điều kiện} &
-Người quản lý đã đăng nhập; trang trại đang hoạt động. \\ \hline
-
-\textbf{Hậu điều kiện} &
-Luật và phiên bản được lưu với trạng thái đã chọn. Chỉ luật đang kích hoạt và có cấu hình hợp lệ được sử dụng trong các lần xét luật tiếp theo. \\ \hline
-
-\textbf{Luồng sự kiện chính} &
-1. Người quản lý truy cập danh sách luật sinh việc và nhấn nút ``Tạo luật''. \\
-&
-2. Hệ thống hiển thị biểu mẫu gồm thông tin luật, phạm vi áp dụng, tập điều kiện và danh sách hành động sinh công việc. \\
-&
-3. Người quản lý nhập tên luật, chọn tất cả hoặc một số khu vực canh tác; khai báo ít nhất một điều kiện trên chỉ số đánh giá của các mối nguy được hỗ trợ, có thể kết hợp với điều kiện giai đoạn sinh trưởng. Hệ thống cung cấp toán tử và hình thức nhập giá trị phù hợp với từng thuộc tính, hỗ trợ chọn nhiều giá trị đối với thuộc tính phân loại và khoảng giá trị đối với thuộc tính số. Các điều kiện được kết hợp bằng AND. \\
-&
-4. Người quản lý thêm một hoặc nhiều hành động sinh việc. Với từng hành động, Người quản lý chọn mẫu để điền sẵn hoặc khai báo trực tiếp, chỉnh tên, loại, nội dung, thời lượng, hạn tương đối, số nhân công, thiết bị, nước, vật tư và điều kiện môi trường; chọn mối nguy mà hành động thực sự xử lý trong tập mối nguy đã khai báo ở điều kiện. Sau đó chọn trạng thái kích hoạt. \\
-&
-5. Người quản lý xác nhận lưu. \\
-% SỬA: Bước 6 vẫn nêu các nhóm kiểm tra; A2, E1 và E2 phân biệt từng kết quả kiểm tra.
-&
-6. Hệ thống kiểm tra phạm vi, kiểu dữ liệu, toán tử, miền giá trị và tính nhất quán của tập điều kiện; kiểm tra từng hành động, khóa hành động không trùng trong phiên bản, định mức, hạn thực hiện và yêu cầu bắt buộc theo loại việc; kiểm tra sự trùng lặp và chồng lấn với luật hiện có. \\
-&
-7. Hệ thống lưu luật và phiên bản, ghi nhận người tạo và thời điểm tạo, rồi cập nhật danh sách luật sinh việc. Nếu luật được kích hoạt, hệ thống chỉ đưa phiên bản mô hình thực thi hợp lệ vào tập luật đang sử dụng. \\ \hline
-
-\textbf{Luồng thay thế} &
-\textbf{A1. Sử dụng mẫu công việc}\newline
-Tại bước 4, hệ thống điền thông tin từ mẫu cho hành động đang cấu hình; Người quản lý có thể chỉnh nội dung và định mức mà không thay đổi mẫu gốc. \\
-
-% SỬA: Chồng lấn là hai luật khác nhau có thể cùng khớp; chỉ cảnh báo, không mặc định chặn.
-&
-\textbf{A2. Phát hiện luật chồng lấn}\newline
-Tại bước 6, nếu luật mới có phạm vi và điều kiện giao nhau với luật đang kích hoạt, khiến cả hai có thể cùng sinh đề xuất cho một khu vực, hệ thống hiển thị các luật liên quan và cảnh báo khả năng sinh việc trùng. Người quản lý điều chỉnh luật hoặc xác nhận tiếp tục lưu. \\
-
-&
-\textbf{A3. Lưu ở trạng thái chưa kích hoạt}\newline
-Tại bước 7, hệ thống lưu cấu hình nhưng không đưa luật vào tập luật thực thi. \\ \hline
-
-\textbf{Luồng ngoại lệ} &
-% SỬA: Gom lỗi cấu hình và yêu cầu bắt buộc của loại công việc vào E1.
-\textbf{E1. Cấu hình không hợp lệ}\newline
-Tại bước 6, nếu phạm vi, điều kiện, giá trị hoặc thông tin công việc không hợp lệ; tập điều kiện không thể đồng thời thỏa mãn; hoặc thiếu thông số bắt buộc của loại công việc, hệ thống chỉ rõ nội dung cần sửa và không lưu.  \\
-
-% SỬA: E2 chỉ xử lý luật trùng hẳn; bỏ cụm ``xung đột ràng buộc nghiệp vụ'' vì đã thuộc E1.
-&
-\textbf{E2. Luật trùng với luật đang kích hoạt}\newline
-Tại bước 6, nếu luật mới có cùng phạm vi áp dụng, tập điều kiện và cùng danh sách hành động sinh việc với một luật đang kích hoạt, hệ thống hiển thị luật trùng và không cho kích hoạt luật mới. Người quản lý điều chỉnh hoặc chọn lưu ở trạng thái chưa kích hoạt. \\
-
-&
-\textbf{E3. Lưu hoặc cập nhật mô hình thất bại}\newline
-Tại bước 7, hệ thống thông báo lỗi, không đưa phiên bản lỗi vào sử dụng và giữ nguyên tập luật đang có hiệu lực. \\
-\hline
-
+\textbf{Mô tả} & Cho phép Người quản lý tạo luật sinh đề xuất từ kết quả của một hoặc nhiều mối nguy. \\ \hline
+\textbf{Tiền điều kiện} & Trang trại đang hoạt động. \\ \hline
+\textbf{Hậu điều kiện} & Phiên bản luật được lưu; chỉ phiên bản đã kích hoạt mới tham gia các lượt xét tiếp theo. \\ \hline
+\textbf{Luồng sự kiện chính} & 1. Người quản lý chọn tạo luật; hệ thống hiển thị phạm vi, điều kiện và danh sách hành động cần khai báo. \\
+ & 2. Người quản lý chọn khu vực và đặt điều kiện trên các mối nguy được hỗ trợ, có thể kết hợp giai đoạn sinh trưởng. Các điều kiện trong luật được nối bằng AND. \\
+ & 3. Người quản lý khai báo một hoặc nhiều hành động sinh việc; mỗi hành động có công việc, thời hạn, nguồn lực và mối nguy cần xử lý. Sau đó chọn lưu chưa kích hoạt hoặc kích hoạt. \\
+ & 4. Hệ thống kiểm tra điều kiện, hành động và khả năng trùng hoặc chồng lấn với luật đang dùng. \\
+ & 5. Hệ thống lưu phiên bản luật; nếu chọn kích hoạt, phiên bản hợp lệ được đưa vào sử dụng. \\ \hline
+\textbf{Luồng thay thế} & \textbf{A1. Dùng mẫu công việc}\par Tại bước 3, Người quản lý chọn mẫu để điền sẵn một hành động rồi chỉnh nội dung; mẫu gốc không đổi. \\
+ & \textbf{A2. Điều kiện chồng lấn}\par Tại bước 4, hệ thống nêu luật liên quan để Người quản lý chỉnh hoặc xác nhận tiếp tục. \\ \hline
+\textbf{Luồng ngoại lệ} & \textbf{E1. Luật không hợp lệ}\par Hệ thống chỉ rõ điều kiện mâu thuẫn, thông tin công việc thiếu hoặc giá trị cần sửa; luật chưa được kích hoạt. \\
+ & \textbf{E2. Luật trùng}\par Nếu phạm vi, điều kiện và hành động trùng luật đang kích hoạt, hệ thống không cho kích hoạt phiên bản mới. \\
+ & \textbf{E3. Kích hoạt thất bại}\par Hệ thống giữ phiên bản đang dùng và thông báo để Người quản lý xử lý. \\ \hline
 \end{longtable}
 
-% ============================================================
-% UC-M5-04 -- ĐÃ SỬA
-% Hậu điều kiện: lưu phiên bản trọng số, không sửa lịch sử hay lịch đã duyệt.
-% Bước 4: đổi thuật ngữ ma trận nghịch đảo thành ma trận so sánh cặp có tính đối ứng.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Thiết lập trọng số ưu tiên.}\label{tab:uc-m5-04} \\
 \hline
@@ -750,17 +378,16 @@ Tại bước 7, hệ thống thông báo lỗi, không đưa phiên bản lỗi
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M5-04 \\ \hline
-\textbf{Tên Use Case} & Thiết lập trọng số ưu tiên \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép Người quản lý xác định mức độ quan trọng tương đối giữa các tiêu chí ưu tiên công việc. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, trang trại đang hoạt động. \\ \hline
 \textbf{Hậu điều kiện} & Bộ trọng số hợp lệ được lưu theo phiên bản và áp dụng cho các lần tính ưu tiên tiếp theo; không thay đổi kết quả lịch sử hoặc kế hoạch đã phê duyệt. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chức năng thiết lập trọng số ưu tiên. \\
+\textbf{Luồng sự kiện chính} & 1. Người quản lý mở chức năng thiết lập trọng số ưu tiên. \\
  & 2. Hệ thống hiển thị bộ trọng số hiện tại và sáu cặp so sánh giữa bốn tiêu chí: mức độ chắc chắn của nhu cầu thực hiện, mức độ ảnh hưởng nếu trì hoãn, độ khẩn cấp và quy mô diện tích. \\
  & 3. Người quản lý chọn hai tiêu chí quan trọng ngang nhau hoặc chọn tiêu chí quan trọng hơn cùng mức độ từ 2 đến 9 theo thang Saaty cho mỗi cặp. \\
  & 4. Hệ thống kiểm tra đủ sáu cặp, lập ma trận so sánh cặp có tính chất đối ứng, tính trọng số và tỷ số nhất quán CR. \\
  & 5. Hệ thống hiển thị trọng số và CR. Người quản lý xác nhận lưu khi CR nhỏ hơn 0,1. \\
- & 6. Hệ thống lưu bộ trọng số, lịch sử thay đổi, người cập nhật và thời điểm cập nhật, hiển thị kết quả. \\ \hline
+ & 6. Hệ thống lưu bộ trọng số, lịch sử thay đổi, người và thời điểm cập nhật, hiển thị kết quả. \\ \hline
 \textbf{Luồng thay thế} & \textbf{A1. Khôi phục mặc định}\par Tại bước 3, Người quản lý chọn khôi phục mặc định; hệ thống điền các giá trị so sánh mặc định và tiếp tục bước 4. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Chưa hoàn thành so sánh}\par Tại bước 4, hệ thống yêu cầu hoàn thành sáu cặp so sánh. \\
  & \textbf{E2. Ma trận chưa nhất quán}\par Tại bước 5, nếu CR lớn hơn hoặc bằng 0,1, hệ thống yêu cầu điều chỉnh các so sánh. \\
@@ -769,15 +396,6 @@ Tại bước 7, hệ thống thông báo lỗi, không đưa phiên bản lỗi
 
 \subsection{Lập kế hoạch và xử lý công việc}
 
-% ============================================================
-% UC-M6-01 -- ĐÃ SỬA
-% Bước 2/3: hiển thị nguồn lực và hỗ trợ ghim thời gian/Công nhân.
-% Bước 5/6: lưu đầu vào, lập lịch bất đồng bộ và trạng thái nghiệm.
-% Bước 7/8: xem nhiều góc nhìn, kiểm tra lại và phê duyệt theo kết quả lập lịch.
-% A1/A2: phân biệt sửa yêu cầu công việc với sửa ghim; tính lại trước duyệt.
-% A5: theo dõi tác vụ sau khi rời màn hình.
-% E1/E3/E4/E5: kiểm tra ghim, phân biệt không khả thi với chưa tìm được nghiệm, xử lý lỗi.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Lập kế hoạch làm việc.}\label{tab:uc-m6-01} \\
 \hline
@@ -789,35 +407,24 @@ Tại bước 7, hệ thống thông báo lỗi, không đưa phiên bản lỗi
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M6-01 \\ \hline
-\textbf{Tên Use Case} & Lập kế hoạch làm việc \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép Người quản lý xây dựng, rà soát và phê duyệt kế hoạch làm việc phù hợp với các ràng buộc vận hành. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, trang trại đang hoạt động. \\ \hline
-\textbf{Hậu điều kiện} & Kế hoạch được phê duyệt; ứng viên đề xuất được chọn trở thành Task, còn Task đã duyệt được phân công lại nếu cần. Phân công và giữ chỗ được ghi nhận. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chức năng lập kế hoạch và chọn một ngày từ hôm nay đến sáu ngày tiếp theo. \\
- & 2. Hệ thống kiểm tra độ mới và phạm vi dữ liệu thời tiết, cập nhật khi cần, rà soát luật sinh việc và việc định kỳ; hiển thị phương án đề xuất còn hiệu lực, Task đã duyệt cần tái lập lịch, nguồn lực và lịch đã phê duyệt của ngày được chọn. \\
- & 3. Người quản lý chọn phương án đề xuất cần lập lịch, điều chỉnh yêu cầu thực hiện và khung thời gian cho phép; có thể ghim giờ bắt đầu hoặc một số Công nhân cụ thể đối với công việc bắt buộc được xếp. \\
- & 4. Người quản lý yêu cầu lập lịch. \\
- & 5. Hệ thống tính lại điểm ưu tiên, xác định cửa sổ thời gian khả thi, nguồn lực khả dụng và kiểm tra các yêu cầu ghim; giữ nguyên các phân công đã phê duyệt và xét tình trạng chiếm dụng thực tế. Hệ thống lưu dữ liệu đầu vào của lần lập lịch và tiếp nhận yêu cầu xử lý. \\
- & 6. Hệ thống thực hiện lập lịch bất đồng bộ, hiển thị trạng thái xử lý; khi có nghiệm khả thi, hiển thị phương án gồm công việc được xếp, chưa được xếp, thời gian, phân công, nguồn lực và thông tin giải thích. \\
- & 7. Người quản lý xem xét phương án theo các góc nhìn 
-công việc, nhân lực, loại thiết bị và khu vực canh tác, 
-sau đó xác nhận phê duyệt kế hoạch. \\
- & 8. Hệ thống kiểm tra lại trạng thái đề xuất, nguồn lực, dữ liệu và ràng buộc hiện hành; nếu phương án vẫn hợp lệ, tạo Task từ các ứng viên đề xuất mới được chọn, cập nhật kế hoạch có hiệu lực, phân công, giữ chỗ và lịch sử quyết định trong cùng giao dịch, liên kết với kết quả lập lịch được phê duyệt. \\
- & 9. Hệ thống hiển thị kế hoạch có hiệu lực và thông báo cho Công nhân được phân công. \\ \hline
-\textbf{Luồng thay thế} & \textbf{A1. Điều chỉnh danh sách và yêu cầu công việc}\par Tại bước 3 hoặc 7, Người quản lý có thể bổ sung công việc thủ công, tách đề xuất đã gộp hoặc điều chỉnh yêu cầu. Quay lại bước 3 trước khi tính phương án mới. \\
- & \textbf{A2. Điều chỉnh ghim trên phương án}\par Tại bước 7, Người quản lý có thể đặt, sửa hoặc bỏ ghim giờ bắt đầu và Công nhân; hệ thống ghi nhận yêu cầu điều chỉnh, đánh dấu phương án cần tính lại và quay lại bước 4. Chưa cập nhật lịch có hiệu lực. \\
- & \textbf{A3. Lưu phương án dự kiến}\par Tại bước 7, Người quản lý lưu phương án để xem xét sau. Chưa phát sinh giữ chỗ hoặc phân công; khi mở lại, hệ thống kiểm tra dữ liệu trước khi cho phê duyệt. \\
- & \textbf{A4. Chỉ xếp được một phần}\par Tại bước 6, Người quản lý có thể chấp nhận phần đã xếp hoặc tính lại. Các công việc chưa xếp tiếp tục chờ xử lý; nếu không có công việc được xếp thì không tạo phân công mới. \\
- & \textbf{A5. Theo dõi tác vụ}\par Tại bước 6, Người quản lý có thể rời màn hình và mở lại kết quả của lần lập lịch đã yêu cầu. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Yêu cầu ghim không hợp lệ}\par Tại bước 5, hệ thống chỉ rõ xung đột phát hiện được, chẳng hạn giờ bắt đầu, số Công nhân được ghim, khả dụng hoặc phân bổ cố định; yêu cầu sửa hoặc bỏ ghim. \\
- & \textbf{E2. Thiếu dữ liệu thiết yếu}\par Tại bước 2 hoặc 5, hệ thống chỉ rõ dữ liệu thiếu; không coi ràng buộc chưa kiểm chứng là đã thỏa mãn. \\
- & \textbf{E3. Không có nghiệm hoặc chưa tìm được nghiệm}\par Tại bước 6, hệ thống phân biệt trường hợp đã xác định không khả thi với trường hợp chưa tìm được nghiệm trong giới hạn tính toán. Không cho phê duyệt phương án không có nghiệm khả thi. \\
- & \textbf{E4. Phương án không còn phù hợp}\par Tại bước 8, nếu phương án vi phạm ràng buộc hiện hành hoặc đối tượng đã thay đổi trạng thái, hệ thống từ chối phê duyệt và yêu cầu tính lại. \\
- & \textbf{E5. Xử lý hoặc lưu thất bại}\par Tại bước 6, hệ thống ghi nhận trạng thái lỗi và cho thử lại; tại bước 8, hệ thống hoàn tác giao dịch, giữ nguyên kế hoạch có hiệu lực. \\ \hline
+\textbf{Hậu điều kiện} & Phương án được phê duyệt thành kế hoạch có hiệu lực; công việc mới được phân công mà không đổi lịch đã duyệt. \\ \hline
+\textbf{Luồng sự kiện chính} & 1. Người quản lý mở chức năng lập kế hoạch và chọn một ngày từ hôm nay đến sáu ngày tiếp theo. \\
+ & 2. Hệ thống cập nhật dữ liệu cần dùng, đánh giá rủi ro theo hiện trạng, xét luật và việc định kỳ của ngày được chọn; sau đó hiển thị đề xuất còn hiệu lực, phương án gộp, nguồn lực trống và lịch đã duyệt. \\
+ & 3. Người quản lý chọn công việc, chỉnh yêu cầu và có thể ghim giờ hoặc Công nhân, rồi yêu cầu lập lịch. \\
+ & 4. Hệ thống kiểm tra các yêu cầu, giữ cố định lịch đã duyệt và hiển thị trạng thái xử lý. Khi tìm được phương án khả thi, hệ thống trình bày việc đã xếp, việc chưa xếp, phân công, nguồn lực và lý do liên quan. \\
+ & 5. Người quản lý xem phương án và xác nhận phê duyệt. \\
+ & 6. Hệ thống kiểm tra lại đề xuất, nguồn lực và lịch hiện hành. Nếu phương án còn hợp lệ, hệ thống lưu kế hoạch, phân công công việc mới và thông báo cho Công nhân. \\ \hline
+\textbf{Luồng thay thế} & \textbf{A1. Chỉnh phương án}\par Người quản lý thêm việc thủ công, tách đề xuất gộp hoặc đổi yêu cầu ghim; hệ thống tính lại trước khi duyệt. \\
+ & \textbf{A2. Lưu để xem sau}\par Phương án chưa duyệt được lưu nhưng chưa phân công hay giữ chỗ; khi mở lại phải kiểm tra dữ liệu hiện hành. \\
+ & \textbf{A3. Chỉ xếp được một phần}\par Người quản lý có thể duyệt phần đã xếp hoặc yêu cầu tính lại; việc chưa xếp vẫn chờ xử lý. \\ \hline
+\textbf{Luồng ngoại lệ} & \textbf{E1. Ghim hoặc dữ liệu không hợp lệ}\par Hệ thống chỉ rõ điều kiện chưa đáp ứng và yêu cầu điều chỉnh. \\
+ & \textbf{E2. Chưa có phương án khả thi}\par Hệ thống phân biệt không khả thi với chưa tìm được nghiệm trong giới hạn xử lý; không cho duyệt khi chưa có phương án hợp lệ. \\
+ & \textbf{E3. Dữ liệu thay đổi trước khi duyệt}\par Hệ thống từ chối phương án cũ, yêu cầu tính lại và giữ nguyên kế hoạch đang có hiệu lực. \\ \hline
 \end{longtable}
 
-% UC-M6-07 -- GIỮ NGUYÊN NỘI DUNG
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Bổ sung công việc thủ công.}\label{tab:uc-m6-07} \\
 \hline
@@ -829,28 +436,20 @@ sau đó xác nhận phê duyệt kế hoạch. \\
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M6-07 \\ \hline
-\textbf{Tên Use Case} & Bổ sung công việc thủ công \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép Người quản lý bổ sung công việc theo nhu cầu thực tế ngoài các đề xuất tự động. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, trang trại đang hoạt động. \\ \hline
 \textbf{Hậu điều kiện} & Đề xuất thủ công được lưu trong danh sách chờ xử lý. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập danh sách đề xuất và nhấn nút ``Bổ sung công việc''. \\
+\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập danh sách đề xuất và chọn ``Bổ sung công việc''. \\
  & 2. Hệ thống hiển thị biểu mẫu, cho phép chọn mẫu hoặc khai báo trực tiếp. \\
- & 3. Người quản lý chọn khu vực có vụ trồng đang diễn ra, nhập hoặc điều chỉnh tên, loại, nội dung công việc, thời lượng dự kiến, số nhân công, thiết bị, lượng nước và vật tư theo đơn vị đã khai báo, các ràng buộc môi trường (gió, mưa, nhiệt độ, độ ẩm và yêu cầu lá khô nếu áp dụng), thời điểm sớm nhất có thể thực hiện, hạn hoàn thành và mức độ ảnh hưởng nếu trì hoãn theo cùng thang mức độ thiệt hại của hệ thống. \\
- & 4. Người quản lý xác nhận lưu. \\
+ & 3. Người quản lý chọn khu vực có vụ trồng đang diễn ra, khai báo công việc, nhu cầu nguồn lực, điều kiện thực hiện, thời hạn và mức ảnh hưởng nếu trì hoãn. \\
+ & 4. Người quản lý xác nhận. \\
  & 5. Hệ thống kiểm tra thông tin công việc, phạm vi và thời hạn. \\
- & 6. Hệ thống lưu đề xuất, tính điểm ưu tiên theo quy tắc hiện hành, ghi nhận người tạo và thời điểm tạo, cập nhật danh sách đề xuất. \\ \hline
-\textbf{Luồng thay thế} & Không có\\
-\hline
+ & 6. Hệ thống lưu đề xuất, tính điểm ưu tiên theo quy tắc hiện hành, ghi nhận người và thời điểm tạo, cập nhật danh sách đề xuất. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Thông tin không hợp lệ}\par Tại bước 5, hệ thống chỉ rõ trường cần sửa. \\
  & \textbf{E2. Lưu thất bại}\par Tại bước 6, hệ thống thông báo lỗi và không tạo đề xuất. \\ \hline
 \end{longtable}
 
-% ============================================================
-% UC-M6-08 -- ĐÃ SỬA
-% Bước 2/3/4: truy xuất dữ kiện, phiên bản luật và cấu hình tại lần xử lý.
-% Giải thích theo nguồn phát sinh và phạm vi nguyên nhân đã xác định, không suy diễn nguyên nhân từ solver.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Xem giải thích từng công việc.}\label{tab:uc-m6-08} \\
 \hline
@@ -862,28 +461,17 @@ sau đó xác nhận phê duyệt kế hoạch. \\
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M6-08 \\ \hline
-\textbf{Tên Use Case} & Xem giải thích từng công việc \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép Người quản lý tìm hiểu cơ sở hình thành, mức độ ưu tiên và kết quả phân bổ của công việc. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, công việc thuộc trang trại đang được quản lý. \\ \hline
 \textbf{Hậu điều kiện} & Thông tin giải thích được hiển thị, dữ liệu công việc không thay đổi. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập danh sách đề xuất hoặc kế hoạch và nhấn nút ``Xem giải thích'' tại công việc cần xem. \\
+\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập danh sách đề xuất hoặc kế hoạch và chọn ``Xem giải thích'' tại công việc cần xem. \\
  & 2. Hệ thống truy xuất dữ liệu và phiên bản cấu hình đã ghi nhận của lần xử lý tương ứng; không sử dụng cấu hình hiện hành để thay thế dữ liệu lịch sử. \\
- & 3. Hệ thống hiển thị giải thích theo nguồn phát sinh (định danh và phiên bản luật, các chỉ số mối nguy và điều kiện thỏa mãn, lần đến hạn định kỳ hoặc thông tin tạo thủ công), các đề xuất thành phần nếu đã gộp, giá trị tiêu chí, trọng số và đóng góp vào điểm ưu tiên. \\
- & 4. Hệ thống hiển thị kết quả phân bổ, khung thời gian và các ràng buộc đã kiểm tra; đối với công việc chưa được xếp, hiển thị hạn chế đã xác định trong lần lập lịch tương ứng và phạm vi giải thích, hoặc thông báo chưa xác định được nguyên nhân cụ thể. Nếu chưa chạy lập lịch thì hiển thị trạng thái chưa có kết quả. \\ \hline
-\textbf{Luồng thay thế} & Không có. \\ \hline
+ & 3. Hệ thống hiển thị giải thích theo nguồn phát sinh (định danh và phiên bản luật, các chỉ số mối nguy và điều kiện thỏa mãn, lần đến hạn định kỳ hoặc thông tin tạo thủ công), đề xuất thành phần nếu đã gộp, giá trị tiêu chí, trọng số và đóng góp vào điểm ưu tiên. \\
+ & 4. Hệ thống hiển thị kết quả phân bổ, khung thời gian và ràng buộc đã kiểm tra; đối với công việc chưa được xếp, hiển thị hạn chế đã xác định trong lần lập lịch tương ứng và phạm vi giải thích, hoặc thông báo chưa xác định được nguyên nhân cụ thể. Nếu chưa chạy lập lịch thì hiển thị trạng thái chưa có kết quả. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Không thể truy xuất dữ liệu}\par Tại bước 2, hệ thống thông báo lỗi hoặc chỉ rõ phần thông tin không khả dụng. \\ \hline
 \end{longtable}
 
-% ============================================================
-% UC-M6-04 -- ĐÃ SỬA
-% Bước 2/3: hiển thị nguồn lực, thêm ghim Công nhân.
-% Bước 4: giải phóng giữ chỗ giả định của phần được chọn; lưu đầu vào.
-% Bước 5: chạy bất đồng bộ, hiển thị phương án và giải thích.
-% Bước 6/7, A3: xác nhận rõ việc trả công việc đã duyệt về danh sách chờ; cập nhật nguyên tử.
-% A1/A2: chỉnh ghim hoặc lưu dự kiến, không đổi lịch hiện hành.
-% E1-E4: kiểm tra ghim, trạng thái nghiệm, thay đổi dữ liệu và lỗi xử lý.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Tái lập lịch.}\label{tab:uc-m6-04} \\
 \hline
@@ -895,67 +483,27 @@ sau đó xác nhận phê duyệt kế hoạch. \\
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M6-04 \\ \hline
-\textbf{Tên Use Case} & Tái lập lịch \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép Người quản lý điều chỉnh kế hoạch đã phê duyệt khi điều kiện vận hành thay đổi. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, trang trại đang hoạt động, có kế hoạch đã phê duyệt và công việc chưa bắt đầu cần điều chỉnh. \\ \hline
 \textbf{Hậu điều kiện} & Kế hoạch điều chỉnh được phê duyệt, phân công và giữ chỗ liên quan được cập nhật. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập kế hoạch đã phê duyệt và nhấn nút ``Tái lập lịch''. \\
- & 2. Hệ thống hiển thị công việc chưa bắt đầu, đề xuất mới, nguồn lực hiện hành và các thay đổi điều kiện vận hành đã ghi nhận. \\
- & 3. Người quản lý chọn công việc cần điều chỉnh hoặc bổ sung, chỉnh yêu cầu thực hiện, đặt hoặc bỏ ghim giờ bắt đầu và Công nhân, sau đó yêu cầu tính phương án. \\
- & 4. Hệ thống cập nhật dữ liệu, rà soát đề xuất công việc, 
-tính lại điểm ưu tiên, kiểm tra các ràng buộc ghim và 
-xác định nguồn lực khả dụng. Hệ thống lưu dữ liệu 
-đầu vào của lần tái lập lịch. \\
- & 5. Hệ thống thực hiện tái lập lịch bất đồng bộ, hiển thị trạng thái xử lý và phương án khả thi nếu có, gồm thay đổi so với kế hoạch hiện hành, công việc chưa được xếp và thông tin giải thích. \\
- & 6. Người quản lý xem xét phương án, xác nhận rõ các công việc đã duyệt sẽ bị trả về danh sách chờ nếu có, sau đó phê duyệt. \\
- & 7. Hệ thống kiểm tra lại trạng thái công việc và các ràng buộc; cập nhật kế hoạch, phân công, giữ chỗ và lịch sử quyết định trong cùng giao dịch, liên kết với lần tái lập lịch được phê duyệt. \\
+\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập kế hoạch đã phê duyệt và chọn ``Tái lập lịch''. \\
+ & 2. Hệ thống hiển thị công việc chưa bắt đầu, đề xuất mới, nguồn lực hiện hành và thay đổi điều kiện vận hành đã ghi nhận. \\
+ & 3. Người quản lý chọn việc cần điều chỉnh hoặc bổ sung, cập nhật yêu cầu và ghim nếu có, rồi yêu cầu tính phương án. \\
+ & 4. Hệ thống cập nhật đề xuất, kiểm tra ghim, điểm ưu tiên và nguồn lực còn khả dụng trước khi tính lại lịch. \\
+ & 5. Hệ thống hiển thị trạng thái xử lý và phương án khả thi nếu có, gồm thay đổi so với lịch hiện hành, việc chưa xếp và lý do liên quan. \\
+ & 6. Người quản lý xem phương án, xác nhận những việc đã duyệt phải trở lại danh sách chờ nếu có, rồi phê duyệt. \\
+ & 7. Hệ thống kiểm tra lại công việc và các ràng buộc, rồi cập nhật kế hoạch, phân công và nguồn lực được giữ chỗ. \\
  & 8. Hệ thống hiển thị kế hoạch mới và thông báo cho Công nhân có phân công được thêm, thay đổi hoặc thu hồi. \\ \hline
-\textbf{Luồng thay thế} & \textbf{A1. Điều chỉnh yêu cầu hoặc ghim}\par Tại bước 6, Người quản lý thay đổi danh sách hoặc yêu cầu công việc và quay lại bước 3; nếu chỉ sửa ghim, hệ thống ghi nhận yêu cầu ghim và tính lại trên tập công việc đã chọn. Chưa thay đổi phân công có hiệu lực. \\
- & \textbf{A2. Lưu phương án dự kiến}\par Tại bước 6, Người quản lý lưu phương án chưa duyệt; kế hoạch hiện hành và giữ chỗ không thay đổi. Khi mở lại, hệ thống kiểm tra dữ liệu trước khi phê duyệt. \\
- & \textbf{A3. Chỉ xếp được một phần}\par Tại bước 5, hệ thống hiển thị công việc chưa xếp. Nếu Người quản lý chấp nhận rõ việc trả công việc đã duyệt nhưng chưa được xếp về danh sách chờ, hệ thống giải phóng phân công và giữ chỗ tương ứng tại bước 7; đề xuất mới chưa xếp vẫn chờ xử lý. \\ \hline
+\textbf{Luồng thay thế} & \textbf{A1. Điều chỉnh phương án}\par Người quản lý đổi việc hoặc ghim sau khi xem kết quả; hệ thống tính lại trước khi duyệt, lịch hiện hành chưa thay đổi. \\
+ & \textbf{A2. Lưu để xem sau}\par Phương án chưa duyệt không đổi phân công hay giữ chỗ; khi mở lại phải kiểm tra dữ liệu hiện hành. \\
+ & \textbf{A3. Chỉ xếp được một phần}\par Nếu việc đã duyệt chưa thể xếp lại, hệ thống nêu rõ các việc sẽ trở lại danh sách chờ; chỉ thực hiện khi Người quản lý chấp nhận. Đề xuất mới chưa xếp tiếp tục chờ xử lý. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Yêu cầu ghim hoặc dữ liệu không hợp lệ}\par Tại bước 4, hệ thống chỉ rõ vấn đề đã xác định và yêu cầu điều chỉnh. \\
  & \textbf{E2. Không có nghiệm hoặc chưa tìm được nghiệm}\par Tại bước 5, hệ thống phân biệt không khả thi với chưa tìm được nghiệm trong giới hạn tính toán; không thay đổi kế hoạch hiện hành. \\
  & \textbf{E3. Dữ liệu đã thay đổi}\par Tại bước 7, nếu công việc được chọn đã bắt đầu hoặc phương án vi phạm ràng buộc hiện hành, hệ thống không phê duyệt và yêu cầu tính lại. \\
  & \textbf{E4. Xử lý hoặc lưu thất bại}\par Tại bước 5, hệ thống ghi nhận lỗi và cho thử lại; tại bước 7, hệ thống hoàn tác giao dịch và giữ nguyên kế hoạch hiện hành. \\ \hline
 \end{longtable}
 
-% UC-M6-09 -- GIỮ NGUYÊN NỘI DUNG
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
-\caption{Đặc tả Use Case Hủy việc chưa thực hiện.}\label{tab:uc-m6-09} \\
-\hline
-\endfirsthead
-\caption[]{Đặc tả Use Case Hủy việc chưa thực hiện (tiếp theo).} \\
-\hline
-\endhead
-\hline
-\endfoot
-\endlastfoot
-\textbf{Use Case ID} & UC-M6-09 \\ \hline
-\textbf{Tên Use Case} & Hủy việc chưa thực hiện \\ \hline
-\textbf{Các tác nhân} & Người quản lý \\ \hline
-\textbf{Mô tả} & Cho phép Người quản lý hủy công việc không còn phù hợp trước khi bắt đầu thực hiện. \\ \hline
-\textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, công việc đã được phê duyệt và đang ở trạng thái Chờ thực hiện. \\ \hline
-\textbf{Hậu điều kiện} & Công việc chuyển sang Đã hủy, phân công và giữ chỗ được giải phóng. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chi tiết công việc và nhấn nút ``Hủy công việc''. \\
- & 2. Hệ thống hiển thị thông tin công việc và biểu mẫu xác nhận hủy. \\
- & 3. Người quản lý nhập lý do và xác nhận. \\
- & 4. Hệ thống kiểm tra trạng thái và lý do hủy. \\
- & 5. Hệ thống cập nhật trạng thái, giải phóng phân công và giữ chỗ, cập nhật kế hoạch và lưu lịch sử hủy trong cùng giao dịch. \\
- & 6. Hệ thống hiển thị kết quả và thông báo cho Công nhân đã được phân công. \\ \hline
-\textbf{Luồng thay thế} & Không có. \\ \hline
-\textbf{Luồng ngoại lệ} & \textbf{E1. Trạng thái đã thay đổi}\par Tại bước 4, hệ thống từ chối nếu công việc không còn chờ thực hiện. \\
- & \textbf{E2. Thiếu lý do}\par Tại bước 4, hệ thống yêu cầu nhập lý do. \\
- & \textbf{E3. Lưu thất bại}\par Tại bước 5, hệ thống hoàn tác giao dịch và thông báo lỗi. \\ \hline
-\end{longtable}
-
-% ============================================================
-% UC-M6-05 -- ĐÃ SỬA
-% Hậu điều kiện: lưu lịch sử cấu hình, không đổi công việc đã duyệt.
-% Bước 3/5/6: thời gian chờ tính theo phút, kiểm tra điểm ưu tiên, ngưỡng theo loại, nguồn lực và khả năng chèn lịch.
-% A1: tắt tự động duyệt không hủy lịch hiện có.
-% Ngưỡng ưu tiên được cấu hình theo loại việc; thời gian chờ theo BR-33.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Cấu hình tự động duyệt việc khẩn.}\label{tab:uc-m6-05} \\
 \hline
@@ -967,32 +515,22 @@ xác định nguồn lực khả dụng. Hệ thống lưu dữ liệu
 \endfoot
 \endlastfoot
 \textbf{Use Case ID} & UC-M6-05 \\ \hline
-\textbf{Tên Use Case} & Cấu hình tự động duyệt việc khẩn \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép Người quản lý thiết lập điều kiện tự động phê duyệt công việc khẩn cấp theo loại công việc. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, trang trại đang hoạt động. \\ \hline
-\textbf{Hậu điều kiện} & Cấu hình mới áp dụng từ các lần xét tự động duyệt tiếp theo; lịch sử thay đổi được lưu để truy vết, còn công việc đã phê duyệt giữ nguyên. \\ \hline
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chức năng cấu hình tự động duyệt việc khẩn. \\
+\textbf{Hậu điều kiện} & Cấu hình mới áp dụng từ lượt xét tự động duyệt tiếp theo; lịch sử thay đổi được lưu để truy vết, còn công việc đã phê duyệt giữ nguyên. \\ \hline
+\textbf{Luồng sự kiện chính} & 1. Người quản lý mở chức năng cấu hình tự động duyệt việc khẩn. \\
  & 2. Hệ thống hiển thị biểu mẫu cấu hình hiện hành theo loại công việc. \\
  & 3. Người quản lý bật hoặc tắt tự động duyệt; đối với từng loại được bật, nhập ngưỡng điểm ưu tiên tối thiểu và thời gian chờ. \\
- & 4. Người quản lý xác nhận lưu. \\
+ & 4. Người quản lý xác nhận. \\
  & 5. Hệ thống kiểm tra ngưỡng trong khoảng từ 0 đến 1 và thời gian chờ không âm, hiển thị điều kiện áp dụng. \\
  & 6. Hệ thống cập nhật cấu hình, ghi lịch sử thay đổi cùng người và thời điểm cập nhật, rồi hiển thị kết quả. \\ \hline
-\textbf{Luồng thay thế} & \textbf{A1. Tắt tự động duyệt}\par Tại bước 3, Người quản lý tắt cấu hình của loại công việc tương ứng. Sau khi lưu, các đề xuất chưa duyệt không tiếp tục được tự động duyệt theo cấu hình đó; công việc đã duyệt không bị hủy. \\ \hline
+\textbf{Luồng thay thế} & \textbf{A1. Tắt tự động duyệt}\par Tại bước 3, Người quản lý tắt cấu hình của loại công việc tương ứng. Sau khi lưu, đề xuất chưa duyệt không tiếp tục được tự động duyệt theo cấu hình đó; công việc đã duyệt không bị hủy. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Cấu hình không hợp lệ}\par Tại bước 5, hệ thống chỉ rõ trường cần sửa. \\
  & \textbf{E2. Lưu thất bại}\par Tại bước 6, hệ thống giữ nguyên cấu hình hiện hành và thông báo lỗi. \\ \hline
 \end{longtable}
 \subsection{Thực hiện và tra cứu công việc được giao}
 
-% UC-M7-01: Cho phép điểm danh sau giờ chốt,
-% cập nhật nhân lực và cảnh báo liên quan.
-
-% ============================================================
-% UC-M7-01 -- ĐÃ SỬA
-% Bước 4/5: kiểm tra tài khoản; mỗi Công nhân chỉ có một bản ghi trong ngày.
-% A1: sau giờ chốt không mặc nhiên là đi trễ.
-% A2: trả bản ghi hiện có khi điểm danh lặp.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Điểm danh đầu ngày.}\label{tab:uc-m7-01} \\
 \hline
@@ -1003,37 +541,23 @@ xác định nguồn lực khả dụng. Hệ thống lưu dữ liệu
 \hline
 \endfoot
 \endlastfoot
-
 \textbf{Use Case ID} & UC-M7-01 \\ \hline
-\textbf{Tên Use Case} & Điểm danh đầu ngày \\ \hline
 \textbf{Các tác nhân} & Công nhân \\ \hline
 \textbf{Mô tả} & Cho phép Công nhân ghi nhận sự có mặt trong ngày làm việc. \\ \hline
 \textbf{Tiền điều kiện} & Công nhân đã đăng nhập, trang trại đang hoạt động, ngày hiện tại là ngày làm việc. \\ \hline
-\textbf{Hậu điều kiện} & Thông tin điểm danh được lưu và sử dụng để xác định nhân lực khả dụng trong ngày. \\ \hline
-
+\textbf{Hậu điều kiện} & Thông tin điểm danh được lưu, làm căn cứ xác định nhân lực khả dụng trong ngày. \\ \hline
 \textbf{Luồng sự kiện chính} & 1. Công nhân truy cập màn hình điểm danh. \\
  & 2. Hệ thống hiển thị ngày làm việc, giờ bắt đầu, giờ chốt điểm danh và trạng thái điểm danh hiện tại. \\
- & 3. Công nhân nhấn nút ``Điểm danh''. \\
+ & 3. Công nhân chọn ``Điểm danh''. \\
  & 4. Hệ thống kiểm tra trạng thái tài khoản, ngày làm việc và bản ghi điểm danh trong ngày. \\
  & 5. Hệ thống lưu thời điểm điểm danh thực tế, bảo đảm mỗi Công nhân chỉ có một bản ghi điểm danh cho ngày làm việc; cập nhật tình trạng nhân lực khả dụng. \\
  & 6. Hệ thống hiển thị kết quả điểm danh. \\ \hline
 \textbf{Luồng thay thế} & \textbf{A1. Điểm danh sau giờ chốt}\par Tại bước 5, hệ thống vẫn ghi nhận điểm danh, cập nhật tình trạng nhân lực và cảnh báo liên quan, thông báo cho Người quản lý. \\
  & \textbf{A2. Đã điểm danh}\par Tại bước 4, hệ thống hiển thị bản ghi hiện có và không tạo bản ghi mới. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Ngày làm việc hoặc tài khoản không hợp lệ}\par Tại bước 4, hệ thống thông báo và không ghi nhận điểm danh. \\
- & \textbf{E2. Lưu thất bại}\par Tại bước 5, hệ thống thông báo lỗi và cho phép thử lại. \\ \hline
+ & \textbf{E2. Lưu thất bại}\par Tại bước 5, hệ thống thông báo lỗi và cho thử lại. \\ \hline
 \end{longtable}
 
-
-% UC-M7-04: Bỏ checklist xác nhận tại hiện trường,
-% phân biệt cảnh báo và điều kiện không cho phép bắt đầu.
-
-% ============================================================
-% UC-M7-04 -- ĐÃ SỬA
-% Bước 4/5, E1: phân biệt cảnh báo với ràng buộc bắt buộc; kiểm tra lại trước cập nhật.
-% A1/A2: cho báo chưa thể thực hiện, giữ trạng thái và giữ chỗ.
-% A3: không ghi nhận lại thời điểm bắt đầu khi đã có người xác nhận.
-% CẦN XÁC NHẬN: danh mục ràng buộc an toàn bắt buộc và điều kiện chỉ cảnh báo.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Xác nhận bắt đầu công việc.}\label{tab:uc-m7-04} \\
 \hline
@@ -1044,17 +568,14 @@ xác định nguồn lực khả dụng. Hệ thống lưu dữ liệu
 \hline
 \endfoot
 \endlastfoot
-
 \textbf{Use Case ID} & UC-M7-04 \\ \hline
-\textbf{Tên Use Case} & Xác nhận bắt đầu công việc \\ \hline
 \textbf{Các tác nhân} & Công nhân \\ \hline
 \textbf{Mô tả} & Cho phép Công nhân xác nhận thời điểm bắt đầu thực hiện công việc. \\ \hline
 \textbf{Tiền điều kiện} & Công nhân đã đăng nhập, được phân công vào công việc ở trạng thái Chờ thực hiện. \\ \hline
 \textbf{Hậu điều kiện} & Công việc chuyển sang trạng thái Đang thực hiện, thời điểm bắt đầu thực tế và người xác nhận được lưu. \\ \hline
-
 \textbf{Luồng sự kiện chính} & 1. Công nhân truy cập chi tiết công việc. \\
  & 2. Hệ thống hiển thị thông tin công việc, yêu cầu thực hiện và các lưu ý liên quan. \\
- & 3. Công nhân nhấn nút ``Bắt đầu công việc''. \\
+ & 3. Công nhân chọn ``Bắt đầu công việc''. \\
  & 4. Hệ thống kiểm tra trạng thái công việc, phân công, điểm danh của người xác nhận và các ràng buộc bắt buộc; xác định các cảnh báo về sai lệch thời gian, môi trường và nguồn lực. \\
  & 5. Hệ thống kiểm tra lại điều kiện bắt đầu, cập nhật trạng thái Đang thực hiện, ghi nhận người xác nhận, thời điểm bắt đầu thực tế và cập nhật tình trạng chiếm dụng nguồn lực của công việc. \\
  & 6. Hệ thống hiển thị trạng thái mới và thông báo cho Người quản lý nếu phát hiện ảnh hưởng đến công việc khác. \\ \hline
@@ -1064,18 +585,6 @@ xác định nguồn lực khả dụng. Hệ thống lưu dữ liệu
  & \textbf{E2. Lưu thất bại}\par Tại bước 5, hệ thống thông báo lỗi và giữ nguyên trạng thái công việc. \\ \hline
 \end{longtable}
 
-
-% UC-M7-02: Gộp ghi nhận sự cố vào xác nhận kết thúc,
-% ghi nhận kết quả và tiêu hao chung của công việc.
-
-% ============================================================
-% UC-M7-02 -- ĐÃ SỬA
-% Bước 4/5: kiểm tra điểm danh, trạng thái, quyết toán tiêu hao và giải phóng giữ chỗ trong cùng giao dịch.
-% Bước 6: không tự sinh việc bổ sung.
-% A2: ghi nhận tiêu hao vượt số dư; cảnh báo đối chiếu.
-% A3/E3: chống quyết toán lặp, hoàn tác và xử lý tệp không còn tham chiếu.
-% ĐỀ XUẤT: cho số dư ghi sổ âm nhưng lượng khả dụng không âm; cần thống nhất BR và CSDL.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Xác nhận kết thúc công việc.}\label{tab:uc-m7-02} \\
 \hline
@@ -1086,39 +595,26 @@ xác định nguồn lực khả dụng. Hệ thống lưu dữ liệu
 \hline
 \endfoot
 \endlastfoot
-
 \textbf{Use Case ID} & UC-M7-02 \\ \hline
-\textbf{Tên Use Case} & Xác nhận kết thúc công việc \\ \hline
 \textbf{Các tác nhân} & Công nhân \\ \hline
 \textbf{Mô tả} & Cho phép Công nhân ghi nhận kết quả thực hiện và lượng tiêu hao thực tế của công việc. \\ \hline
 \textbf{Tiền điều kiện} & Công nhân đã đăng nhập, được phân công vào công việc ở trạng thái Đang thực hiện. \\ \hline
 \textbf{Hậu điều kiện} & Công việc chuyển sang trạng thái Hoàn thành hoặc Chưa hoàn thành, kết quả thực hiện và tiêu hao được ghi nhận, nguồn lực được giải phóng. \\ \hline
-
-\textbf{Luồng sự kiện chính} & 1. Công nhân truy cập chi tiết công việc và nhấn nút ``Xác nhận kết thúc''. \\
+\textbf{Luồng sự kiện chính} & 1. Công nhân truy cập chi tiết công việc và chọn ``Xác nhận kết thúc''. \\
  & 2. Hệ thống hiển thị biểu mẫu ghi nhận kết quả, lượng nước và vật tư đã được giữ chỗ cho công việc. \\
- & 3. Công nhân chọn kết quả Hoàn thành hoặc Chưa hoàn thành, nhập tổng lượng nước và vật tư tiêu hao thực tế theo từng nguồn lực, ghi chú và hình ảnh nếu có. Nếu chưa hoàn thành, Công nhân nhập lý do (có thể là sự cố phát sinh) và mô tả phần công việc đã thực hiện. Sau đó xác nhận kết thúc. \\
+ & 3. Công nhân chọn Hoàn thành hoặc Chưa hoàn thành, nhập lượng nước và vật tư đã dùng, ghi chú hoặc ảnh nếu có. Trường hợp chưa hoàn thành, Công nhân nêu lý do và phần việc đã thực hiện, rồi xác nhận. \\
  & 4. Hệ thống kiểm tra phân công, điểm danh của người xác nhận, trạng thái công việc, kết quả thực hiện và số liệu tiêu hao. \\
- & 5. Hệ thống kiểm tra lại trạng thái và số liệu nguồn lực, ghi nhận kết quả, người xác nhận, thời điểm kết thúc thực tế, báo cáo và giao dịch tiêu hao. Trong cùng giao dịch, hệ thống cập nhật số dư ghi sổ theo lượng tiêu hao thực tế chưa được quyết toán, giải phóng toàn bộ giữ chỗ còn lại của công việc, tính lại lượng khả dụng và kết thúc chiếm dụng nhân công, thiết bị. \\
- & 6. Hệ thống hiển thị kết quả và thông báo cho Người quản lý nếu công việc chưa hoàn thành, phát sinh thiếu hụt nguồn lực hoặc ảnh hưởng đến công việc khác. Không tự sinh công việc bổ sung. \\ \hline
+ & 5. Hệ thống ghi nhận kết quả và tiêu hao thực tế, giải phóng nguồn lực còn giữ chỗ rồi hiển thị trạng thái mới. \\
+ & 6. Nếu công việc chưa hoàn thành hoặc phát sinh thiếu hụt, hệ thống thông báo cho Người quản lý xem xét. \\ \hline
 \textbf{Luồng thay thế} & \textbf{A1. Tiêu hao vượt lượng giữ chỗ}\par Tại bước 4, hệ thống hiển thị chênh lệch và yêu cầu Công nhân xác nhận lại số liệu thực tế trước khi tiếp tục. \\
- & \textbf{A2. Tiêu hao vượt số dư ghi sổ}\par Tại bước 5, hệ thống vẫn ghi nhận tiêu hao thực tế hợp lệ, đánh dấu chênh lệch cần đối chiếu và cảnh báo Người quản lý. Số dư ghi sổ có thể âm để phản ánh chênh lệch, nhưng lượng khả dụng không âm; không phân bổ thêm nguồn lực thiếu hụt. \\
+ & \textbf{A2. Tiêu hao vượt số dư ghi sổ}\par Hệ thống ghi nhận số liệu thực tế, đánh dấu thiếu hụt và báo Người quản lý đối chiếu; nguồn lực thiếu không tiếp tục được phân bổ. \\
  & \textbf{A3. Công việc đã được xác nhận kết thúc}\par Tại bước 4 hoặc 5, nếu một Công nhân khác đã xác nhận kết thúc, hệ thống hiển thị kết quả hiện có và không ghi nhận lại tiêu hao. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Thông tin không hợp lệ}\par Tại bước 4, nếu số liệu âm, sai đơn vị hoặc thiếu thông tin bắt buộc, hệ thống chỉ rõ nội dung cần sửa. \\
  & \textbf{E2. Không đủ điều kiện kết thúc}\par Tại bước 4 hoặc 5, nếu người xác nhận không còn được phân công, chưa điểm danh hoặc trạng thái công việc không cho phép kết thúc, hệ thống không cập nhật dữ liệu. \\
- & \textbf{E3. Lưu thất bại}\par Tại bước 5, hệ thống hoàn tác giao dịch nghiệp vụ, giữ nguyên trạng thái công việc và số liệu nguồn lực; xử lý tệp đính kèm không còn tham chiếu nếu có. \\ \hline
+ & \textbf{E3. Lưu thất bại}\par Trạng thái công việc và số liệu nguồn lực giữ nguyên; hệ thống thông báo để thử lại. \\ \hline
 \end{longtable}
 \subsection{Phân tích kịch bản giả định}
 
-% UC-M8-01: Xác định cụ thể các biến số mô phỏng,
-% sử dụng chung dữ liệu tham chiếu của kế hoạch gốc.
-
-% ============================================================
-% UC-M8-01 -- ĐÃ SỬA
-% Bước 2/4/5: mô phỏng bất đồng bộ trên dữ liệu tham chiếu, giữ tập công việc và phân bổ cố định, không sinh lại đề xuất.
-% Bước 6: so sánh hai phương án trên cùng điểm ưu tiên tham chiếu.
-% A3: theo dõi tác vụ; E3: phân biệt không khả thi và chưa tìm được nghiệm.
-% Bộ trọng số và điểm ưu tiên không thay đổi trong kịch bản vận hành.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Mô phỏng lịch với giả định mới.}\label{tab:uc-m8-01} \\
 \hline
@@ -1129,38 +625,25 @@ xác định nguồn lực khả dụng. Hệ thống lưu dữ liệu
 \hline
 \endfoot
 \endlastfoot
-
 \textbf{Use Case ID} & UC-M8-01 \\ \hline
-\textbf{Tên Use Case} & Mô phỏng lịch với giả định mới \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép Người quản lý đánh giá ảnh hưởng của các giả định vận hành đến kết quả lập lịch. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, có kế hoạch gốc và dữ liệu tham chiếu tương ứng. \\ \hline
 \textbf{Hậu điều kiện} & Kết quả mô phỏng và kết quả so sánh với kế hoạch gốc được hiển thị, dữ liệu vận hành không thay đổi. \\ \hline
-
-\textbf{Luồng sự kiện chính} & 1. Người quản lý truy cập chức năng phân tích kịch bản giả định và chọn kế hoạch cần mô phỏng. \\
- & 2. Hệ thống hiển thị kế hoạch gốc và biểu mẫu điều chỉnh các biến số kịch bản: nhân công, thiết bị, vật tư, nguồn nước và dự báo mưa. \\
- & 3. Người quản lý điều chỉnh các biến số cần khảo sát và nhấn nút ``Mô phỏng''. \\
- & 4. Hệ thống kiểm tra miền giá trị của các giả định, tạo bộ dữ liệu mô phỏng từ dữ liệu tham chiếu đã ghi nhận của kế hoạch gốc và lưu yêu cầu xử lý. \\
- & 5. Hệ thống thực hiện lập lịch bất đồng bộ trên cùng ngày, tập công việc và điểm ưu tiên tham chiếu với các giả định mới, giữ nguyên những điều kiện không được điều chỉnh, bao gồm các yêu cầu ghim và phân bổ cố định thuộc dữ liệu tham chiếu. Không thực hiện lại quá trình sinh đề xuất từ luật. \\
- & 6. Hệ thống hiển thị trạng thái xử lý, phương án mô phỏng nếu có và kết quả so sánh với kế hoạch gốc: số công việc được xếp, chưa được xếp, mức sử dụng nguồn lực và tổng điểm ưu tiên. Điểm ưu tiên của từng công việc được giữ theo kế hoạch tham chiếu để kết quả hai phương án được so sánh trên cùng một thước đo. \\ \hline
-\textbf{Luồng thay thế} & \textbf{A1. Điều chỉnh giả định}\par Tại bước 6, Người quản lý thay đổi giả định và mô phỏng lại trên cùng dữ liệu tham chiếu; quay lại bước 3. \\
- & \textbf{A2. Lưu kịch bản}\par Tại bước 6, Người quản lý nhập tên và xác nhận lưu. Hệ thống lưu giả định, tham chiếu dữ liệu gốc, kết quả, người tạo và thời điểm tạo. \\
- & \textbf{A3. Theo dõi tác vụ}\par Tại bước 5, Người quản lý có thể rời màn hình và mở lại kết quả của lần mô phỏng. \\ \hline
+\textbf{Luồng sự kiện chính} & 1. Người quản lý mở chức năng phân tích kịch bản giả định và chọn kế hoạch cần mô phỏng. \\
+ & 2. Hệ thống hiển thị kế hoạch gốc và các giả định có thể điều chỉnh: nhân công, thiết bị, vật tư, nước và dự báo mưa. \\
+ & 3. Người quản lý điều chỉnh giả định và yêu cầu mô phỏng. \\
+ & 4. Hệ thống kiểm tra giả định, tính phương án trên cùng ngày, tập việc và điểm ưu tiên của kế hoạch gốc; các điều kiện không điều chỉnh vẫn giữ nguyên. \\
+ & 5. Hệ thống hiển thị trạng thái xử lý và so sánh số việc được xếp, việc chưa xếp, mức dùng nguồn lực và tổng điểm ưu tiên với kế hoạch gốc. \\ \hline
+\textbf{Luồng thay thế} & \textbf{A1. Điều chỉnh giả định}\par Sau bước 5, Người quản lý thay đổi giả định và mô phỏng lại trên cùng kế hoạch tham chiếu. \\
+ & \textbf{A2. Lưu kịch bản}\par Người quản lý đặt tên và lưu giả định cùng kết quả để tra cứu. \\ \hline
 \textbf{Luồng ngoại lệ} & \textbf{E1. Giả định không hợp lệ}\par Tại bước 4, hệ thống chỉ rõ thông tin cần sửa. \\
  & \textbf{E2. Thiếu dữ liệu tham chiếu}\par Tại bước 4, hệ thống thông báo và không thực hiện mô phỏng nếu thiếu dữ kiện cần thiết. \\
- & \textbf{E3. Không có nghiệm hoặc chưa tìm được nghiệm}\par Tại bước 5, hệ thống phân biệt không khả thi với chưa tìm được nghiệm trong giới hạn tính toán, cho điều chỉnh giả định; không trình bày phương án không khả thi như lịch có thể sử dụng. \\
+ & \textbf{E3. Chưa có phương án khả thi}\par Hệ thống nêu rõ không khả thi hay chưa tìm được nghiệm để Người quản lý điều chỉnh giả định. \\
  & \textbf{E4. Xử lý hoặc lưu thất bại}\par Hệ thống ghi nhận lỗi và cho thử lại. Dữ liệu vận hành không thay đổi. \\ \hline
 \end{longtable}
 \subsection{Tra cứu lịch sử và xem báo cáo quản trị}
 
-% UC-M9-01: Chỉ truy vết các quyết định nghiệp vụ
-% có ý nghĩa, không lưu toàn bộ quá trình tính toán.
-
-% ============================================================
-% UC-M9-01 -- ĐÃ SỬA
-% Bước 2: bổ sung mốc tính ưu tiên, lập lịch, bắt đầu và kết thúc.
-% Bước 4: truy vết phiên bản luật, mô hình quyết định, dữ kiện và điều kiện thỏa mãn.
-% ============================================================
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
 \caption{Đặc tả Use Case Xem truy vết quyết định của công việc.}\label{tab:uc-m9-01} \\
 \hline
@@ -1171,85 +654,21 @@ xác định nguồn lực khả dụng. Hệ thống lưu dữ liệu
 \hline
 \endfoot
 \endlastfoot
-
 \textbf{Use Case ID} & UC-M9-01 \\ \hline
-\textbf{Tên Use Case} & Xem truy vết quyết định của công việc \\ \hline
 \textbf{Các tác nhân} & Người quản lý \\ \hline
 \textbf{Mô tả} & Cho phép Người quản lý tra cứu căn cứ và lịch sử các quyết định liên quan đến công việc. \\ \hline
 \textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, công việc đã được ghi nhận trong lịch sử của trang trại. \\ \hline
 \textbf{Hậu điều kiện} & Thông tin truy vết quyết định của công việc được hiển thị. \\ \hline
-
 \textbf{Luồng sự kiện chính}
- & 1. Người quản lý truy cập lịch sử công việc và nhấn nút ``Xem truy vết quyết định'' tại công việc cần tra cứu. \\
- & 2. Hệ thống hiển thị thông tin truy vết theo trình tự thời gian, bao gồm nguồn phát sinh công việc, các quyết định gộp hoặc tách đề xuất, tính ưu tiên, lập lịch, phê duyệt, tái lập lịch, hủy, bắt đầu và kết thúc công việc nếu có. \\
+ & 1. Người quản lý truy cập lịch sử công việc và chọn ``Xem truy vết quyết định'' tại công việc cần tra cứu. \\
+ & 2. Hệ thống hiển thị lịch sử quyết định theo thời gian, bao gồm nguồn phát sinh công việc, các quyết định gộp hoặc tách đề xuất, tính ưu tiên, lập lịch, phê duyệt, tái lập lịch, hủy, bắt đầu và kết thúc công việc nếu có. \\
  & 3. Người quản lý lựa chọn quyết định cần xem chi tiết. \\
- & 4. Hệ thống hiển thị thời điểm, căn cứ của quyết định, thông tin liên quan và người hoặc cơ chế thực hiện. Đối với đề xuất sinh từ luật, hệ thống hiển thị định danh, phiên bản luật và mô hình quyết định, dữ kiện đầu vào và các điều kiện thỏa mãn. Đối với quyết định lập lịch, hệ thống hiển thị điểm ưu tiên, các thành phần đóng góp vào điểm ưu tiên và kết quả phân bổ đã được ghi nhận tại thời điểm tương ứng. \\ \hline
-
+ & 4. Hệ thống hiển thị thời điểm, căn cứ của quyết định, thông tin liên quan và người hoặc cơ chế thực hiện. Đối với đề xuất sinh từ luật, hệ thống hiển thị định danh, phiên bản luật và mô hình quyết định, dữ kiện đầu vào và điều kiện thỏa mãn. Đối với quyết định lập lịch, hệ thống hiển thị điểm ưu tiên, đóng góp của từng tiêu chí vào điểm ưu tiên và kết quả phân bổ đã được ghi nhận tại thời điểm đó. \\ \hline
 \textbf{Luồng thay thế}
  & Không có. \\ \hline
-
 \textbf{Luồng ngoại lệ}
  & \textbf{E1. Không có thông tin truy vết}\par
- Tại bước 2 hoặc bước 4, nếu thông tin truy vết tương ứng không khả dụng, hệ thống thông báo và hiển thị các thông tin hiện có. \\
+ Tại bước 2 hoặc bước 4, nếu thông tin truy vết tương ứng không khả dụng, hệ thống thông báo và hiển thị thông tin hiện có. \\
  & \textbf{E2. Truy xuất thất bại}\par
- Hệ thống thông báo lỗi và cho phép Người quản lý thử lại. \\ \hline
-
-\end{longtable}
-
-
-% UC-M9-02: Làm rõ đơn vị thống kê là lượt công việc,
-% không suy diễn nguyên nhân từ kết quả của solver.
-
-% ============================================================
-% UC-M9-02 -- ĐÃ SỬA
-% Bước 4: thống kê lượt công việc theo lần lập/tái lập lịch có nghiệm khả thi, loại What-if và lần không có nghiệm.
-% Bước 5: tỷ lệ theo nhóm hạn chế, một lượt có thể thuộc nhiều nhóm.
-
-% ============================================================
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{\dimexpr0.76\textwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
-\caption{Đặc tả Use Case Xem báo cáo nút thắt lập lịch.}\label{tab:uc-m9-02} \\
-\hline
-\endfirsthead
-\caption[]{Đặc tả Use Case Xem báo cáo nút thắt lập lịch (tiếp theo).} \\
-\hline
-\endhead
-\hline
-\endfoot
-\endlastfoot
-
-\textbf{Use Case ID} & UC-M9-02 \\ \hline
-\textbf{Tên Use Case} & Xem báo cáo nút thắt lập lịch \\ \hline
-\textbf{Các tác nhân} & Người quản lý \\ \hline
-\textbf{Mô tả} & Cho phép Người quản lý theo dõi các hạn chế ảnh hưởng đến khả năng lập lịch và phân bổ nguồn lực. \\ \hline
-\textbf{Tiền điều kiện} & Người quản lý đã đăng nhập, trang trại đã được khai báo. \\ \hline
-\textbf{Hậu điều kiện} & Báo cáo nút thắt lập lịch được hiển thị theo phạm vi thống kê đã chọn. \\ \hline
-
-\textbf{Luồng sự kiện chính}
- & 1. Người quản lý truy cập chức năng báo cáo nút thắt lập lịch. \\
- & 2. Hệ thống hiển thị bộ lọc khoảng thời gian và khu vực canh tác. \\
- & 3. Người quản lý thiết lập bộ lọc và nhấn nút ``Xem báo cáo''. \\
- & 4. Hệ thống kiểm tra bộ lọc và tổng hợp số lượng công việc 
-được lập lịch, chưa được lập lịch và các nhóm ràng buộc 
-cản trở việc phân bổ từ kết quả lập lịch đã được phê duyệt 
-theo khoảng thời gian, trang trại, vụ trồng, khu vực 
-canh tác và loại công việc đã chọn.\\
- & 5. Hệ thống hiển thị báo cáo, bao gồm: \par
- -- Tổng số lượt công việc được xem xét lập lịch.\par
- -- Số lượt công việc được xếp và chưa được xếp lịch.\par
- -- Số lượt công việc chưa được xếp theo từng nhóm hạn chế đã xác định: nhân lực, thiết bị, nguồn nước, vật tư, thời gian và các ràng buộc thực hiện.\par
- -- Số lượt công việc chưa được xếp mà chưa xác định được nguyên nhân cụ thể.\par
- \\ \hline
-
-\textbf{Luồng thay thế}
- & \textbf{A1. Không có dữ liệu}\par
- Tại bước 4, nếu không có dữ liệu phù hợp với phạm vi thống kê, hệ thống hiển thị thông báo tương ứng. \\
- & \textbf{A2. Thay đổi phạm vi thống kê}\par
- Tại bước 5, Người quản lý thay đổi bộ lọc và yêu cầu cập nhật báo cáo. Quay lại bước 3. \\ \hline
-
-\textbf{Luồng ngoại lệ}
- & \textbf{E1. Bộ lọc không hợp lệ}\par
- Tại bước 4, nếu khoảng thời gian thống kê không hợp lệ, hệ thống thông báo và yêu cầu Người quản lý điều chỉnh. \\
- & \textbf{E2. Truy xuất thất bại}\par
- Tại bước 4, hệ thống thông báo lỗi và cho phép Người quản lý thử lại. \\ \hline
-
+ Hệ thống thông báo lỗi và cho thử lại. \\ \hline
 \end{longtable}

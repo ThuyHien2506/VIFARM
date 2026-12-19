@@ -67,7 +67,7 @@
 \hline
 \texttt{auto\_approval\_config} & Cấu hình tự duyệt.\\
 \hline
-\texttt{risk\_parameters} & Tham số đánh giá rủi ro.\\
+\texttt{risk\_parameters} & Cấu hình mở rộng ở cấp trang trại.\\
 \hline
 \texttt{kc\_stage\_duration\_defaults} & Thời lượng giai đoạn mặc định.\\
 \hline
@@ -98,27 +98,6 @@
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
 \hline
-\multicolumn{2}{|l|}{\textbf{Farm.risk\_parameters (JSONB)}}\\
-\hline
-\textbf{Thành phần} & \textbf{Mô tả}\\
-\hline
-\endfirsthead
-\hline
-\multicolumn{2}{|l|}{\textbf{Farm.risk\_parameters (JSONB)}}\\
-\hline
-\textbf{Thành phần} & \textbf{Mô tả}\\
-\hline
-\endhead
-\texttt{soil} & Tham số đất.\\
-\hline
-\texttt{crop} & Tham số cây.\\
-\hline
-\texttt{thresholds} & Ngưỡng theo mối nguy.\\
-\hline
-\end{longtable}
-
-\begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
-\hline
 \multicolumn{2}{|l|}{\textbf{Zone}}\\
 \hline
 \textbf{Thuộc tính} & \textbf{Mô tả}\\
@@ -141,6 +120,31 @@
 \texttt{area} & Diện tích canh tác.\\
 \hline
 \texttt{status} & Trạng thái khu vực.\\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.27\textwidth}|p{0.63\textwidth}|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Dữ liệu quan trắc và đất}}\\
+\hline
+\textbf{Bảng} & \textbf{Thuộc tính và quan hệ chính}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{2}{|l|}{\textbf{Dữ liệu quan trắc và đất (tiếp theo)}}\\
+\hline
+\textbf{Bảng} & \textbf{Thuộc tính và quan hệ chính}\\
+\hline
+\endhead
+\texttt{ZoneSoilLayer} & Thuộc \texttt{Zone}; lưu khoảng độ sâu, FC, WP, nguồn tham số và ngày lấy mẫu.\\
+\hline
+\texttt{DataSource} & Thuộc \texttt{Farm}; lưu tên, loại nguồn, tham chiếu thông tin xác thực và trạng thái.\\
+\hline
+\texttt{SensorChannel} & Thuộc \texttt{DataSource} và \texttt{Zone}; lưu mã kênh, chỉ số, đơn vị, độ sâu lắp đặt, tầng đại diện và trạng thái.\\
+\hline
+\texttt{Observation} & Thuộc \texttt{DataSource} và \texttt{Zone}; tham chiếu \texttt{SensorChannel} khi có mã kênh. Lưu mã bản tin, chỉ số, giá trị, đơn vị, thời điểm đo, thời điểm nhận và chất lượng.\\
+\hline
+\texttt{ObservationIngestIssue} & Lưu mã lỗi, thời điểm nhận và các định danh nguồn, khu vực, bản tin đọc được; không đặt khóa ngoại cho các định danh khai báo.\\
 \hline
 \end{longtable}
 
@@ -448,11 +452,11 @@
 \hline
 \texttt{version\_no} & Số phiên bản.\\
 \hline
-\texttt{anchor\_date} & Ngày neo chu kỳ.\\
+\texttt{anchor\_date} & Ngày neo; bắt buộc khi lặp theo ngày hoặc tuần, để trống khi theo giai đoạn.\\
 \hline
 \texttt{repeat\_unit} & Đơn vị lặp.\\
 \hline
-\texttt{repeat\_interval} & Khoảng cách giữa hai kỳ.\\
+\texttt{repeat\_interval} & Khoảng cách giữa hai kỳ; bắt buộc khi lặp theo ngày hoặc tuần, để trống khi theo giai đoạn.\\
 \hline
 \texttt{zone\_scope} & Phạm vi Zone.\\
 \hline
