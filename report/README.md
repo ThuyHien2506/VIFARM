@@ -25,7 +25,7 @@ latexmk -pdfxe -bibtex -interaction=nonstopmode -file-line-error -outdir=build m
 
 - Nếu MiKTeX báo *fresh TeX installation*, mở MiKTeX Console hoàn tất setup và cập nhật trước khi thử lại.
 - Nếu không tìm thấy ảnh hoặc `references.bib`, kiểm tra đang đứng trong `report/` và giữ nguyên cấu trúc thư mục.
-- `Citation ... undefined` nghĩa là khóa `\cite{...}` chưa có trong `references.bib` hoặc BibTeX chưa chạy xong. Build cũ trong repo còn **6 khóa thiếu**: `lecun2015`, `kamilaris2018`, `dosovitskiy2021`, `liu2021swin`, `keeney1976`, `marler2004`. PDF có thể được tạo nhưng các trích dẫn đó chưa đúng; cần bổ sung nguồn trước khi nộp.
+- `Citation ... undefined` nghĩa là khóa `\cite{...}` chưa có trong `references.bib` hoặc BibTeX chưa chạy xong.
 - Các file trong `build/` là sản phẩm biên dịch. Không chỉnh tay PDF rồi trông đợi thay đổi quay lại `.tex`.
 
 Tài liệu MiKTeX: [cài đặt](https://miktex.org/howto/install-miktex), [quản lý gói](https://miktex.org/howto/miktex-console). Tài liệu `latexmk`: [CTAN](https://ctan.org/pkg/latexmk).

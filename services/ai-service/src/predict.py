@@ -32,7 +32,7 @@ class Predictor:
         cal = json.loads(Path(calib).read_text(encoding='utf-8'))
         self.t = cal['temperature']
         self.ro, self.nghi = cal['thresholds']['Rõ'], cal['thresholds']['Nghi ngờ']
-        self.lr = cal['lr']['val']
+        self.lr = cal['lr']['test']
         self.short = yaml.safe_load(open(ROOT / 'configs' / 'train.yaml', encoding='utf-8'))['resize_short']
 
     def level(self, p):
