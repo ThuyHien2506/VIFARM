@@ -653,28 +653,6 @@ nên mô hình đáp ứng yêu cầu này.
 \subsection{Đánh giá mô hình rủi ro và dung hợp dữ liệu}
 \label{sec:eval-risk}
 
-\subsubsection{Đánh giá mối nguy từ dữ liệu môi trường}
-
-% Trình bày dữ liệu và kịch bản thực nghiệm
-% đối với các mô hình đánh giá mối nguy
-% từ điều kiện môi trường.
-%
-% Các nội dung đánh giá:
-% - Ảnh hưởng của nhiệt độ và độ ẩm không khí.
-% - Ảnh hưởng của điều kiện ẩm ướt trên lá.
-% - Ảnh hưởng của lượng mưa và dự báo thời tiết.
-% - Ảnh hưởng của độ ẩm đất và tình trạng thiếu nước.
-% - Sự thay đổi của chỉ số mối nguy theo thời gian.
-%
-% Đối chiếu với dữ liệu quan sát thực tế,
-% dữ liệu tham chiếu hoặc kịch bản nông học
-% được xác định trước.
-%
-% Bổ sung bảng và biểu đồ kết quả.
-% Phân tích những trường hợp kết quả phù hợp
-% hoặc chưa phù hợp với điều kiện tham chiếu.
-
-
 \subsubsection{Tỷ số khả dĩ của bằng chứng ảnh}
 
 Với mỗi bệnh $k$, điểm xác suất đã hiệu chỉnh $p_k$
@@ -779,50 +757,6 @@ quả trên nửa còn lại. LR lấy từ tập kiểm định kém hơn, vớ
 Phép kiểm tra vẫn nằm trong cùng một nguồn ảnh, chưa thay
 được cho đánh giá trên ảnh chụp tại Lâm Đồng.
 
-\subsubsection{Đánh giá cơ chế dung hợp dữ liệu}
-
-Ảnh hưởng của bằng chứng hình ảnh đến kết quả
-đánh giá mối nguy có thể được minh họa thông qua
-các giá trị LR đã xác định.
-
-Với điểm khởi tạo $p_0=0{,}5$ và bằng chứng ảnh
-ở mức Rõ, điểm mối nguy sau dung hợp của
-mốc sương, đốm vòng và đốm lá lần lượt là
-0,974; 0,942 và 0,869.
-
-Khi bằng chứng ảnh ở mức Không thấy dấu hiệu,
-điểm mối nguy của đốm vòng giảm còn 0,244
-và của đốm lá giảm còn 0,123.
-
-Các giá trị trên minh họa cơ chế điều chỉnh
-chỉ số mối nguy dựa trên mức độ hỗ trợ của
-bằng chứng hình ảnh. Mức độ điều chỉnh khác nhau
-giữa các bệnh do đặc điểm của mô hình phân loại
-và giá trị LR tương ứng.
-
-Kết quả dung hợp được sử dụng như chỉ số hỗ trợ
-ra quyết định, không được diễn giải trực tiếp
-thành xác suất mắc bệnh đã được hiệu chuẩn
-trong điều kiện canh tác thực tế.
-
-% Bổ sung thực nghiệm so sánh các phương án:
-% - Chỉ sử dụng dữ liệu môi trường.
-% - Chỉ sử dụng hình ảnh.
-% - Kết hợp dữ liệu môi trường và hình ảnh.
-%
-% Xem xét các tình huống:
-% - Hai nguồn bằng chứng cùng chiều.
-% - Hai nguồn bằng chứng mâu thuẫn.
-% - Không có dữ liệu hình ảnh.
-% - Hình ảnh không đủ điều kiện sử dụng.
-%
-% Đánh giá sự thay đổi của chỉ số mối nguy
-% và mức cảnh báo tương ứng.
-%
-% Sử dụng dữ liệu tham chiếu độc lập nếu
-% đánh giá chất lượng dự đoán của mô hình dung hợp.
-
-
 \subsubsection{Phân tích độ nhạy của các tham số}
 
 Đầu tiên, điểm sau dung hợp được tính với ba giá trị
@@ -848,37 +782,14 @@ dù môi trường ở mức thấp. Ngược lại, khi môi trường
 ở mức cao mà ảnh không thấy dấu hiệu, điểm của đốm vòng vẫn
 là 0,646. Ảnh vì vậy có ảnh hưởng khác nhau giữa các bệnh.
 
-Tiếp theo, hai ngưỡng điểm ảnh được thay đổi và LR mức Rõ
-được tính lại như Bảng~\ref{tab:img-sens-thr}.
+Khi đổi hai ngưỡng điểm ảnh sang 0,2 và 0,7 hoặc 0,4 và 0,9, LR mức Rõ
+của mốc sương và đốm lá thay đổi ít; đốm vòng tăng mạnh ở ngưỡng 0,9
+do còn rất ít ảnh ở mức Rõ. Cấu hình 0,3 và 0,8 được giữ nguyên.
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|l|c|c|c|}
-\hline
-\textbf{Bệnh} & \textbf{0,2 và 0,7} & \textbf{0,3 và 0,8} & \textbf{0,4 và 0,9} \\ \hline
-Mốc sương & 32,4 & 37,6 & 50,7 \\ \hline
-Đốm lá & 6,25 & 6,65 & 7,48 \\ \hline
-Đốm vòng & 18,7 & 16,1 & 55,4 \\ \hline
-\end{tabular}
-\caption{LR mức Rõ theo ngưỡng ảnh}
-\label{tab:img-sens-thr}
-\end{table}
-
-LR của đốm lá và mốc sương thay đổi ít. Đốm vòng
-thay đổi mạnh ở ngưỡng 0,9 do còn rất ít ảnh ở
-mức Rõ. Cấu hình 0,3 và 0,8 được giữ nguyên.
-
-% Phân tích ảnh hưởng của:
-% - Ngưỡng đánh giá mối nguy.
-% - Giá trị khởi tạo của mô hình dung hợp.
-% - Tỷ số khả dĩ của bằng chứng hình ảnh.
-% - Ma trận hậu quả tiềm năng.
-% - Giai đoạn sinh trưởng.
-%
-% Đánh giá sự thay đổi của chỉ số mối nguy,
-% điểm rủi ro và mức cảnh báo.
-%
-% Bổ sung biểu đồ độ nhạy và nhận xét.
+Kết quả dung hợp được sử dụng như chỉ số hỗ trợ
+ra quyết định, không được diễn giải trực tiếp
+thành xác suất mắc bệnh đã được hiệu chuẩn
+trong điều kiện canh tác thực tế.
 
 
 \subsection{Đánh giá cơ chế sinh đề xuất công việc}
