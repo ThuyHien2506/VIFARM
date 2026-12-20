@@ -47,6 +47,7 @@ Các nội dung đánh giá chính bao gồm:
 
 
 \subsubsection{Dữ liệu và kịch bản thực nghiệm}
+\label{sec:eval-data}
 
 Dữ liệu thực nghiệm được tổ chức phù hợp với đặc điểm
 của từng thành phần đánh giá và phạm vi canh tác
@@ -62,21 +63,25 @@ dữ liệu môi trường, danh mục công việc, quy tắc nghiệp vụ
 và trạng thái nguồn lực tương ứng với từng điều kiện
 vận hành.
 
-% Bổ sung dữ liệu thực nghiệm và nguồn dữ liệu.
-%
-% Xây dựng các nhóm kịch bản:
-% - Điều kiện vận hành thông thường.
-% - Nhiều mối nguy xuất hiện đồng thời.
-% - Nguồn lực hạn chế.
-% - Phát sinh công việc khẩn cấp.
-% - Thay đổi điều kiện thời tiết.
-% - Thay đổi khả năng đáp ứng của nguồn lực.
-%
-% Bổ sung bảng tổng hợp quy mô dữ liệu,
-% đặc điểm và mục tiêu của từng kịch bản.
-%
-% Trình bày chi tiết dữ liệu và cấu hình
-% thực nghiệm tại Phụ lục E.
+Trong giai đoạn này, dữ liệu môi trường được tạo bằng IoT Gateway giả lập. Bảng~\ref{tab:eval-scenarios} tổng hợp 19 kịch bản đã xây dựng, chia theo nhóm mối nguy. Mỗi kịch bản là một bảng tính số đo theo giờ, được phát lại qua MQTT với thời điểm dịch về hiện tại.
+
+\begin{table}[H]
+\centering\small
+\caption{Các kịch bản dữ liệu môi trường}
+\label{tab:eval-scenarios}
+\begin{tabularx}{\textwidth}{|p{0.17\textwidth}|c|X|}
+\hline
+\textbf{Nhóm} & \textbf{Số kịch bản} & \textbf{Tình huống} \\
+\hline
+Bệnh hại & 7 & Điều kiện môi trường 7 ngày; thiếu ảnh lá; thiếu ảnh và thiếu độ ẩm; ảnh lá một phần; đốm lá vi khuẩn 48 giờ có số đo và có giá trị ước lượng \\ \hline
+Stress nhiệt & 4 & Nắng nóng 72 giờ; lạnh 72 giờ; điều kiện an toàn; không đủ dữ liệu \\ \hline
+Thiếu nước & 6 & Đất khô; sau khi tưới; thiếu tầng cảm biến; tầng cảm biến quá hạn; ngoài phạm vi mô hình; cả vụ trồng \\ \hline
+Quan trắc chung & 2 & Quan trắc Khu A trong 72 giờ; ma trận đơn vị đo hợp lệ và không hợp lệ \\ \hline
+
+\end{tabularx}
+\end{table}
+
+Các kịch bản về nguồn lực hạn chế, công việc khẩn cấp và thay đổi khả năng đáp ứng của nguồn lực phục vụ đánh giá Rule Engine, tính điểm ưu tiên và lập lịch sẽ được xây dựng ở giai đoạn Đồ án tốt nghiệp. Tham số đánh giá mối nguy được trình bày tại Phụ lục~E.
 
 
 \subsubsection{Tiêu chí và phương pháp so sánh}
@@ -92,75 +97,73 @@ các nhóm tiêu chí đánh giá chính của hệ thống.
 
 \begin{table}[H]
     \centering
+\caption{Các nhóm tiêu chí đánh giá hệ thống ViFarm}
+    \label{tab:vf-evaluation-criteria}
     \small
     \begin{tabularx}{\textwidth}
-        {@{}p{0.24\textwidth}XX@{}}
-        \toprule
+        {|p{0.24\textwidth}|X|X|}
+        \hline
 
         \textbf{Thành phần} &
         \textbf{Khía cạnh đánh giá} &
         \textbf{Tiêu chí đánh giá dự kiến} \\
 
-        \midrule
+        \hline
 
         Phân tích hình ảnh &
         Chất lượng dự đoán, khả năng tổng quát hóa
         và hiệu chỉnh độ tin cậy &
         Accuracy, Precision, Recall, Macro-F1,
-        ECE, NLL và thời gian suy luận. \\
+        ECE, NLL và thời gian suy luận. \\ \hline
 
         Đánh giá rủi ro &
         Mức độ phù hợp của kết quả và ảnh hưởng
         của việc dung hợp dữ liệu &
         Mức độ phù hợp với dữ liệu tham chiếu,
         sự thay đổi của chỉ số mối nguy
-        và độ nhạy của tham số. \\
+        và độ nhạy của tham số. \\ \hline
 
         Rule Engine &
         Chất lượng đề xuất công việc và khả năng
         điều chỉnh quy tắc nghiệp vụ &
         Mức độ phù hợp, mức độ bao phủ nhu cầu
-        xử lý và khả năng cấu hình. \\
+        xử lý và khả năng cấu hình. \\ \hline
 
         Tính điểm ưu tiên &
         Mức độ phù hợp và ổn định
         của thứ tự ưu tiên &
         Kết quả xếp hạng, tương quan thứ hạng
-        và độ nhạy đối với trọng số. \\
+        và độ nhạy đối với trọng số. \\ \hline
 
         Lập lịch và tái lập lịch &
         Chất lượng phương án, hiệu năng
         và khả năng thích ứng &
         Tổng điểm ưu tiên, tỷ lệ công việc
         được lập lịch, mức độ trễ hạn,
-        thời gian giải và mức độ thay đổi lịch. \\
+        thời gian giải và mức độ thay đổi lịch. \\ \hline
 
         Explainability &
         Chất lượng thông tin giải thích
         quyết định &
         Tính đầy đủ, tính trung thực
-        và khả năng hiểu của nội dung giải thích. \\
+        và khả năng hiểu của nội dung giải thích. \\ \hline
 
         What-if &
         Khả năng phân tích tác động
         của các thay đổi trong điều kiện vận hành &
         Chênh lệch về tập công việc, tổng điểm
-        ưu tiên, phân công và mức sử dụng nguồn lực. \\
+        ưu tiên, phân công và mức sử dụng nguồn lực. \\ \hline
 
         Toàn hệ thống &
         Hiệu quả hỗ trợ ra quyết định &
         Chất lượng kế hoạch và khả năng đáp ứng
-        nhu cầu xử lý trong các kịch bản vận hành. \\
+        nhu cầu xử lý trong các kịch bản vận hành. \\ \hline
 
-        \bottomrule
+        
     \end{tabularx}
-    \caption{Các nhóm tiêu chí đánh giá hệ thống ViFarm}
-    \label{tab:vf-evaluation-criteria}
 \end{table}
 
-% Bổ sung định nghĩa và công thức của các chỉ số.
-% Xác định phương pháp đối chứng, số lần thực nghiệm
-% và cách tổng hợp kết quả cho từng thành phần.
+Trong giai đoạn này, thực nghiệm được thực hiện cho phân tích hình ảnh (Mục~\ref{sec:eval-image}) và đánh giá rủi ro, dung hợp dữ liệu (Mục~\ref{sec:eval-risk}). Các tiêu chí của những thành phần còn lại được dùng làm cơ sở cho kế hoạch đánh giá tại Mục~\ref{sec:eval-plan}.
 
 
 \subsection{Đánh giá mô hình phân tích hình ảnh}
@@ -178,6 +181,8 @@ Bảng~\ref{tab:img-sources}.
 
 \begin{table}[H]
     \centering
+\caption{Dữ liệu ảnh}
+    \label{tab:img-sources}
     \small
     \begin{tabularx}{\textwidth}{|p{0.2\textwidth}|X|c|c|c|c|}
 \hline
@@ -191,8 +196,6 @@ Pakistan \cite{malik2026pktomato} & Lá chụp tại nơi trồng, nền ruộng
 PlantDoc \cite{singh2020plantdoc} & Ảnh thu thập từ Internet, nền tự nhiên & -- & -- & -- & 686 \\ \hline
 Tổng & & 17.152 & 1.876 & 217 & 686 \\ \hline
 \end{tabularx}
-    \caption{Dữ liệu ảnh}
-    \label{tab:img-sources}
 \end{table}
 
 Ảnh gần trùng được phát hiện bằng mã băm cảm nhận
@@ -247,7 +250,10 @@ hai số ảnh để nguồn lớn không lấn át nguồn ảnh ruộng.
 
 \begin{table}[H]
 \centering\footnotesize
+\caption{Tham số huấn luyện}
+\label{tab:img-hparams}
 \setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{|l|c|c|c|}
 \hline
 \textbf{Nhóm mô hình} & \textbf{Learning rate} & \textbf{Weight decay} & \textbf{Batch} \\ \hline
@@ -258,9 +264,7 @@ ConvNeXt-Large & $2\cdot10^{-5}$ & 0,05 & 48 \\ \hline
 ViT-Base, DINOv2 ViT-S & $2\cdot10^{-5}$ & 0,05 & 64 \\ \hline
 CLIP ViT-B/16, DINOv2 ViT-B, EVA-02 & $10^{-5}$ & 0,05 & 64 \\ \hline
 DINOv2 ViT-L & $5\cdot10^{-6}$ & 0,05 & $32\times2$ \\ \hline
-\end{tabular}
-\caption{Tham số huấn luyện}
-\label{tab:img-hparams}
+\end{tabular}}
 \end{table}
 
 Mô hình được lựa chọn theo điểm trên tập kiểm định:
@@ -303,6 +307,8 @@ trong tập dữ liệu này.
 
 \begin{table}[H]
     \centering
+\caption{Kết quả các mô hình}
+    \label{tab:img-leaderboard}
     \footnotesize
     \begin{tabular}{|c|l|c|c|c|c|c|c|}
 \hline
@@ -328,8 +334,6 @@ trong tập dữ liệu này.
 19 & EfficientNetV2-S & 20,2 & 0,820 & 0,836 & 0,833 & 0,493 & 0,359 \\ \hline
 20 & EfficientNet-B0 & 4,0 & 0,817 & 0,860 & 0,854 & 0,478 & 0,350 \\ \hline
 \end{tabular}
-    \caption{Kết quả các mô hình}
-    \label{tab:img-leaderboard}
 \end{table}
 
 ConvNeXt-Base \cite{liu2022convnext} đạt điểm $S$
@@ -409,6 +413,8 @@ có mặt trong nguồn dữ liệu tương ứng.
 
 \begin{table}[H]
     \centering
+\caption{Kết quả theo nguồn ảnh}
+    \label{tab:img-per-source}
     \small
     \begin{tabular}{|l|l|c|c|c|c|}
 \hline
@@ -420,8 +426,6 @@ Tomato-Village & Kiểm định & 903 & 4 & 0,803 & 0,685 \\ \hline
 PlantVillage, cây khác & Kiểm định & 115 & 1 & 1,000 & -- \\ \hline
 PlantDoc & Kiểm thử & 686 & 9 & 0,576 & 0,439 \\ \hline
 \end{tabular}
-    \caption{Kết quả theo nguồn ảnh}
-    \label{tab:img-per-source}
 \end{table}
 
 Kết quả cho thấy sự chênh lệch đáng kể giữa các nguồn
@@ -455,6 +459,8 @@ nên không được đưa vào bảng.
 
 \begin{table}[H]
     \centering
+\caption{Kết quả theo lớp}
+    \label{tab:img-per-class}
     \footnotesize
     \begin{tabular}{|l|c|c|c|c|c|c|}
 \hline
@@ -469,8 +475,6 @@ Nhện đỏ & 201 & 0,965 & 2 & 0,000 & 0,000 & 0,000 \\ \hline
 Lá khỏe & 171 & 0,871 & 62 & 0,635 & 0,645 & 0,640 \\ \hline
 Khác & 899 & 0,935 & 52 & 0,111 & 0,058 & 0,076 \\ \hline
 \end{tabular}
-    \caption{Kết quả theo lớp}
-    \label{tab:img-per-class}
 \end{table}
 
 Xoăn vàng lá, mốc sương và đốm lá có Recall
@@ -513,7 +517,10 @@ Bảng~\ref{tab:img-confusion} cho thấy phân bố dự đoán.
 
 \begin{table}[H]
 \centering\footnotesize
+\caption{Ma trận nhầm lẫn rút gọn}
+\label{tab:img-confusion}
 \setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{|l|c|c|c|c|c|c|c|c|}
 \hline
 \textbf{Nhãn thật} & \textbf{Số ảnh} & \textbf{Mốc sương} & \textbf{Đốm vòng} & \textbf{Xoăn lá} & \textbf{Mốc lá} & \textbf{Đốm lá} & \textbf{Khỏe} & \textbf{Còn lại} \\ \hline
@@ -525,9 +532,7 @@ Mốc lá & 86 & 18 & 10 & 4 & 35 & 9 & 7 & 3 \\ \hline
 Đốm lá & 142 & 0 & 13 & 1 & 1 & 121 & 3 & 3 \\ \hline
 Lá khỏe & 62 & 1 & 0 & 7 & 1 & 1 & 40 & 12 \\ \hline
 Khác & 52 & 4 & 1 & 20 & 9 & 4 & 8 & 6 \\ \hline
-\end{tabular}
-\caption{Ma trận nhầm lẫn rút gọn}
-\label{tab:img-confusion}
+\end{tabular}}
 \end{table}
 
 Lỗi tập trung vào ba nhóm. Thứ nhất, toàn bộ 103 ảnh đốm
@@ -555,6 +560,8 @@ ngưỡng.
 
 \begin{table}[H]
 \centering\small
+\caption{Kết quả theo ngưỡng từ chối}
+\label{tab:img-reject}
 \begin{tabular}{|c|c|c|c|}
 \hline
 \textbf{Ngưỡng} & \textbf{Ảnh được giữ} & \textbf{Độ chính xác trên ảnh giữ} & \textbf{Ảnh khảm bị loại} \\ \hline
@@ -563,8 +570,6 @@ Không dùng & 100\% & 57,6\% & 0\% \\ \hline
 0,7 & 62,2\% & 73,3\% & 80,8\% \\ \hline
 0,9 & 39,5\% & 79,7\% & 94,2\% \\ \hline
 \end{tabular}
-\caption{Kết quả theo ngưỡng từ chối}
-\label{tab:img-reject}
 \end{table}
 
 Ngưỡng cao loại được nhiều ảnh lạ hơn nhưng cũng có nhiều
@@ -585,6 +590,8 @@ tại Bảng~\ref{tab:img-ece}.
 
 \begin{table}[H]
     \centering
+\caption{ECE và NLL trước và sau hiệu chỉnh}
+    \label{tab:img-ece}
     \small
     \begin{tabular}{|l|c|c|c|c|c|}
 \hline
@@ -593,8 +600,6 @@ Hiệu chỉnh & 217 & 0,054 & 0,033 & 0,280 & 0,204 \\ \hline
 Kiểm định & 1.876 & 0,076 & 0,027 & 0,447 & 0,330 \\ \hline
 Kiểm thử & 686 & 0,290 & 0,183 & 2,893 & 1,819 \\ \hline
 \end{tabular}
-    \caption{ECE và NLL trước và sau hiệu chỉnh}
-    \label{tab:img-ece}
 \end{table}
 
 Temperature Scaling giúp giảm ECE và NLL
@@ -627,15 +632,16 @@ Bảng~\ref{tab:img-latency}.
 
 \begin{table}[H]
     \centering
+\caption{Thời gian xử lý một ảnh}
+    \label{tab:img-latency}
     \small
-    \begin{tabular}{|l|c|c|c|}
+    \resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|}
 \hline
 \textbf{Phần cứng} & \textbf{Suy luận, trung vị} & \textbf{Suy luận, P95} & \textbf{Tổng, P95} \\ \hline
 CPU AMD Ryzen 7 7435HS, 8 luồng & 196 ms & 216 ms & 336 ms \\ \hline
 GPU RTX 4060 Laptop & 28 ms & 34 ms & 142 ms \\ \hline
-\end{tabular}
-    \caption{Thời gian xử lý một ảnh}
-    \label{tab:img-latency}
+\end{tabular}}
 \end{table}
 
 Trên cả hai cấu hình, tổng thời gian xử lý
@@ -673,9 +679,9 @@ sử dụng làm cấu hình khởi tạo. Nhóm có bệnh
 bao gồm các ảnh mang nhãn $k$, trong khi nhóm
 không có bệnh bao gồm các ảnh mang nhãn khác.
 
-Tỷ số khả dĩ (Likelihood Ratio -- LR)
+Tỷ số khả dĩ LR
 và khoảng tin cậy 95\% được tính theo các công thức
-tại Mục~2.2.4. Khi một mức bằng chứng có số đếm
+tại Mục~\ref{sec:th-metrics}. Khi một mức bằng chứng có số đếm
 bằng 0, mọi ô trong bảng đếm tương ứng được
 cộng thêm 0,5.
 
@@ -704,6 +710,8 @@ Kết quả được trình bày tại Bảng~\ref{tab:img-lr}.
 
 \begin{table}[H]
     \centering
+\caption{LR theo bệnh và mức bằng chứng}
+    \label{tab:img-lr}
     \small
     \begin{tabular}{|l|c|c|c|}
 \hline
@@ -712,8 +720,6 @@ Mốc sương & 37,6 [20,0; 70,7] & 4,58 [2,78; 7,54] & 0,13 [0,08; 0,22] \\ \hl
 Đốm vòng & 16,1 [7,6; 34,0] & 5,42 [3,71; 7,91] & 0,32 [0,22; 0,48] \\ \hline
 Đốm lá & 6,65 [5,09; 8,70] & 2,03 [1,32; 3,11] & 0,14 [0,09; 0,22] \\ \hline
 \end{tabular}
-    \caption{LR theo bệnh và mức bằng chứng}
-    \label{tab:img-lr}
 \end{table}
 
 Ở mức bằng chứng Rõ, mốc sương có giá trị LR lớn nhất.
@@ -739,6 +745,8 @@ giá trị càng thấp càng tốt.
 
 \begin{table}[H]
 \centering\small
+\caption{Kiểm chứng chéo LR}
+\label{tab:img-lr-cv}
 \begin{tabular}{|l|c|c|c|c|c|}
 \hline
 \multirow{2}{*}{\textbf{Bệnh}} & \multicolumn{3}{c|}{\textbf{Log loss}} & \multicolumn{2}{c|}{\textbf{Brier}} \\ \cline{2-6}
@@ -747,8 +755,6 @@ Mốc sương & 0,428 & 0,193 & 0,224 & 0,130 & 0,052 \\ \hline
 Đốm lá & 0,510 & 0,328 & 0,744 & 0,164 & 0,102 \\ \hline
 Đốm vòng & 0,303 & 0,224 & 0,240 & 0,082 & 0,063 \\ \hline
 \end{tabular}
-\caption{Kiểm chứng chéo LR}
-\label{tab:img-lr-cv}
 \end{table}
 
 Với ba bệnh được dung hợp, LR đo từ một nửa vẫn cải thiện kết
@@ -765,6 +771,8 @@ Bảng~\ref{tab:img-sens-p0}.
 
 \begin{table}[H]
 \centering\small
+\caption{Điểm dung hợp theo $p_0$}
+\label{tab:img-sens-p0}
 \begin{tabular}{|l|c|c|c|c|c|c|}
 \hline
 \multirow{2}{*}{\textbf{Bệnh}} & \multicolumn{3}{c|}{\textbf{Ảnh mức Rõ}} & \multicolumn{3}{c|}{\textbf{Ảnh không thấy dấu hiệu}} \\ \cline{2-7}
@@ -773,8 +781,6 @@ Mốc sương & 0,869 & 0,974 & 0,995 & 0,023 & 0,117 & 0,429 \\ \hline
 Đốm lá & 0,540 & 0,869 & 0,974 & 0,024 & 0,123 & 0,443 \\ \hline
 Đốm vòng & 0,740 & 0,942 & 0,989 & 0,054 & 0,244 & 0,646 \\ \hline
 \end{tabular}
-\caption{Điểm dung hợp theo $p_0$}
-\label{tab:img-sens-p0}
 \end{table}
 
 Với mốc sương, một ảnh mức Rõ đưa điểm lên cao
@@ -792,263 +798,43 @@ thành xác suất mắc bệnh đã được hiệu chuẩn
 trong điều kiện canh tác thực tế.
 
 
-\subsection{Đánh giá cơ chế sinh đề xuất công việc}
+\subsection{Kế hoạch đánh giá các thành phần hỗ trợ ra quyết định}
+\label{sec:eval-plan}
 \label{sec:eval-rule-engine}
-
-\subsubsection{Chất lượng đề xuất công việc}
-
-% Xây dựng các kịch bản có nhu cầu xử lý
-% được xác định trước từ dữ liệu canh tác
-% và tri thức nông học.
-%
-% Đối chiếu tập đề xuất do Rule Engine sinh ra
-% với tập công việc tham chiếu.
-%
-% Các nội dung đánh giá:
-% - Mức độ phù hợp của loại công việc.
-% - Khả năng bao phủ nhu cầu xử lý.
-% - Mức độ phù hợp của thời hạn thực hiện.
-% - Mức độ phù hợp của định mức nguồn lực.
-% - Các đề xuất không cần thiết hoặc còn thiếu.
-%
-% Bổ sung bảng kết quả theo từng kịch bản
-% và phân tích những trường hợp chưa phù hợp.
-
-
-\subsubsection{Khả năng cấu hình và thích ứng của Rule Engine}
-
-% Xây dựng các tình huống thay đổi nghiệp vụ:
-% - Thay đổi ngưỡng kích hoạt.
-% - Thay đổi điều kiện theo giai đoạn sinh trưởng.
-% - Thay đổi phạm vi áp dụng.
-% - Thay đổi loại công việc được đề xuất.
-% - Bổ sung quy tắc nghiệp vụ mới.
-%
-% Đánh giá phạm vi thay đổi có thể thực hiện
-% thông qua cấu hình mà không sửa mã nguồn.
-%
-% So sánh công sức và phạm vi thay đổi với
-% phương pháp hiện thực nghiệp vụ tham chiếu,
-% nếu có.
-%
-% Bổ sung kết quả và nhận xét.
-
-
-\subsection{Đánh giá mô hình tính điểm ưu tiên}
 \label{sec:eval-priority}
-
-\subsubsection{Đánh giá kết quả xếp hạng công việc}
-
-% Xây dựng tập công việc với các đặc điểm
-% khác nhau về chỉ số mối nguy, hậu quả tiềm năng,
-% mức độ khẩn cấp và diện tích chịu ảnh hưởng.
-%
-% Các phương pháp so sánh dự kiến:
-% - Xếp hạng theo chỉ số rủi ro.
-% - Xếp hạng theo hạn thực hiện sớm nhất.
-% - SAW với trọng số bằng nhau.
-% - SAW với trọng số xác định bằng AHP.
-%
-% Đối chiếu với thứ tự ưu tiên tham chiếu
-% của Người quản lý hoặc chuyên gia, nếu có.
-%
-% Bổ sung bảng thứ hạng, chỉ số tương quan
-% thứ hạng và phân tích kết quả.
-
-
-\subsubsection{Phân tích độ nhạy của trọng số và tham số}
-
-% Phân tích ảnh hưởng của:
-% - Trọng số các tiêu chí.
-% - Tham số tính mức độ khẩn cấp.
-% - Hạn mềm của công việc.
-% - Cửa sổ thời gian thực hiện.
-% - Diện tích chịu ảnh hưởng.
-%
-% Đánh giá sự thay đổi của điểm ưu tiên
-% và thứ hạng công việc.
-%
-% Xem xét mức độ ổn định của kết quả
-% khi thay đổi chính sách ưu tiên.
-%
-% Bổ sung bảng, biểu đồ và nhận xét.
-
-
-\subsection{Đánh giá mô hình tối ưu hóa lập lịch}
 \label{sec:eval-scheduling}
-
-\subsubsection{Phương pháp và kịch bản so sánh}
-
-% Trình bày dữ liệu thực nghiệm:
-% - Số lượng công việc ứng viên.
-% - Thời lượng và cửa sổ thực hiện.
-% - Điểm ưu tiên và hạn mềm.
-% - Nguồn lực khả dụng.
-% - Các điều kiện ghim và khoảng thời gian cấm.
-%
-% Phương pháp đối chứng dự kiến:
-% - Earliest Due Date (EDD).
-% - Greedy theo điểm ưu tiên.
-% - Phương pháp CP-SAT đề xuất.
-%
-% Hiện thực các phương pháp đối chứng sao cho
-% cùng tuân thủ các ràng buộc bắt buộc.
-%
-% Các nhóm kịch bản:
-% - Nguồn lực đáp ứng đầy đủ.
-% - Thiếu nhân công.
-% - Thiếu thiết bị.
-% - Thiếu vật tư hoặc nguồn nước.
-% - Nhiều công việc ưu tiên cao xuất hiện đồng thời.
-% - Cửa sổ thực hiện bị thu hẹp.
-%
-% Bổ sung quy mô bài toán, cấu hình bộ giải,
-% giới hạn thời gian và phương pháp thực nghiệm.
-
-
-\subsubsection{Chất lượng phương án lập lịch}
-
-% So sánh các phương pháp dựa trên:
-% - Số lượng công việc được lập lịch.
-% - Tỷ lệ công việc được lập lịch.
-% - Tổng điểm ưu tiên của công việc được lập lịch.
-% - Tỷ lệ đáp ứng công việc ưu tiên cao.
-% - Tổng mức độ trễ so với hạn mềm.
-% - Mức sử dụng và cân bằng nguồn lực.
-%
-% Bổ sung bảng kết quả theo từng kịch bản.
-% Bổ sung biểu đồ so sánh các phương pháp.
-%
-% Phân tích sự đánh đổi giữa các mục tiêu
-% tối ưu hóa và chất lượng phương án.
-
-
-\subsubsection{Hiệu năng và khả năng mở rộng}
-
-% Thực nghiệm với các quy mô khác nhau:
-% - Số lượng công việc.
-% - Số lượng nhân công.
-% - Số lượng thiết bị.
-% - Số lượng loại nguồn lực.
-% - Độ dài khoảng thời gian lập lịch.
-%
-% Đo thời gian tìm nghiệm đầu tiên,
-% thời gian giải và chất lượng nghiệm.
-%
-% Ghi nhận trạng thái của bộ giải:
-% OPTIMAL, FEASIBLE, INFEASIBLE, UNKNOWN.
-%
-% Bổ sung bảng và biểu đồ thể hiện quan hệ
-% giữa quy mô bài toán và thời gian xử lý.
-%
-% Phân tích giới hạn thực tế của phương pháp.
-
-
-\subsubsection{Đánh giá khả năng tái lập lịch}
-
-% Xây dựng các tình huống thay đổi trên
-% kế hoạch đã được phê duyệt:
-% - Nhân công vắng mặt.
-% - Thiết bị không còn khả dụng.
-% - Nguồn lực tiêu hao thay đổi.
-% - Điều kiện thời tiết thay đổi.
-% - Phát sinh công việc khẩn cấp.
-%
-% Đánh giá:
-% - Khả năng đáp ứng công việc phát sinh.
-% - Chất lượng phương án sau tái lập lịch.
-% - Số lượng công việc phải điều chỉnh.
-% - Mức độ thay đổi thời gian thực hiện.
-% - Mức độ thay đổi phân công nhân lực.
-% - Thời gian xử lý tái lập lịch.
-%
-% So sánh với phương án tham chiếu phù hợp.
-% Bổ sung kết quả và nhận xét.
-
-
-\subsection{Đánh giá khả năng giải thích quyết định}
 \label{sec:eval-explainability}
-
-% Xây dựng các tình huống giải thích tiêu biểu:
-% - Vì sao hệ thống sinh một đề xuất công việc.
-% - Vì sao công việc có điểm ưu tiên cao hoặc thấp.
-% - Vì sao công việc được đưa vào kế hoạch.
-% - Vì sao công việc chưa được lập lịch.
-% - Vì sao kế hoạch thay đổi sau khi tái lập lịch.
-%
-% Đánh giá dựa trên ba khía cạnh:
-%
-% 1. Tính đầy đủ:
-% Nội dung giải thích có bao quát các yếu tố
-% quan trọng dẫn đến quyết định hay không.
-%
-% 2. Tính trung thực:
-% Nội dung giải thích có phù hợp với dữ liệu,
-% phiên bản luật, trọng số và kết quả xử lý
-% thực tế của hệ thống hay không.
-%
-% 3. Khả năng hiểu:
-% Người sử dụng có thể hiểu được cơ sở
-% của quyết định và xác định thông tin
-% cần thiết để xem xét hay không.
-%
-% Bổ sung phương pháp đánh giá, tình huống
-% minh họa và kết quả khảo sát nếu có.
-
-
-\subsection{Đánh giá chức năng phân tích What-if}
 \label{sec:eval-whatif}
 
-% Xây dựng các kịch bản What-if từ cùng
-% một kế hoạch tham chiếu.
-%
-% Thay đổi lần lượt hoặc kết hợp
-% các biến số kịch bản được hỗ trợ.
-%
-% So sánh kết quả với phương án tham chiếu
-% dựa trên:
-% - Số lượng công việc được lập lịch.
-% - Tổng điểm ưu tiên của các công việc
-%   được lập lịch.
-% - Sự thay đổi của thời gian thực hiện.
-% - Sự thay đổi của phân công.
-% - Sự thay đổi của mức sử dụng nguồn lực.
-% - Thời gian xử lý kịch bản.
-%
-% Phân tích khả năng cung cấp thông tin
-% về tác động và sự đánh đổi giữa các phương án.
-%
-% Bổ sung bảng so sánh, biểu đồ và nhận xét
-% đối với từng kịch bản.
+Rule Engine, tính điểm ưu tiên, lập lịch, truy vết và What-if đã được thiết kế tại Chương~5 nhưng chưa được hiện thực trong giai đoạn Đồ án chuyên ngành, nên chưa có số liệu thực nghiệm. Để bảo đảm các thành phần này được đánh giá có hệ thống ở giai đoạn sau, nhóm xác định trước chỉ số, kịch bản và phương án đối chứng cho từng thành phần, được tóm tắt tại Bảng~\ref{tab:eval-plan}.
+
+\begin{table}[H]
+\centering\small
+\caption{Kế hoạch đánh giá các thành phần hỗ trợ ra quyết định}
+\label{tab:eval-plan}
+\begin{tabularx}{\textwidth}{|p{0.15\textwidth}|X|p{0.24\textwidth}|p{0.21\textwidth}|}
+\hline
+\textbf{Thành phần} & \textbf{Chỉ số đánh giá} & \textbf{Kịch bản} & \textbf{Đối chứng} \\
+\hline
+Rule Engine & Tỷ lệ đề xuất sinh đúng điều kiện; số đề xuất trùng lặp; thời gian đánh giá một sự kiện (NFR-01) & Nhiều mối nguy đồng thời; thay đổi phiên bản luật & Danh sách việc do người quản lý lập thủ công \\ \hline
+Tính điểm ưu tiên & Tương quan thứ hạng Kendall $\tau$ với thứ hạng chuyên gia; mức thay đổi thứ hạng khi trọng số thay đổi $\pm$20\% & Tập đề xuất có hạn chót và mức thiệt hại khác nhau & Thứ hạng chuyên gia; xếp theo hạn chót \\ \hline
+Lập lịch CP-SAT & Tổng điểm ưu tiên được phục vụ; tỷ lệ việc được xếp; số vi phạm ràng buộc; thời gian giải (NFR-02) & Nguồn lực hạn chế; việc khẩn cấp; nhiều quy mô bài toán & Xếp tuần tự theo điểm ưu tiên (tham lam) \\ \hline
+Tái lập lịch & Số việc bị thay đổi so với lịch cũ; tổng điểm ưu tiên sau thay đổi & Thiếu nhân công, thiếu vật tư, thời tiết đổi & Lập lịch lại từ đầu \\ \hline
+Truy vết, giải thích & Tỷ lệ quyết định truy được đủ chuỗi dữ liệu, luật, điểm và lịch (NFR-05, NFR-12) & Thay đổi dữ liệu, luật hoặc trọng số sau khi ra quyết định & Không áp dụng \\ \hline
+What-if & Chênh lệch tập việc, điểm ưu tiên và mức dùng nguồn lực; dữ liệu vận hành không bị thay đổi (NFR-04) & Thay đổi nguồn lực hoặc thời tiết & Kế hoạch tham chiếu \\ \hline
+
+\end{tabularx}
+\end{table}
+
+Việc hiện thực và đánh giá các thành phần này được bố trí trong kế hoạch Đồ án tốt nghiệp tại Mục~\ref{sec:datn-plan}.
 
 
 \subsection{Đánh giá tổng thể hệ thống}
 \label{sec:eval-overall}
 
-% Đánh giá toàn bộ quy trình hỗ trợ ra quyết định
-% thông qua các kịch bản vận hành tích hợp.
-%
-% Mỗi kịch bản cần trình bày:
-% - Điều kiện canh tác và dữ liệu đầu vào.
-% - Trạng thái nguồn lực của trang trại.
-% - Kết quả đánh giá rủi ro.
-% - Các đề xuất công việc được hình thành.
-% - Thứ tự ưu tiên của các công việc.
-% - Kết quả lập lịch và phân bổ nguồn lực.
-% - Thông tin giải thích quyết định.
-%
-% So sánh với phương pháp lập kế hoạch tham chiếu
-% trong cùng điều kiện dữ liệu và nguồn lực.
-%
-% Phân tích:
-% - Khả năng đáp ứng các nhu cầu xử lý.
-% - Chất lượng của phương án lập lịch.
-% - Khả năng thích ứng với điều kiện vận hành.
-% - Đóng góp của từng thành phần vào kết quả
-%   hỗ trợ ra quyết định tổng thể.
-%
-% Bổ sung bảng kết quả định lượng,
-% nhận xét định tính và tình huống minh họa.
+Trong giai đoạn này, chuỗi đã hiện thực được kiểm tra đầu cuối bằng kịch bản quan trắc Khu A trong 72 giờ: dữ liệu được phát từ IoT Gateway, đi qua Mosquitto vào Core Service, được đánh giá rủi ro và hiển thị trên các màn hình Tổng quan, Rủi ro và Dữ liệu quan trắc. Kết quả cho thấy các thành phần trao đổi dữ liệu đúng hợp đồng, trạng thái thiếu dữ liệu được truyền tới giao diện và Người quản lý xem được căn cứ của từng kết quả đánh giá.
+
+Đánh giá tổng thể quy trình hỗ trợ ra quyết định, từ đánh giá rủi ro tới đề xuất, xếp ưu tiên và lập lịch, cùng việc so sánh với cách lập kế hoạch tham chiếu, sẽ được thực hiện khi các thành phần ở Mục~\ref{sec:eval-plan} được hiện thực.
 
 
 \subsection{Thảo luận kết quả}
@@ -1058,7 +844,7 @@ trong điều kiện canh tác thực tế.
 Khoảng cách giữa kết quả kiểm định và kiểm thử
 tại Mục~\ref{sec:eval-image} cho thấy bộ phân loại
 chịu ảnh hưởng đáng kể của sự thay đổi phân phối
-dữ liệu giữa các nguồn (Domain Shift).
+dữ liệu giữa các nguồn.
 
 Khoảng 93\% ảnh huấn luyện được chụp trong
 phòng thí nghiệm hoặc đặt trên giấy trắng,
@@ -1091,52 +877,24 @@ LR theo từng bệnh cho phép ảnh tác động ít hay nhiều tùy
 độ phân biệt của mô hình. Bệnh có LR thấp như đốm lá nên
 được xác nhận tại hiện trường trước khi phun.
 
-% Thảo luận chất lượng của mô hình đánh giá
-% mối nguy từ dữ liệu môi trường.
-%
-% Phân tích đóng góp của bằng chứng hình ảnh
-% đối với kết quả đánh giá.
-%
-% Xem xét ảnh hưởng của tham số, dữ liệu thiếu
-% và sự khác biệt giữa các nguồn bằng chứng.
-%
-% Phân tích giới hạn của kết quả dung hợp.
+Kiểm chứng chéo trên ảnh để riêng cho thấy bằng chứng ảnh giúp giảm log loss và Brier Score so với chỉ dùng tiên nghiệm, trong khi LR lấy từ tập kiểm định lại làm kết quả kém hơn. Điều này ủng hộ việc dùng LR đo trên ảnh gần điều kiện thực tế thay vì ảnh phòng thí nghiệm. Mức ảnh hưởng của ảnh cũng khác nhau giữa các bệnh: với mốc sương, một ảnh mức Rõ đủ để nâng điểm đáng kể; với đốm vòng, môi trường thuận lợi vẫn giữ điểm cao dù ảnh không thấy dấu hiệu.
+
+Về dữ liệu môi trường, các bộ đánh giá xử lý đúng các tình huống thiếu số đo, thiếu tầng cảm biến và nguồn mất kết nối, nhờ đó không tạo ra kết luận rủi ro thấp sai lệch. Tuy nhiên, tham số của các mô hình bệnh hại, thiếu nước và stress nhiệt được lấy từ tài liệu nông học và chưa được hiệu chỉnh bằng dữ liệu đo tại Lâm Đồng; dữ liệu môi trường dùng trong giai đoạn này là dữ liệu giả lập.
 
 
 \noindent\textbf{Các phương pháp hỗ trợ ra quyết định.}
 
-% Thảo luận kết quả đánh giá Rule Engine,
-% AHP, SAW và CP-SAT.
-%
-% Phân tích:
-% - Chất lượng đề xuất công việc.
-% - Khả năng điều chỉnh chính sách nghiệp vụ.
-% - Mức độ phù hợp của thứ tự ưu tiên.
-% - Chất lượng và hiệu năng của phương án lập lịch.
-% - Sự đánh đổi giữa các mục tiêu tối ưu hóa.
-% - Khả năng thích ứng khi điều kiện vận hành đổi.
+Rule Engine, AHP, SAW và CP-SAT mới hoàn thành ở mức thiết kế nên chưa có kết quả để thảo luận. Kế hoạch đánh giá tại Mục~\ref{sec:eval-plan} đã xác định trước chỉ số và phương án đối chứng, trong đó trọng tâm là so sánh CP-SAT với cách xếp tuần tự theo điểm ưu tiên khi nguồn lực hạn chế.
 
 
 \noindent\textbf{Khả năng giải thích và phân tích kịch bản.}
 
-% Thảo luận chất lượng thông tin giải thích,
-% khả năng truy vết và mức độ hỗ trợ Người quản lý.
-%
-% Phân tích hiệu quả của What-if trong việc
-% so sánh phương án và xem xét tác động
-% của những thay đổi giả định.
+Ở phạm vi đã hiện thực, mỗi kết quả đánh giá rủi ro được lưu cùng bằng chứng và hiển thị lại trên Web, đây là phần đầu của chuỗi truy vết đã thiết kế. Truy vết đầy đủ từ dữ liệu tới luật, điểm ưu tiên và lịch, cùng chức năng What-if, sẽ được đánh giá sau khi hiện thực.
 
 
 \noindent\textbf{Hiệu quả hỗ trợ ra quyết định tổng thể.}
 
-% Thảo luận kết quả đánh giá tích hợp.
-%
-% Phân tích đóng góp của từng thành phần
-% đối với hiệu quả hỗ trợ ra quyết định.
-%
-% Xem xét tính linh hoạt, tính minh bạch
-% và khả năng đáp ứng điều kiện vận hành
-% có nguồn lực hạn chế.
+Ở giai đoạn này, hệ thống đã cung cấp được đầu vào tin cậy cho việc ra quyết định: dữ liệu quan trắc được kiểm soát chất lượng, rủi ro được đánh giá kèm bằng chứng và trạng thái dữ liệu. Hiệu quả hỗ trợ ra quyết định tổng thể chỉ có thể kết luận khi các thành phần đề xuất, xếp ưu tiên và lập lịch được hiện thực và đánh giá ở giai đoạn sau.
 
 
 \noindent\textbf{Các yếu tố ảnh hưởng đến độ tin cậy
@@ -1176,14 +934,4 @@ của kết quả đánh giá.}
     về chất lượng nhận diện của các lớp tương ứng.
 \end{itemize}
 
-% Bổ sung các yếu tố ảnh hưởng đến độ tin cậy
-% của những thực nghiệm còn lại:
-%
-% - Mức độ đại diện của dữ liệu và kịch bản.
-% - Các giả định về điều kiện canh tác.
-% - Cách xác định công việc tham chiếu.
-% - Phương pháp lựa chọn trọng số ưu tiên.
-% - Cách hiện thực các phương pháp đối chứng.
-% - Quy mô bài toán và cấu hình bộ giải.
-% - Phương pháp đánh giá khả năng giải thích.
-% - Khả năng tổng quát hóa kết quả thực nghiệm.
+Đối với mô hình đánh giá rủi ro từ dữ liệu môi trường, độ tin cậy của kết quả còn phụ thuộc vào mức độ đại diện của các kịch bản giả lập và các giả định về điều kiện canh tác dùng khi xây dựng kịch bản.

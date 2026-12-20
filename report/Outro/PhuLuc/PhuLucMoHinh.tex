@@ -1,0 +1,222 @@
+\section{Mô hình hóa nghiệp vụ và tương tác}
+\label{app:vf-process-models}
+
+Phụ lục trình bày các sơ đồ hoạt động mô tả quy trình nghiệp vụ và các sơ đồ Use Case chi tiết theo từng nhóm chức năng của ViFarm, bổ sung cho Mục~\ref{sec:vf-analysis}.
+
+\subsection{Sơ đồ hoạt động của các quy trình nghiệp vụ}
+\label{app:vf-activity}
+
+Các sơ đồ hoạt động dưới đây mô tả sáu nhóm quy trình của ViFarm, từ tiếp nhận dữ liệu đến hình thành và thực hiện kế hoạch. Mỗi sơ đồ tập trung vào điểm kích hoạt, bước xử lý và kết quả của quy trình.
+
+\subsubsection{Quy trình tiếp nhận dữ liệu và đánh giá rủi ro}
+
+Dữ liệu quan trắc, thời tiết và ảnh lá được tiếp nhận độc lập, kiểm tra rồi lưu cùng nguồn, thời điểm và khu vực áp dụng. Ảnh hợp lệ được phân tích sau khi tiếp nhận; dữ liệu mới không tự khởi chạy đánh giá rủi ro.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Images/Chuong5/hinh_5_1_tiep_nhan_va_danh_gia_rui_ro.png}
+\caption{Quy trình tiếp nhận dữ liệu quan trắc, thời tiết và ảnh lá}
+\label{fig:activity_data_risk}
+\end{figure}
+
+Từ các dữ liệu đã tiếp nhận, hệ thống đánh giá rủi ro lúc 06:00 và 14:00 theo múi giờ trang trại, hoặc khi Người quản lý chọn \textit{Đánh giá lại ngay} hay chuẩn bị lịch. Mỗi mối nguy chỉ được tính trên dữ liệu còn hiệu lực. Nếu đủ đầu vào, hệ thống lưu kết quả và căn cứ đánh giá, kể cả khi mức rủi ro thấp; nếu chưa đủ, hệ thống ghi nhận trạng thái cùng dữ liệu còn thiếu để Người quản lý biết vì sao chưa thể tính, thay vì xem đó là không có rủi ro (Hình~\ref{fig:activity_risk_assessment}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Images/Chuong5/hinh_5_2_danh_gia_rui_ro.png}
+\caption{Quy trình đánh giá rủi ro theo lịch hoặc theo yêu cầu}
+\label{fig:activity_risk_assessment}
+\end{figure}
+
+\subsubsection{Quy trình cấu hình luật rủi ro và việc định kỳ}
+
+Để chuyển kết quả đánh giá thành đề xuất công việc, Người quản lý khai báo phạm vi và điều kiện của luật. Với mỗi hành động sinh việc, họ có thể dùng mẫu công việc để điền sẵn nội dung hoặc nhập trực tiếp. Hệ thống kiểm tra cấu hình và chỉ đưa phiên bản luật vào sử dụng khi mô hình thực thi hợp lệ (Hình~\ref{fig:activity_rule_config}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Images/Chuong5/so_do_1_cau_hinh_luat.png}
+\caption{Quy trình cấu hình luật sinh việc theo rủi ro}
+\label{fig:activity_rule_config}
+\end{figure}
+
+Với việc định kỳ, Người quản lý chỉnh công việc từ mẫu hoặc khai báo trực tiếp, rồi xác định chu kỳ hay giai đoạn áp dụng. Hệ thống kiểm tra lịch và cấu hình trùng; phiên bản chưa kích hoạt không sinh việc (Hình~\ref{fig:activity_recurring_config}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth,height=0.78\textheight,keepaspectratio]{Images/Chuong5/hinh_5_2_cau_hinh_viec_dinh_ky.png}
+\caption{Quy trình cấu hình việc định kỳ}
+\label{fig:activity_recurring_config}
+\end{figure}
+
+\subsubsection{Quy trình sinh đề xuất công việc}
+
+Luật rủi ro được xét sau lượt đánh giá; việc định kỳ được xét lúc 06:00, khi Người quản lý đánh giá lại hoặc chuẩn bị lịch cho ngày được chọn. Hai nguồn hoạt động độc lập. Trước khi lưu đề xuất, hệ thống đối chiếu việc đang chờ và việc đã duyệt để tránh sinh trùng; đề xuất mất căn cứ được đánh dấu hết hiệu lực. Hệ thống đề nghị gộp các đề xuất còn hiệu lực và tương thích.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth,height=0.78\textheight,keepaspectratio]{Images/Chuong5/hinh_5_3_sinh_va_gop_de_xuat.png}
+\caption{Quy trình sinh và đề nghị gộp đề xuất công việc}
+\label{fig:activity_task_generation}
+\end{figure}
+
+\subsubsection{Quy trình lập lịch và phê duyệt kế hoạch}
+
+Khi Người quản lý yêu cầu lập lịch, hệ thống cập nhật đề xuất theo Hình~\ref{fig:activity_task_generation}, rồi lấy phương án gộp và lịch đã duyệt. Rủi ro được đánh giá bằng dữ liệu hiện có; ngày được chọn dùng để lọc cửa sổ thực hiện. Người quản lý chọn, tách, thêm hoặc chỉnh việc và có thể ghim giờ, công nhân. Hệ thống kiểm tra yêu cầu ghim, giữ cố định phân công đã duyệt và lập lịch bất đồng bộ trên nguồn lực còn trống. Nếu chưa có phương án khả thi, hệ thống hiển thị trạng thái để Người quản lý chỉnh yêu cầu. Trước khi phê duyệt, hệ thống kiểm tra lại đề xuất, nguồn lực và lịch đã duyệt; chỉ phương án còn hợp lệ mới tạo công việc, phân công và gửi lịch.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{Images/Chuong5/hinh_5_4_lap_lich_va_phe_duyet.png}
+\caption{Quy trình lập lịch và phê duyệt kế hoạch}
+\label{fig:activity_scheduling_approval}
+\end{figure}
+
+\subsubsection{Quy trình tự động duyệt công việc khẩn cấp}
+
+Việc khẩn chỉ được tự duyệt khi đúng loại việc, đạt ngưỡng điểm và đủ thời gian chờ đã cấu hình. Hết thời gian chờ, hệ thống kiểm tra lại căn cứ; nếu điều kiện đã mất, thời gian chờ được tính lại khi đề xuất đủ điều kiện. Công việc chỉ được xếp vào phần thời gian và nguồn lực còn trống, không đổi lịch đã duyệt. Nếu không xếp được, đề xuất chờ Người quản lý xem xét.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{Images/Chuong5/hinh_5_5_tu_dong_duyet_viec_khan.png}
+\caption{Quy trình tự động duyệt công việc khẩn cấp}
+\label{fig:activity_auto_approve}
+\end{figure}
+
+\subsubsection{Quy trình phân tích kịch bản giả định}
+
+Người quản lý chọn kế hoạch tham chiếu và thay đổi giả định về thời tiết hoặc nguồn lực để xem lịch mô phỏng cùng chỉ số so sánh. Kịch bản có thể được lưu để tra cứu, nhưng các lần thử không thay đổi lịch đã duyệt hay số dư nguồn lực thực tế (Hình~\ref{fig:activity_what_if}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{Images/Chuong5/hinh_5_6_phan_tich_kich_ban.png}
+\caption{Quy trình phân tích kịch bản giả định}
+\label{fig:activity_what_if}
+\end{figure}
+
+\subsection{Sơ đồ Use Case chi tiết}
+\label{app:vf-usecase-detail}
+
+\noindent\textbf{Truy cập và quản lý tài khoản}\par\nopagebreak
+
+Nhóm chức năng này hỗ trợ Người quản lý và Công nhân truy cập hệ thống, quản lý hồ sơ cá nhân và bảo mật tài khoản thông qua các chức năng đăng nhập, đăng xuất, xem và cập nhật hồ sơ, đổi và khôi phục mật khẩu.
+
+Người quản lý có thể đăng ký tài khoản, tạo và cập nhật tài khoản Công nhân phục vụ hoạt động của trang trại. Sau khi được cấp tài khoản, Công nhân thực hiện kích hoạt tài khoản và thiết lập mật khẩu để sử dụng hệ thống. Các nghiệp vụ xác minh tài khoản, kích hoạt tài khoản và khôi phục mật khẩu được hỗ trợ thông qua Dịch vụ email (Hình~\ref{fig:usecase_account}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/Chuong5/uc_01_tai_khoan.png}
+    \caption{Sơ đồ Use Case truy cập và quản lý tài khoản}
+    \label{fig:usecase_account}
+\end{figure}
+
+\noindent\textbf{Quản lý trang trại, khu vực và vụ trồng}\par\nopagebreak
+
+Người quản lý có thể thiết lập và quản lý thông tin trang trại, tổ chức các khu vực canh tác và quản lý vòng đời của từng vụ trồng. Hệ thống hỗ trợ cập nhật thông tin, ngừng hoạt động hoặc xóa các đối tượng tương ứng theo điều kiện nghiệp vụ. Trong quá trình thêm khu vực canh tác, Người quản lý có thể bổ sung nguồn nước mới khi cần thiết.
+
+Bên cạnh đó, Người quản lý có thể cấu hình thời lượng của các giai đoạn sinh trưởng và xác nhận chuyển sang giai đoạn kế tiếp dựa trên tình trạng phát triển thực tế của cây trồng. Hệ thống sử dụng cấu hình thời lượng để xác định thời điểm chuyển giai đoạn dự kiến, hỗ trợ Người quản lý theo dõi quá trình sinh trưởng của từng vụ trồng.
+
+Nhóm chức năng này đồng thời hỗ trợ tra cứu và thiết lập lịch làm việc của trang trại. Các thông tin về vụ trồng, giai đoạn sinh trưởng và lịch làm việc là cơ sở phục vụ quá trình đánh giá rủi ro, sinh đề xuất công việc và lập kế hoạch tác nghiệp (Hình~\ref{fig:usecase_farm_zone}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Images/Chuong5/uc_02_trang_trai_nguon_luc.png}
+    \caption{Sơ đồ Use Case quản lý trang trại, khu vực và vụ trồng}
+    \label{fig:usecase_farm_zone}
+\end{figure}
+
+\noindent\textbf{Quản lý nguồn lực và tồn kho}\par\nopagebreak
+
+Nhóm chức năng này cho phép Người quản lý tra cứu, bổ sung, cập nhật và xóa thông tin các nguồn lực phục vụ hoạt động canh tác, bao gồm thiết bị, nguồn nước và vật tư. Hệ thống đồng thời hỗ trợ ghi nhận nhập kho, kiểm kê vật tư, ghi nhận lượng nước bổ sung và điều chỉnh lượng nước thực tế tại các nguồn nước của trang trại.
+
+Dựa trên tình trạng nguồn lực, số lượng thực tế và lượng nguồn lực đã được giữ chỗ cho các công việc, hệ thống xác định khả năng đáp ứng của nguồn lực tại từng thời điểm. Các thông tin này được sử dụng làm cơ sở cho quá trình lập kế hoạch và phân bổ công việc trong điều kiện nguồn lực hạn chế (Hình~\ref{fig:usecase_resource}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/Chuong5/uc_02b_nguon_luc_ton_kho.png}
+    \caption{Sơ đồ Use Case quản lý nguồn lực và tồn kho}
+    \label{fig:usecase_resource}
+\end{figure}
+
+\noindent\textbf{Tiếp nhận dữ liệu và đánh giá rủi ro}\par\nopagebreak
+
+ViFarm tiếp nhận dữ liệu khí tượng từ Dịch vụ thời tiết và dữ liệu quan trắc từ IoT Gateway Simulator. Công nhân chụp hoặc chọn ảnh lá cây trên ứng dụng Mobile và gửi lên hệ thống để phân loại. Người quản lý xem kết quả phân loại và dữ liệu dùng để đánh giá rủi ro trên ứng dụng Web.
+
+Người quản lý có thể theo dõi dữ liệu thời tiết, quan trắc và kết quả rủi ro tại từng khu vực, đồng thời yêu cầu đánh giá lại khi cần. Với mối nguy thiếu nước, Người quản lý cập nhật hồ sơ đất theo tầng để hệ thống sử dụng cùng số đo độ ẩm đất. Ma trận thiệt hại được cấu hình riêng theo mối nguy và giai đoạn sinh trưởng; các tham số của công thức đánh giá do hệ thống quản lý theo phiên bản.
+
+Thông tin về khả năng xuất hiện mối nguy và mức độ thiệt hại tương ứng là cơ sở để hệ thống xác định mức độ rủi ro, hỗ trợ nhận diện những nguy cơ có thể ảnh hưởng đến hoạt động sản xuất và cung cấp dữ liệu đầu vào cho quá trình xét luật sinh việc (Hình~\ref{fig:usecase_data_risk}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Images/Chuong5/uc_03_du_lieu_rui_ro.png}
+    \caption{Sơ đồ Use Case tiếp nhận dữ liệu và đánh giá rủi ro}
+    \label{fig:usecase_data_risk}
+\end{figure}
+
+\noindent\textbf{Cấu hình công việc và mức ưu tiên}\par\nopagebreak
+
+Người quản lý thiết lập mẫu công việc, việc định kỳ và luật sinh việc để phù hợp với hoạt động canh tác. Các cấu hình có thể được sửa, kích hoạt hoặc vô hiệu hóa. Mẫu chưa được dùng, việc định kỳ chưa sinh đề xuất và luật chưa từng được xét có thể xóa; các phiên bản đã tham gia quyết định được giữ lại để truy vết.
+
+Bên cạnh đó, Người quản lý có thể xác định mức độ quan trọng tương đối giữa các tiêu chí đánh giá và xem bộ trọng số ưu tiên được hệ thống tính toán. Các cấu hình công việc và bộ trọng số ưu tiên là cơ sở để hệ thống hình thành đề xuất công việc, xác định mức độ ưu tiên và hỗ trợ quá trình lập lịch trong điều kiện nguồn lực hạn chế (Hình~\ref{fig:usecase_template_rule}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth,height=0.78\textheight,keepaspectratio]{Images/Chuong5/uc_04_mau_viec_dinh_ky_luat.png}
+    \caption{Sơ đồ Use Case cấu hình công việc và mức ưu tiên}
+    \label{fig:usecase_template_rule}
+\end{figure}
+
+\noindent\textbf{Lập kế hoạch và xử lý công việc}\par\nopagebreak
+
+Nhóm chức năng này hỗ trợ Người quản lý xem xét danh sách đề xuất công việc và xây dựng kế hoạch làm việc cho trang trại. Trong quá trình lập kế hoạch, Người quản lý có thể lựa chọn các công việc cần thực hiện, tách các đề xuất đã được gộp, bổ sung công việc thủ công và điều chỉnh các yêu cầu thực hiện trước khi yêu cầu hệ thống lập lịch.
+
+Dựa trên mức độ ưu tiên của công việc, điều kiện thời tiết và khả năng đáp ứng của nguồn lực, hệ thống xây dựng phương án lịch phù hợp với các ràng buộc hiện hành. Người quản lý có thể xem xét kết quả phân bổ, tra cứu thông tin giải thích đối với từng công việc, điều chỉnh và tính toán lại phương án trước khi phê duyệt kế hoạch. Sau khi kế hoạch được phê duyệt, hệ thống ghi nhận việc giữ chỗ nguồn lực và phân công công việc cho các Công nhân tương ứng.
+
+Trong quá trình vận hành, Người quản lý có thể theo dõi kế hoạch làm việc, thực hiện tái lập lịch đối với các công việc chưa bắt đầu khi điều kiện thực tế thay đổi hoặc hủy bỏ những công việc không còn phù hợp. Hệ thống đồng thời hỗ trợ cấu hình cơ chế tự động phê duyệt công việc khẩn cấp, giúp Người quản lý nâng cao khả năng phản ứng trước những biến động về rủi ro và nguồn lực (Hình~\ref{fig:usecase_planning}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/Chuong5/uc_06_lap_ke_hoach_xu_ly_viec.png}
+    \caption{Sơ đồ Use Case lập kế hoạch và xử lý công việc}
+    \label{fig:usecase_planning}
+\end{figure}
+
+\noindent\textbf{Thực hiện và tra cứu công việc được giao}\par\nopagebreak
+
+Công nhân thực hiện điểm danh đầu ngày, theo dõi danh sách công việc được phân công và xác nhận bắt đầu công việc. Khi kết thúc công việc, Công nhân xác nhận hoàn thành hoặc chưa hoàn thành; trường hợp chưa hoàn thành phải ghi lý do, có thể là một sự cố thực tế.
+
+Đối với công việc có nhiều Công nhân tham gia, trạng thái và kết quả thực hiện được quản lý thống nhất ở cấp độ công việc. Khi xác nhận kết thúc, Công nhân cung cấp thông tin về tổng lượng nguồn lực tiêu hao thực tế của công việc, làm cơ sở để hệ thống cập nhật dữ liệu nguồn lực và giải phóng phần nguồn lực còn giữ chỗ.
+
+Ngoài ra, hệ thống cho phép Công nhân tra cứu lịch sử công việc cá nhân để theo dõi kết quả của những công việc mà mình đã tham gia thực hiện tại trang trại (Hình~\ref{fig:usecase_execution}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Images/Chuong5/uc_07_thuc_hien_cong_viec.png}
+    \caption{Sơ đồ Use Case thực hiện và tra cứu công việc được giao}
+    \label{fig:usecase_execution}
+\end{figure}
+\noindent\textbf{Phân tích kịch bản giả định}\par\nopagebreak
+
+Chức năng phân tích kịch bản giả định cho phép Người quản lý đánh giá tác động của những thay đổi về nguồn lực và điều kiện vận hành đối với kế hoạch hiện có. Người quản lý có thể lựa chọn kế hoạch tham chiếu, thiết lập các giả định và yêu cầu hệ thống mô phỏng phương án lịch tương ứng.
+
+Kết quả mô phỏng được so sánh với kế hoạch gốc nhằm làm rõ những khác biệt về khả năng phân bổ công việc và mức độ sử dụng nguồn lực. Người quản lý có thể điều chỉnh các giả định, thực hiện lại mô phỏng, lưu kết quả và tra cứu các kịch bản đã lưu để phục vụ quá trình phân tích và ra quyết định.
+
+Quá trình mô phỏng được thực hiện độc lập với dữ liệu vận hành, không làm thay đổi kế hoạch đã được phê duyệt, thông tin phân công và lượng nguồn lực đã được giữ chỗ trong thực tế (Hình~\ref{fig:usecase_whatif}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Images/Chuong5/uc_08_phan_tich_kich_ban.png}
+    \caption{Sơ đồ Use Case phân tích kịch bản giả định}
+    \label{fig:usecase_whatif}
+\end{figure}
+
+\noindent\textbf{Tra cứu lịch sử và xem báo cáo quản trị}\par\nopagebreak
+
+Người quản lý có thể tra cứu lịch sử công việc và xem thông tin truy vết quyết định để tìm hiểu cơ sở hình thành các đề xuất, phương án phân bổ và những thay đổi trong quá trình xử lý công việc của hệ thống.
+
+Bên cạnh đó, ViFarm cung cấp các báo cáo về nút thắt lập lịch, hiệu quả của luật sinh việc và diễn biến rủi ro, hỗ trợ Người quản lý đánh giá tình hình vận hành, nhận diện những hạn chế trong quá trình phân bổ nguồn lực và xem xét mức độ phù hợp của các thiết lập hiện tại. Các báo cáo có thể được tải xuống để phục vụ nhu cầu lưu trữ và phân tích bên ngoài hệ thống (Hình~\ref{fig:usecase_report}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Images/Chuong5/uc_09_lich_su_bao_cao.png}
+    \caption{Sơ đồ Use Case tra cứu lịch sử và xem báo cáo quản trị}
+    \label{fig:usecase_report}
+\end{figure}

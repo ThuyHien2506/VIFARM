@@ -1,19 +1,75 @@
 \section{Hiện thực và kiểm thử}
+\label{sec:impl}
+
+Giai đoạn Đồ án chuyên ngành tập trung vào nghiên cứu, phân tích và thiết kế toàn bộ hệ thống ViFarm, bao gồm các mô hình đánh giá rủi ro, Rule Engine, tính điểm ưu tiên, lập lịch, truy vết và What-if (Chương~4 và Chương~5). Do giới hạn về thời gian, phần hiện thực trong giai đoạn này được ưu tiên cho chuỗi xử lý đầu vào của hệ thống: tiếp nhận dữ liệu quan trắc và thời tiết, phân tích ảnh lá và đánh giá rủi ro. Đây là nền tảng dữ liệu mà các thành phần hỗ trợ ra quyết định phía sau sử dụng.
+
+Bảng~\ref{tab:impl-scope} tóm tắt phạm vi hiện thực. Các thành phần chưa hiện thực đã được thiết kế đầy đủ, có sẵn lược đồ dữ liệu, và sẽ tiếp tục được hiện thực trong giai đoạn Đồ án tốt nghiệp theo kế hoạch tại Mục~\ref{sec:datn-plan}.
+
+\begin{table}[H]
+\centering\small
+\caption{Phạm vi hiện thực trong giai đoạn Đồ án chuyên ngành}
+\label{tab:impl-scope}
+\begin{tabularx}{\textwidth}{|p{0.36\textwidth}|p{0.17\textwidth}|X|}
+\hline
+\textbf{Thành phần} & \textbf{Trạng thái} & \textbf{Ghi chú} \\
+\hline
+Tài khoản, trang trại, khu vực, vụ trồng & Đã hiện thực & Module \texttt{auth}, \texttt{farm} \\ \hline
+Tiếp nhận dữ liệu quan trắc qua MQTT & Đã hiện thực & Module \texttt{telemetry}; IoT Gateway giả lập 19 kịch bản \\ \hline
+Đồng bộ dự báo thời tiết & Đã hiện thực & Module \texttt{weather}, Open-Meteo \\ \hline
+Đánh giá rủi ro bệnh hại, thiếu nước, stress nhiệt & Đã hiện thực & Module \texttt{risk} \\ \hline
+Phân tích ảnh lá (AI Service) & Đã hiện thực & Tải ảnh qua API; chưa có màn hình tải ảnh \\ \hline
+Cơ sở dữ liệu & Đã hiện thực & Toàn bộ lược đồ theo Mục~\ref{sec:vf-db-design} \\ \hline
+Web: tổng quan, rủi ro, dữ liệu quan trắc & Đã hiện thực & Các màn hình còn lại đã thiết kế trên Figma \\ \hline
+Rule Engine, tính điểm ưu tiên, lập lịch, tái lập lịch & Đã thiết kế & Hiện thực trong ĐATN \\ \hline
+Phê duyệt, giữ chỗ và tiêu hao nguồn lực & Đã thiết kế & Hiện thực trong ĐATN \\ \hline
+Truy vết quyết định, What-if & Đã thiết kế & Hiện thực trong ĐATN \\ \hline
+Ứng dụng Mobile & Đã thiết kế & Thiết kế tại Mục~\ref{sec:vf-ui-design}; hiện thực trong ĐATN \\ \hline
+
+\end{tabularx}
+\end{table}
+
+\subsection{Phân công thực hiện}
+\label{sec:impl-roles}
+
+Bảng~\ref{tab:impl-roles} trình bày phân công nội dung giữa các thành viên trong giai đoạn Đồ án chuyên ngành.
+
+\begin{table}[H]
+\centering\small
+\caption{Phân công thực hiện trong giai đoạn Đồ án chuyên ngành}
+\label{tab:impl-roles}
+\begin{tabularx}{\textwidth}{|p{0.24\textwidth}|X|}
+\hline
+\textbf{Thành viên} & \textbf{Nội dung phụ trách} \\ \hline
+Lê Thúy Hiền & Nghiên cứu và thiết kế Rule Engine; thiết kế kiến trúc hệ thống, cơ sở dữ liệu và cơ chế truy vết quyết định; hiện thực bước đầu Core Service, giao diện Web và IoT Gateway giả lập \\ \hline
+Nguyễn Đăng Khánh & Nghiên cứu và thiết kế mô hình rủi ro bệnh hại và dung hợp với kết quả ảnh; thiết kế cơ chế tính điểm ưu tiên, lập lịch và What-if; huấn luyện mô hình phân loại ảnh và hiện thực AI Service \\ \hline
+Dương Khả Vân & Khảo sát nghiệp vụ và các hệ thống liên quan; phân tích yêu cầu và mô hình hóa Use Case; nghiên cứu và thiết kế mô hình đánh giá rủi ro stress nhiệt và thiếu nước; thiết kế giao diện Web và Mobile \\ \hline
+\end{tabularx}
+\end{table}
 
 \subsection{Môi trường hiện thực và triển khai}
 
-% Trình bày môi trường phát triển và triển khai hệ thống:
-% - Cấu hình phần cứng.
-% - Hệ điều hành.
-% - Ngôn ngữ lập trình và phiên bản framework.
-% - Hệ quản trị cơ sở dữ liệu.
-% - Công cụ phát triển và kiểm thử.
-% - Môi trường huấn luyện và suy luận mô hình AI.
-% - Môi trường đóng gói và triển khai.
-%
-% Bổ sung bảng tổng hợp cấu hình môi trường.
-% Không trình bày lại lý do lựa chọn công nghệ ở Chương 5.
+Bảng~\ref{tab:impl-env} tóm tắt môi trường phát triển và triển khai của các thành phần đã hiện thực.
 
+\begin{table}[H]
+\centering\small
+\caption{Môi trường hiện thực và triển khai}
+\label{tab:impl-env}
+\begin{tabularx}{\textwidth}{|p{0.26\textwidth}|X|}
+\hline
+\textbf{Hạng mục} & \textbf{Cấu hình} \\
+\hline
+Máy phát triển & Laptop CPU AMD Ryzen 7 7435HS, GPU RTX 4060 Laptop, Windows 11 \\ \hline
+Huấn luyện mô hình ảnh & Máy thuê có hai GPU RTX 5090 \\ \hline
+Core Service & Java 21, Spring Boot 3.5, Spring Modulith 1.4, Spring Data JPA, Spring Security, Spring Integration MQTT, springdoc-openapi \\ \hline
+AI Service & Python 3.12, PyTorch, timm, FastAPI \\ \hline
+Ứng dụng Web & React 19, TypeScript, Vite \\ \hline
+Cơ sở dữ liệu, message broker & PostgreSQL 16, Eclipse Mosquitto 2 \\ \hline
+IoT Gateway giả lập & Python, paho-mqtt, openpyxl \\ \hline
+Kiểm thử & JUnit 5, Spring Boot Test, Spring Modulith Test, pytest \\ \hline
+Đóng gói và triển khai & Docker, Docker Compose \\ \hline
+
+\end{tabularx}
+\end{table}
 
 Phần mô hình ảnh được viết bằng Python, dùng PyTorch và thư viện timm. Việc huấn luyện được thực hiện trên máy thuê có hai GPU RTX 5090. Thời gian suy luận được đo trên máy cá nhân có CPU Ryzen 7 7435HS và GPU RTX 4060 Laptop, với PyTorch 2.5.1, torchvision 0.20.1 và timm 1.0.31.
 
@@ -22,45 +78,42 @@ Phần mô hình ảnh được viết bằng Python, dùng PyTorch và thư vi�
 
 \subsubsection{Hiện thực Core Service}
 
-% Trình bày cấu trúc mã nguồn và cách tổ chức
-% các module nghiệp vụ trong Core Service.
-%
-% Tập trung vào các thành phần chính:
-% - Quản lý trang trại, khu vực và vụ trồng.
-% - Quản lý tài khoản và nguồn lực.
-% - Tiếp nhận và xử lý dữ liệu.
-% - Đánh giá rủi ro.
-% - Rule Engine và cơ chế sinh đề xuất.
-% - Tính điểm ưu tiên.
-% - Lập lịch và tái lập lịch.
-% - Phê duyệt và quản lý thực hiện công việc.
-% - Truy vết và giải thích quyết định.
-% - Phân tích kịch bản What-if.
-%
-% Minh họa cấu trúc mã nguồn, API tiêu biểu
-% và cách hiện thực những nghiệp vụ quan trọng.
-% Không trình bày lại toàn bộ công thức ở Chương 5.
+Core Service được tổ chức theo kiến trúc monolith phân module bằng Spring Modulith. Mỗi module nghiệp vụ là một gói Java riêng, chỉ trao đổi với module khác qua các thành phần được công khai. Ranh giới này được kiểm tra tự động bằng một ca kiểm thử của Spring Modulith, nên vi phạm phụ thuộc giữa các module sẽ bị phát hiện khi chạy kiểm thử.
+
+Trong giai đoạn này, Core Service gồm năm module, được tóm tắt tại Bảng~\ref{tab:core-modules}.
+
+\begin{table}[H]
+\centering\small
+\caption{Các module của Core Service đã hiện thực}
+\label{tab:core-modules}
+\begin{tabularx}{\textwidth}{|p{0.14\textwidth}|X|>{\raggedright\arraybackslash}p{0.40\textwidth}|}
+\hline
+\textbf{Module} & \textbf{Chức năng} & \textbf{API tiêu biểu} \\
+\hline
+\texttt{auth} & Đăng nhập theo phiên, bảo vệ CSRF, thông tin người dùng hiện tại & \texttt{POST /login}, \texttt{GET /me} \\ \hline
+\texttt{farm} & Trang trại, khu vực canh tác, vụ trồng; tổng quan và tóm tắt rủi ro của trang trại & \texttt{/farms}, \texttt{/farms/\{id\}/zones}, \texttt{/zones/\{id\}/cycles}, \texttt{/farms/\{id\}/risk-summary} \\ \hline
+\texttt{telemetry} & Nhận quan trắc qua MQTT, kiểm tra hợp lệ, ghi nhận lỗi tiếp nhận; kênh cảm biến, tầng đất; nhận ảnh lá & \texttt{/zones/\{id\}/observations}, \texttt{/sensor-channels}, \texttt{/soil-layers} \\ \hline
+\texttt{weather} & Đồng bộ dự báo Open-Meteo theo khu vực, lịch sử và phân trang & \texttt{/zones/\{id\}/weather}, \texttt{/zones/\{id\}/weather/sync} \\ \hline
+\texttt{risk} & Đánh giá mối nguy bệnh hại, thiếu nước và stress nhiệt; lưu kết quả kèm bằng chứng & \texttt{/cycles/\{id\}/assessments} \\ \hline
+
+\end{tabularx}
+\end{table}
+
+Module \texttt{telemetry} nhận thông điệp quan trắc từ Mosquitto, chuẩn hóa đơn vị và kiểm tra giá trị trước khi lưu. Thông điệp sai đơn vị, thiếu giá trị, nằm ngoài khoảng hợp lệ, có thời điểm trong tương lai hoặc đến từ nguồn chưa đăng ký đều bị từ chối và được ghi vào bảng lỗi tiếp nhận để Người quản lý biết nguồn dữ liệu đang có vấn đề. Thông điệp gửi lặp được nhận diện theo mã thông điệp và không tạo bản ghi trùng.
+
+Module \texttt{risk} hiện thực ba bộ đánh giá theo thiết kế tại Mục~\ref{sec:vf-risk-design}: bệnh hại (\texttt{DiseaseRiskCalculator}), thiếu nước (\texttt{WaterDeficitCalculator}) và stress nhiệt (\texttt{HeatStressCalculator}). Mỗi lần đánh giá lưu chỉ số mối nguy, mức thiệt hại, chỉ số rủi ro và các bằng chứng đã dùng. Khi dữ liệu không đủ độ phủ, kết quả được gắn trạng thái \textit{Chưa đủ dữ liệu} thay vì gán giá trị bằng không.
+
+Các module Rule Engine, tính điểm ưu tiên, lập lịch và tái lập lịch, phê duyệt, truy vết và What-if đã được thiết kế tại Mục~\ref{sec:vf-models} và Mục~\ref{sec:vf-operation-design}, với lược đồ dữ liệu đã được tạo sẵn. Do giới hạn thời gian của giai đoạn Đồ án chuyên ngành, các module này sẽ được hiện thực trong giai đoạn Đồ án tốt nghiệp.
 
 
 \subsubsection{Hiện thực AI Service}
-
-% Trình bày quá trình hiện thực thành phần phân tích ảnh:
-% - Tổ chức và tiền xử lý dữ liệu ảnh.
-% - Quy trình huấn luyện và lựa chọn mô hình.
-% - Lưu trữ và nạp mô hình.
-% - Tiền xử lý ảnh đầu vào khi suy luận.
-% - Hiệu chỉnh độ tin cậy của dự đoán.
-% - API phân tích hình ảnh.
-% - Cơ chế giao tiếp với Core Service.
-%
-% Kết quả thực nghiệm và so sánh hiệu năng
-% các mô hình được trình bày tại Chương 7.
-
 
 Mã nguồn phần ảnh gồm các tệp cấu hình và các script cho từng bước, được tóm tắt trong Bảng~\ref{tab:img-code}. Danh sách lớp, nguồn ảnh, tỷ lệ chia và tham số huấn luyện được khai báo trong tệp cấu hình nên có thể thay đổi mà không cần sửa mã.
 
 \begin{table}[H]
 \centering\small
+\caption{Mã nguồn phần ảnh}
+\label{tab:img-code}
 \begin{tabularx}{\textwidth}{|l|X|}
 \hline
 \textbf{Tệp} & \textbf{Chức năng} \\ \hline
@@ -75,8 +128,6 @@ Mã nguồn phần ảnh gồm các tệp cấu hình và các script cho từng
 \texttt{predict.py} & Nạp mô hình và tệp hiệu chỉnh, tiền xử lý một ảnh, trả xác suất đã hiệu chỉnh và mức bằng chứng của bốn bệnh dùng ảnh. \\ \hline
 \texttt{serve.py} & API FastAPI của AI Service, gồm \texttt{/health} và \texttt{/predict}. \\ \hline
 \end{tabularx}
-\caption{Mã nguồn phần ảnh}
-\label{tab:img-code}
 \end{table}
 
 Tệp mô hình lưu trọng số cùng tên kiến trúc, danh sách lớp, kích thước ảnh và thông số chuẩn hóa. Nhờ đó bước suy luận dựng lại được mô hình và tiền xử lý ảnh giống lúc đánh giá: thu nhỏ cạnh ngắn về 288 điểm ảnh và nén lại dạng JPEG chất lượng 92 như bước chuẩn bị dữ liệu, sau đó thu nhỏ về 256 điểm ảnh, cắt giữa về $224\times224$ rồi chuẩn hóa. Mô hình ConvNeXt-Base được lưu ở độ chính xác 16 bit để giảm dung lượng. Logits trên các tập đánh giá cũng được lưu lại để hiệu chỉnh và phân tích mà không cần chạy lại mô hình.
@@ -90,64 +141,46 @@ AI Service được đóng gói bằng Dockerfile riêng, dùng Python 3.12 và 
 
 \subsubsection{Hiện thực cơ sở dữ liệu}
 
-% Trình bày cách hiện thực mô hình dữ liệu
-% đã thiết kế tại Chương 5:
-% - Tổ chức cơ sở dữ liệu PostgreSQL.
-% - Migration và khởi tạo dữ liệu.
-% - Hiện thực khóa và ràng buộc toàn vẹn.
-% - Lưu trữ cấu hình linh hoạt bằng JSONB.
-% - Lưu trữ và quản lý tệp hình ảnh.
-% - Hiện thực giao dịch giữ chỗ và tiêu hao nguồn lực.
-%
-% Bổ sung hình ảnh hoặc bảng minh họa khi cần thiết.
-% Lược đồ và thuộc tính chi tiết trình bày tại Phụ lục C.
+Cơ sở dữ liệu sử dụng PostgreSQL 16. Lược đồ gồm 54 bảng, hiện thực toàn bộ mô hình dữ liệu đã thiết kế tại Mục~\ref{sec:vf-db-design}, kể cả các bảng phục vụ những thành phần chưa hiện thực như luật sinh việc, đề xuất, điểm ưu tiên, lần chạy lập lịch, phân công, giữ chỗ, kịch bản What-if và nhật ký hệ thống. Cách làm này giúp giai đoạn sau không phải thay đổi cấu trúc dữ liệu đã có.
+
+Lược đồ được tạo bằng script SQL; các thay đổi về sau được ghi thành các tệp migration đặt tên theo ngày. Spring Data JPA chạy ở chế độ kiểm tra lược đồ (\texttt{validate}), nhờ đó sai lệch giữa lớp thực thể và bảng được phát hiện ngay khi khởi động. Bằng chứng của từng lần đánh giá rủi ro được lưu dưới dạng JSONB để giữ đúng cấu trúc dữ liệu tại thời điểm đánh giá. Ảnh lá được lưu dưới dạng tệp trong volume, còn cơ sở dữ liệu lưu đường dẫn, kết quả phân tích và phiên bản mô hình.
+
+Các giao dịch giữ chỗ, giải phóng và ghi nhận tiêu hao nguồn lực đã có bảng dữ liệu nhưng chưa được hiện thực, vì phụ thuộc vào chức năng lập lịch và phê duyệt của giai đoạn sau. Lược đồ chi tiết được trình bày tại Phụ lục~C.
 
 
 \subsubsection{Hiện thực giao diện người dùng}
 
 \noindent\textbf{Giao diện Web dành cho Người quản lý.}
 
-% Bổ sung hình ảnh giao diện và mô tả
-% các chức năng tiêu biểu:
-% - Dashboard tổng quan trang trại.
-% - Quản lý khu vực canh tác và vụ trồng.
-% - Quản lý nguồn lực.
-% - Theo dõi và đánh giá rủi ro.
-% - Cấu hình mẫu công việc và Rule Engine.
-% - Cấu hình ma trận thiệt hại và trọng số ưu tiên.
-% - Quản lý đề xuất công việc.
-% - Lập lịch, phê duyệt và tái lập lịch.
-% - Truy vết và giải thích quyết định.
-% - Phân tích kịch bản What-if.
-% - Báo cáo quản trị.
+Ứng dụng Web được xây dựng bằng React và TypeScript, sử dụng bộ token màu, chữ và khoảng cách theo hệ thống thiết kế tại Mục~\ref{sec:vf-ui-design}. Trong giai đoạn này, các màn hình đã hiện thực gồm:
+
+\begin{itemize}
+    \item \textbf{Đăng nhập} và chọn trang trại đang làm việc.
+    \item \textbf{Tổng quan}: tình trạng chung của trang trại và tóm tắt rủi ro theo khu vực.
+    \item \textbf{Rủi ro}: kết quả đánh giá theo khu vực và mối nguy, kèm giải thích bằng chứng và trạng thái \textit{Chưa đủ dữ liệu}.
+    \item \textbf{Dữ liệu quan trắc}: số đo tại ruộng, dự báo thời tiết và kết quả ảnh lá; màn hình tự cập nhật khi có số đo mới.
+\end{itemize}
+
+Bố cục và nội dung các màn hình bám theo thiết kế ở Hình~\ref{fig:ui-web-monitoring} và Hình~\ref{fig:ui-web-risk}. Các màn hình cấu hình, đề xuất, lập kế hoạch, What-if và báo cáo đã được thiết kế trên Figma và sẽ được hiện thực cùng các module tương ứng ở giai đoạn sau.
 
 \noindent\textbf{Giao diện Mobile dành cho Công nhân.}
 
-% Bổ sung hình ảnh giao diện và mô tả
-% các chức năng tiêu biểu:
-% - Điểm danh.
-% - Xem danh sách công việc được phân công.
-% - Xem thông tin chi tiết công việc.
-% - Xác nhận bắt đầu và kết thúc công việc.
-% - Ghi nhận sự cố và tiêu hao nguồn lực.
-% - Chụp và tải ảnh lá cây.
-% - Ghi nhận thông tin quan sát.
-% - Tra cứu lịch sử công việc.
+Ứng dụng Mobile đã được thiết kế đầy đủ các luồng điểm danh, nhận và thực hiện công việc, ghi nhận tiêu hao và chụp ảnh lá (Hình~\ref{fig:ui-mobile-task} và Hình~\ref{fig:ui-mobile-execution}). Ứng dụng sẽ được hiện thực bằng React Native trong giai đoạn Đồ án tốt nghiệp. Trong giai đoạn này, việc tải ảnh lá được thực hiện qua API của Core Service để kiểm tra luồng phân tích ảnh.
 
 
 \subsubsection{Tích hợp và triển khai hệ thống}
 
-% Trình bày quá trình tích hợp các thành phần:
-% - Kết nối Web và Mobile với Core Service.
-% - Giao tiếp giữa Core Service và AI Service.
-% - Tích hợp dịch vụ dữ liệu thời tiết.
-% - Tiếp nhận dữ liệu cảm biến giả lập qua MQTT.
-% - Tích hợp cơ sở dữ liệu và dịch vụ lưu trữ tệp.
-% - Xử lý tác vụ bất đồng bộ và sự kiện.
-% - Cấu hình môi trường và Docker Compose.
-%
-% Bổ sung sơ đồ triển khai thực tế nếu cần,
-% không lặp lại sơ đồ kiến trúc tổng thể ở Chương 5.
+Các thành phần đã hiện thực được tích hợp như sau:
+
+\begin{itemize}
+    \item \textbf{Dữ liệu cảm biến:} IoT Gateway giả lập đọc các kịch bản dữ liệu dạng bảng tính và phát thông điệp lên Mosquitto theo chủ đề MQTT. Core Service đăng ký nhận thông điệp, kiểm tra hợp lệ rồi lưu quan trắc. Có 19 kịch bản được chuẩn bị cho các nhóm bệnh hại, stress nhiệt, thiếu nước và quan trắc chung (Mục~\ref{sec:eval-data}).
+    \item \textbf{Thời tiết:} Core Service gọi API Open-Meteo để đồng bộ dự báo theo tọa độ khu vực; dữ liệu dự báo được lưu tách khỏi số đo tại ruộng.
+    \item \textbf{Phân tích ảnh:} khi một ảnh lá được tải lên, Core Service gửi ảnh tới AI Service qua HTTP theo địa chỉ cấu hình, rồi lưu kết quả để dùng làm bằng chứng trong đánh giá rủi ro.
+    \item \textbf{Web:} ứng dụng Web gọi REST API của Core Service; tài liệu API được sinh tự động bằng springdoc-openapi (Swagger UI).
+    \item \textbf{Triển khai:} Docker Compose khai báo bốn dịch vụ \texttt{postgres}, \texttt{core}, \texttt{ai} và \texttt{mqtt}. Tệp trọng số mô hình không lưu trong kho mã và được tải về theo hướng dẫn trong README.
+\end{itemize}
+
+Việc tích hợp với ứng dụng Mobile, các tác vụ định kỳ của Rule Engine và bộ lập lịch sẽ được bổ sung khi hiện thực các thành phần này.
 
 
 \subsection{Kiểm thử hệ thống}
@@ -164,17 +197,17 @@ trong quá trình vận hành.
 Phạm vi kiểm thử bao gồm ba cấp độ chính:
 
 \begin{itemize}
-    \item \textbf{Kiểm thử đơn vị (Unit Testing):}
+    \item \textbf{Kiểm thử đơn vị:}
     Kiểm tra các thành phần xử lý độc lập, tập trung
     vào logic nghiệp vụ, công thức tính toán, điều kiện
     thực thi quy tắc và các trường hợp biên.
 
-    \item \textbf{Kiểm thử tích hợp (Integration Testing):}
+    \item \textbf{Kiểm thử tích hợp:}
     Kiểm tra sự tương tác giữa các module nghiệp vụ,
     cơ sở dữ liệu, AI Service và các dịch vụ tích hợp
     bên ngoài.
 
-    \item \textbf{Kiểm thử hệ thống (System Testing):}
+    \item \textbf{Kiểm thử hệ thống:}
     Kiểm tra các chức năng và quy trình nghiệp vụ hoàn chỉnh
     từ góc độ người sử dụng, đồng thời xác minh khả năng
     đáp ứng các yêu cầu phi chức năng.
@@ -186,8 +219,7 @@ ngoại lệ. Kết quả mong đợi được xác định dựa trên
 đặc tả yêu cầu và quy tắc nghiệp vụ tương ứng,
 làm cơ sở đối chiếu với kết quả thực tế.
 
-% Bổ sung công cụ, framework và môi trường kiểm thử.
-% Điều chỉnh các cấp độ kiểm thử theo phạm vi thực hiện.
+Kiểm thử tự động của Core Service sử dụng JUnit 5, Spring Boot Test và Spring Modulith Test; IoT Gateway được kiểm thử bằng pytest trên chính các tệp kịch bản dữ liệu. Trong giai đoạn này, kiểm thử được thực hiện cho các thành phần đã hiện thực. Ca kiểm thử của các thành phần còn lại đã được đặc tả tại Phụ lục~D và sẽ được thực hiện khi các thành phần đó được hiện thực.
 
 
 \subsubsection{Kiểm thử chức năng và quy tắc nghiệp vụ}
@@ -200,95 +232,52 @@ kiểm thử trọng tâm và kết quả mong đợi tương ứng.
 
 \begin{table}[H]
     \centering
+\caption{Các nhóm tình huống kiểm thử chức năng và quy tắc nghiệp vụ}
+    \label{tab:vf-test-design}
     \small
     \begin{tabularx}{\textwidth}
-        {@{}p{0.22\textwidth}p{0.36\textwidth}X@{}}
-        \toprule
-
-        \textbf{Nhóm chức năng} &
-        \textbf{Tình huống kiểm thử} &
-        \textbf{Kết quả mong đợi} \\
-
-        \midrule
-
-        Quản lý dữ liệu nghiệp vụ &
-        Tạo và cập nhật khu vực, vụ trồng, tài khoản,
-        nguồn lực và các cấu hình nghiệp vụ. &
-        Dữ liệu được ghi nhận đúng;
-        các ràng buộc và điều kiện hợp lệ
-        được duy trì. \\
-
-        Tiếp nhận dữ liệu và đánh giá rủi ro &
-        Dữ liệu thiếu, sai đơn vị, quá hạn hoặc đến lặp;
-        ảnh không sử dụng được nhưng dữ liệu môi trường
-        vẫn hợp lệ. &
-        Xác định đúng trạng thái dữ liệu và nguồn bằng chứng;
-        không diễn giải dữ liệu thiếu thành
-        chỉ số mối nguy bằng không. \\
-
-        Rule Engine và đề xuất công việc &
-        Luật thỏa mãn hoặc không thỏa mãn điều kiện;
-        đánh giá lại sự kiện; thay đổi phiên bản luật;
-        gộp và tách đề xuất. &
-        Sinh đề xuất đúng điều kiện, không tạo trùng lặp;
-        bảo toàn phiên bản luật và thông tin
-        công việc thành phần. \\
-
-        Tính điểm ưu tiên &
-        Ma trận AHP không nhất quán;
-        thiếu dữ liệu tiêu chí;
-        thay đổi trọng số và cửa sổ thời gian. &
-        Chỉ sử dụng bộ trọng số hợp lệ;
-        tính đúng điểm ưu tiên và xác định đúng
-        trạng thái thiếu dữ liệu. \\
-
-        Lập lịch và tái lập lịch &
-        Thiếu nguồn lực, công việc ghim,
-        cửa sổ thời gian không hợp lệ,
-        công việc quá hạn và bộ giải hết
-        giới hạn tìm kiếm. &
-        Tuân thủ các ràng buộc bắt buộc;
-        phân biệt công việc không khả thi,
-        không được lựa chọn và kết quả
-        chưa xác định. \\
-
-        Phê duyệt và thực hiện công việc &
-        Phê duyệt kế hoạch, tự động duyệt việc khẩn,
-        hủy công việc, ghi nhận kết quả thực hiện
-        và tiêu hao nguồn lực. &
-        Chuyển trạng thái đúng điều kiện;
-        giữ chỗ, giải phóng và ghi nhận
-        tiêu hao nguồn lực nhất quán. \\
-
-        Truy vết và giải thích quyết định &
-        Tra cứu quyết định sau khi dữ liệu,
-        phiên bản luật hoặc trọng số thay đổi. &
-        Truy xuất đúng dữ liệu, cấu hình
-        và kết quả tương ứng với thời điểm
-        ra quyết định. \\
-
-        Phân tích What-if &
-        Thay đổi giả định về nguồn lực
-        hoặc điều kiện thời tiết. &
-        Cung cấp kết quả mô phỏng và thông tin
-        so sánh; không thay đổi kế hoạch
-        và nguồn lực vận hành thực tế. \\
-
-        \bottomrule
+        {|p{0.19\textwidth}|p{0.29\textwidth}|X|p{0.13\textwidth}|}
+        \hline
+        \textbf{Nhóm chức năng} & \textbf{Tình huống kiểm thử} & \textbf{Kết quả mong đợi} & \textbf{Trạng thái} \\
+        \hline
+        Quản lý dữ liệu nghiệp vụ & Tạo và cập nhật trang trại, khu vực, vụ trồng, tài khoản, nguồn lực và cấu hình nghiệp vụ. & Dữ liệu được ghi nhận đúng; ràng buộc và điều kiện hợp lệ được duy trì. & Một phần \\ \hline
+        Tiếp nhận dữ liệu và đánh giá rủi ro & Dữ liệu thiếu, sai đơn vị, quá hạn hoặc đến lặp; ảnh không dùng được nhưng dữ liệu môi trường vẫn hợp lệ. & Xác định đúng trạng thái dữ liệu và nguồn bằng chứng; không diễn giải dữ liệu thiếu thành chỉ số mối nguy bằng không. & Đã thực hiện \\ \hline
+        Rule Engine và đề xuất công việc & Luật thỏa mãn hoặc không thỏa mãn điều kiện; đánh giá lại sự kiện; thay đổi phiên bản luật; gộp và tách đề xuất. & Sinh đề xuất đúng điều kiện, không trùng lặp; bảo toàn phiên bản luật. & Giai đoạn 2 \\ \hline
+        Tính điểm ưu tiên & Ma trận AHP không nhất quán; thiếu dữ liệu tiêu chí; thay đổi trọng số và cửa sổ thời gian. & Chỉ dùng bộ trọng số hợp lệ; tính đúng điểm và xác định đúng trạng thái thiếu dữ liệu. & Giai đoạn 2 \\ \hline
+        Lập lịch và tái lập lịch & Thiếu nguồn lực, công việc ghim, cửa sổ thời gian không hợp lệ, công việc quá hạn, bộ giải hết giới hạn tìm kiếm. & Tuân thủ ràng buộc bắt buộc; phân biệt việc không khả thi, không được chọn và kết quả chưa xác định. & Giai đoạn 2 \\ \hline
+        Phê duyệt và thực hiện công việc & Phê duyệt kế hoạch, tự duyệt việc khẩn, hủy việc, ghi nhận kết quả và tiêu hao. & Chuyển trạng thái đúng điều kiện; giữ chỗ, giải phóng và tiêu hao nhất quán. & Giai đoạn 2 \\ \hline
+        Truy vết và giải thích & Tra cứu quyết định sau khi dữ liệu, phiên bản luật hoặc trọng số thay đổi. & Truy xuất đúng dữ liệu và cấu hình tại thời điểm ra quyết định. & Giai đoạn 2 \\ \hline
+        Phân tích What-if & Thay đổi giả định về nguồn lực hoặc thời tiết. & Có kết quả so sánh; không thay đổi kế hoạch và nguồn lực thực tế. & Giai đoạn 2 \\ \hline
+        
     \end{tabularx}
-
-    \caption{Các nhóm tình huống kiểm thử chức năng
-    và quy tắc nghiệp vụ}
-    \label{tab:vf-test-design}
 \end{table}
 
 Đặc tả chi tiết các ca kiểm thử, bao gồm mã yêu cầu
 liên quan, điều kiện thực hiện, dữ liệu đầu vào
-và kết quả mong đợi, được trình bày tại Phụ lục~D.
+và kết quả mong đợi, được trình bày tại \ref{app:vf-test-matrix}.
 
-% Bổ sung kết quả kiểm thử chức năng.
-% Trình bày một số ca kiểm thử tiêu biểu.
-% Bổ sung hình ảnh, log hoặc bằng chứng kiểm thử.
+Bảng~\ref{tab:test-cases} trình bày một số ca kiểm thử tiêu biểu đã được tự động hóa cho nhóm tiếp nhận dữ liệu và đánh giá rủi ro. Các ca này tập trung vào những tình huống dễ dẫn đến kết luận sai, đặc biệt là việc hiểu dữ liệu thiếu thành giá trị bằng không.
+
+\begin{table}[H]
+\centering\small
+\caption{Một số ca kiểm thử tiêu biểu đã thực hiện}
+\label{tab:test-cases}
+\begin{tabularx}{\textwidth}{|p{0.05\textwidth}|X|p{0.10\textwidth}|}
+\hline
+\textbf{STT} & \textbf{Ca kiểm thử} & \textbf{Kết quả} \\
+\hline
+1 & Không có quan trắc hoặc độ phủ dữ liệu dưới ngưỡng: kết quả stress nhiệt là \textit{Chưa đủ dữ liệu}, không phải rủi ro bằng không. & Đạt \\ \hline
+2 & Thiếu cảm biến độ ẩm đất tầng sâu: không coi độ ẩm tầng đó bằng không khi tính thiếu nước. & Đạt \\ \hline
+3 & Đốm lá vi khuẩn thiếu số đo mưa trong một số giờ: không coi lượng mưa thiếu bằng không. & Đạt \\ \hline
+4 & Có nhiều ảnh lá: chọn ảnh có bằng chứng mạnh nhất và tương thích với bệnh, không chọn ảnh mới nhất. & Đạt \\ \hline
+5 & Ghi nhận một lần tưới: rủi ro thiếu nước giảm ở lần đánh giá sau. & Đạt \\ \hline
+6 & Ước lượng thời gian lá ướt từ độ ẩm tại ruộng và ưu tiên số đo trực tiếp khi có. & Đạt \\ \hline
+7 & Thông điệp sai đơn vị, độ ẩm ngoài khoảng, thời điểm trong tương lai hoặc nguồn chưa đăng ký: bị từ chối trước khi lưu và được ghi nhận lỗi. & Đạt \\ \hline
+8 & Thông điệp gửi lặp: không tạo bản ghi lỗi hay quan trắc trùng. & Đạt \\ \hline
+9 & Các module Core Service không có phụ thuộc trái phép. & Đạt \\ \hline
+
+\end{tabularx}
+\end{table}
 
 
 \subsubsection{Kiểm thử tích hợp}
@@ -329,8 +318,7 @@ Các tình huống này nhằm kiểm tra khả năng xử lý ngoại lệ,
 hạn chế cập nhật trùng lặp và bảo đảm tính nhất quán
 giữa trạng thái công việc, kế hoạch và nguồn lực.
 
-% Bổ sung các kịch bản kiểm thử tích hợp chi tiết.
-% Trình bày dữ liệu thử, kết quả và bằng chứng thực hiện.
+Trong giai đoạn này, hai luồng đầu đã được kiểm thử. Với luồng quan trắc, các kịch bản của IoT Gateway được phát qua Mosquitto vào Core Service; kiểm thử hợp đồng thông điệp xác nhận Core Service đọc đúng thời điểm có múi giờ, khóa kênh cảm biến và từ chối các thông điệp không hợp lệ. Kiểm thử của gateway xác nhận mỗi lần phát lại kịch bản dùng mã thông điệp mới và giữ tách biệt số đo tại ruộng với dữ liệu dự báo. Với luồng ảnh, ảnh được tải lên qua API, gửi tới AI Service và kết quả được lưu, hiển thị trên Web. Các luồng còn lại phụ thuộc vào Rule Engine, bộ lập lịch và ứng dụng Mobile nên sẽ được kiểm thử trong giai đoạn Đồ án tốt nghiệp.
 
 
 \subsubsection{Kiểm thử yêu cầu phi chức năng}
@@ -367,23 +355,50 @@ dữ liệu, số lần đo và điều kiện tải. Kết quả được
 bao gồm phân vị 95 (P95) đối với những yêu cầu
 sử dụng chỉ số này.
 
-% Bổ sung phương pháp và công cụ đo.
-% Bổ sung bảng kết quả kiểm thử theo từng mã NFR.
-% Đối chiếu kết quả thực tế với ngưỡng yêu cầu.
-% Phân tích các trường hợp chưa đáp ứng.
+Bảng~\ref{tab:nfr-status} đối chiếu các yêu cầu phi chức năng với phạm vi đã hiện thực. Những yêu cầu gắn với thành phần chưa hiện thực được giữ nguyên ngưỡng và sẽ được đo ở giai đoạn sau.
+
+\begin{table}[H]
+\centering\small
+\caption{Đối chiếu yêu cầu phi chức năng}
+\label{tab:nfr-status}
+\begin{tabularx}{\textwidth}{|p{0.09\textwidth}|p{0.25\textwidth}|X|p{0.13\textwidth}|}
+\hline
+\textbf{Mã} & \textbf{Nội dung} & \textbf{Kết quả trong giai đoạn này} & \textbf{Trạng thái} \\
+\hline
+NFR-03 & Suy luận ảnh $\le$ 2 giây (P95) & 216\,ms trên CPU, 34\,ms trên GPU (Bảng~\ref{tab:img-latency}) & Đạt \\ \hline
+NFR-07 & Xác thực và phân quyền & Đăng nhập theo phiên, bảo vệ CSRF, mật khẩu được băm; phân quyền theo vai trò chưa kiểm thử đầy đủ & Một phần \\ \hline
+NFR-10 & Xử lý gián đoạn nguồn dữ liệu & Nguồn mất kết nối và dữ liệu thiếu được thể hiện bằng trạng thái riêng, không gán bằng không (Bảng~\ref{tab:test-cases}) & Đạt \\ \hline
+NFR-13 & Bảo trì và mở rộng & Ranh giới module được kiểm tra tự động & Đạt \\ \hline
+NFR-14 & Số đo mới hiện trên Web $\le$ 60 giây & Màn hình quan trắc tự cập nhật; chưa đo định lượng & Một phần \\ \hline
+NFR-01, 02 & Hiệu năng Rule Engine, lập lịch & Thành phần chưa hiện thực & Giai đoạn 2 \\ \hline
+NFR-04, 05, 06, 09, 12 & What-if, truy vết, toàn vẹn giao dịch, nhật ký, giải thích quyết định & Thành phần chưa hiện thực & Giai đoạn 2 \\ \hline
+NFR-08, 11 & Bảo mật dữ liệu, khả năng sử dụng & Cần ứng dụng hoàn chỉnh để đánh giá & Giai đoạn 2 \\ \hline
+
+\end{tabularx}
+\end{table}
 
 
 \subsubsection{Tổng hợp kết quả kiểm thử}
 
-% Bổ sung bảng tổng hợp kết quả kiểm thử:
-% - Nhóm chức năng.
-% - Tổng số ca kiểm thử.
-% - Số ca đạt (Passed).
-% - Số ca không đạt (Failed).
-% - Số ca chưa thực hiện (Not Executed).
-% - Tỷ lệ đạt.
-%
-% Tổng hợp mức độ đáp ứng FR, BR và NFR.
-% Phân tích các lỗi phát hiện trong quá trình kiểm thử.
-% Trình bày kết quả kiểm thử lại sau khi khắc phục.
-% Đưa ra nhận xét chung về chất lượng hệ thống.
+Bảng~\ref{tab:test-summary} tổng hợp kết quả kiểm thử tự động tại thời điểm hoàn thành giai đoạn Đồ án chuyên ngành. Toàn bộ 34 ca kiểm thử của các thành phần đã hiện thực đều đạt.
+
+\begin{table}[H]
+\centering\small
+\caption{Tổng hợp kết quả kiểm thử tự động}
+\label{tab:test-summary}
+\begin{tabularx}{\textwidth}{|X|c|c|c|}
+\hline
+\textbf{Nhóm kiểm thử} & \textbf{Số ca} & \textbf{Đạt} & \textbf{Không đạt} \\
+\hline
+Đánh giá rủi ro (bệnh hại, thiếu nước, stress nhiệt) & 15 & 15 & 0 \\ \hline
+Hợp đồng dữ liệu quan trắc & 9 & 9 & 0 \\ \hline
+Đọc dự báo Open-Meteo & 1 & 1 & 0 \\ \hline
+Ranh giới module Core Service & 1 & 1 & 0 \\ \hline
+Chuyển đổi kịch bản của IoT Gateway & 8 & 8 & 0 \\
+\hline
+\textbf{Tổng} & \textbf{34} & \textbf{34} & \textbf{0} \\ \hline
+
+\end{tabularx}
+\end{table}
+
+Kết quả cho thấy chuỗi tiếp nhận dữ liệu và đánh giá rủi ro xử lý đúng các tình huống dữ liệu thiếu, sai hoặc trùng lặp. Các nhóm kiểm thử của Rule Engine, tính điểm ưu tiên, lập lịch, phê duyệt, truy vết và What-if chưa được thực hiện vì các thành phần này thuộc phạm vi hiện thực của giai đoạn Đồ án tốt nghiệp.

@@ -38,7 +38,7 @@ cần được kiểm chứng thông qua thực nghiệm.
 
 Kiến trúc tổng thể xác định cách phân rã hệ thống,
 ranh giới trách nhiệm và mức độ độc lập trong triển khai
-giữa các thành phần.
+giữa các thành phần (Bảng~\ref{tab:appendix-system-architecture}).
 
 \begin{longtable}{
     |>{\raggedright\arraybackslash}p{0.23\textwidth}
@@ -46,6 +46,8 @@ giữa các thành phần.
     |>{\raggedright\arraybackslash}p{
         \dimexpr0.41\textwidth-6\tabcolsep-4\arrayrulewidth\relax}|
 }
+\caption{So sánh các phương án kiến trúc tổng thể}
+\label{tab:appendix-system-architecture} \\
 \hline
 \textbf{Kiến trúc} &
 \textbf{Ưu điểm} &
@@ -95,8 +97,6 @@ Cần quản lý hợp đồng dịch vụ
 và sự phụ thuộc giữa các thành phần. \\
 \hline
 
-\caption{So sánh các phương án kiến trúc tổng thể.}
-\label{tab:appendix-system-architecture}
 \end{longtable}
 
 Các nghiệp vụ quản lý công việc, nguồn lực và kế hoạch có quan hệ chặt chẽ về dữ liệu và giao dịch, trong khi phân tích hình ảnh có môi trường thực thi và vòng đời mô hình riêng. ViFarm lựa chọn Service-Based Architecture với Core Service phụ trách quản lý và hỗ trợ ra quyết định, AI Service phụ trách phân tích hình ảnh. Phương án cho phép triển khai AI độc lập mà vẫn duy trì các nghiệp vụ cần tính nhất quán trong cùng một dịch vụ. Chi phí giao tiếp liên dịch vụ được chấp nhận để đổi lấy sự độc lập này, đồng thời giới hạn số dịch vụ nhằm giảm độ phức tạp vận hành so với Microservices.
@@ -107,12 +107,16 @@ Các ứng dụng Web và Mobile cùng tham gia quy trình quản lý công vi�
 
 \subsubsection*{Kiến trúc nội bộ ứng dụng}
 
+Bảng~\ref{tab:appendix-internal-architecture} so sánh các phương án kiến trúc nội bộ.
+
 \begin{longtable}{
     |>{\raggedright\arraybackslash}p{0.23\textwidth}
     |>{\raggedright\arraybackslash}p{0.36\textwidth}
     |>{\raggedright\arraybackslash}p{
         \dimexpr0.41\textwidth-6\tabcolsep-4\arrayrulewidth\relax}|
 }
+\caption{So sánh các phương án kiến trúc nội bộ}
+\label{tab:appendix-internal-architecture} \\
 \hline
 \textbf{Kiến trúc} &
 \textbf{Ưu điểm} &
@@ -155,8 +159,6 @@ Yêu cầu xây dựng mô hình nghiệp vụ
 và phân định trách nhiệm rõ ràng. \\
 \hline
 
-\caption{So sánh các phương án kiến trúc nội bộ.}
-\label{tab:appendix-internal-architecture}
 \end{longtable}
 
 Các cơ chế đánh giá rủi ro, thực thi luật, tính điểm ưu tiên và lập lịch cần có khả năng kiểm thử độc lập với hạ tầng. Do đó, Core Service được tổ chức theo module nghiệp vụ và áp dụng các nguyên tắc của Clean Architecture để kiểm soát chiều phụ thuộc, với mức độ phân lớp phù hợp độ phức tạp của từng chức năng.
@@ -169,12 +171,16 @@ ViFarm kết hợp Request--Response với cơ chế hướng sự kiện. Giao 
 
 \subsubsection*{Nền tảng phát triển Core Service}
 
+Bảng~\ref{tab:appendix-backend} so sánh các nền tảng phát triển Core Service.
+
 \begin{longtable}{
     |>{\raggedright\arraybackslash}p{0.23\textwidth}
     |>{\raggedright\arraybackslash}p{0.36\textwidth}
     |>{\raggedright\arraybackslash}p{
         \dimexpr0.41\textwidth-6\tabcolsep-4\arrayrulewidth\relax}|
 }
+\caption{So sánh các nền tảng phát triển Core Service}
+\label{tab:appendix-backend} \\
 \hline
 \textbf{Nền tảng} &
 \textbf{Ưu điểm} &
@@ -224,13 +230,13 @@ Cần lựa chọn và tích hợp các thư viện quản lý
 dữ liệu, bảo mật và xử lý tác vụ nền. \\
 \hline
 
-\caption{So sánh các nền tảng phát triển Core Service.}
-\label{tab:appendix-backend}
 \end{longtable}
 
 ViFarm lựa chọn Java 21 LTS kết hợp Spring Boot, ưu tiên khả năng quản lý giao dịch, tổ chức module và xử lý sự kiện nghiệp vụ. Spring Modulith hỗ trợ kiểm tra ranh giới module và theo dõi quá trình xử lý sự kiện giao dịch, giảm công sức tích hợp các cơ chế riêng lẻ. Thành phần phân tích hình ảnh sử dụng Python được triển khai độc lập để tận dụng hệ sinh thái Deep Learning.
 
 \subsubsection*{Tổ chức module và xử lý sự kiện}
+
+Bảng~\ref{tab:appendix-event-processing} tổng hợp kết quả khảo sát các công nghệ tổ chức module và xử lý sự kiện.
 
 \begin{longtable}{
     |>{\raggedright\arraybackslash}p{0.23\textwidth}
@@ -238,6 +244,8 @@ ViFarm lựa chọn Java 21 LTS kết hợp Spring Boot, ưu tiên khả năng q
     |>{\raggedright\arraybackslash}p{
         \dimexpr0.41\textwidth-6\tabcolsep-4\arrayrulewidth\relax}|
 }
+\caption{Khảo sát các công nghệ tổ chức module và xử lý sự kiện}
+\label{tab:appendix-event-processing} \\
 \hline
 \textbf{Công nghệ} &
 \textbf{Ưu điểm} &
@@ -281,13 +289,13 @@ Cần quản lý hạ tầng lưu trữ,
 phân vùng và các thành phần tiêu thụ. \\
 \hline
 
-\caption{Khảo sát các công nghệ tổ chức module và xử lý sự kiện.}
-\label{tab:appendix-event-processing}
 \end{longtable}
 
 Các sự kiện nghiệp vụ chủ yếu được trao đổi giữa các module trong Core Service. ViFarm kết hợp Spring Application Events với Spring Modulith để kiểm soát quan hệ phụ thuộc và theo dõi quá trình xử lý sự kiện giao dịch thông qua Event Publication Registry. Cơ chế thực thi lại và kiểm soát trùng lặp vẫn cần được tổ chức tại ứng dụng. RabbitMQ và Kafka là các phương án truyền thông điệp liên tiến trình, không thay thế cơ chế tổ chức module; chúng có thể được xem xét khi phát sinh nhu cầu trao đổi sự kiện giữa các dịch vụ độc lập.
 
 \subsubsection*{Truy cập dữ liệu và quản lý giao dịch}
+
+Bảng~\ref{tab:appendix-data-access} so sánh các công nghệ truy cập dữ liệu.
 
 \begin{longtable}{
     |>{\raggedright\arraybackslash}p{0.23\textwidth}
@@ -295,6 +303,8 @@ Các sự kiện nghiệp vụ chủ yếu được trao đổi giữa các modu
     |>{\raggedright\arraybackslash}p{
         \dimexpr0.41\textwidth-6\tabcolsep-4\arrayrulewidth\relax}|
 }
+\caption{So sánh các công nghệ truy cập dữ liệu}
+\label{tab:appendix-data-access} \\
 \hline
 \textbf{Công nghệ} &
 \textbf{Ưu điểm} &
@@ -331,8 +341,6 @@ Cần kiểm soát truy vấn phát sinh,
 chiến lược tải dữ liệu và quan hệ thực thể. \\
 \hline
 
-\caption{So sánh các công nghệ truy cập dữ liệu.}
-\label{tab:appendix-data-access}
 \end{longtable}
 
 Spring Data JPA được lựa chọn để quản lý các thực thể và quan hệ nghiệp vụ; JPQL hoặc SQL trực tiếp có thể được sử dụng cho truy vấn đặc thù. Spring Transaction Management kết hợp với cơ chế kiểm soát đồng thời và ràng buộc cơ sở dữ liệu nhằm bảo đảm tính nhất quán khi phê duyệt kế hoạch, phân bổ và cập nhật nguồn lực.
@@ -357,7 +365,7 @@ Trên cơ sở kết hợp ECA và DMN, cơ chế thực thi luật
 cần hỗ trợ cấu hình động, kiểm tra tính hợp lệ của
 tập điều kiện, phát hiện sự trùng lặp và chồng lấn
 giữa các luật, đồng thời xác định các quy tắc thỏa mãn
-để sinh đề xuất công việc và ghi nhận thông tin truy vết.
+để sinh đề xuất công việc và ghi nhận thông tin truy vết (Bảng~\ref{tab:appendix-rule-engine}).
 
 \begin{longtable}{
     |>{\raggedright\arraybackslash}p{0.23\textwidth}
@@ -366,6 +374,8 @@ giữa các luật, đồng thời xác định các quy tắc thỏa mãn
         \dimexpr0.41\textwidth-6\tabcolsep
         -4\arrayrulewidth\relax}|
 }
+\caption{So sánh các phương án thực thi luật nghiệp vụ}
+\label{tab:appendix-rule-engine} \\
 \hline
 \textbf{Phương án} &
 \textbf{Ưu điểm} &
@@ -434,8 +444,6 @@ cả bộ đánh giá điều kiện lẫn cơ chế
 phân tích tính nhất quán của tập luật. \\
 \hline
 
-\caption{So sánh các phương án thực thi luật nghiệp vụ.}
-\label{tab:appendix-rule-engine}
 \end{longtable}
 
 ViFarm lựa chọn Drools DMN nhờ khả năng thực thi quyết định, kiểm tra mô hình và phân tích tĩnh Decision Table để phát hiện chồng lấn, khoảng trống trong miền điều kiện. So với các bộ đánh giá biểu thức hoặc phương án tự phát triển, Drools DMN giúp giảm phạm vi hiện thực và kiểm thử bộ phân tích luật, đồng thời có thể tích hợp trực tiếp vào Core Service trên nền tảng Java.
@@ -450,7 +458,7 @@ và phân bổ nguồn lực dựa trên mức độ ưu tiên
 và các ràng buộc vận hành. Các bộ giải được khảo sát
 dựa trên khả năng mô hình hóa công việc tùy chọn,
 ràng buộc thời gian, giới hạn nguồn lực và hỗ trợ
-phân tích tính không khả thi.
+phân tích tính không khả thi (Bảng~\ref{tab:appendix-scheduling-solver}).
 
 \begin{longtable}{
     |>{\raggedright\arraybackslash}p{0.23\textwidth}
@@ -459,6 +467,8 @@ phân tích tính không khả thi.
         \dimexpr0.41\textwidth-6\tabcolsep
         -4\arrayrulewidth\relax}|
 }
+\caption{So sánh các bộ giải tối ưu hóa lập lịch}
+\label{tab:appendix-scheduling-solver} \\
 \hline
 \textbf{Phương án} &
 \textbf{Ưu điểm} &
@@ -502,8 +512,6 @@ khả năng phân phối và triển khai
 trong phạm vi đề tài. \\
 \hline
 
-\caption{So sánh các bộ giải tối ưu hóa lập lịch.}
-\label{tab:appendix-scheduling-solver}
 \end{longtable}
 
 ViFarm lựa chọn Google OR-Tools CP-SAT vì hỗ trợ biểu diễn công việc tùy chọn bằng Optional Interval Variable, kiểm soát xung đột thời gian và giới hạn nguồn lực bằng NoOverlap và Cumulative. Cơ chế Assumptions hỗ trợ chẩn đoán tính không khả thi khi các yêu cầu ghim lịch gây xung đột. Bộ giải có mã nguồn mở và hỗ trợ tích hợp trực tiếp vào Core Service thông qua Java API.
@@ -513,7 +521,7 @@ Các đại lượng liên tục cần được chuyển đổi sang miền nguy
 \subsection{Công nghệ phân tích hình ảnh}
 
 \subsubsection*{Framework Deep Learning}
-PyTorch và TensorFlow/Keras đều hỗ trợ huấn luyện và suy luận ảnh. ViFarm chọn PyTorch kết hợp timm vì thuận tiện áp dụng Transfer Learning và thử nghiệm nhiều kiến trúc trên cùng quy trình huấn luyện. Kết quả so sánh hai mươi mô hình được trình bày tại Mục~7.2; lựa chọn framework không thay thế việc đánh giá chất lượng mô hình trên dữ liệu kiểm thử.
+PyTorch và TensorFlow/Keras đều hỗ trợ huấn luyện và suy luận ảnh. ViFarm chọn PyTorch kết hợp timm vì thuận tiện áp dụng Transfer Learning và thử nghiệm nhiều kiến trúc trên cùng quy trình huấn luyện. Kết quả so sánh hai mươi mô hình được trình bày tại Mục~\ref{sec:eval-image}; lựa chọn framework không thay thế việc đánh giá chất lượng mô hình trên dữ liệu kiểm thử.
 
 \subsubsection*{Framework triển khai AI Service}
 FastAPI, Flask và Django REST Framework đều có thể cung cấp API suy luận ảnh. FastAPI được chọn vì hỗ trợ kiểm tra dữ liệu đầu vào theo kiểu khai báo và tạo tài liệu OpenAPI, phù hợp với dịch vụ tập trung vào tiếp nhận ảnh, tiền xử lý, suy luận và trả kết quả. Việc nạp mô hình, giới hạn tài nguyên và xử lý ảnh lỗi vẫn phải được tổ chức trong AI Service.
@@ -559,12 +567,16 @@ Spring Mail kết hợp SMTP được chọn cho các thông báo liên quan tà
 
 \subsubsection*{Hệ quản trị cơ sở dữ liệu}
 
+Bảng~\ref{tab:appendix-database} so sánh các hệ quản trị cơ sở dữ liệu.
+
 \begin{longtable}{
     |>{\raggedright\arraybackslash}p{0.23\textwidth}
     |>{\raggedright\arraybackslash}p{0.36\textwidth}
     |>{\raggedright\arraybackslash}p{
         \dimexpr0.41\textwidth-6\tabcolsep-4\arrayrulewidth\relax}|
 }
+\caption{So sánh các hệ quản trị cơ sở dữ liệu}
+\label{tab:appendix-database} \\
 \hline
 \textbf{Hệ quản trị} &
 \textbf{Ưu điểm} &
@@ -613,8 +625,6 @@ cần kiểm soát quan hệ dữ liệu
 thông qua thiết kế và logic ứng dụng. \\
 \hline
 
-\caption{So sánh các hệ quản trị cơ sở dữ liệu.}
-\label{tab:appendix-database}
 \end{longtable}
 
 ViFarm lựa chọn PostgreSQL để kết hợp mô hình quan hệ, giao dịch và ràng buộc toàn vẹn với khả năng lưu trữ linh hoạt của JSONB. Dữ liệu trang trại, công việc, nguồn lực và kế hoạch được tổ chức theo mô hình quan hệ; JSONB được sử dụng có chọn lọc cho cấu hình luật, dữ liệu truy vết và kịch bản What-if. PostgreSQL là nguồn dữ liệu nghiệp vụ thống nhất, được truy cập thông qua Core Service.
