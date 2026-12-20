@@ -496,6 +496,31 @@ tính điểm ưu tiên và lập lịch.
 
 ViFarm dùng AHP xác định trọng số bốn tiêu chí và SAW tổng hợp điểm ưu tiên cho bước lập lịch dưới giới hạn nguồn lực.
 
+\noindent\textbf{Lựa chọn phương pháp}
+
+Bảng~\ref{tab:vf-de-alternatives} so sánh các phương án cho ba bước: xác định trọng số, tổng hợp điểm và lập lịch. Nhóm chọn phương án theo ba yêu cầu. Điểm của mỗi công việc phải giải thích được. Điểm không thay đổi khi danh sách công việc thay đổi. Lịch phải có trong 10 giây theo NFR-02.
+
+\begin{table}[H]
+\centering\small
+\caption{So sánh phương án}
+\label{tab:vf-de-alternatives}
+\begin{tabularx}{\textwidth}{|p{0.15\textwidth}|p{0.17\textwidth}|X|}
+\hline
+\textbf{Bước} & \textbf{Phương án} & \textbf{Nhận xét} \\ \hline
+\multirow{2}{=}{Xác định trọng số} & Gán trực tiếp & Người quản lý tự nhập trọng số. Cách này đơn giản nhưng không phát hiện được đánh giá mâu thuẫn. \\ \cline{2-3}
+ & AHP & Người quản lý so sánh từng cặp tiêu chí. Tỷ số CR phát hiện đánh giá mâu thuẫn trước khi dùng trọng số \cite{saaty1980}. Nhóm chọn AHP. \\ \hline
+\multirow{3}{=}{Tổng hợp điểm} & TOPSIS & TOPSIS tính điểm theo khoảng cách tới phương án tốt nhất trong danh sách hiện tại \cite{hwang1981}. Điểm của một việc thay đổi khi thêm hoặc bớt việc khác. \\ \cline{2-3}
+ & ELECTRE & ELECTRE chỉ cho biết phương án nào trội hơn trong từng cặp \cite{hwang1981}. Kết quả không phải điểm số nên không đưa được vào hàm mục tiêu lập lịch. \\ \cline{2-3}
+ & SAW & SAW chuẩn hóa theo mốc cố định nên điểm không phụ thuộc danh sách. Điểm tách được thành phần đóng góp của từng tiêu chí. Nhóm chọn SAW. \\ \hline
+\multirow{4}{=}{Lập lịch} & Heuristic tuần tự & Heuristic chạy nhanh nhưng không cho biết lịch còn cách tối ưu bao xa \cite{kolisch1996}. Nhóm dùng heuristic làm phương án đối chiếu. \\ \cline{2-3}
+ & Metaheuristic & Thuật toán di truyền và các phương pháp tương tự \cite{kolisch2006} cần chỉnh nhiều tham số. Các phương pháp này không chứng minh được bài toán vô nghiệm. \\ \cline{2-3}
+ & MIP & MIP giải chính xác \cite{hartmann2010}. Ràng buộc không chồng lấn và công việc tùy chọn phải mã hóa bằng nhiều biến nhị phân. \\ \cline{2-3}
+ & CP-SAT & CP-SAT có sẵn ràng buộc không chồng lấn, ràng buộc nguồn lực và công việc tùy chọn. Khi hết thời gian, bộ giải vẫn trả lịch tốt nhất đã tìm được và báo được khi bài toán vô nghiệm \cite{perron2023,ortools}. Nhóm chọn CP-SAT. \\ \hline
+\end{tabularx}
+\end{table}
+
+Nhóm chọn SAW vì điểm ổn định và giải thích được. Nhóm chọn CP-SAT vì mô hình lập lịch dùng đúng các ràng buộc mà bộ giải hỗ trợ sẵn.
+
 \noindent\textbf{Xác định các tiêu chí đánh giá}
 
 Mỗi công việc $i$ được đánh giá dựa trên bốn tiêu chí:
