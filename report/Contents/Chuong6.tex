@@ -144,7 +144,7 @@ Cơ sở dữ liệu sử dụng PostgreSQL 16. Lược đồ hiện có gồm 5
 
 Lược đồ được tạo bằng script SQL; các thay đổi về sau được ghi thành các tệp migration đặt tên theo ngày. Spring Data JPA chạy ở chế độ kiểm tra lược đồ (\texttt{validate}), nhờ đó sai lệch giữa lớp thực thể và bảng được phát hiện ngay khi khởi động. Bằng chứng của từng lần đánh giá rủi ro được lưu dưới dạng JSONB để giữ đúng cấu trúc dữ liệu tại thời điểm đánh giá. Ảnh lá được lưu dưới dạng tệp trong volume, còn cơ sở dữ liệu lưu đường dẫn, kết quả phân tích và phiên bản mô hình.
 
-Các bảng dữ liệu phục vụ giữ chỗ, giải phóng và ghi nhận tiêu hao nguồn lực đã được xây dựng theo thiết kế. Logic giao dịch tương ứng sẽ được hiện thực cùng các chức năng lập lịch, phê duyệt và thực hiện công việc trong giai đoạn tiếp theo. Lược đồ chi tiết của các bảng dữ liệu trọng tâm được trình bày tại Phụ lục~\ref{app:vf-data-schema}.
+Các bảng dữ liệu phục vụ giữ chỗ, giải phóng và ghi nhận tiêu hao nguồn lực đã được xây dựng theo thiết kế. Logic giao dịch tương ứng sẽ được hiện thực cùng các chức năng lập lịch, phê duyệt và thực hiện công việc trong giai đoạn tiếp theo. Lược đồ chi tiết của các bảng dữ liệu trọng tâm được trình bày tại ~\ref{app:vf-data-schema}.
 
 \subsubsection{Hiện thực giao diện người dùng}
 
@@ -224,11 +224,7 @@ Kiểm thử tự động của Core Service sử dụng JUnit 5, Spring Boot Te
 
 \subsubsection{Kiểm thử chức năng và quy tắc nghiệp vụ}
 
-Các tình huống kiểm thử tập trung vào những chức năng
-quản lý và các thành phần hỗ trợ ra quyết định có ảnh hưởng
-trực tiếp đến hoạt động vận hành của hệ thống.
-Bảng~\ref{tab:vf-test-design} trình bày các nhóm tình huống
-kiểm thử trọng tâm và kết quả mong đợi tương ứng.
+Các tình huống kiểm thử được xây dựng cho những chức năng quản lý và các thành phần hỗ trợ ra quyết định có ảnh hưởng trực tiếp đến hoạt động vận hành của hệ thống. Bảng~\ref{tab:vf-test-design} trình bày các nhóm tình huống kiểm thử trọng tâm và kết quả mong đợi tương ứng. Trong giai đoạn này, nhóm thực hiện các ca kiểm thử thuộc phạm vi đã hiện thực; các tình huống còn lại sẽ được kiểm chứng trong giai đoạn Đồ án tốt nghiệp.
 
 \begin{table}[H]
     \centering
