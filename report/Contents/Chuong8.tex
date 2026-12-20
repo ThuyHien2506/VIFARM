@@ -23,7 +23,7 @@ Giải thích và phân tích phương án & Thiết kế truy vết và What-if
 
 Về hệ thống, nhóm đã xây dựng Core Service gồm năm module, cơ sở dữ liệu hiện thực toàn bộ mô hình dữ liệu đã thiết kế, IoT Gateway giả lập, tích hợp Open-Meteo và AI Service, ba màn hình Web chính và môi trường triển khai bằng Docker Compose. Giao diện Web và Mobile đã được thiết kế đầy đủ trên Figma.
 
-Về phân tích ảnh, nhóm đã huấn luyện và so sánh 20 kiến trúc trên cùng dữ liệu, sau đó chọn ConvNeXt-Base. Mô hình đạt độ chính xác 88,7\% trên tập kiểm định và 57,6\% trên tập kiểm thử PlantDoc. Temperature Scaling giảm ECE từ 0,076 xuống 0,027 trên tập kiểm định và từ 0,290 xuống 0,183 trên tập kiểm thử. Bảng LR đã được ước lượng cho ba bệnh có nhánh môi trường để dùng trong dung hợp. Thời gian suy luận P95 trên CPU là 216 ms, đáp ứng NFR-03. AI Service đã cung cấp API phân tích ảnh, được đóng gói bằng Docker và được Core Service gọi khi tải ảnh lá.
+Về phân tích ảnh, nhóm đã huấn luyện và so sánh 20 kiến trúc trên cùng dữ liệu, sau đó chọn ConvNeXt-Base. Mô hình đạt độ chính xác 88,7\% trên tập kiểm định và 57,6\% trên tập kiểm thử PlantDoc. Temperature Scaling giảm ECE từ 0,076 xuống 0,027 trên tập kiểm định và từ 0,290 xuống 0,183 trên tập kiểm thử. Bảng LR đã được ước lượng cho ba bệnh có nhánh môi trường để dùng trong dung hợp. Thời gian suy luận P95 trên CPU là 216 ms, đáp ứng NFR-03. Hệ thống nhận đúng 96,3\% ảnh lá bệnh là có bệnh. Phép đo Grad-CAM trên 686 ảnh cho thấy mô hình dựa vào phần giữa ảnh, nơi có lá và vết bệnh. Mô hình phân biệt tốt bệnh có vết lớn hoặc làm lá biến dạng rõ nhưng hay nhầm giữa các bệnh cùng tạo đốm nhỏ. AI Service đã cung cấp API phân tích ảnh, được đóng gói bằng Docker và được Core Service gọi khi tải ảnh lá.
 
 Về Decision Engine, đề tài đã thiết kế cách tính điểm ưu tiên bằng AHP, SAW và mức khẩn cấp theo cửa sổ thời gian, cùng mô hình lập lịch và tái lập lịch trên CP-SAT. Phần này chưa được hiện thực và đánh giá bằng thực nghiệm.
 
@@ -51,7 +51,7 @@ của mô hình phân loại. Các tham số dung hợp dữ liệu
 và chỉ số mối nguy cũng cần được xem xét trong
 mối quan hệ với điều kiện canh tác thực tế.
 
-Khoảng 93\% ảnh huấn luyện được chụp trong phòng thí nghiệm hoặc đặt trên giấy trắng, và chưa có ảnh thu thập tại Lâm Đồng. Kết quả trên ảnh ngoài thực tế còn thấp, trong đó đốm lá vi khuẩn không được nhận diện đúng ảnh nào trên tập kiểm thử. Recall của lớp khác trên tập kiểm thử chỉ đạt 5,8\% và chưa chọn được ngưỡng từ chối. Bảng LR mới được kiểm tra chéo trên cùng một nguồn ảnh, chưa được đánh giá trên dữ liệu độc lập.
+Khoảng 93\% ảnh huấn luyện được chụp trong phòng thí nghiệm hoặc đặt trên giấy trắng, và chưa có ảnh thu thập tại Lâm Đồng. Kết quả trên ảnh ngoài thực tế còn thấp, trong đó đốm lá vi khuẩn không được nhận diện đúng ảnh nào trên tập kiểm thử. Recall của lớp khác trên tập kiểm thử chỉ đạt 5,8\% và chưa chọn được ngưỡng từ chối. Bảng LR mới được kiểm tra chéo trên cùng một nguồn ảnh, chưa được đánh giá trên dữ liệu độc lập. Hệ thống chỉ nhận đúng 64,5\% ảnh lá khỏe. Bản đồ Grad-CAM có độ phân giải thấp và tập dữ liệu chưa có nhãn vị trí vết bệnh nên chưa kiểm tra được mô hình có nhìn đúng vết bệnh hay không.
 
 Mô hình lập lịch mới dừng ở mức thiết kế nên chưa có số liệu về chất lượng lịch và thời gian giải.
 
