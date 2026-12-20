@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import vi from '../../locales/vi.json';
+import { ApiError } from '../../shared/api/http';
 import { StateNotice } from '../../shared/components/StateNotice';
 import {
   formatDateTime,
   formatEvidenceSource,
+  formatImageEvidenceLevel,
   formatHazardType,
   formatMissingReason,
   formatRiskLevel,
@@ -19,6 +21,7 @@ import {
   type FarmRiskSummary,
   fetchFarmRiskSummary,
   fetchRiskAssessment,
+  runAllRiskAssessments,
 } from './api';
 
 type RiskPageProps = {
@@ -96,6 +99,13 @@ export function RiskPage({ csrfToken, farmId, timezone }: RiskPageProps) {
     refetchInterval: 60_000,
   });
   const summary: FarmRiskSummary | null = summaryQuery.data ?? null;
+  const runAllMutation = useMutation({
+    mutationFn: () => runAllRiskAssessments(farmId, zoneFilter || null, csrfToken),
+    onSuccess: () => {
+      setSelectedRowId(null);
+      void summaryQuery.refetch();
+    },
+  });
   const loading = Boolean(farmId) && summaryQuery.isPending;
   const error = zonesQuery.isError || summaryQuery.isError ? vi.dataRisk.loadError : '';
   const loadSummary = () => summaryQuery.refetch();
@@ -189,7 +199,8 @@ export function RiskPage({ csrfToken, farmId, timezone }: RiskPageProps) {
     [vi.riskPage.environmentBaseline, trace.priorP0],
     [vi.riskPage.imageUsed, trace.imageUsed === true ? vi.common.yes : vi.common.no],
     [vi.riskPage.imageProbability, trace.imageProb ?? trace.candidateImageProb],
-    [vi.riskPage.imageEvidence, trace.evidenceLevel],
+    [vi.riskPage.imageEvidence, trace.evidenceLevel == null
+      ? null : formatImageEvidenceLevel(trace.evidenceLevel)],
     [vi.riskPage.likelihoodRatio, trace.lr],
   ] : [];
 
@@ -201,7 +212,11 @@ export function RiskPage({ csrfToken, farmId, timezone }: RiskPageProps) {
             aria-label={vi.riskPage.filterZone}
             className="vf-toolbar-select"
             value={zoneFilter}
-            onChange={(e) => setZoneFilter(e.target.value)}
+            disabled={runAllMutation.isPending}
+            onChange={(e) => {
+              setZoneFilter(e.target.value);
+              runAllMutation.reset();
+            }}
           >
             <option value="">{vi.riskPage.allZones}</option>
             {zones.map((z) => (
@@ -283,8 +298,43 @@ export function RiskPage({ csrfToken, farmId, timezone }: RiskPageProps) {
               <path d="M8 16H3v5" />
             </svg>
           </button>
+          <button
+            type="button"
+            className="vf-btn vf-btn--primary vf-btn--compact"
+            disabled={!farmId || runAllMutation.isPending}
+            title={zoneFilter ? vi.riskPage.runScopeZone : vi.riskPage.runScopeFarm}
+            onClick={() => runAllMutation.mutate()}
+          >
+            {runAllMutation.isPending ? vi.riskPage.running : vi.riskPage.runNow}
+          </button>
         </div>
       </div>
+
+      <p className="vf-muted-text vf-risk-run-scope">
+        {zoneFilter ? vi.riskPage.runScopeZone : vi.riskPage.runScopeFarm}
+      </p>
+      {runAllMutation.isError && (
+        <StateNotice kind="error" message={runAllMutation.error instanceof ApiError
+          && runAllMutation.error.status === 409
+          ? vi.riskPage.runNoActiveCycle : vi.riskPage.runError} />
+      )}
+      {runAllMutation.data && (
+        <div className="vf-risk-run-result" role="status">
+          {vi.riskPage.runDone} {runAllMutation.data.results.length} {vi.riskPage.runResults}
+          {' '}{vi.common.separator}{' '}{runAllMutation.data.results.filter((result) => result.status === 'INSUFFICIENT_DATA').length}{' '}{vi.riskPage.runInsufficient}
+          {' '}{vi.common.separator}{' '}{runAllMutation.data.results.filter((result) => result.status === 'FAILED').length}{' '}{vi.riskPage.runFailed}
+          {runAllMutation.data.results.some((result) => result.status === 'FAILED') && (
+            <ul>
+              {runAllMutation.data.results.filter((result) => result.status === 'FAILED').map((result) => (
+                <li key={`${result.cycleId}-${result.hazardType}`}>
+                  {zones.find((zone) => zone.id === result.zoneId)?.name ?? result.zoneId}
+                  {' '}{vi.common.separator}{' '}{formatHazardType(result.hazardType)}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       {error && <StateNotice kind="error" message={error} />}
       {loading && !summary && <StateNotice kind="loading" message={vi.common.loading} />}

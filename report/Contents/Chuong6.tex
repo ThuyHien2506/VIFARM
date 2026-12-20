@@ -90,10 +90,10 @@ Trong giai đoạn này, Core Service gồm năm module, được tóm tắt t�
 \textbf{Module} & \textbf{Chức năng} & \textbf{API tiêu biểu} \\
 \hline
 \texttt{auth} & Đăng nhập theo phiên, bảo vệ CSRF, thông tin người dùng hiện tại & \texttt{POST /login}, \texttt{GET /me} \\ \hline
-\texttt{farm} & Trang trại, khu vực canh tác, vụ trồng; tổng quan và tóm tắt rủi ro của trang trại & \texttt{/farms}, \texttt{/farms/\{id\}/zones}, \texttt{/zones/\{id\}/cycles}, \texttt{/farms/\{id\}/risk-summary} \\ \hline
+\texttt{farm} & Trang trại, khu vực canh tác, vụ trồng và tổng quan trang trại & \texttt{/farms}, \texttt{/farms/\{id\}/zones}, \texttt{/zones/\{id\}/cycles} \\ \hline
 \texttt{telemetry} & Nhận quan trắc qua MQTT, kiểm tra hợp lệ, ghi nhận lỗi tiếp nhận; kênh cảm biến, tầng đất; nhận ảnh lá & \texttt{/zones/\{id\}/observations}, \texttt{/sensor-channels}, \texttt{/soil-layers} \\ \hline
 \texttt{weather} & Đồng bộ dự báo Open-Meteo theo tọa độ trang trại; tra cứu lịch sử và phân trang dữ liệu thời tiết & \texttt{/zones/\{id\}/weather}, \texttt{/zones/\{id\}/weather/sync} \\ \hline
-\texttt{risk} & Đánh giá sáu mối nguy thuộc ba nhóm bệnh hại, thiếu nước và stress nhiệt; lưu kết quả và căn cứ giải thích & \texttt{/cycles/\{id\}/assessments}, \texttt{/assessments/\{id\}} \\ \hline
+\texttt{risk} & Đánh giá sáu mối nguy thuộc ba nhóm bệnh hại, thiếu nước và stress nhiệt; lưu kết quả và căn cứ giải thích & \texttt{/cycles/\{id\}/assessments}, \texttt{/farms/\{id\}/risk-summary} \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -101,7 +101,7 @@ Module \texttt{telemetry} nhận thông điệp quan trắc từ Mosquitto, chu�
 
 Module \texttt{risk} hiện thực ba bộ đánh giá theo thiết kế tại Mục~\ref{sec:vf-risk-design}: bệnh hại (\texttt{DiseaseRiskCalculator}), thiếu nước (\texttt{WaterDeficitCalculator}) và stress nhiệt (\texttt{HeatStressCalculator}), tương ứng với sáu mối nguy trong phạm vi nghiên cứu. Kết quả đánh giá được lưu cùng các chỉ số $H$, $I$, $R$, phiên bản ma trận hậu quả và căn cứ tính toán. Với ba bệnh sử dụng DSV/SV, hệ thống lưu điểm của từng kỳ 24 giờ, tổng điểm trong bảy kỳ gần nhất và tổng điểm từ đầu vụ khi dữ liệu đầy đủ.
 
-Khi thiếu dữ liệu môi trường, bằng chứng ảnh hợp lệ vẫn được lưu để phục vụ tra cứu và xác minh. Trường hợp thiếu đầu vào hoặc thiếu mức $I$ tương ứng trong ma trận hậu quả, hệ thống ghi nhận trạng thái \textit{Chưa đủ dữ liệu} thay vì sử dụng giá trị thay thế. Trong giai đoạn này, việc đánh giá được thực hiện theo yêu cầu với ma trận hậu quả mẫu bao phủ đầy đủ các mối nguy.
+Khi thiếu dữ liệu môi trường, bằng chứng ảnh hợp lệ vẫn được lưu để phục vụ tra cứu và xác minh. Trường hợp thiếu đầu vào hoặc thiếu mức $I$ tương ứng trong ma trận hậu quả, hệ thống ghi nhận trạng thái \textit{Chưa đủ dữ liệu} thay vì sử dụng giá trị thay thế. Người quản lý có thể yêu cầu đánh giá đồng loạt sáu mối nguy cho một khu vực hoặc các vụ trồng đang hoạt động trong trang trại; kết quả được lưu riêng theo từng mối nguy. Các lượt đánh giá hiện sử dụng ma trận hậu quả mẫu.
 
 Các thành phần Rule Engine, tính điểm ưu tiên, lập lịch và tái lập lịch, phê duyệt, truy vết đề xuất và kế hoạch, cùng chức năng What-if đã được thiết kế tại Mục~\ref{sec:vf-models} và Mục~\ref{sec:vf-operation-design}. Lược đồ dữ liệu tương ứng đã được xây dựng làm nền tảng cho việc hiện thực trong giai đoạn Đồ án tốt nghiệp.
 
@@ -124,16 +124,16 @@ Mã nguồn phần ảnh gồm các tệp cấu hình và các script cho từng
 \texttt{measure\_lr.py} & Tìm nhiệt độ $T$, tính ECE và bảng LR từ logits đã lưu. \\ \hline
 \texttt{bench\_infer.py} & Đo thời gian tiền xử lý và suy luận từng ảnh. \\ \hline
 \texttt{dataset.py} & Đọc ảnh và các phép tiền xử lý dùng chung cho huấn luyện, đánh giá và suy luận. \\ \hline
-\texttt{predict.py} & Nạp mô hình và tệp hiệu chỉnh, tiền xử lý một ảnh, trả xác suất đã hiệu chỉnh và mức bằng chứng của bốn bệnh dùng ảnh. \\ \hline
+\texttt{predict.py} & Nạp mô hình và tệp hiệu chỉnh, tiền xử lý một ảnh, trả xác suất đã hiệu chỉnh và mức bằng chứng ảnh cho bốn lớp bệnh. \\ \hline
 \texttt{serve.py} & API FastAPI của AI Service, gồm \texttt{/health} và \texttt{/predict}. \\ \hline
 \end{tabularx}
 \end{table}
 
 Tệp mô hình lưu trọng số cùng tên kiến trúc, danh sách lớp, kích thước ảnh và thông số chuẩn hóa. Nhờ đó bước suy luận dựng lại được mô hình và tiền xử lý ảnh giống lúc đánh giá: thu nhỏ cạnh ngắn về 288 điểm ảnh và nén lại dạng JPEG chất lượng 92 như bước chuẩn bị dữ liệu, sau đó thu nhỏ về 256 điểm ảnh, cắt giữa về $224\times224$ rồi chuẩn hóa. Mô hình ConvNeXt-Base được lưu ở độ chính xác 16 bit để giảm dung lượng. Logits trên các tập đánh giá cũng được lưu lại để hiệu chỉnh và phân tích mà không cần chạy lại mô hình.
 
-API phân tích ảnh được viết bằng FastAPI trong \texttt{serve.py}. Khi khởi động, dịch vụ nạp tệp trọng số 16 bit và tệp hiệu chỉnh chứa nhiệt độ $T$, hai ngưỡng mức bằng chứng và bảng LR. Điểm cuối \texttt{/health} trả trạng thái nạp mô hình và phiên bản mô hình. Điểm cuối \texttt{/predict} nhận một ảnh và trả nhãn dự đoán, độ tin cậy, xác suất đã hiệu chỉnh của mười lớp, mức bằng chứng của bốn bệnh dùng ảnh và phiên bản mô hình; ảnh rỗng hoặc không đọc được trả mã lỗi 400. API dùng chung \texttt{predict.py} nên tiền xử lý giống lúc đánh giá. Trên 18 ảnh của tập kiểm thử, xác suất trả về qua API lệch tối đa 0,0011 so với xác suất tính từ logits đã lưu. Chế độ giả lập chỉ hoạt động khi được bật trong môi trường phát triển và gắn hậu tố \texttt{dev-fallback} vào phiên bản mô hình.
+API phân tích ảnh được viết bằng FastAPI trong \texttt{serve.py}. Khi khởi động, dịch vụ nạp tệp trọng số 16 bit và tệp hiệu chỉnh chứa nhiệt độ $T$, hai ngưỡng mức bằng chứng và bảng LR. Điểm cuối \texttt{/health} trả trạng thái nạp mô hình và phiên bản mô hình. Điểm cuối \texttt{/predict} nhận một ảnh và trả nhãn dự đoán, độ tin cậy, xác suất đã hiệu chỉnh của mười lớp, mức bằng chứng ảnh cho bốn lớp bệnh và phiên bản mô hình; ảnh rỗng hoặc không đọc được trả mã lỗi 400. API dùng chung \texttt{predict.py} nên tiền xử lý giống lúc đánh giá. Trên 18 ảnh của tập kiểm thử, xác suất trả về qua API lệch tối đa 0,0011 so với xác suất tính từ logits đã lưu. Chế độ giả lập chỉ hoạt động khi được bật trong môi trường phát triển và gắn hậu tố \texttt{dev-fallback} vào phiên bản mô hình.
 
-Core Service gọi \texttt{/predict} theo địa chỉ cấu hình trong biến môi trường \texttt{VIFARM\_AI\_URL} khi một ảnh lá được tải lên, rồi lưu nhãn, độ tin cậy, xác suất các lớp và phiên bản mô hình cùng ảnh. Nếu AI Service không phản hồi hoặc trả kết quả giả lập, Core Service báo lỗi và không lưu kết quả ấy như một lần suy luận của mô hình. Khi đánh giá rủi ro bệnh, Core Service lấy xác suất của lớp tương ứng để xác định mức bằng chứng và tra LR.
+Core Service gọi \texttt{/predict} theo địa chỉ cấu hình trong biến môi trường \texttt{VIFARM\_AI\_URL} khi một ảnh lá được tải lên, rồi lưu nhãn, độ tin cậy, xác suất các lớp và phiên bản mô hình cùng ảnh. Nếu AI Service không phản hồi hoặc trả kết quả giả lập, Core Service báo lỗi và không lưu kết quả ấy như một lần suy luận của mô hình. Khi đánh giá ba bệnh có nhánh dung hợp ảnh, Core Service lấy xác suất của lớp tương ứng để xác định mức bằng chứng và tra LR.
 
 AI Service được đóng gói bằng Dockerfile riêng, dùng Python 3.12 và PyTorch bản CPU, và được khai báo thành dịch vụ \texttt{ai} trong Docker Compose cùng PostgreSQL và Core Service. Tệp trọng số không đưa vào kho mã do dung lượng lớn, mà được gắn vào container từ thư mục \texttt{models} ở chế độ chỉ đọc. Luồng tải ảnh qua Core Service, suy luận bằng mô hình đã nạp và đọc lại kết quả đã được kiểm tra trong môi trường Docker.
 
@@ -157,7 +157,7 @@ Các bảng dữ liệu phục vụ giữ chỗ, giải phóng và ghi nhận ti
 
     \item \textbf{Tổng quan:} hiển thị thông tin canh tác, tình trạng chung của trang trại và kết quả đánh giá rủi ro theo khu vực.
 
-    \item \textbf{Rủi ro:} hiển thị kết quả đánh giá theo khu vực và mối nguy, hỗ trợ thực hiện đánh giá theo yêu cầu và tra cứu chi tiết căn cứ tính toán, bằng chứng ảnh, các chỉ số $H$, $I$, $R$, thông tin phiên bản và nguyên nhân thiếu dữ liệu.
+    \item \textbf{Rủi ro:} hiển thị kết quả theo khu vực và mối nguy, cho phép đánh giá lại đồng loạt sáu mối nguy theo phạm vi đã chọn và tra cứu căn cứ tính toán, bằng chứng ảnh, các chỉ số $H$, $I$, $R$, thông tin phiên bản và nguyên nhân thiếu dữ liệu.
 
     \item \textbf{Dữ liệu quan trắc:} hiển thị số đo tại ruộng, dự báo thời tiết và kết quả phân tích ảnh lá. Dữ liệu quan trắc được làm mới định kỳ để phản ánh các số đo mới được tiếp nhận.
 \end{itemize}
@@ -262,7 +262,7 @@ Bảng~\ref{tab:test-cases} trình bày một số ca kiểm thử tiêu biểu 
 2 & Thiếu cảm biến độ ẩm đất tầng sâu: không coi độ ẩm tầng đó bằng không khi tính thiếu nước. & Đạt \\ \hline
 3 & Đốm lá vi khuẩn thiếu số đo mưa trong một số giờ: không coi lượng mưa thiếu bằng không. & Đạt \\ \hline
 4 & Có nhiều ảnh lá: chọn ảnh có bằng chứng mạnh nhất và tương thích với bệnh, không chọn ảnh mới nhất; giữ ảnh hợp lệ để kiểm tra khi thiếu môi trường. & Đạt \\ \hline
-5 & Ghi nhận một lần tưới: rủi ro thiếu nước giảm ở lần đánh giá sau. & Đạt \\ \hline
+5 & Số đo độ ẩm đất tăng theo kịch bản sau tưới: chỉ số thiếu nước giảm ở lần đánh giá sau. & Đạt \\ \hline
 6 & Ước lượng thời gian lá ướt từ độ ẩm tại ruộng và ưu tiên số đo trực tiếp khi có. & Đạt \\ \hline
 7 & Thông điệp sai đơn vị, độ ẩm ngoài khoảng, thời điểm trong tương lai hoặc nguồn chưa đăng ký: bị từ chối trước khi lưu và được ghi nhận lỗi. & Đạt \\ \hline
 8 & Thông điệp gửi lặp: không tạo bản ghi lỗi hay quan trắc trùng. & Đạt \\ \hline
@@ -350,7 +350,7 @@ NFR-08, 11 & Bảo mật dữ liệu, khả năng sử dụng & Cần ứng dụ
 
 \subsubsection{Tổng hợp kết quả kiểm thử}
 
-Bảng~\ref{tab:test-summary} tổng hợp kết quả kiểm thử tự động của Core Service và IoT Gateway. Cả 38 ca hiện có đều đạt; kết quả kiểm thử tích hợp nêu trên được trình bày riêng.
+Bảng~\ref{tab:test-summary} tổng hợp kết quả kiểm thử tự động của Core Service và IoT Gateway. Cả 40 ca hiện có đều đạt; kết quả kiểm thử tích hợp nêu trên được trình bày riêng.
 
 \begin{table}[H]
 \centering\small
@@ -360,13 +360,13 @@ Bảng~\ref{tab:test-summary} tổng hợp kết quả kiểm thử tự động
 \hline
 \textbf{Nhóm kiểm thử} & \textbf{Số ca} & \textbf{Đạt} & \textbf{Không đạt} \\
 \hline
-Đánh giá rủi ro (bệnh hại, thiếu nước, stress nhiệt) & 17 & 17 & 0 \\ \hline
+Đánh giá rủi ro (bệnh hại, thiếu nước, stress nhiệt) & 19 & 19 & 0 \\ \hline
 Hợp đồng dữ liệu quan trắc & 9 & 9 & 0 \\ \hline
 Đọc dự báo và tọa độ trang trại & 3 & 3 & 0 \\ \hline
 Ranh giới module Core Service & 1 & 1 & 0 \\ \hline
 Chuyển đổi kịch bản của IoT Gateway & 8 & 8 & 0 \\
 \hline
-\textbf{Tổng} & \textbf{38} & \textbf{38} & \textbf{0} \\ \hline
+\textbf{Tổng} & \textbf{40} & \textbf{40} & \textbf{0} \\ \hline
 
 \end{tabularx}
 \end{table}

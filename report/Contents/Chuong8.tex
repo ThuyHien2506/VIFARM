@@ -16,7 +16,7 @@ Nhận diện và đánh giá rủi ro & So sánh 20 kiến trúc, lựa chọn 
 Tri thức nghiệp vụ có thể cấu hình & Thiết kế Rule Engine theo ECA/DMN, cơ chế quản lý phiên bản luật và lược đồ dữ liệu tương ứng & Đã thiết kế \\ \hline
 Ưu tiên và lập lịch dưới ràng buộc nguồn lực & Thiết kế phương pháp AHP, SAW, mức khẩn cấp theo cửa sổ thời gian, mô hình lập lịch và tái lập lịch CP-SAT & Đã thiết kế \\ \hline
 Giải thích và phân tích phương án & Hiện thực giải thích kết quả đánh giá rủi ro; thiết kế truy vết đề xuất, kế hoạch và phân tích What-if & Một phần \\ \hline
-Đánh giá chất lượng hệ thống & Đánh giá mô hình ảnh, LR và độ nhạy của tham số; 38 ca kiểm thử tự động đều đạt; xây dựng 19 kịch bản dữ liệu môi trường & Một phần \\ \hline
+Đánh giá chất lượng hệ thống & Đánh giá mô hình ảnh, LR và độ nhạy của tham số; 40 ca kiểm thử tự động đều đạt; xây dựng 19 kịch bản dữ liệu môi trường & Một phần \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -42,7 +42,9 @@ Dữ liệu quan trắc từ cảm biến và một phần dữ liệu vận hà
 
 Kết quả trên ảnh ngoài thực tế còn hạn chế. Mô hình chưa nhận diện đúng ảnh đốm lá vi khuẩn nào trên tập kiểm thử; Recall của lớp khác chỉ đạt 5,8\% và chưa xác định được ngưỡng từ chối phù hợp. Hệ thống chỉ nhận diện đúng 64,5\% ảnh lá khỏe. Bảng LR mới được kiểm chứng chéo trên cùng một nguồn ảnh, chưa được đánh giá trên dữ liệu độc lập.
 
-Bên cạnh đó, bản đồ Grad-CAM có độ phân giải thấp và tập dữ liệu chưa có nhãn vị trí vết bệnh, nên chưa đủ cơ sở để xác nhận mô hình tập trung chính xác vào các vùng tổn thương trên lá. Các tham số dung hợp dữ liệu và chỉ số mối nguy cũng cần được đánh giá thêm trong điều kiện canh tác thực tế.
+Bên cạnh đó, bản đồ Grad-CAM có độ phân giải thấp và tập dữ liệu chưa có nhãn vị trí vết bệnh, nên chưa đủ cơ sở để xác nhận mô hình tập trung chính xác vào các vùng tổn thương trên lá. Các tham số dung hợp dữ liệu và chỉ số mối nguy cũng cần được đánh giá thêm trong điều kiện
+canh tác thực tế.
+
 Về phạm vi hiện thực, hệ thống đã hỗ trợ đánh giá và giải thích rủi ro theo yêu cầu với ma trận hậu quả mẫu. Cơ chế kích hoạt đánh giá định kỳ và giao diện cấu hình ma trận hậu quả sẽ được bổ sung cùng các chức năng quản lý và cấu hình nghiệp vụ. Việc tiếp nhận ảnh lá hiện được thực hiện qua API của Core Service, chưa tích hợp với ứng dụng Mobile.
 
 Các thành phần Rule Engine, tính điểm ưu tiên, lập lịch, tái lập lịch, phê duyệt, truy vết đề xuất và kế hoạch, cùng chức năng What-if và ứng dụng Mobile mới hoàn thành ở mức thiết kế. Vì vậy, chưa có số liệu thực nghiệm về chất lượng đề xuất, chất lượng lịch, thời gian giải và hiệu quả phân bổ nguồn lực. Các yêu cầu phi chức năng liên quan đến hiệu năng xử lý luật, lập lịch, tính toàn vẹn giao dịch và nhật ký hệ thống cũng cần được kiểm chứng trong giai đoạn tiếp theo.
@@ -129,7 +131,8 @@ Web và Mobile hỗ trợ quy trình từ quản lý, cấu hình nghiệp vụ,
 
 Hình~\ref{fig:datn-gantt} trình bày kế hoạch thực hiện trong giai đoạn Đồ án tốt nghiệp. Các công việc được bố trí theo quan hệ phụ thuộc giữa các thành phần, ưu tiên hoàn thành luồng hỗ trợ ra quyết định chính trước mốc đánh giá giữa kỳ. Giai đoạn tiếp theo tập trung hoàn thiện nghiệp vụ vận hành, tái lập lịch, truy vết quyết định, What-if, tích hợp ứng dụng Mobile và thực nghiệm đánh giá hệ thống.
 
-Kế hoạch bám theo các mốc của Khoa gồm chấm giữa kỳ ở tuần 9, nộp báo cáo ở tuần 16 và bảo vệ ở tuần 17. Tuần 8 và tuần 15 được dành làm thời gian dự phòng trước hai mốc chấm giữa kỳ và nộp báo cáo. Các công việc trên đường găng được đánh dấu màu đỏ và được ưu tiên hoàn thành đúng hạn.
+Kế hoạch bám theo các mốc của Khoa gồm chấm giữa kỳ ở tuần 9, nộp báo cáo ở tuần 16 và bảo vệ ở tuần 17. Tuần 8 và tuần 15 được dành làm thời gian dự phòng trước hai mốc chấm giữa kỳ và nộp báo cáo. Các công việc trọng yếu và quan hệ phụ thuộc được
+đánh dấu màu đỏ nhằm hỗ trợ theo dõi tiến độ và ưu tiên phân bổ thời gian thực hiện.
 
 \begin{figure}[H]
     \centering

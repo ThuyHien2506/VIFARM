@@ -103,11 +103,7 @@ export function formatEvidenceSource(sourceKey: string): string {
 
 export function formatImageEvidenceLevel(level: unknown): string {
   if (typeof level !== 'string') return vi.common.noData;
-  const labels: Record<string, string> = {
-    CLEAR: 'Rõ',
-    SUSPECT: 'Nghi ngờ',
-    NONE: 'Không có dấu hiệu',
-  };
+  const labels = vi.riskPage.imageEvidenceLevels as Record<string, string>;
   return labels[level] ?? level;
 }
 

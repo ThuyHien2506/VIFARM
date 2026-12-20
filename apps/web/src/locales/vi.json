@@ -114,6 +114,12 @@
     "runInsufficient": "chưa đủ dữ liệu",
     "runFailed": "xử lý lỗi",
     "runError": "Không chạy được lượt đánh giá. Hãy kiểm tra kết nối Core và vụ trồng đang hoạt động.",
+    "runNoActiveCycle": "Phạm vi đã chọn chưa có vụ trồng đang hoạt động để đánh giá.",
+    "imageEvidenceLevels": {
+      "CLEAR": "Rõ",
+      "SUSPECT": "Nghi ngờ",
+      "NONE": "Không có dấu hiệu"
+    },
     "filterZone": "Lọc theo khu vực",
     "allZones": "Tất cả khu vực",
     "filterHazard": "Lọc theo mối nguy",

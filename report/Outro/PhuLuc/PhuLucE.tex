@@ -3,14 +3,17 @@
 
 Bảng~\ref{tab:vf-hazard-parameters} phân biệt giá trị tham chiếu từ tài liệu, giá trị khởi tạo của thiết kế và tham số chưa xác lập. Công thức, cửa sổ và ngưỡng đánh giá thuộc phiên bản mô hình do hệ thống quản lý; Người quản lý cấu hình luật sinh việc, không sửa tham số mô hình trong phạm vi hiện thực này. Mỗi kết quả đánh giá lưu phiên bản và tham số đã dùng để truy vết. Giá trị tham chiếu về nông học được sử dụng đúng với đại lượng và điều kiện đo tương ứng.
 
-\begin{table}[H]
-\centering\small
-\caption{Tham số tham chiếu và trạng thái cấu hình đánh giá mối nguy}
-\label{tab:vf-hazard-parameters}
-\begin{tabularx}{\textwidth}{|p{0.21\textwidth}|X|X|}
+\begingroup\small
+\begin{longtable}{|p{0.20\textwidth}|p{0.28\textwidth}|p{0.42\textwidth}|}
+\caption{Tham số tham chiếu và trạng thái cấu hình đánh giá mối nguy}\label{tab:vf-hazard-parameters} \\
 \hline
 \textbf{Nhóm} & \textbf{Tham số và ý nghĩa} & \textbf{Giá trị hoặc trạng thái} \\
 \hline
+\endfirsthead
+\hline
+\textbf{Nhóm} & \textbf{Tham số và ý nghĩa} & \textbf{Giá trị hoặc trạng thái} \\
+\hline
+\endhead
 Bệnh hại dùng DSV/SV & Tổng của bảy kỳ 24 giờ ($S_7$). & 0--10: Thấp; 11--17: Trung bình; 18--28: Cao. Thiếu một kỳ thì chưa phân mức; phun không đặt lại $S_7$. \\ \hline
 Đốm lá vi khuẩn & Khoảng lá ướt liên tục dài nhất và nhiệt độ trung bình trong 48 giờ gần nhất. & Cao: $\geq24$ giờ ở $24$--$30^\circ\mathrm{C}$; Trung bình: $\geq6$ giờ ở $20$--$30^\circ\mathrm{C}$ nhưng chưa đạt Cao; còn lại: Thấp khi đủ dữ liệu. $H$ theo ba mức: $0{,}15/0{,}50/0{,}85$. \\ \hline
 Ước lượng lá ướt & Dùng RH quan trắc tại khu vực khi thiếu số đo lá ướt theo giờ. & RH $\geq90\%$: 60 phút ướt; RH thấp hơn: 0 phút. Ưu tiên số đo trực tiếp và ghi phương pháp đã dùng. \\ \hline
@@ -19,10 +22,8 @@ Dung hợp Bayes--LR & Điểm khởi tạo theo mức môi trường, hai ngư�
 Thiếu nước & $\theta_{\mathrm{FC}}$, $\theta_{\mathrm{WP}}$, $Z_r(d)$ và $p$ của mô hình FAO-56. & Bộ tham số mặc định và giới hạn sử dụng trình bày tại Bảng~\ref{tab:vf-water-parameters}. \\ \hline
 Stress nhiệt & Ngưỡng nóng $T_{\mathrm{high}}$, ngưỡng lạnh $T_{\mathrm{low}}$, cửa sổ tích lũy $W$ và các mốc chuẩn hóa theo nhánh. & $T_{\mathrm{high}}=35^\circ\mathrm{C}$, $T_{\mathrm{low}}=15^\circ\mathrm{C}$ tham chiếu quy trình Lâm Đồng; $W=72\,\mathrm{h}$ là cấu hình khởi tạo có tham khảo nghiên cứu về đợt nóng kéo dài ba ngày trên cà chua ngoài trời \cite{campillo2025}. Các mốc chuẩn hóa được cấu hình theo nhánh và cửa sổ tích lũy. \\ \hline
 Hậu quả và cảnh báo & Ma trận $I$ theo mối nguy và giai đoạn sinh trưởng, ngưỡng phân mức $R$. & Dữ liệu mẫu hiện dùng $I=0{,}50/0{,}70/0{,}90/0{,}65$ tương ứng bốn giai đoạn cho các mối nguy đã hỗ trợ. $R<0{,}30$: Thấp; $0{,}30\leq R<0{,}70$: Trung bình; $R\geq0{,}70$: Cao. Ma trận có phiên bản và được thiết kế cho Người quản lý điều chỉnh; các số mẫu không phải tỷ lệ thiệt hại đo tại ruộng. \\ \hline
-
-\end{tabularx}
-\end{table}
-
+\end{longtable}
+\endgroup
 
 \textbf{Tham số và dữ liệu đánh giá thiếu nước}
 \label{app:vf-water-parameters}
@@ -43,7 +44,6 @@ $p$ & $0{,}40$ & FAO-56, Bảng 22, cho cà chua khi $ET_c\approx5\,\mathrm{mm/d
 $Z_{r,\max}$ & $0{,}80\,\mathrm{m}$ & Giá trị khởi tạo mô phỏng, nằm trong khoảng $0{,}7$--$1{,}5\,\mathrm{m}$ của độ sâu rễ tối đa tham khảo cho cà chua theo FAO-56 \cite{allen1998}. \\ \hline
 $Z_r(d)$ & $0{,}20\,\mathrm{m}$ đến ngày 15; tăng tuyến tính đến $0{,}80\,\mathrm{m}$ ở ngày 55. & Lịch phát triển rễ giả định của nhóm, tính từ ngày chuyển cây ra ruộng ($d=0$); không phải số đo tại Đơn Dương hoặc quy định của tỉnh. \\ \hline
 $\theta_v(t)$ & Không có giá trị mặc định cho đánh giá thực tế. & Độ ẩm thể tích đo tại thời điểm $t$, kèm độ sâu cảm biến, tầng đại diện và trạng thái chất lượng. \\ \hline
-
 \end{tabularx}
 \end{table}
 
