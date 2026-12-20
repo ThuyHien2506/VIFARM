@@ -196,7 +196,7 @@ Mẫu ngoài phân phối (OOD) là mẫu không phù hợp với phân phối d
 \begin{equation}
 \text{MSP}(x) = \max_{1 \le k \le K} p_k(x)
 \end{equation}
-Giá trị MSP thấp có thể là căn cứ sàng lọc hoặc từ chối dự đoán. Tuy nhiên, mô hình vẫn có thể dự đoán với độ tin cậy cao đối với mẫu ngoài phân phối, nên MSP không bảo đảm phát hiện đầy đủ. Một lớp ``khác'' được học có giám sát cũng không thay thế hoàn toàn cơ chế OOD.
+Giá trị MSP thấp có thể là căn cứ sàng lọc hoặc từ chối dự đoán. Tuy nhiên, mô hình vẫn có thể dự đoán với độ tin cậy cao đối với mẫu ngoài phân phối, nên MSP không bảo đảm phát hiện đầy đủ. Một lớp riêng cho ảnh không thuộc các bệnh đã biết, được học có giám sát, cũng không thay thế hoàn toàn cơ chế OOD.
 
 Mohanty và cộng sự \cite{mohanty2016} báo cáo độ chính xác 99,35\% trên tập kiểm tra cùng nguồn PlantVillage nhưng chỉ khoảng 31\% trên ảnh từ nguồn khác. Kết quả này minh họa vấn đề thay đổi phân phối dữ liệu: hiệu năng trên ảnh chụp có kiểm soát không bảo đảm khả năng tổng quát hóa trên ảnh ngoài ruộng.
 
@@ -243,7 +243,7 @@ Khi $E$ là bằng chứng môi trường và $m$ là bằng chứng hình ảnh
 \end{equation}
 Nếu ảnh và môi trường độc lập có điều kiện theo từng trạng thái bệnh, tỷ số cuối có thể thay bằng $\text{LR}(m)$. Giả định này có thể bị vi phạm do môi trường ảnh hưởng đến biểu hiện triệu chứng và chất lượng ảnh. LR ước lượng cũng cần phù hợp với quần thể và đơn vị quan sát đang xét.
 
-Việc chuẩn hóa chỉ số thuận lợi môi trường về $[0, 1]$ không mặc nhiên tạo ra xác suất tiên nghiệm. Khi giá trị đầu vào được quy ước nhưng chưa kiểm chứng về ý nghĩa xác suất, đầu ra của hàm dung hợp lấy cảm hứng từ Bayes cần được diễn giải là chỉ số mối nguy tích hợp, không phải xác suất nhiễm bệnh thực tế. Phương pháp ánh xạ, cấu hình và dung hợp cụ thể được trình bày tại Mục~\ref{sec:vf-risk-design}.
+Việc chuẩn hóa chỉ số thuận lợi môi trường về $[0, 1]$ không mặc nhiên tạo ra xác suất tiên nghiệm. Khi giá trị đầu vào được quy ước nhưng chưa kiểm chứng về ý nghĩa xác suất, đầu ra của hàm dung hợp lấy cảm hứng từ Bayes cần được diễn giải là chỉ số mối nguy tích hợp, không phải xác suất nhiễm bệnh thực tế.
 
 \subsubsection{Các chỉ số đánh giá hiệu năng mô hình}
 \label{sec:th-metrics}
@@ -286,7 +286,7 @@ Trong đó $a$ và $c$ là số mẫu rơi vào mức đang xét trong hai nhóm
 &\quad \exp\big(\ln \text{LR} + 1{,}96 \cdot \text{SE}(\ln \text{LR})\big) \Big]
 \end{aligned}
 \end{equation}
-Công thức sai số chuẩn trên là kết quả xấp xỉ delta từ phương sai nhị thức của hai tỷ lệ độc lập, không sử dụng trực tiếp khi $a = 0$ hoặc $c = 0$. Khi số đếm nhỏ hoặc bằng 0, cần lựa chọn phương pháp ước lượng khoảng phù hợp. Khi bảng đếm có ô bằng 0, đề tài cộng 0,5 vào mọi ô trước khi tính LR. Giá trị LR cần được diễn giải cùng khoảng tin cậy, kích thước mẫu và mức độ đại diện của dữ liệu; không có ngưỡng phổ quát bảo đảm hiệu quả trong mọi lĩnh vực. LR của bộ phân loại ảnh trong đề tài được ước lượng theo các công thức trên và trình bày tại Mục~\ref{sec:eval-risk}.
+Công thức sai số chuẩn trên là kết quả xấp xỉ delta từ phương sai nhị thức của hai tỷ lệ độc lập, không sử dụng trực tiếp khi $a = 0$ hoặc $c = 0$. Khi số đếm nhỏ hoặc bằng 0, cần lựa chọn phương pháp ước lượng khoảng phù hợp. Khi bảng đếm có ô bằng 0, đề tài cộng 0,5 vào mọi ô trước khi tính LR. Giá trị LR cần được diễn giải cùng khoảng tin cậy, kích thước mẫu và mức độ đại diện của dữ liệu; không có ngưỡng phổ quát bảo đảm hiệu quả trong mọi lĩnh vực. LR của bộ phân loại ảnh trong đề tài được ước lượng theo các công thức trên.
 
 \noindent\textbf{d) Chỉ số đánh giá dự báo xác suất}\par\nopagebreak
 Brier Score là thước đo sai lệch giữa xác suất dự báo và kết quả quan sát. Theo quy ước nhị phân thông dụng, phát triển từ Brier \cite{brier1950}:
@@ -440,15 +440,7 @@ việc thực hiện lặp hành động.
 
 Multi-Criteria Decision Making (MCDM) được dùng khi cần so sánh các phương án theo nhiều tiêu chí có thể mâu thuẫn nhau; kết quả có thể là một lựa chọn, một thứ hạng hoặc một cách phân nhóm phương án. Hwang và Yoon \cite{hwang1981} phân biệt ra quyết định đa mục tiêu (MODM) với ra quyết định đa thuộc tính (MADM). MODM xác định phương án thông qua biến quyết định, hàm mục tiêu và ràng buộc; MADM đánh giá một tập hữu hạn phương án theo nhiều tiêu chí.
 
-Gọi $A = \{a_1, \dots, a_m\}$ là tập phương án và $C = \{c_1, \dots, c_n\}$ là tập tiêu chí. Ma trận quyết định có dạng:
-\begin{equation}
-X = [x_{ij}]_{m \times n}, \qquad i = 1, \dots, m; \quad j = 1, \dots, n
-\end{equation}
-Trong đó $x_{ij}$ là giá trị đánh giá phương án $a_i$ theo tiêu chí $c_j$. Với các phương pháp sử dụng trọng số chuẩn hóa:
-\begin{equation}
-w = (w_1, \dots, w_n), \qquad w_j \ge 0, \quad \sum_{j=1}^{n} w_j = 1
-\end{equation}
-Kết quả của MCDM có thể là điểm tổng hợp, thứ hạng, quan hệ ưu trội hoặc tập phương án được đề xuất. Trong điều phối công việc, mức độ ưu tiên không trực tiếp xác định tính khả thi; các giới hạn về thời gian và nguồn lực cần được xem xét thông qua bài toán lập lịch.
+Kết quả của MCDM có thể là điểm tổng hợp, thứ hạng hoặc quan hệ ưu trội. Trong điều phối công việc, điểm ưu tiên không quyết định tính khả thi. Giới hạn về thời gian và nguồn lực được xét trong bài toán lập lịch.
 
 \subsubsubsection{Cơ sở đánh giá mức độ khẩn cấp trong điều độ công việc}
 
@@ -456,20 +448,20 @@ Mức độ khẩn cấp phản ánh áp lực thời gian đối với công vi
 \begin{equation}
 \text{ST}_i(t) = L_i - \max(t, E_i) - d_i
 \end{equation}
-Giá trị dương cho thấy công việc còn có thể trì hoãn theo điều kiện thời gian đang xét; giá trị bằng 0 nghĩa là cần bắt đầu ở thời điểm sớm nhất; giá trị âm cho thấy không thể đáp ứng thời hạn theo các điều kiện đó. Biểu thức này là dạng mở rộng trực tiếp của slack khi xét thời điểm sẵn sàng.
+Giá trị dương cho thấy công việc còn trì hoãn được. Giá trị âm cho thấy công việc không thể kịp thời hạn.
 
 Apparent Tardiness Cost (ATC) là luật điều độ kết hợp trọng số độ trễ, thời lượng xử lý và áp lực thời gian, phục vụ mục tiêu giảm tổng độ trễ có trọng số \cite{vepsalainen1987}. Một dạng phổ biến của chỉ số ATC cho tập công việc sẵn sàng tại thời điểm $t$ là:
 \begin{equation}
 I_i(t) = \frac{w_i}{d_i} \exp\left( -\frac{\max(L_i - d_i - t, 0)}{k \bar{d}} \right)
 \end{equation}
-Trong đó $w_i$ là trọng số độ trễ, $d_i > 0$ là thời lượng xử lý, $\bar{d} > 0$ là thời lượng xử lý trung bình của tập công việc xét, và $k > 0$ là tham số điều chỉnh. Thành phần hàm mũ tăng khi slack dương giảm và bão hòa ở 1 khi slack không dương. ATC cung cấp cơ sở tham khảo cho việc mô hình hóa áp lực thời gian; biến thể chỉ sử dụng thành phần hàm mũ hoặc thay đổi cách xác định slack không đồng nhất với luật ATC nguyên bản. Phương pháp tính mức khẩn cấp cụ thể của đề tài được trình bày tại Mục~\ref{sec:vf-urgency-design}.
+Trong đó $w_i$ là trọng số độ trễ, $\bar{d}$ là thời lượng trung bình của các công việc và $k$ là tham số điều chỉnh. Thành phần hàm mũ tăng khi thời gian dự trữ giảm và đạt 1 khi hết thời gian dự trữ.
 \subsubsubsection{Xác định trọng số tiêu chí bằng phương pháp AHP}
 
 Analytic Hierarchy Process (AHP) là phương pháp phân tích thứ bậc do Saaty đề xuất, sử dụng các phán đoán so sánh cặp để xác định mức độ quan trọng tương đối của các thành phần và kiểm tra mức độ nhất quán của các phán đoán \cite{saaty1980,saaty1990}.
 
 \textbf{Bước 1. Xây dựng cấu trúc thứ bậc.} Phân rã bài toán thành mục tiêu, các tiêu chí và các phương án. Khi chỉ sử dụng AHP để xác định trọng số tiêu chí, không cần thực hiện so sánh cặp các phương án theo từng tiêu chí.
 
-\textbf{Bước 2. Xây dựng ma trận so sánh cặp.} Các tiêu chí được so sánh theo thang đo mức độ quan trọng tương đối của Saaty (Bảng~\ref{tab:ahp_scale}).
+\textbf{Bước 2. Xây dựng ma trận so sánh cặp.} Các tiêu chí được so sánh theo thang đo mức độ quan trọng tương đối của Saaty. Bảng~\ref{tab:ahp_scale} trình bày thang đo này.
 
 \begin{table}[H]
 \centering
@@ -514,7 +506,7 @@ Khi ma trận hoàn toàn nhất quán, các phương pháp trên cho cùng vect
 \begin{equation}
 \text{CI} = \frac{\lambda_{\max} - n}{n - 1}, \qquad \text{CR} = \frac{\text{CI}}{\text{RI}_n}
 \end{equation}
-Trong đó $\text{RI}_n$ là chỉ số nhất quán trung bình của các ma trận nghịch đảo được tạo ngẫu nhiên có kích thước $n$. Các công thức CI và CR trên chỉ được sử dụng đồng thời khi $n \ge 3$ và $\text{RI}_n > 0$. Ngưỡng $\text{CR} < 0{,}10$ thường được sử dụng để xem xét mức độ nhất quán của các phán đoán; nếu vượt ngưỡng, cần xem xét lại đánh giá so sánh cặp (Bảng~\ref{tab:ahp_ri}).
+Trong đó $\text{RI}_n$ là chỉ số nhất quán trung bình của các ma trận nghịch đảo được tạo ngẫu nhiên có kích thước $n$. Các công thức CI và CR trên chỉ được sử dụng đồng thời khi $n \ge 3$ và $\text{RI}_n > 0$. Ngưỡng $\text{CR} < 0{,}10$ thường được sử dụng để xem xét mức độ nhất quán của các phán đoán; nếu vượt ngưỡng, cần xem xét lại đánh giá so sánh cặp. Bảng~\ref{tab:ahp_ri} trình bày các giá trị RI tham khảo.
 
 \begin{table}[H]
 \centering
@@ -527,11 +519,6 @@ $\text{RI}$ & 0,58 & 0,90 & 1,12 & 1,24 & 1,32 & 1,41 & 1,45 & 1,49 \\ \hline
 \end{tabularx}
 \end{table}
 
-\textit{Tổng hợp phán đoán nhiều chuyên gia.} Khi các chuyên gia có mức đóng góp như nhau, có thể tổng hợp phán đoán bằng trung bình nhân \cite{forman1998}:
-\begin{equation}
-a_{jk} = \left( \prod_{e=1}^{E} a_{jk}^{(e)} \right)^{1/E}
-\end{equation}
-Trong đó $E$ là số chuyên gia, $a_{jk}^{(e)}$ là phán đoán của chuyên gia $e$. Trung bình nhân bảo toàn tính nghịch đảo của các ma trận. Tính nhất quán không bảo đảm phán đoán chuyên gia phản ánh đúng giá trị thực tế; chất lượng trọng số còn phụ thuộc vào tiêu chí và phương pháp thu thập đánh giá.
 
 \subsubsubsection{Phương pháp cộng trọng số đơn giản (SAW)}
 \label{sec:th-saw}
@@ -556,31 +543,17 @@ Hai biểu thức phân rã là hệ quả đại số của SAW, tạo cơ sở
 
 \subsubsubsection{Từ bài toán thỏa mãn ràng buộc đến bài toán tối ưu ràng buộc}
 
-Constraint Satisfaction Problem (CSP) biểu diễn bài toán thông qua bộ ba $\mathcal{P} = (X, D, C)$ \cite{dechter2003}, trong đó:
-\begin{itemize}
-    \item $X = \{x_1, \dots, x_n\}$ là tập biến quyết định.
-    \item $D = \{D_1, \dots, D_n\}$ là tập miền giá trị, $D_i$ là miền của biến $x_i$.
-    \item $C = \{C_1, \dots, C_q\}$ là tập ràng buộc xác định các tổ hợp giá trị được phép.
-\end{itemize}
-
-Một lời giải CSP là phép gán giá trị thuộc miền tương ứng cho tất cả biến sao cho mọi ràng buộc đều được thỏa mãn. Khi cần lựa chọn lời giải tốt nhất theo hàm mục tiêu $f$, bài toán trở thành Constraint Optimization Problem (COP), có thể biểu diễn tổng quát dưới dạng:
-\begin{equation}
-\begin{aligned}
-&\min_{x} f(x) \quad \text{hoặc} \quad \max_{x} f(x)  \\
-&\text{với } x_i \in D_i, \; i = 1, \dots, n; \quad x \models C
-\end{aligned}
-\end{equation}
-Ký hiệu $x \models C$ nghĩa là phép gán thỏa mãn toàn bộ ràng buộc. CSP tập trung vào tìm lời giải khả thi; COP còn xem xét chất lượng lời giải theo hàm mục tiêu. Hàm mục tiêu có thể được cực tiểu hóa hoặc cực đại hóa tùy bài toán.
+Bài toán thỏa mãn ràng buộc CSP gồm tập biến, miền giá trị của từng biến và tập ràng buộc \cite{dechter2003}. Lời giải là phép gán thỏa mọi ràng buộc. Khi cần chọn lời giải tốt nhất theo một hàm mục tiêu, bài toán trở thành bài toán tối ưu ràng buộc COP.
 
 Khi có nhiều mục tiêu, một cách làm là cộng chúng lại với các trọng số, nhưng kết quả phụ thuộc vào việc chọn trọng số. Tối ưu theo thứ tự từ điển xếp các mục tiêu theo mức quan trọng và giải lần lượt. Mỗi bước chỉ chọn trong các lời giải vẫn giữ được giá trị tốt nhất của các mục tiêu đứng trước \cite{marler2004}.
 
 \subsubsubsection{RCPSP và các biến thể mở rộng}
 
-Resource-Constrained Project Scheduling Problem (RCPSP) là bài toán lập lịch tập công việc có thời lượng xác định, quan hệ thứ tự trước--sau và nhu cầu nguồn lực, trong điều kiện dung lượng nguồn lực bị giới hạn. Dạng cơ bản xét các công việc bắt buộc, không gián đoạn và nguồn lực tái tạo; mục tiêu là tối thiểu hóa thời điểm hoàn thành toàn bộ dự án (makespan). RCPSP là bài toán NP-khó theo nghĩa mạnh trong trường hợp tổng quát \cite{brucker1999}.
+Resource-Constrained Project Scheduling Problem (RCPSP) là bài toán lập lịch tập công việc có thời lượng xác định, quan hệ thứ tự trước--sau và nhu cầu nguồn lực, trong điều kiện dung lượng nguồn lực bị giới hạn. Dạng cơ bản xét các công việc bắt buộc, không gián đoạn và nguồn lực tái tạo; mục tiêu là tối thiểu hóa thời điểm hoàn thành toàn bộ dự án. RCPSP là bài toán NP-khó theo nghĩa mạnh trong trường hợp tổng quát \cite{brucker1999}.
 
 Nguồn lực tái tạo có dung lượng giới hạn tại mỗi thời điểm và được giải phóng sau khi công việc kết thúc, chẳng hạn nhân công và thiết bị. Nguồn lực không tái tạo có tổng dung lượng giới hạn trong kỳ lập kế hoạch và bị tiêu hao khi thực hiện công việc, chẳng hạn vật tư. Việc phân loại phụ thuộc vào cách mô hình hóa nguồn lực trong kỳ lập lịch \cite{brucker1999}.
 
-Các biến thể của RCPSP có thể xét cửa sổ thời gian, lịch khả dụng của nguồn lực, các công việc tùy chọn, nhiều loại nguồn lực hoặc hàm mục tiêu khác makespan \cite{hartmann2010}. Đối với điều phối hoạt động dưới ràng buộc nguồn lực, việc lựa chọn công việc và xác định thời điểm thực hiện có thể được xem xét đồng thời. Nếu chỉ xét lựa chọn tập công việc với giá trị và nhu cầu nguồn lực cố định, bỏ trục thời gian và các phụ thuộc giữa công việc, mô hình có thể trở thành bài toán cái túi nhiều chiều.
+Các biến thể của RCPSP có thể xét cửa sổ thời gian, lịch khả dụng của nguồn lực, các công việc tùy chọn, nhiều loại nguồn lực hoặc hàm mục tiêu khác makespan \cite{hartmann2010}. Đối với điều phối hoạt động dưới ràng buộc nguồn lực, việc lựa chọn công việc và xác định thời điểm thực hiện có thể được xem xét đồng thời.
 
 \subsubsubsection{Các phương pháp giải bài toán lập lịch}
 
@@ -599,7 +572,7 @@ Theo các tổng quan về RCPSP \cite{kolisch2006,hartmann2010}, phương pháp
     \item \textbf{Cumulative:} Bảo đảm tổng nhu cầu nguồn lực của các khoảng hiện diện đồng thời không vượt quá dung lượng.
 \end{enumerate}
 
-Theo tài liệu OR-Tools \cite{ortools}, CP-SAT có thể trả về \texttt{OPTIMAL} (tối ưu), \texttt{FEASIBLE} (khả thi nhưng chưa chứng minh tối ưu), \texttt{INFEASIBLE} (đã chứng minh không khả thi), \texttt{MODEL\_INVALID} (mô hình không hợp lệ) hoặc \texttt{UNKNOWN} (chưa xác định được kết quả). Khi dừng tìm kiếm, không thể mặc nhiên coi lời giải khả thi là tối ưu. Các biến quyết định và ràng buộc tuyến tính cần được biểu diễn phù hợp với miền nguyên của CP-SAT.
+Theo tài liệu OR-Tools \cite{ortools}, CP-SAT trả về một trong năm trạng thái. Lời giải có thể tối ưu, khả thi nhưng chưa chứng minh tối ưu, hoặc đã chứng minh không khả thi. Hai trạng thái còn lại cho biết mô hình không hợp lệ hoặc bộ giải chưa xác định được kết quả. Khi dừng tìm kiếm, không thể mặc nhiên coi lời giải khả thi là tối ưu. Các biến quyết định và ràng buộc tuyến tính cần được biểu diễn phù hợp với miền nguyên của CP-SAT.
 \subsubsection{Tính minh bạch và truy vết quyết định}
 
 \subsubsubsection{Khả năng giải thích}
@@ -608,9 +581,8 @@ Trong trí tuệ nhân tạo có thể giải thích (XAI), khả năng giải t
 
 Khả năng diễn giải là mức độ người dùng có thể hiểu được cách mô hình tạo kết quả \cite{doshivelez2017}; khả năng truy vết là khả năng xác định các dữ liệu, quy tắc, tham số và bước xử lý tham gia hình thành kết quả. Hai đặc tính hỗ trợ khả năng giải thích nhưng không đồng nhất với nhau.
 
-Trong học máy, LIME \cite{ribeiro2016} và SHAP \cite{lundberg2017} cung cấp các phương pháp giải thích sau dự đoán, dựa trên phân tích ảnh hưởng của đặc trưng. Rudin \cite{rudin2019} nhấn mạnh giá trị của mô hình có khả năng diễn giải trực tiếp trong các quyết định có ảnh hưởng thực tế.
+LIME \cite{ribeiro2016} và SHAP \cite{lundberg2017} giải thích dự đoán của mô hình học máy dựa trên ảnh hưởng của từng đặc trưng. Rudin \cite{rudin2019} ưu tiên mô hình diễn giải được trực tiếp cho các quyết định có ảnh hưởng thực tế.
 
-Các hệ thống dựa trên luật có thể truy vết quy tắc và điều kiện được áp dụng. Mô hình cộng tính có thể phân rã điểm tổng hợp theo tiêu chí. Trong tối ưu ràng buộc, hàm mục tiêu và các ràng buộc cung cấp cơ sở phân tích tính khả thi và chất lượng lời giải. Tuy nhiên, truy vết chính xác quá trình xử lý không bảo đảm kết quả đúng trong thực tế hoặc chứng minh quan hệ nhân quả.
 
 \subsubsubsection{Các dạng giải thích trong DSS}
 
@@ -621,8 +593,8 @@ và các điều kiện dẫn đến kết luận hoặc hành động.
 Việc bảo toàn ngữ cảnh đánh giá cho phép truy vết
 cơ sở hình thành quyết định ngay cả khi dữ liệu
 hoặc cấu hình quy tắc đã thay đổi.
-    \item \textbf{Giải thích dựa trên mức đóng góp:} Phân rã điểm tổng hợp hoặc chênh lệch giữa phương án thành các đóng góp theo tiêu chí, như các biểu thức SAW tại Mục~\ref{sec:th-saw}.
-    \item \textbf{Giải thích dựa trên ràng buộc:} Xem xét các điều kiện giới hạn tập lời giải khả thi. Một phương án không được lựa chọn có thể do bất khả thi hoặc do sự đánh đổi theo hàm mục tiêu. Không thể kết luận phương án vi phạm ràng buộc chỉ từ việc nó không xuất hiện trong lời giải. Đối với lời giải chưa chứng minh tối ưu, cũng không thể khẳng định việc loại bỏ một phương án là tối ưu toàn cục.
+    \item \textbf{Giải thích dựa trên mức đóng góp:} Phân rã điểm tổng hợp hoặc chênh lệch giữa phương án thành các đóng góp theo tiêu chí, như các biểu thức phân rã của SAW.
+    \item \textbf{Giải thích dựa trên ràng buộc:} Xem xét các điều kiện giới hạn tập lời giải khả thi. Một phương án không được lựa chọn có thể do bất khả thi hoặc do sự đánh đổi theo hàm mục tiêu.
     \item \textbf{Giải thích phản thực:} Xem xét thay đổi giả định về đầu vào hoặc điều kiện bài toán để tìm hiểu khi nào kết quả khác có thể xuất hiện \cite{wachter2018}. Giải thích này phụ thuộc vào mô hình và giả định, không tự động chứng minh tác động nhân quả thực tế.
 \end{itemize}
 

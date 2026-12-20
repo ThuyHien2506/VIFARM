@@ -144,7 +144,7 @@ Cơ sở dữ liệu sử dụng PostgreSQL 16. Lược đồ hiện có gồm 5
 
 Lược đồ được tạo bằng script SQL; các thay đổi về sau được ghi thành các tệp migration đặt tên theo ngày. Spring Data JPA chạy ở chế độ kiểm tra lược đồ (\texttt{validate}), nhờ đó sai lệch giữa lớp thực thể và bảng được phát hiện ngay khi khởi động. Bằng chứng của từng lần đánh giá rủi ro được lưu dưới dạng JSONB để giữ đúng cấu trúc dữ liệu tại thời điểm đánh giá. Ảnh lá được lưu dưới dạng tệp trong volume, còn cơ sở dữ liệu lưu đường dẫn, kết quả phân tích và phiên bản mô hình.
 
-Các bảng dữ liệu phục vụ giữ chỗ, giải phóng và ghi nhận tiêu hao nguồn lực đã được xây dựng theo thiết kế. Logic giao dịch tương ứng sẽ được hiện thực cùng các chức năng lập lịch, phê duyệt và thực hiện công việc trong giai đoạn tiếp theo. Lược đồ chi tiết của các bảng dữ liệu trọng tâm được trình bày tại Phụ lục~D.
+Các bảng dữ liệu phục vụ giữ chỗ, giải phóng và ghi nhận tiêu hao nguồn lực đã được xây dựng theo thiết kế. Logic giao dịch tương ứng sẽ được hiện thực cùng các chức năng lập lịch, phê duyệt và thực hiện công việc trong giai đoạn tiếp theo. Lược đồ chi tiết của các bảng dữ liệu trọng tâm được trình bày tại Phụ lục~\ref{app:vf-data-schema}.
 
 \subsubsection{Hiện thực giao diện người dùng}
 

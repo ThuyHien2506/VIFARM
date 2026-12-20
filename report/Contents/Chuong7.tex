@@ -150,7 +150,7 @@ Dữ liệu ảnh được tổng hợp từ bảy nguồn công khai.
 Các nguồn khác nhau về điều kiện chụp, từ lá đơn
 trên nền đồng nhất trong phòng thí nghiệm đến ảnh
 chụp tại nơi trồng. Mỗi nguồn được ánh xạ về mười lớp
-chung của bộ phân loại theo Mục~\ref{sec:vf-risk-design}.
+chung của bộ phân loại.
 Số ảnh của từng tập được trình bày tại
 Bảng~\ref{tab:img-sources}.
 
@@ -468,8 +468,7 @@ về khả năng nhận diện nhện đỏ trong điều kiện
 canh tác thực tế.
 
 Kết quả trên là một trong những cơ sở xác định
-phạm vi sử dụng hình ảnh tại
-Mục~\ref{sec:vf-risk-design}. Mốc sương, đốm lá và
+phạm vi sử dụng hình ảnh. Mốc sương, đốm lá và
 đốm vòng được sử dụng bằng chứng hình ảnh trong quá trình
 dung hợp đánh giá mối nguy. Đối với đốm lá vi khuẩn,
 hệ thống chỉ sử dụng dữ liệu môi trường
@@ -509,6 +508,72 @@ bị đoán thành xoăn vàng lá, làm precision của lớp này chỉ
 còn 65\%. Độ tin cậy trung vị của dự đoán đúng là 0,92 và
 của dự đoán sai là 0,63, nhưng vẫn có 92 lỗi với độ tin
 cậy từ 0,8 trở lên.
+
+\subsubsection{Đặc trưng và vùng chú ý của mô hình}
+\label{sec:eval-image-features}
+
+Bảng~\ref{tab:img-features} đối chiếu đặc trưng trên lá của tám lớp với kết quả nhận diện. Đặc trưng của các lớp bệnh lấy từ tài liệu khuyến nông \cite{clemsonTomato}. Lớp hay nhầm lấy từ ma trận nhầm lẫn. Ảnh lớp khác trong tập kiểm thử đều là bệnh khảm. Nhện đỏ chỉ có hai ảnh kiểm thử và đốm mắt cua không có ảnh nên không đưa vào bảng.
+
+\begin{table}[H]
+\centering\small
+\caption{Đặc trưng bệnh và kết quả nhận diện}
+\label{tab:img-features}
+\begin{tabularx}{\textwidth}{|p{0.17\textwidth}|X|p{0.11\textwidth}|p{0.2\textwidth}|}
+\hline
+\textbf{Lớp} & \textbf{Đặc trưng trên lá} & \textbf{Recall test} & \textbf{Hay bị nhầm thành} \\ \hline
+Mốc sương & Vết sẫm màu, úng nước, lan nhanh. Mặt dưới lá có mốc trắng ở mép vết. & 0,857 & Đốm vòng, 9 ảnh \\ \hline
+Đốm vòng & Vết nâu trên lá già, có vòng đồng tâm. Mô quanh vết có thể vàng. & 0,629 & Đốm lá, 19 ảnh \\ \hline
+Đốm lá & Nhiều đốm tròn nhỏ, viền sẫm, tâm màu be. Tâm đốm có chấm đen nhỏ. & 0,852 & Đốm vòng, 13 ảnh \\ \hline
+Xoăn vàng lá & Lá xoăn lên, mép lá vàng, lá nhỏ hơn bình thường. & 0,931 & Lá khỏe và khác, mỗi lớp 2 ảnh \\ \hline
+Đốm lá vi khuẩn & Nhiều đốm nhỏ, góc cạnh, úng nước. Quanh đốm có thể có quầng vàng. & 0,000 & Đốm lá, 63 ảnh \\ \hline
+Mốc lá & Mặt trên lá có đốm xanh nhạt rồi chuyển vàng. Mặt dưới có mốc xám như nhung. & 0,407 & Mốc sương, 18 ảnh \\ \hline
+Bệnh khảm & Lá loang lổ xanh nhạt xen xanh đậm. & 0,058 & Xoăn vàng lá, 20 ảnh \\ \hline
+Lá khỏe & Không có triệu chứng bệnh. & 0,645 & Khác, 12 ảnh \\ \hline
+\end{tabularx}
+\end{table}
+
+Hệ thống kết luận lá có bệnh khi lớp dự đoán khác lá khỏe. Nhóm gộp chín lớp còn lại thành một nhóm để đánh giá kết luận này. Trong 624 ảnh có bệnh, 601 ảnh được nhận là có bệnh, đạt 96,3\%. Hai mươi ba ảnh bị nhận nhầm là lá khỏe, nhiều nhất ở bệnh khảm với 8 ảnh và mốc lá với 7 ảnh. Trong 62 ảnh lá khỏe, chỉ 40 ảnh được nhận là khỏe, đạt 64,5\%. Như vậy hệ thống ít bỏ sót lá bệnh nhưng hay báo bệnh nhầm trên lá khỏe.
+
+Nhóm dùng Grad-CAM \cite{selvaraju2017} để tìm vùng ảnh mà mô hình dựa vào khi dự đoán. Grad-CAM được tính trên tầng cuối của ConvNeXt-Base cho lớp mà mô hình dự đoán. Bản đồ này có độ phân giải 7 × 7 ô trên ảnh 224 × 224 điểm ảnh nên chỉ chỉ ra vùng lớn, không chỉ ra từng đốm nhỏ.
+
+Nhóm đo trên toàn bộ 686 ảnh kiểm thử bằng hai cách. Cách thứ nhất làm mờ 20\% diện tích ảnh có giá trị Grad-CAM cao nhất rồi đo mức giảm xác suất của lớp dự đoán và tỉ lệ ảnh bị đổi nhãn. Kết quả được so với việc làm mờ 20\% diện tích ở vị trí ngẫu nhiên, lặp ba lần cho mỗi ảnh. Cách thứ hai đếm số ảnh có điểm chú ý mạnh nhất nằm trong dải viền rộng 12,5\% mỗi cạnh. Dải viền này chiếm khoảng 44\% diện tích ảnh. Bảng~\ref{tab:img-gradcam-eval} trình bày kết quả cho các lớp có từ 50 ảnh trở lên.
+
+\begin{table}[H]
+\centering\small
+\caption{Kết quả đo Grad-CAM trên tập kiểm thử}
+\label{tab:img-gradcam-eval}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Lớp}} & \multirow{2}{*}{\textbf{Số ảnh}} & \multicolumn{2}{c|}{\textbf{Xác suất giảm}} & \multicolumn{2}{c|}{\textbf{Tỉ lệ đổi nhãn}} & \textbf{Chú ý} \\ \cline{3-6}
+ & & \textbf{Che CAM} & \textbf{Ngẫu nhiên} & \textbf{Che CAM} & \textbf{Ngẫu nhiên} & \textbf{ở mép} \\ \hline
+Mốc sương & 105 & 0,396 & 0,124 & 53,3\% & 14,6\% & 16,2\% \\ \hline
+Đốm vòng & 62 & 0,311 & 0,045 & 46,8\% & 14,0\% & 19,4\% \\ \hline
+Đốm lá & 142 & 0,275 & 0,049 & 31,0\% & 7,5\% & 31,7\% \\ \hline
+Xoăn vàng lá & 72 & 0,159 & 0,093 & 18,1\% & 9,3\% & 29,2\% \\ \hline
+Đốm lá vi khuẩn & 103 & 0,282 & 0,068 & 53,4\% & 20,7\% & 22,3\% \\ \hline
+Mốc lá & 86 & 0,326 & 0,080 & 59,3\% & 17,1\% & 26,7\% \\ \hline
+Khác & 52 & 0,252 & 0,121 & 53,8\% & 37,2\% & 34,6\% \\ \hline
+Lá khỏe & 62 & 0,156 & 0,040 & 43,5\% & 22,6\% & 32,3\% \\ \hline
+Toàn bộ & 686 & 0,280 & 0,076 & 44,5\% & 16,2\% & 26,2\% \\ \hline
+\end{tabular}
+\end{table}
+
+Trên toàn tập, che vùng Grad-CAM làm xác suất giảm 0,280, gấp gần bốn lần so với che ngẫu nhiên. Tỉ lệ đổi nhãn là 44,5\% so với 16,2\%. Kết quả này đúng ở cả tám lớp. Vì vậy vùng Grad-CAM đúng là vùng mô hình dựa vào. Điểm chú ý nằm ở mép ảnh trong 26,2\% số ảnh, thấp hơn nhiều so với 44\% diện tích của dải viền. Do đó mô hình chủ yếu dựa vào phần giữa ảnh, không dựa vào nền ở mép ảnh.
+
+Mốc sương, đốm vòng và mốc lá có mức giảm lớn nhất khi che vùng Grad-CAM. Các bệnh này có vết bệnh lớn nên mô hình dựa vào một vùng tập trung. Xoăn vàng lá có tỉ lệ đổi nhãn thấp nhất, chỉ 18,1\%. Bệnh này làm biến dạng nhiều lá trên cây nên mô hình có thể dựa vào nhiều vùng cùng lúc. Lá khỏe và lớp khác có tỉ lệ chú ý ở mép cao nhất. Các lớp này không có vết bệnh rõ nên mô hình dễ dựa vào nền hơn. Ảnh đoán sai có điểm chú ý ở mép trong 29,2\% số ảnh, cao hơn ảnh đoán đúng với 24,1\%.
+
+Hình~\ref{fig:img-gradcam} minh họa tám ảnh kiểm thử. Bốn ảnh hàng trên được đoán đúng. Bốn ảnh hàng dưới thuộc bốn cặp nhầm lẫn nhiều nhất. Mỗi ảnh được chọn ngẫu nhiên trong nhóm của nó với hạt giống cố định. Mỗi ảnh ghi nhãn thật và nhãn dự đoán. Vùng màu đỏ là vùng mô hình chú ý nhiều nhất.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Images/Chuong7/hinh_7_3_gradcam.jpg}
+\caption{Vùng chú ý Grad-CAM trên ảnh kiểm thử}
+\label{fig:img-gradcam}
+\end{figure}
+
+Ở ảnh mốc sương, đốm lá, đốm lá vi khuẩn và mốc lá, vùng chú ý nằm trên lá có vết bệnh. Ở ảnh xoăn vàng lá và ảnh bệnh khảm, vùng chú ý trải trên nhiều cụm lá. Ở ảnh đốm vòng, vùng chú ý mạnh nhất nằm ở góc ảnh, không nằm trên vết bệnh lớn giữa lá. Các ảnh đoán sai cho thấy mô hình nhìn đúng vùng có triệu chứng nhưng không phân biệt được các bệnh có biểu hiện giống nhau. Đốm lá vi khuẩn và đốm vòng bị đoán thành đốm lá vì các bệnh này đều tạo đốm nhỏ. Mốc lá bị đoán thành mốc sương khi vết bệnh là một mảng nâu lớn. Bệnh khảm bị đoán thành xoăn vàng lá vì cả hai bệnh đều làm lá biến dạng.
+
+Tóm lại, mô hình dựa vào vùng có lá và vết bệnh để dự đoán. Mô hình phân biệt tốt các bệnh có vết lớn hoặc làm lá biến dạng rõ. Mô hình yếu khi phân biệt các bệnh cùng tạo đốm nhỏ và khi nhận lá khỏe. Nhóm chưa đo được vùng chú ý có trùng với vết bệnh hay không vì tập dữ liệu chưa có nhãn vị trí vết bệnh.
 
 \subsubsection{Lớp khác và ngưỡng từ chối}
 \label{sec:img-reject}
@@ -646,14 +711,12 @@ bao gồm các ảnh mang nhãn $k$, trong khi nhóm
 không có bệnh bao gồm các ảnh mang nhãn khác.
 
 Tỷ số khả dĩ LR
-và khoảng tin cậy 95\% được tính theo các công thức
-tại Mục~\ref{sec:th-metrics}. Khi một mức bằng chứng có số đếm
+và khoảng tin cậy 95\% được tính trên thang logarit. Khi một mức bằng chứng có số đếm
 bằng 0, mọi ô trong bảng đếm tương ứng được
 cộng thêm 0,5.
 
 Các giá trị LR được ước lượng trên chính 686 ảnh
-PlantDoc sử dụng trong quá trình đánh giá
-bộ phân loại ảnh tại Mục~\ref{sec:eval-image}.
+PlantDoc dùng để đánh giá bộ phân loại ảnh.
 Vì vậy, các giá trị này được sử dụng làm tham số
 khởi tạo cho mô hình dung hợp, không phải kết quả
 đánh giá độc lập của toàn bộ mô hình đánh giá

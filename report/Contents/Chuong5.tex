@@ -496,43 +496,45 @@ tính điểm ưu tiên và lập lịch.
 
 ViFarm dùng AHP xác định trọng số bốn tiêu chí và SAW tổng hợp điểm ưu tiên cho bước lập lịch dưới giới hạn nguồn lực.
 
+\noindent\textbf{Lựa chọn phương pháp}
+
+Bảng~\ref{tab:vf-de-alternatives} so sánh các phương án cho ba bước: xác định trọng số, tổng hợp điểm và lập lịch. Nhóm chọn phương án theo ba yêu cầu. Điểm của mỗi công việc phải giải thích được. Điểm không thay đổi khi danh sách công việc thay đổi. Lịch phải có trong 10 giây theo NFR-02.
+
+\begin{table}[H]
+\centering\small
+\caption{So sánh phương án}
+\label{tab:vf-de-alternatives}
+\begin{tabularx}{\textwidth}{|p{0.15\textwidth}|p{0.17\textwidth}|X|}
+\hline
+\textbf{Bước} & \textbf{Phương án} & \textbf{Nhận xét} \\ \hline
+\multirow{2}{=}{Xác định trọng số} & Gán trực tiếp & Người quản lý tự nhập trọng số. Cách này đơn giản nhưng không phát hiện được đánh giá mâu thuẫn. \\ \cline{2-3}
+ & AHP & Người quản lý so sánh từng cặp tiêu chí. Tỷ số CR phát hiện đánh giá mâu thuẫn trước khi dùng trọng số \cite{saaty1980}. Nhóm chọn AHP. \\ \hline
+\multirow{3}{=}{Tổng hợp điểm} & TOPSIS & TOPSIS tính điểm theo khoảng cách tới phương án tốt nhất trong danh sách hiện tại \cite{hwang1981}. Điểm của một việc thay đổi khi thêm hoặc bớt việc khác. \\ \cline{2-3}
+ & ELECTRE & ELECTRE chỉ cho biết phương án nào trội hơn trong từng cặp \cite{hwang1981}. Kết quả không phải điểm số nên không đưa được vào hàm mục tiêu lập lịch. \\ \cline{2-3}
+ & SAW & SAW chuẩn hóa theo mốc cố định nên điểm không phụ thuộc danh sách. Điểm tách được thành phần đóng góp của từng tiêu chí. Nhóm chọn SAW. \\ \hline
+\multirow{4}{=}{Lập lịch} & Heuristic tuần tự & Heuristic chạy nhanh nhưng không cho biết lịch còn cách tối ưu bao xa \cite{kolisch1996}. Nhóm dùng heuristic làm phương án đối chiếu. \\ \cline{2-3}
+ & Metaheuristic & Thuật toán di truyền và các phương pháp tương tự \cite{kolisch2006} cần chỉnh nhiều tham số. Các phương pháp này không chứng minh được bài toán vô nghiệm. \\ \cline{2-3}
+ & MIP & MIP giải chính xác \cite{hartmann2010}. Ràng buộc không chồng lấn và công việc tùy chọn phải mã hóa bằng nhiều biến nhị phân. \\ \cline{2-3}
+ & CP-SAT & CP-SAT có sẵn ràng buộc không chồng lấn, ràng buộc nguồn lực và công việc tùy chọn. Khi hết thời gian, bộ giải vẫn trả lịch tốt nhất đã tìm được và báo được khi bài toán vô nghiệm \cite{perron2023,ortools}. Nhóm chọn CP-SAT. \\ \hline
+\end{tabularx}
+\end{table}
+
+Nhóm chọn SAW vì điểm ổn định và giải thích được. Nhóm chọn CP-SAT vì mô hình lập lịch dùng đúng các ràng buộc mà bộ giải hỗ trợ sẵn.
+
 \noindent\textbf{Xác định các tiêu chí đánh giá}
 
 Mỗi công việc $i$ được đánh giá dựa trên bốn tiêu chí:
 
 \begin{itemize}
-    \item \textbf{Chỉ số mối nguy ($H_i$):} Phản ánh mức
-    độ hiện diện hoặc điều kiện thuận lợi của mối nguy
-    liên quan đến công việc, được xác định từ kết quả
-    đánh giá rủi ro.
-
-    \item \textbf{Hậu quả tiềm năng ($I_i$):} Phản ánh
-    mức độ ảnh hưởng tiềm năng của mối nguy đến năng suất
-    cây trồng, xét theo giai đoạn sinh trưởng và ma trận
-    thiệt hại đang có hiệu lực.
-
-    \item \textbf{Mức độ khẩn cấp ($U_i$):} Phản ánh
-    áp lực thời gian và khả năng trì hoãn công việc
-    trong điều kiện thực hiện hiện tại.
-
-    \item \textbf{Diện tích chịu ảnh hưởng ($A_i$):}
-    Phản ánh quy mô diện tích canh tác cần được xử lý
-    thông qua việc thực hiện công việc.
+    \item Chỉ số mối nguy $H_i$ lấy từ kết quả đánh giá rủi ro.
+    \item Hậu quả tiềm năng $I_i$ phản ánh thiệt hại năng suất theo giai đoạn sinh trưởng và ma trận thiệt hại.
+    \item Mức độ khẩn cấp $U_i$ phản ánh áp lực thời gian.
+    \item Diện tích chịu ảnh hưởng $A_i$ phản ánh quy mô cần xử lý.
 \end{itemize}
 
-Các giá trị $H_i$ và $I_i$ tương ứng với $H$ và $I$
-trong bản ghi đánh giá rủi ro liên quan đến công việc.
-Hai tiêu chí được đưa riêng vào phép tính điểm nhằm
-cho phép Người quản lý điều chỉnh mức độ quan trọng
-tương đối giữa chỉ số mối nguy và hậu quả tiềm năng.
-Chỉ số tổng hợp $R$ được sử dụng để phân mức cảnh báo,
-không được đưa thêm vào phép tổng hợp SAW nhằm tránh
-tính lặp thông tin.
+$H_i$ và $I_i$ được tách riêng để Người quản lý chỉnh được mức quan trọng của từng tiêu chí. Chỉ số tổng hợp $R$ chỉ dùng để phân mức cảnh báo, không đưa vào SAW để tránh lặp thông tin.
 
-Các tiêu chí được chuẩn hóa về khoảng $[0,1]$ theo
-cùng chiều đánh giá, trong đó giá trị càng lớn thể hiện
-mức độ ưu tiên càng cao. Đối với tiêu chí diện tích,
-giá trị chuẩn hóa được xác định như sau:
+Các tiêu chí được chuẩn hóa về $[0,1]$, giá trị càng lớn thì càng ưu tiên. Tiêu chí diện tích được chuẩn hóa như sau:
 
 \begin{equation}
     z_{iA} =
@@ -540,16 +542,7 @@ giá trị chuẩn hóa được xác định như sau:
     \qquad A_{\mathrm{ref}}>0.
 \end{equation}
 
-Trong đó, $A_{\mathrm{ref}}$ là diện tích tham chiếu
-được thiết lập trong cấu hình của trang trại. Khi chưa
-có dữ liệu xác định chính xác diện tích chịu ảnh hưởng,
-hệ thống sử dụng diện tích khu vực cần thực hiện
-công việc làm giá trị đại diện.
-
-Các mốc chuẩn hóa được duy trì cố định trong cùng
-một phiên bản cấu hình, giúp điểm ưu tiên của công việc
-không thay đổi chỉ do sự xuất hiện hoặc loại bỏ
-các công việc khác trong danh sách ứng viên.
+Trong đó $A_{\mathrm{ref}}$ là diện tích tham chiếu trong cấu hình trang trại. Khi chưa biết diện tích chịu ảnh hưởng, hệ thống dùng diện tích khu vực thực hiện công việc. Các mốc chuẩn hóa cố định trong một phiên bản cấu hình nên điểm của một công việc không đổi khi thêm hoặc bớt công việc khác.
 
 \noindent\textbf{ Xác định mức độ khẩn cấp}
 
@@ -562,16 +555,7 @@ $t$, độ dư thời gian cơ sở được tính như sau:
     S_i^{(0)}(t) = L_i-\max(t,E_i)-d_i.
 \end{equation}
 
-Độ dư thời gian dương cho thấy công việc vẫn có thể
-trì hoãn; giá trị bằng không hoặc âm thể hiện công việc
-cần được ưu tiên xử lý để hạn chế nguy cơ trễ hạn.
-
-Tuy nhiên, đối với các công việc canh tác phụ thuộc
-vào điều kiện thời tiết, hạn mềm không phải là yếu tố
-duy nhất xác định khả năng trì hoãn. Chẳng hạn, công việc
-thuộc nhóm Phun cần được thực hiện sau thời điểm lá
-khô sương, đáp ứng điều kiện gió và có đủ thời gian
-để thuốc khô trước khi xuất hiện mưa.
+Với công việc phụ thuộc thời tiết, hạn mềm chưa đủ để xác định khả năng trì hoãn. Ví dụ, việc phun phải làm khi lá đã khô, gió phù hợp và thuốc kịp khô trước mưa.
 
 Gọi $\mathcal{V}_i(t)$ là tập các cửa sổ thời gian
 hợp lệ còn lại của công việc $i$ tại thời điểm đánh giá
@@ -587,10 +571,7 @@ thực hiện công việc:
     \right\}.
 \end{equation}
 
-Các cửa sổ này được xác định từ ca làm việc, dữ liệu
-dự báo thời tiết và các điều kiện kỹ thuật bắt buộc
-của từng loại công việc, trong phạm vi thời gian
-đang được xem xét.
+Các cửa sổ được xác định từ ca làm việc, dự báo thời tiết và điều kiện kỹ thuật của từng loại công việc.
 
 Khi $\mathcal{V}_i(t)\neq\emptyset$, thời điểm bắt đầu
 muộn nhất theo các cửa sổ hợp lệ được xác định bởi:
@@ -609,10 +590,7 @@ muộn nhất theo các cửa sổ hợp lệ được xác định bởi:
     -\max(t,E_i).
 \end{equation}
 
-Cách xác định này cho phép hệ thống phản ánh sự thay đổi
-của mức độ khẩn cấp khi cửa sổ thời gian thực hiện
-bị thu hẹp, ngay cả khi hạn mềm của công việc
-không thay đổi.
+Nhờ vậy, mức khẩn cấp tăng khi cửa sổ thực hiện bị thu hẹp dù hạn mềm không đổi.
 
 Với $\tau_i>0$ là mốc độ dư thời gian tham chiếu
 của loại công việc, tính cùng đơn vị với $S_i(t)$,
@@ -625,21 +603,9 @@ mức độ khẩn cấp được xác định theo:
     \right).
 \end{equation}
 
-Giá trị $U_i(t)$ thuộc khoảng $(0,1]$, đạt giá trị
-bằng 1 khi độ dư thời gian không dương và giảm dần
-khi công việc còn nhiều thời gian để thực hiện.
+$U_i(t)$ bằng 1 khi hết thời gian dư và giảm dần khi còn nhiều thời gian. Công việc không có hạn mềm dùng $\beta_i(t)$ để tính độ dư. Nếu không có căn cứ thời gian, hệ thống dùng giá trị khẩn cấp mặc định của loại công việc.
 
-Đối với công việc không có hạn mềm nhưng có giới hạn
-thời gian thực hiện bắt buộc, hệ thống sử dụng thời điểm
-bắt đầu muộn nhất $\beta_i(t)$ để xác định độ dư thời gian.
-Nếu không có căn cứ thời gian phù hợp, hệ thống sử dụng
-giá trị khẩn cấp mặc định được cấu hình cho loại
-công việc và ghi nhận nguồn giá trị.
-
-Trường hợp không còn cửa sổ thời gian hợp lệ, công việc
-được xác định là không khả thi về mặt thời gian trong
-lần lập lịch tương ứng. Điểm ưu tiên cao không cho phép
-công việc vượt qua các ràng buộc kỹ thuật bắt buộc.
+Công việc không còn cửa sổ hợp lệ bị đánh dấu không khả thi trong lần lập lịch đó. Điểm ưu tiên cao không cho phép công việc vượt qua ràng buộc kỹ thuật.
 
 \noindent\textbf{Xác định trọng số bằng phương pháp AHP}
 
@@ -676,15 +642,7 @@ Tỷ số nhất quán $\mathrm{CR}$ được sử dụng để kiểm tra
 tính nhất quán của các đánh giá so sánh cặp. Core Service chỉ cho phép kích hoạt bộ trọng số khi
 $\mathrm{CR}<0{,}10$.
 
-Nếu ma trận mới không đáp ứng điều kiện nhất quán,
-hệ thống thông báo để Người quản lý điều chỉnh
-các đánh giá. Phiên bản trọng số đang có hiệu lực
-tiếp tục được sử dụng cho đến khi bộ trọng số mới
-được xác nhận và kích hoạt.
-
-Việc quản lý trọng số theo phiên bản cho phép điều chỉnh
-chính sách ưu tiên của trang trại mà vẫn bảo toàn
-căn cứ tính điểm của các lần ra quyết định trước đó.
+Nếu ma trận không đạt, hệ thống yêu cầu Người quản lý sửa đánh giá và tiếp tục dùng bộ trọng số cũ. Trọng số được quản lý theo phiên bản để giữ căn cứ tính điểm của các quyết định trước.
 
 \noindent\textbf{Tổng hợp điểm ưu tiên bằng phương pháp SAW}
 
@@ -705,39 +663,9 @@ của tiêu chí $j$ đối với công việc $i$.
 Do các trọng số không âm và có tổng bằng 1,
 điểm ưu tiên $P_i$ thuộc khoảng $[0,1]$.
 
-Đối với công việc định kỳ hoặc công việc được bổ sung
-thủ công không gắn với bản ghi đánh giá rủi ro,
-hệ thống sử dụng giá trị đại diện được cấu hình
-trong hồ sơ loại công việc đối với các tiêu chí
-không có dữ liệu tương ứng. Nguồn của từng giá trị
-được ghi nhận để phục vụ truy vết.
+Công việc định kỳ hoặc thêm thủ công không có bản ghi rủi ro. Với tiêu chí thiếu dữ liệu, hệ thống dùng giá trị đại diện trong hồ sơ loại công việc và ghi lại nguồn giá trị. Nếu không có cả giá trị đại diện, công việc được đánh dấu thiếu dữ liệu và vẫn hiện cho Người quản lý xem. Hệ thống không tự gán giá trị 0 cho tiêu chí thiếu.
 
-Trường hợp thiếu cả dữ liệu thực tế và giá trị
-đại diện, công việc được đánh dấu chưa đủ dữ liệu
-để tính điểm đầy đủ và vẫn được hiển thị trong
-danh sách để Người quản lý xem xét. Hệ thống
-không mặc định gán giá trị bằng không cho
-các tiêu chí bị thiếu.
-
-Các công việc có điểm hợp lệ được sắp xếp theo
-điểm ưu tiên giảm dần. Khi bằng điểm, công việc
-có hạn mềm sớm hơn được ưu tiên hiển thị trước,
-sau đó sử dụng định danh công việc để bảo đảm
-thứ tự ổn định.
-
-ViFarm lưu giá trị ban đầu, giá trị chuẩn hóa,
-phiên bản trọng số và mức đóng góp của từng
-tiêu chí $w_jz_{ij}$ vào điểm tổng hợp. Các thông tin
-này là cơ sở giải thích mức độ ưu tiên và so sánh
-giữa các công việc.
-
-Điểm ưu tiên được cập nhật trước mỗi lần lập lịch
-hoặc tái lập lịch nhằm phản ánh dữ liệu rủi ro,
-thời gian và cấu hình nghiệp vụ đang có hiệu lực.
-Kết quả tính điểm được sử dụng làm đầu vào cho
-mô hình tối ưu hóa lập lịch, không thay thế
-việc kiểm tra tính khả thi và các ràng buộc
-nguồn lực của công việc.
+Công việc được xếp theo điểm giảm dần. Khi bằng điểm, việc có hạn mềm sớm hơn đứng trước, sau đó xét theo mã công việc. ViFarm lưu giá trị gốc, giá trị chuẩn hóa, phiên bản trọng số và đóng góp $w_jz_{ij}$ của từng tiêu chí để giải thích điểm. Điểm được tính lại trước mỗi lần lập lịch và chỉ là đầu vào của bộ lập lịch, không thay việc kiểm tra ràng buộc nguồn lực.
 
 \subsubsection{Tối ưu hóa lập lịch và tái lập lịch}
 \label{sec:vf-scheduling-design}
@@ -802,112 +730,33 @@ ViFarm lưu căn cứ ở từng bước để Người quản lý truy từ l�
 
 \noindent\textbf{Mô hình truy vết quyết định}
 
-Chuỗi truy vết của một công việc được tổ chức theo
-bốn nhóm thông tin chính:
-
+Chuỗi truy vết của một công việc gồm bốn nhóm thông tin:
 \begin{itemize}
-    \item \textbf{Đánh giá rủi ro:} Nguồn dữ liệu,
-    thời điểm quan trắc, bằng chứng hình ảnh,
-    phiên bản cấu hình, chỉ số mối nguy,
-    mức hậu quả và kết quả phân mức cảnh báo.
-
-    \item \textbf{Hình thành đề xuất:} Nguồn phát sinh
-    công việc, sự kiện kích hoạt, phiên bản quy tắc,
-    dữ kiện được sử dụng và các điều kiện dẫn đến
-    hành động sinh đề xuất.
-
-    \item \textbf{Tính điểm ưu tiên:} Giá trị ban đầu
-    của từng tiêu chí, giá trị chuẩn hóa,
-    bộ trọng số đang có hiệu lực và mức đóng góp
-    của từng tiêu chí vào điểm tổng hợp.
-
-    \item \textbf{Lập lịch:} Tập công việc ứng viên,
-    trạng thái nguồn lực, cửa sổ thời gian,
-    yêu cầu ghim, trạng thái bộ giải và kết quả
-    phân bổ của lần lập lịch tương ứng.
+    \item Đánh giá rủi ro: nguồn dữ liệu, bằng chứng ảnh, phiên bản cấu hình, chỉ số mối nguy và mức cảnh báo.
+    \item Hình thành đề xuất: sự kiện kích hoạt, phiên bản luật và các điều kiện sinh đề xuất.
+    \item Tính điểm ưu tiên: giá trị tiêu chí, trọng số và đóng góp của từng tiêu chí.
+    \item Lập lịch: tập ứng viên, trạng thái nguồn lực, trạng thái bộ giải và kết quả phân bổ.
 \end{itemize}
-
-Các nhóm thông tin được liên kết thông qua định danh
-bản ghi và phiên bản dữ liệu. Việc lưu thông tin
-theo từng lần đánh giá cho phép truy xuất quyết định
-trong quá khứ ngay cả khi quy tắc, trọng số,
-dữ liệu môi trường hoặc trạng thái nguồn lực
-đã thay đổi.
+Các nhóm liên kết với nhau qua mã bản ghi và phiên bản dữ liệu. Nhờ vậy, Người quản lý xem lại được quyết định cũ dù luật, trọng số hay nguồn lực đã thay đổi.
 
 \noindent\textbf{Giải thích mức độ ưu tiên}
 
-Do điểm ưu tiên được xác định bằng phương pháp SAW,
-mức đóng góp của tiêu chí $j$ đối với công việc $i$
-có thể được xác định trực tiếp:
-
-\[
-\phi_{ij} = w_j z_{ij}
-\]
-
-Điểm ưu tiên tổng hợp được biểu diễn dưới dạng:
-
-\[
-P_i = \sum_{j \in \{H,I,U,A\}} \phi_{ij}
-\]
-
-Hệ thống hiển thị giá trị tiêu chí, trọng số,
-mức đóng góp và điểm tổng hợp để Người quản lý
-xác định những yếu tố ảnh hưởng lớn đến
-mức độ ưu tiên của công việc.
-
-Khi so sánh hai công việc, chênh lệch điểm có thể
-được phân tích dựa trên chênh lệch mức đóng góp
-của từng tiêu chí. Cơ chế này giúp giải thích thứ hạng
-mà không cần sử dụng mô hình giải thích bổ sung
-sau quá trình tính điểm.
+Vì điểm SAW là tổng các đóng góp $w_jz_{ij}$, hệ thống hiển thị trực tiếp giá trị tiêu chí, trọng số và đóng góp của từng tiêu chí. Khi so sánh hai công việc, chênh lệch điểm tách được theo từng tiêu chí mà không cần mô hình giải thích bổ sung.
 
 \noindent\textbf{Giải thích kết quả lập lịch}
 
-Đối với công việc được bố trí lịch, hệ thống cung cấp
-thông tin về thời điểm thực hiện, nguồn lực được phân bổ,
-các điều kiện kỹ thuật có liên quan và kết quả
-của lần lập lịch.
-
-Đối với công việc chưa được bố trí lịch, hệ thống
-phân biệt các trường hợp:
-
+Với công việc đã xếp lịch, hệ thống cho biết thời điểm, nguồn lực và các điều kiện kỹ thuật liên quan. Với công việc chưa xếp lịch, hệ thống phân biệt bốn trường hợp:
 \begin{itemize}
-    \item Công việc không đáp ứng điều kiện đầu vào
-    hoặc không có cửa sổ thời gian hợp lệ.
-
-    \item Công việc bị giới hạn bởi nguồn lực hoặc
-    ràng buộc đã được xác định trong quá trình kiểm tra.
-
-    \item Công việc không được lựa chọn trong
-    phương án lập lịch khả thi.
-
-    \item Công việc chưa xác định được nguyên nhân
-    cụ thể do giới hạn thông tin hoặc trạng thái
-    tìm kiếm của bộ giải.
+    \item Không đủ điều kiện đầu vào hoặc không có cửa sổ hợp lệ.
+    \item Bị giới hạn bởi nguồn lực hoặc ràng buộc đã xác định.
+    \item Không được chọn trong phương án khả thi.
+    \item Chưa xác định được nguyên nhân do giới hạn của bộ giải.
 \end{itemize}
-
-Việc một công việc không xuất hiện trong phương án
-không đồng nghĩa với việc công việc đó không khả thi.
-Trong trường hợp chưa xác định được ràng buộc cụ thể
-dẫn đến kết quả, hệ thống không tự suy diễn nguyên nhân.
+Hệ thống không tự suy ra nguyên nhân khi chưa xác định được ràng buộc cụ thể.
 
 \noindent\textbf{Tra cứu và bảo toàn lịch sử}
 
-Thông tin giải thích được tổ chức theo từng công việc
-và từng lần ra quyết định. Người quản lý có thể xem
-căn cứ hình thành đề xuất, kết quả tính điểm và
-phương án phân bổ tương ứng tại thời điểm cần tra cứu.
-
-Khi thực hiện tái lập lịch, hệ thống lưu phiên bản
-phương án mới và duy trì liên kết với phương án trước,
-cho phép đối chiếu những thay đổi về thời gian,
-công nhân, nguồn lực và trạng thái công việc.
-
-Cơ chế giải thích tập trung vào tính minh bạch
-của dữ liệu, quy tắc và quá trình tối ưu hóa.
-Các thông tin truy vết không được diễn giải
-như bằng chứng xác nhận quan hệ nhân quả hoặc
-bảo đảm hiệu quả canh tác trong thực tế.
+Thông tin giải thích được lưu theo từng công việc và từng lần ra quyết định. Khi tái lập lịch, hệ thống lưu phương án mới và giữ liên kết với phương án trước để đối chiếu thay đổi về thời gian, công nhân và nguồn lực.
 \subsubsection{Mô hình phân tích What-if}
 \label{sec:vf-whatif-design}
 
@@ -915,44 +764,15 @@ Phân tích What-if dùng lại mô hình lập lịch với dữ liệu giả �
 
 \noindent\textbf{Xây dựng kịch bản tham chiếu}
 
-Mỗi kịch bản được xây dựng từ một phiên bản kế hoạch
-tham chiếu, bao gồm tập công việc ứng viên, điểm ưu tiên,
-yêu cầu thực hiện, trạng thái nguồn lực và các ràng buộc
-được sử dụng trong lần lập lịch tương ứng.
-
-Gọi $D_0$ là tập dữ liệu đầu vào của kế hoạch tham chiếu
-và $\Delta D$ là tập thay đổi do Người quản lý thiết lập.
-Dữ liệu đầu vào của kịch bản được biểu diễn như sau:
-
+Mỗi kịch bản bắt đầu từ một kế hoạch tham chiếu. Gọi $D_0$ là dữ liệu đầu vào của kế hoạch tham chiếu và $\Delta D$ là các thay đổi do Người quản lý đặt. Dữ liệu của kịch bản là:
 \[
 D_s = \operatorname{Apply}(D_0,\Delta D)
 \]
-
-Trong đó, hàm $\operatorname{Apply}$ tạo dữ liệu
-mô phỏng từ dữ liệu tham chiếu và các biến số kịch bản,
-không cập nhật trực tiếp dữ liệu vận hành.
-
-Phạm vi thay đổi bao gồm các điều kiện nguồn lực
-và dữ liệu thời tiết được hỗ trợ. Tập công việc
-và điểm ưu tiên tham chiếu được giữ nguyên,
-nhằm tập trung phân tích ảnh hưởng của sự thay đổi
-điều kiện lập lịch.
+Hàm $\operatorname{Apply}$ tạo bản sao mô phỏng, không sửa dữ liệu vận hành. Người quản lý thay đổi được nguồn lực và dữ liệu thời tiết. Tập công việc và điểm ưu tiên giữ nguyên để chỉ xét ảnh hưởng của điều kiện lập lịch.
 
 \noindent\textbf{ Thực hiện mô phỏng}
 
-Sau khi kiểm tra tính hợp lệ của các giả định,
-hệ thống xác định lại những ràng buộc và cửa sổ
-thời gian bị ảnh hưởng, sau đó thực hiện mô hình
-lập lịch trên dữ liệu của kịch bản.
-
-Kết quả mô phỏng bao gồm trạng thái bộ giải,
-tập công việc được lựa chọn, thời gian thực hiện,
-phương án phân bổ và mức độ sử dụng nguồn lực.
-
-Trong trường hợp bộ giải không tìm được phương án
-khả thi, hệ thống hiển thị trạng thái tương ứng
-để Người quản lý điều chỉnh giả định hoặc
-xem xét một kịch bản khác.
+Hệ thống kiểm tra giả định, tính lại các ràng buộc và cửa sổ bị ảnh hưởng rồi chạy mô hình lập lịch. Kết quả gồm trạng thái bộ giải, công việc được chọn, thời gian, phân công và mức dùng nguồn lực. Nếu không có phương án khả thi, hệ thống báo trạng thái để Người quản lý đổi giả định.
 
 \noindent\textbf{So sánh phương án}
 
@@ -976,36 +796,11 @@ Sự thay đổi về tổng điểm ưu tiên của các công việc
 \sum_{i \in \mathcal{J}_0} P_i
 \]
 
-Bên cạnh các chỉ số tổng hợp, hệ thống xác định
-tập công việc mới được bố trí
-$\mathcal{J}_s \setminus \mathcal{J}_0$
-và tập công việc không còn được bố trí
-$\mathcal{J}_0 \setminus \mathcal{J}_s$.
-
-Đối với các công việc xuất hiện trong cả hai phương án,
-hệ thống cho phép đối chiếu sự thay đổi về thời gian
-thực hiện, phân công và nhu cầu sử dụng nguồn lực.
-
-Các chỉ số trên cung cấp cơ sở để Người quản lý
-đánh giá sự đánh đổi giữa khả năng đáp ứng công việc
-và các điều kiện nguồn lực khác nhau.
+Hệ thống liệt kê công việc mới được xếp $\mathcal{J}_s \setminus \mathcal{J}_0$ và công việc bị loại $\mathcal{J}_0 \setminus \mathcal{J}_s$. Với công việc có trong cả hai phương án, hệ thống so sánh thời gian, phân công và nguồn lực.
 
 \noindent\textbf{Quản lý và cô lập dữ liệu kịch bản}
 
-Mỗi kịch bản lưu thông tin kế hoạch tham chiếu,
-các biến số giả định và kết quả của từng lần mô phỏng.
-Người quản lý có thể điều chỉnh giả định,
-thực hiện lại mô phỏng hoặc lưu kết quả để tra cứu.
-
-Dữ liệu What-if được quản lý độc lập với
-kế hoạch vận hành. Quá trình mô phỏng không tạo
-phân công thực tế, không giữ chỗ nguồn lực
-và không thay đổi trạng thái công việc.
-
-Kết quả mô phỏng chỉ phản ánh phương án có thể đạt được
-theo những giả định đã thiết lập, không được xem là
-kế hoạch đã phê duyệt hoặc dự báo chắc chắn về
-điều kiện vận hành trong tương lai.
+Mỗi kịch bản lưu kế hoạch tham chiếu, các giả định và kết quả từng lần chạy. Dữ liệu What-if tách biệt với kế hoạch vận hành. Mô phỏng không tạo phân công, không giữ chỗ nguồn lực và không đổi trạng thái công việc.
 \subsection{Thiết kế nghiệp vụ vận hành}
 \label{sec:vf-operation-design}
 
