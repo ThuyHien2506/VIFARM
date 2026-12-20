@@ -22,9 +22,6 @@ import vn.vifarm.core.auth.CurrentManager;
 @RestController
 @RequestMapping("/api")
 class WeatherController {
-    private static final double DEFAULT_LAM_DONG_LAT = 11.75;
-    private static final double DEFAULT_LAM_DONG_LON = 108.50;
-
     private final CurrentManager currentManager;
     private final EntityManager entityManager;
     private final WeatherService weatherService;
@@ -38,12 +35,10 @@ class WeatherController {
 
     @PostMapping("/zones/{zoneId}/weather/sync")
     @Operation(summary = "Sync 72-hour hourly weather forecast from Open-Meteo for the zone's farm")
-    WeatherService.SyncResult sync(@PathVariable UUID zoneId,
-                                   @RequestParam(defaultValue = "" + DEFAULT_LAM_DONG_LAT) double latitude,
-                                   @RequestParam(defaultValue = "" + DEFAULT_LAM_DONG_LON) double longitude,
-                                   Principal principal) {
+    WeatherService.SyncResult sync(@PathVariable UUID zoneId, Principal principal) {
         UUID farmId = requireOwnedZoneFarmId(zoneId, principal);
-        return weatherService.syncOpenMeteo(farmId, latitude, longitude);
+        double[] coordinates = requireFarmCoordinates(farmId);
+        return weatherService.syncOpenMeteo(farmId, coordinates[0], coordinates[1]);
     }
 
     @GetMapping("/zones/{zoneId}/weather")
@@ -100,26 +95,26 @@ class WeatherController {
     List<WeatherService.HistoricalView> history(@PathVariable UUID zoneId,
                                                 @RequestParam LocalDate from,
                                                 @RequestParam LocalDate to,
-                                                @RequestParam(required = false) Double latitude,
-                                                @RequestParam(required = false) Double longitude,
                                                 Principal principal) {
         UUID farmId = requireOwnedZoneFarmId(zoneId, principal);
         if (from.isAfter(to) || ChronoUnit.DAYS.between(from, to) > 30) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                 "Historical range must be between 1 and 31 days");
         }
+        double[] coordinates = requireFarmCoordinates(farmId);
+        return weatherService.historicalWeather(coordinates[0], coordinates[1], from, to);
+    }
+
+    private double[] requireFarmCoordinates(UUID farmId) {
         Object[] coordinates = (Object[]) entityManager.createNativeQuery(
             "SELECT latitude, longitude FROM farm WHERE id = :farmId")
             .setParameter("farmId", farmId).getSingleResult();
-        Double lat = latitude != null ? latitude
-            : coordinates[0] == null ? null : ((Number) coordinates[0]).doubleValue();
-        Double lon = longitude != null ? longitude
-            : coordinates[1] == null ? null : ((Number) coordinates[1]).doubleValue();
-        if (lat == null || lon == null || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                "Farm coordinates or valid latitude and longitude are required");
+        if (coordinates[0] == null || coordinates[1] == null) {
+            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,
+                "Farm coordinates are required for weather data");
         }
-        return weatherService.historicalWeather(lat, lon, from, to);
+        return new double[] {((Number) coordinates[0]).doubleValue(),
+            ((Number) coordinates[1]).doubleValue()};
     }
 
     private UUID requireOwnedZoneFarmId(UUID zoneId, Principal principal) {

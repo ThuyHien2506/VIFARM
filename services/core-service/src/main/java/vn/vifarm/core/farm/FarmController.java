@@ -41,12 +41,15 @@ class FarmController {
         this.cycles = cycles;
     }
 
-    record CreateFarm(@NotBlank String name, String location, String timezone) {}
+    record CreateFarm(@NotBlank String name, String location, String timezone,
+                      BigDecimal latitude, BigDecimal longitude) {}
+    record UpdateCoordinates(@NotNull BigDecimal latitude, @NotNull BigDecimal longitude) {}
     record CreateZone(@NotBlank String name, @NotNull @Positive BigDecimal area) {}
     record CreateCycle(@NotBlank String cultivar, @NotNull LocalDate plantingDate) {}
     record UpdateStage(@NotBlank String stage) {}
     record Id(UUID id) {}
-    record FarmView(UUID id, String name, String location, String timezone, String status) {}
+    record FarmView(UUID id, String name, String location, String timezone, String status,
+                    BigDecimal latitude, BigDecimal longitude) {}
     record ZoneView(UUID id, String name, BigDecimal area, String status) {}
     record CycleView(UUID id, String cultivar, LocalDate plantingDate,
                      String currentStage, String status) {}
@@ -77,24 +80,49 @@ class FarmController {
         return zone;
     }
 
+    private static void validateCoordinates(BigDecimal latitude, BigDecimal longitude) {
+        if ((latitude == null) != (longitude == null)
+            || (latitude != null && (latitude.compareTo(BigDecimal.valueOf(-90)) < 0
+                || latitude.compareTo(BigDecimal.valueOf(90)) > 0
+                || longitude.compareTo(BigDecimal.valueOf(-180)) < 0
+                || longitude.compareTo(BigDecimal.valueOf(180)) > 0))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid farm coordinates");
+        }
+    }
+
     @PostMapping("/farms")
     @ResponseStatus(HttpStatus.CREATED)
     @Transactional
     Id createFarm(@Valid @RequestBody CreateFarm body, Principal principal) {
+        validateCoordinates(body.latitude(), body.longitude());
         String timezone = body.timezone() == null || body.timezone().isBlank()
             ? "Asia/Ho_Chi_Minh" : body.timezone();
         try { ZoneId.of(timezone); }
         catch (Exception ex) { throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid timezone"); }
         Farm farm = farms.save(new Farm(currentManager.id(principal),
-            body.name().trim(), body.location(), timezone));
+            body.name().trim(), body.location(), timezone, body.latitude(), body.longitude()));
         return new Id(farm.id);
+    }
+
+    @org.springframework.web.bind.annotation.PatchMapping("/farms/{farmId}/coordinates")
+    @Transactional
+    FarmView updateCoordinates(@PathVariable UUID farmId,
+                               @Valid @RequestBody UpdateCoordinates body, Principal principal) {
+        validateCoordinates(body.latitude(), body.longitude());
+        Farm farm = ownedFarm(farmId, principal);
+        farm.latitude = body.latitude();
+        farm.longitude = body.longitude();
+        farms.save(farm);
+        return new FarmView(farm.id, farm.name, farm.location, farm.timezone, farm.status,
+            farm.latitude, farm.longitude);
     }
 
     @GetMapping("/farms")
     @Transactional(readOnly = true)
     List<FarmView> farms(Principal principal) {
         return farms.findByManagerIdOrderByName(currentManager.id(principal)).stream()
-            .map(f -> new FarmView(f.id, f.name, f.location, f.timezone, f.status)).toList();
+            .map(f -> new FarmView(f.id, f.name, f.location, f.timezone, f.status,
+                f.latitude, f.longitude)).toList();
     }
 
     @PostMapping("/farms/{farmId}/zones")

@@ -9,15 +9,18 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class HeatStressCalculatorTest {
     private static final Instant AS_OF = Instant.parse("2026-12-16T00:00:00Z");
+    private static final Map<String, Double> IMPACTS = Map.of(
+        "INITIAL", 0.50, "DEVELOPMENT", 0.70, "MID_SEASON", 0.90);
 
     @Test
     void returnsInsufficientDataWhenNoObservationsExist() {
         HeatStressCalculator.EvaluationOutput out =
-            HeatStressCalculator.evaluate(AS_OF, "MID_SEASON", List.of());
+            HeatStressCalculator.evaluate(AS_OF, "MID_SEASON", List.of(), IMPACTS);
 
         assertEquals("INSUFFICIENT_DATA", out.status());
         assertNull(out.hazardIndex());
@@ -35,7 +38,7 @@ class HeatStressCalculatorTest {
                 "obs-" + h, AS_OF.minus(Duration.ofHours(h)), 37.0));
         }
         HeatStressCalculator.EvaluationOutput out =
-            HeatStressCalculator.evaluate(AS_OF, "MID_SEASON", sparse);
+            HeatStressCalculator.evaluate(AS_OF, "MID_SEASON", sparse, IMPACTS);
 
         assertEquals("INSUFFICIENT_DATA", out.status());
         assertNull(out.riskIndex());
@@ -51,7 +54,7 @@ class HeatStressCalculatorTest {
                 "obs-" + h, AS_OF.minus(Duration.ofHours(72 - h)), temp));
         }
         HeatStressCalculator.EvaluationOutput out =
-            HeatStressCalculator.evaluate(AS_OF, "MID_SEASON", samples);
+            HeatStressCalculator.evaluate(AS_OF, "MID_SEASON", samples, IMPACTS);
 
         assertEquals("SUCCEEDED", out.status());
         assertEquals("HOT", out.trace().get("dominantBranch"));
@@ -71,7 +74,7 @@ class HeatStressCalculatorTest {
                 "obs-" + h, AS_OF.minus(Duration.ofHours(72 - h)), temp));
         }
         HeatStressCalculator.EvaluationOutput out =
-            HeatStressCalculator.evaluate(AS_OF, "INITIAL", samples);
+            HeatStressCalculator.evaluate(AS_OF, "INITIAL", samples, IMPACTS);
 
         assertEquals("SUCCEEDED", out.status());
         assertEquals("COLD", out.trace().get("dominantBranch"));
@@ -87,7 +90,7 @@ class HeatStressCalculatorTest {
                 "obs-" + h, AS_OF.minus(Duration.ofHours(72 - h)), 24.0));
         }
         HeatStressCalculator.EvaluationOutput out =
-            HeatStressCalculator.evaluate(AS_OF, "DEVELOPMENT", samples);
+            HeatStressCalculator.evaluate(AS_OF, "DEVELOPMENT", samples, IMPACTS);
 
         assertEquals("SUCCEEDED", out.status());
         assertEquals("NONE", out.trace().get("dominantBranch"));

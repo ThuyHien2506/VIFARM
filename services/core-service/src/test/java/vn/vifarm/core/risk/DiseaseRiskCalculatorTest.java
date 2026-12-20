@@ -6,10 +6,12 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class DiseaseRiskCalculatorTest {
     private static final Instant END = Instant.parse("2026-12-17T12:00:00Z");
+    private static final Map<String, Double> IMPACTS = Map.of("MID_SEASON", 0.90, "INITIAL", 0.50);
 
     private static List<DiseaseRiskCalculator.EnvPoint> hours(int count, double temp,
                                                                double rh, double wetMinutes) {
@@ -35,14 +37,14 @@ class DiseaseRiskCalculatorTest {
     void sevenCompletePeriodsProduceS7AndMissingHourDoesNotBecomeZero() {
         var complete = hours(168, 23, 95, 60);
         var output = DiseaseRiskCalculator.evaluate(
-            "EARLY_BLIGHT", "MID_SEASON", END, complete, List.of(), null);
+            "EARLY_BLIGHT", "MID_SEASON", END, complete, List.of(), IMPACTS);
         assertEquals("SUCCEEDED", output.status());
         assertEquals(28, output.trace().get("s7"));
         assertEquals("HIGH", output.trace().get("environmentLevel"));
         assertEquals(0, output.hazardIndex().compareTo(new java.math.BigDecimal("0.85000")));
         complete.remove(4);
         var missing = DiseaseRiskCalculator.evaluate(
-            "EARLY_BLIGHT", "MID_SEASON", END, complete, List.of(), null);
+            "EARLY_BLIGHT", "MID_SEASON", END, complete, List.of(), IMPACTS);
         assertEquals("INSUFFICIENT_DATA", missing.status());
         assertNull(missing.hazardIndex());
     }
@@ -58,7 +60,7 @@ class DiseaseRiskCalculatorTest {
             new DiseaseRiskCalculator.ImageEvidence("wrong-model", END,
                 "convnext_base-dev-fallback", "late_blight", 0.99));
         var output = DiseaseRiskCalculator.evaluate(
-            "LATE_BLIGHT", "MID_SEASON", END, points, images, null);
+            "LATE_BLIGHT", "MID_SEASON", END, points, images, IMPACTS);
         assertEquals("strong", output.trace().get("imageId"));
         assertEquals(true, output.trace().get("imageUsed"));
     }
@@ -69,7 +71,7 @@ class DiseaseRiskCalculatorTest {
         var output = DiseaseRiskCalculator.evaluate(
             "BACTERIAL_SPOT", "MID_SEASON", END, points, List.of(
                 new DiseaseRiskCalculator.ImageEvidence("unused", END,
-                    DiseaseRiskCalculator.LR_MODEL_VERSION, "bacterial_spot", 0.99)), null);
+                    DiseaseRiskCalculator.LR_MODEL_VERSION, "bacterial_spot", 0.99)), IMPACTS);
         assertEquals("SUCCEEDED", output.status());
         assertEquals(48, output.trace().get("longestWetHours"));
         assertEquals(false, output.trace().get("imageUsed"));
@@ -85,12 +87,12 @@ class DiseaseRiskCalculatorTest {
                 old.observedAt(), old.tempDegC(), old.humidityPct(), 60.0, null));
         }
         var medium = DiseaseRiskCalculator.evaluate(
-            "BACTERIAL_SPOT", "INITIAL", END, points, List.of(), null);
+            "BACTERIAL_SPOT", "INITIAL", END, points, List.of(), IMPACTS);
         assertEquals("MEDIUM", medium.trace().get("environmentLevel"));
         assertNull(medium.trace().get("rainfallMm"));
         points.remove(0);
         var missing = DiseaseRiskCalculator.evaluate(
-            "BACTERIAL_SPOT", "INITIAL", END, points, List.of(), null);
+            "BACTERIAL_SPOT", "INITIAL", END, points, List.of(), IMPACTS);
         assertEquals("INSUFFICIENT_DATA", missing.status());
     }
 
@@ -103,7 +105,7 @@ class DiseaseRiskCalculatorTest {
                 old.observedAt(), 23.0, 95.0, null, null));
         }
         var estimated = DiseaseRiskCalculator.evaluate(
-            "EARLY_BLIGHT", "INITIAL", END, points, List.of(), null);
+            "EARLY_BLIGHT", "INITIAL", END, points, List.of(), IMPACTS);
         assertEquals("SUCCEEDED", estimated.status());
         assertEquals("ESTIMATED_RH90", estimated.trace().get("leafWetnessMethod"));
         assertEquals(168L, estimated.trace().get("estimatedLeafWetHours"));
@@ -111,14 +113,43 @@ class DiseaseRiskCalculatorTest {
         points.set(0, new DiseaseRiskCalculator.EnvPoint(
             first.observedAt(), 23.0, 95.0, 0.0, null));
         var mixed = DiseaseRiskCalculator.evaluate(
-            "EARLY_BLIGHT", "INITIAL", END, points, List.of(), null);
+            "EARLY_BLIGHT", "INITIAL", END, points, List.of(), IMPACTS);
         assertEquals("MIXED", mixed.trace().get("leafWetnessMethod"));
         assertEquals(167L, mixed.trace().get("estimatedLeafWetHours"));
         points.set(0, new DiseaseRiskCalculator.EnvPoint(
             first.observedAt(), 23.0, null, null, null));
         var insufficient = DiseaseRiskCalculator.evaluate(
-            "EARLY_BLIGHT", "INITIAL", END, points, List.of(), null);
+            "EARLY_BLIGHT", "INITIAL", END, points, List.of(), IMPACTS);
         assertEquals("INSUFFICIENT_DATA", insufficient.status());
         assertTrue(insufficient.missingReasons().contains("MISSING_LEAF_WETNESS_HOUR"));
+    }
+
+    @Test
+    void retainsCompatibleImageWhenEnvironmentIsIncomplete() {
+        var points = hours(168, 20, 95, 60);
+        points.remove(0);
+        var output = DiseaseRiskCalculator.evaluate("LATE_BLIGHT", "MID_SEASON", END,
+            points, List.of(new DiseaseRiskCalculator.ImageEvidence("image-1", END,
+                DiseaseRiskCalculator.LR_MODEL_VERSION, "late_blight", 0.84)), IMPACTS);
+        assertEquals("INSUFFICIENT_DATA", output.status());
+        assertEquals("image-1", output.trace().get("candidateImageId"));
+        assertNull(output.hazardIndex());
+    }
+
+    @Test
+    void seasonTotalRequiresCompletePeriodsAndImpactRequiresMatrixEntry() {
+        var points = hours(168, 23, 95, 60);
+        var season = DiseaseRiskCalculator.seasonTotals("EARLY_BLIGHT", END,
+            END.minus(168, ChronoUnit.HOURS), points);
+        assertEquals(28, season.get("seasonTotal"));
+        points.remove(0);
+        var incomplete = DiseaseRiskCalculator.seasonTotals("EARLY_BLIGHT", END,
+            END.minus(168, ChronoUnit.HOURS), points);
+        assertNull(incomplete.get("seasonTotal"));
+        assertEquals(false, incomplete.get("seasonComplete"));
+        var noImpact = DiseaseRiskCalculator.evaluate("EARLY_BLIGHT", "MID_SEASON", END,
+            hours(168, 23, 95, 60), List.of(), Map.of());
+        assertEquals("INSUFFICIENT_DATA", noImpact.status());
+        assertTrue(noImpact.missingReasons().contains("MISSING_IMPACT_CONFIGURATION"));
     }
 }

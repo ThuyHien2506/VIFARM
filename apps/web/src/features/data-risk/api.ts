@@ -128,8 +128,14 @@ export type RiskAssessment = {
   riskLevel: 'LOW' | 'MEDIUM' | 'HIGH' | null;
   missingReasons: string[];
   evidence: Record<string, unknown>;
+  inputs: Array<Record<string, unknown>>;
+  parameters: Record<string, unknown>;
   configVersion: string;
 };
+
+export function fetchRiskAssessment(assessmentId: string, csrfToken: string): Promise<RiskAssessment> {
+  return apiRequest<RiskAssessment>(`/api/assessments/${assessmentId}`, csrfToken);
+}
 
 export type FarmRiskSummary = {
   counts: {
@@ -255,6 +261,28 @@ export function runHazardAssessment(
   return apiRequest<RiskAssessment>(`/api/cycles/${cycleId}/assessments`, csrfToken, {
     method: 'POST',
     body: JSON.stringify({ asOf: asOfIso, hazardType }),
+  });
+}
+
+export type AssessAllResponse = {
+  asOf: string;
+  results: Array<{
+    cycleId: string;
+    zoneId: string;
+    hazardType: string;
+    status: 'SUCCEEDED' | 'INSUFFICIENT_DATA' | 'FAILED';
+    assessment: RiskAssessment | null;
+  }>;
+};
+
+export function runAllRiskAssessments(
+  farmId: string,
+  zoneId: string | null,
+  csrfToken: string
+): Promise<AssessAllResponse> {
+  return apiRequest<AssessAllResponse>(`/api/farms/${farmId}/assessments/run-all`, csrfToken, {
+    method: 'POST',
+    body: JSON.stringify({ zoneId }),
   });
 }
 

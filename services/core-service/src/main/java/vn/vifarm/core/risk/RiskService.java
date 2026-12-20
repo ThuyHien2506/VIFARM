@@ -45,6 +45,8 @@ class RiskService {
         String riskLevel,
         List<String> missingReasons,
         Map<String, Object> evidence,
+        List<Map<String, Object>> inputs,
+        Map<String, Object> parameters,
         String configVersion
     ) {}
 
@@ -155,6 +157,18 @@ class RiskService {
         Instant windowEnd = asOf.truncatedTo(java.time.temporal.ChronoUnit.HOURS);
         int windowHours = "BACTERIAL_SPOT".equals(hazardType) ? 48 : 168;
         Instant windowStart = windowEnd.minus(Duration.ofHours(windowHours));
+        List<Object[]> cycleRows = entityManager.createNativeQuery(
+            "SELECT c.planting_date, f.timezone FROM crop_cycle c "
+                + "JOIN zone z ON z.id = c.zone_id JOIN farm f ON f.id = z.farm_id "
+                + "WHERE c.id = :cycleId")
+            .setParameter("cycleId", cycleId).getResultList();
+        Object[] cycle = cycleRows.getFirst();
+        java.time.LocalDate plantingDate = cycle[0] instanceof java.time.LocalDate date
+            ? date : cycle[0] instanceof java.sql.Date sqlDate
+                ? sqlDate.toLocalDate() : java.time.LocalDate.parse(cycle[0].toString());
+        Instant seasonStart = plantingDate.atStartOfDay(ZoneId.of(cycle[1].toString())).toInstant();
+        Instant observationStart = "BACTERIAL_SPOT".equals(hazardType)
+            ? windowStart : seasonStart.isBefore(windowStart) ? seasonStart : windowStart;
         @SuppressWarnings("unchecked")
         List<Object[]> obsRows = entityManager.createNativeQuery(
             "SELECT date_trunc('hour', observed_at - interval '1 microsecond') "
@@ -167,10 +181,10 @@ class RiskService {
                 + "WHERE zone_id = :zoneId AND quality_status = 'VALID' "
                 + "AND metric IN ('air_temperature', 'relative_humidity', "
                 + "'leaf_wetness_1h', 'rainfall_1h') "
-                + "AND observed_at > :windowStart AND observed_at <= :windowEnd "
+                + "AND observed_at > :observationStart AND observed_at <= :windowEnd "
                 + "GROUP BY hr ORDER BY hr ASC")
             .setParameter("zoneId", zoneId)
-            .setParameter("windowStart", Timestamp.from(windowStart))
+            .setParameter("observationStart", Timestamp.from(observationStart))
             .setParameter("windowEnd", Timestamp.from(windowEnd))
             .getResultList();
 
@@ -214,6 +228,11 @@ class RiskService {
         ActiveDamageMatrix damageMatrix = loadActiveDamageMatrix(farmId, hazardType);
         DiseaseRiskCalculator.EvaluationOutput output = DiseaseRiskCalculator.evaluate(
             hazardType, growthStage, asOf, envPoints, images, damageMatrix.stageImpacts());
+        if (!"BACTERIAL_SPOT".equals(hazardType)) {
+            output.trace().put("seasonStart", seasonStart.toString());
+            output.trace().putAll(DiseaseRiskCalculator.seasonTotals(
+                hazardType, asOf, seasonStart, envPoints));
+        }
         List<Object[]> sourceRows = entityManager.createNativeQuery(
             "SELECT metric, source_id FROM observation "
                 + "WHERE zone_id = :zoneId AND quality_status = 'VALID' "
@@ -244,13 +263,16 @@ class RiskService {
             output.riskLevel(),
             output.status(),
             List.of(Map.of("windowStart", windowStart.toString(),
-                "windowEnd", windowEnd.toString(), "hourlyObservationCount", obsRows.size(),
+                "windowEnd", windowEnd.toString(), "hourlyObservationCount", envPoints.stream()
+                    .filter(p -> p.observedAt().isAfter(windowStart)).count(),
                 "sources", inputSources)),
             output.parameters(),
             output.missingReasons(),
             trace
         );
-        if (trace.get("imageId") instanceof String imageId) {
+        Object linkedImage = trace.containsKey("imageId")
+            ? trace.get("imageId") : trace.get("candidateImageId");
+        if (linkedImage instanceof String imageId) {
             saved.imageId = UUID.fromString(imageId);
         }
         entityManager.persist(saved);
@@ -359,6 +381,12 @@ class RiskService {
             .toList();
     }
 
+    @Transactional(readOnly = true)
+    AssessmentView getAssessment(UUID assessmentId) {
+        HazardAssessment assessment = entityManager.find(HazardAssessment.class, assessmentId);
+        return assessment == null ? null : toView(assessment);
+    }
+
     private static AssessmentView toView(HazardAssessment entity) {
         Object version = entity.parameterSnapshot.getOrDefault("configVersion", HeatStressCalculator.CONFIG_VERSION);
         return new AssessmentView(
@@ -374,6 +402,8 @@ class RiskService {
             entity.riskLevel,
             entity.missingInputs,
             entity.calculationTrace,
+            entity.inputSnapshot,
+            entity.parameterSnapshot,
             version.toString()
         );
     }
@@ -384,9 +414,7 @@ class RiskService {
                 + "WHERE farm_id = :farmId AND status = 'ACTIVE' LIMIT 1")
             .setParameter("farmId", farmId)
             .getResultList();
-        if (rows.isEmpty()) {
-            return new ActiveDamageMatrix(null, Map.of());
-        }
+        if (rows.isEmpty()) return new ActiveDamageMatrix(null, Map.of());
         Object[] row = rows.getFirst();
         UUID versionId = row[0] instanceof UUID u ? u : UUID.fromString(row[0].toString());
         Map<String, Double> impacts = new HashMap<>();
@@ -400,8 +428,8 @@ class RiskService {
                     impacts.put(rate.get("growthStage").toString(), num.doubleValue());
                 }
             }
-        } catch (Exception ignored) {
-            return new ActiveDamageMatrix(versionId, Map.of());
+        } catch (Exception ex) {
+            throw new IllegalStateException("Invalid active damage matrix: " + versionId, ex);
         }
         return new ActiveDamageMatrix(versionId, impacts);
     }

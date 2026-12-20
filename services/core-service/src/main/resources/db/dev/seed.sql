@@ -127,7 +127,23 @@ SELECT farm.id, 1, 'ACTIVE', now(),
     {"hazardType":"WATER_DEFICIT","growthStage":"INITIAL","impactIndex":0.50},
     {"hazardType":"WATER_DEFICIT","growthStage":"DEVELOPMENT","impactIndex":0.70},
     {"hazardType":"WATER_DEFICIT","growthStage":"MID_SEASON","impactIndex":0.90},
-    {"hazardType":"WATER_DEFICIT","growthStage":"LATE_SEASON","impactIndex":0.65}
+    {"hazardType":"WATER_DEFICIT","growthStage":"LATE_SEASON","impactIndex":0.65},
+    {"hazardType":"LATE_BLIGHT","growthStage":"INITIAL","impactIndex":0.50},
+    {"hazardType":"LATE_BLIGHT","growthStage":"DEVELOPMENT","impactIndex":0.70},
+    {"hazardType":"LATE_BLIGHT","growthStage":"MID_SEASON","impactIndex":0.90},
+    {"hazardType":"LATE_BLIGHT","growthStage":"LATE_SEASON","impactIndex":0.65},
+    {"hazardType":"EARLY_BLIGHT","growthStage":"INITIAL","impactIndex":0.50},
+    {"hazardType":"EARLY_BLIGHT","growthStage":"DEVELOPMENT","impactIndex":0.70},
+    {"hazardType":"EARLY_BLIGHT","growthStage":"MID_SEASON","impactIndex":0.90},
+    {"hazardType":"EARLY_BLIGHT","growthStage":"LATE_SEASON","impactIndex":0.65},
+    {"hazardType":"LEAF_SPOT","growthStage":"INITIAL","impactIndex":0.50},
+    {"hazardType":"LEAF_SPOT","growthStage":"DEVELOPMENT","impactIndex":0.70},
+    {"hazardType":"LEAF_SPOT","growthStage":"MID_SEASON","impactIndex":0.90},
+    {"hazardType":"LEAF_SPOT","growthStage":"LATE_SEASON","impactIndex":0.65},
+    {"hazardType":"BACTERIAL_SPOT","growthStage":"INITIAL","impactIndex":0.50},
+    {"hazardType":"BACTERIAL_SPOT","growthStage":"DEVELOPMENT","impactIndex":0.70},
+    {"hazardType":"BACTERIAL_SPOT","growthStage":"MID_SEASON","impactIndex":0.90},
+    {"hazardType":"BACTERIAL_SPOT","growthStage":"LATE_SEASON","impactIndex":0.65}
   ]'::jsonb
 FROM farm
 JOIN manager ON manager.user_id = farm.manager_id

@@ -294,7 +294,7 @@ Hai đại lượng có đơn vị $^\circ\mathrm{C}\cdot\mathrm{h}$. Hệ thố
 
 Mức phơi nhiễm nóng và lạnh được chuẩn hóa riêng bằng hàm $N$ của cấu hình đánh giá. Chỉ số mối nguy $H_{\text{nhiệt}}$ là điểm lớn hơn giữa hai nhánh hợp lệ; nhánh chi phối, mức phơi nhiễm gốc, cửa sổ tích lũy và phiên bản cấu hình được lưu cùng kết quả. $W$ là độ dài cửa sổ nhìn lại, không phải tần suất đánh giá. Thay đổi $W$ cần phiên bản mô hình mới với các mốc chuẩn hóa tương ứng. Mức hậu quả $I$ theo giai đoạn sinh trưởng được kết hợp để tính $R_{\text{nhiệt}}=H_{\text{nhiệt}}I$. Chỉ số phơi nhiễm không trực tiếp biểu diễn mức tổn thương hay giảm năng suất.
 
-Với mỗi mối nguy, mức hậu quả $I$ được xác định từ ma trận thiệt hại theo giai đoạn sinh trưởng và chuẩn hóa về $[0,1]$. Chỉ số rủi ro tổng hợp được tính theo $R=HI$ và đối chiếu với ngưỡng cảnh báo của mô hình. Hệ thống lưu các giá trị $H$, $I$ cùng dữ liệu đầu vào, bằng chứng và phiên bản mô hình để phục vụ truy vết và đánh giá lại. Các tham số và trạng thái xác lập được tổng hợp tại \ref{app:vf-hazard-parameters} (Hình~\ref{fig:vf-risk-data-flow}).
+Với mỗi mối nguy, mức hậu quả tiềm năng $I$ được lấy từ ma trận theo mối nguy và giai đoạn sinh trưởng, trên thang $[0,1]$. Người quản lý có thể điều chỉnh ma trận theo phiên bản; các giá trị này là mức đánh giá phục vụ quyết định, không biểu diễn tỷ lệ năng suất bị mất đã đo tại ruộng. Chỉ số rủi ro được tính theo $R=HI$ và đối chiếu với ngưỡng cảnh báo. Hệ thống lưu $H$, $I$, dữ liệu đầu vào và phiên bản đã dùng để giải thích các lần đánh giá trước (Hình~\ref{fig:vf-risk-data-flow}); các giá trị áp dụng được tổng hợp tại Phụ lục~\ref{app:vf-hazard-parameters}.
 
 \begin{figure}[H]
     \centering

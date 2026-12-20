@@ -2,7 +2,7 @@
 
 \subsection{Kết quả đạt được}
 
-Giai đoạn Đồ án chuyên ngành đã hoàn thành phần nghiên cứu và thiết kế cho toàn bộ hệ thống ViFarm, đồng thời hiện thực chuỗi xử lý đầu vào gồm tiếp nhận dữ liệu, phân tích ảnh và đánh giá rủi ro. Bảng~\ref{tab:goal-status} đối chiếu kết quả với các mục tiêu đã đặt ra tại Chương~1.
+Giai đoạn Đồ án chuyên ngành đã hoàn thành quá trình nghiên cứu, phân tích và thiết kế hệ thống ViFarm, đồng thời hiện thực chuỗi xử lý đầu vào gồm tiếp nhận dữ liệu quan trắc, đồng bộ dự báo thời tiết, phân tích ảnh lá, đánh giá và giải thích rủi ro. Bảng~\ref{tab:goal-status} đối chiếu kết quả đạt được với các mục tiêu đã xác định tại Chương~1.
 
 \begin{table}[H]
 \centering\small
@@ -12,53 +12,33 @@ Giai đoạn Đồ án chuyên ngành đã hoàn thành phần nghiên cứu và
 \hline
 \textbf{Mục tiêu} & \textbf{Kết quả trong giai đoạn này} & \textbf{Mức độ} \\
 \hline
-Nhận diện và đánh giá rủi ro & So sánh 20 kiến trúc, chọn ConvNeXt-Base; AI Service; ba bộ đánh giá mối nguy; dung hợp bằng chứng ảnh bằng LR & Đã hiện thực \\ \hline
-Tri thức nghiệp vụ có thể cấu hình & Thiết kế Rule Engine ECA/DMN, quản lý phiên bản luật; lược đồ dữ liệu & Đã thiết kế \\ \hline
-Ưu tiên và lập lịch dưới ràng buộc nguồn lực & Thiết kế AHP, SAW, mức khẩn cấp; mô hình lập lịch và tái lập lịch CP-SAT & Đã thiết kế \\ \hline
-Giải thích và phân tích phương án & Thiết kế truy vết và What-if; Web hiển thị giải thích kết quả rủi ro & Một phần \\ \hline
-Đánh giá chất lượng hệ thống & Đánh giá mô hình ảnh, LR và độ nhạy; 34 ca kiểm thử tự động đều đạt; 19 kịch bản dữ liệu & Một phần \\ \hline
-
+Nhận diện và đánh giá rủi ro & So sánh 20 kiến trúc, lựa chọn ConvNeXt-Base; hiện thực AI Service, ba bộ đánh giá cho sáu mối nguy và cơ chế dung hợp bằng chứng ảnh bằng LR & Đã hiện thực \\ \hline
+Tri thức nghiệp vụ có thể cấu hình & Thiết kế Rule Engine theo ECA/DMN, cơ chế quản lý phiên bản luật và lược đồ dữ liệu tương ứng & Đã thiết kế \\ \hline
+Ưu tiên và lập lịch dưới ràng buộc nguồn lực & Thiết kế phương pháp AHP, SAW, mức khẩn cấp theo cửa sổ thời gian, mô hình lập lịch và tái lập lịch CP-SAT & Đã thiết kế \\ \hline
+Giải thích và phân tích phương án & Hiện thực giải thích kết quả đánh giá rủi ro; thiết kế truy vết đề xuất, kế hoạch và phân tích What-if & Một phần \\ \hline
+Đánh giá chất lượng hệ thống & Đánh giá mô hình ảnh, LR và độ nhạy của tham số; 38 ca kiểm thử tự động đều đạt; xây dựng 19 kịch bản dữ liệu môi trường & Một phần \\ \hline
 \end{tabularx}
 \end{table}
 
-Về hệ thống, nhóm đã xây dựng Core Service gồm năm module, cơ sở dữ liệu hiện thực toàn bộ mô hình dữ liệu đã thiết kế, IoT Gateway giả lập, tích hợp Open-Meteo và AI Service, ba màn hình Web chính và môi trường triển khai bằng Docker Compose. Giao diện Web và Mobile đã được thiết kế đầy đủ trên Figma.
+Về hiện thực hệ thống, nhóm đã xây dựng Core Service gồm năm module nghiệp vụ, IoT Gateway giả lập, AI Service, tích hợp Open-Meteo và môi trường triển khai bằng Docker Compose. Lược đồ cơ sở dữ liệu được xây dựng theo thiết kế, tạo nền tảng cho các chức năng trong giai đoạn tiếp theo. Ứng dụng Web đã hiện thực các chức năng đăng nhập, theo dõi tổng quan, tra cứu dữ liệu quan trắc, đánh giá và giải thích rủi ro. Giao diện Web và Mobile của toàn hệ thống đã được thiết kế trên Figma.
 
-Về phân tích ảnh, nhóm đã huấn luyện và so sánh 20 kiến trúc trên cùng dữ liệu, sau đó chọn ConvNeXt-Base. Mô hình đạt độ chính xác 88,7\% trên tập kiểm định và 57,6\% trên tập kiểm thử PlantDoc. Temperature Scaling giảm ECE từ 0,076 xuống 0,027 trên tập kiểm định và từ 0,290 xuống 0,183 trên tập kiểm thử. Bảng LR đã được ước lượng cho ba bệnh có nhánh môi trường để dùng trong dung hợp. Thời gian suy luận P95 trên CPU là 216 ms, đáp ứng NFR-03. AI Service đã cung cấp API phân tích ảnh, được đóng gói bằng Docker và được Core Service gọi khi tải ảnh lá.
+Về phân tích hình ảnh, nhóm đã huấn luyện và so sánh 20 kiến trúc trên cùng dữ liệu, sau đó lựa chọn ConvNeXt-Base. Mô hình đạt độ chính xác 88,7\% trên tập kiểm định và 57,6\% trên tập kiểm thử PlantDoc. Temperature Scaling giảm ECE từ 0,076 xuống 0,027 trên tập kiểm định và từ 0,290 xuống 0,183 trên tập kiểm thử. Bảng LR được ước lượng cho ba bệnh có sử dụng bằng chứng ảnh trong quá trình dung hợp. Thời gian suy luận P95 trên CPU đạt 216\,ms, đáp ứng NFR-03. Mô hình đã được tích hợp vào AI Service và được Core Service sử dụng trong quá trình tiếp nhận ảnh lá.
 
-Về Decision Engine, đề tài đã thiết kế cách tính điểm ưu tiên bằng AHP, SAW và mức khẩn cấp theo cửa sổ thời gian, cùng mô hình lập lịch và tái lập lịch trên CP-SAT. Phần này chưa được hiện thực và đánh giá bằng thực nghiệm.
+Về đánh giá rủi ro, hệ thống đã hiện thực các mô hình đánh giá bệnh hại, thiếu nước và stress nhiệt, kết hợp với cơ chế dung hợp bằng chứng ảnh đối với các bệnh phù hợp. Kết quả đánh giá được lưu cùng các chỉ số $H$, $I$, $R$, dữ liệu tham chiếu và thông tin phiên bản, hỗ trợ Người quản lý tra cứu căn cứ tính toán và nhận biết những trường hợp chưa đủ dữ liệu.
 
+Về các thành phần hỗ trợ ra quyết định, đề tài đã thiết kế cơ chế sinh đề xuất theo luật, phương pháp tính điểm ưu tiên bằng AHP và SAW kết hợp mức khẩn cấp theo cửa sổ thời gian, cùng mô hình lập lịch và tái lập lịch bằng CP-SAT. Thiết kế nghiệp vụ phê duyệt, quản lý nguồn lực, truy vết quyết định và phân tích What-if cũng đã được xây dựng làm cơ sở cho quá trình hiện thực và đánh giá trong giai đoạn Đồ án tốt nghiệp.
 
 \subsection{Hạn chế}
 
-Trong phạm vi nghiên cứu, đề tài tập trung vào hoạt động
-canh tác cà chua ngoài trời tại Lâm Đồng. Các mô hình
-đánh giá rủi ro, tri thức nông học và quy tắc nghiệp vụ
-được xây dựng phù hợp với đối tượng nghiên cứu này.
-Việc áp dụng hệ thống cho các loại cây trồng hoặc
-điều kiện canh tác khác đòi hỏi điều chỉnh cơ sở
-tri thức và các tham số đánh giá tương ứng.
+Trong phạm vi nghiên cứu, đề tài tập trung vào hoạt động canh tác cà chua ngoài trời tại Lâm Đồng. Các mô hình đánh giá rủi ro, tri thức nông học và quy tắc nghiệp vụ được xây dựng phù hợp với đối tượng nghiên cứu này. Việc áp dụng hệ thống cho các loại cây trồng hoặc điều kiện canh tác khác đòi hỏi điều chỉnh cơ sở tri thức và các tham số đánh giá tương ứng.
 
-Dữ liệu quan trắc từ cảm biến và một phần dữ liệu
-vận hành được mô phỏng phục vụ quá trình kiểm chứng.
-Do đó, mức độ đại diện của các kịch bản phụ thuộc vào
-giả định về điều kiện canh tác, trạng thái nguồn lực
-và đặc điểm tổ chức công việc tại trang trại.
+Dữ liệu quan trắc từ cảm biến và một phần dữ liệu vận hành được mô phỏng phục vụ quá trình kiểm chứng. Do đó, mức độ đại diện của các kịch bản phụ thuộc vào những giả định về điều kiện canh tác, trạng thái nguồn lực và đặc điểm tổ chức công việc tại trang trại. Các tham số đánh giá mối nguy và ma trận hậu quả chưa được hiệu chỉnh bằng dữ liệu thực tế tại địa phương.
 
-Đối với thành phần phân tích hình ảnh, sự khác biệt
-về điều kiện chụp, chất lượng ảnh và nguồn dữ liệu
-có thể ảnh hưởng đến khả năng tổng quát hóa
-của mô hình phân loại. Các tham số dung hợp dữ liệu
-và chỉ số mối nguy cũng cần được xem xét trong
-mối quan hệ với điều kiện canh tác thực tế.
+Đối với thành phần phân tích hình ảnh, sự khác biệt về điều kiện chụp, chất lượng ảnh và nguồn dữ liệu ảnh hưởng đáng kể đến khả năng tổng quát hóa của mô hình. Khoảng 93\% ảnh huấn luyện được chụp trong phòng thí nghiệm hoặc đặt trên giấy trắng, trong khi chưa có ảnh thu thập tại Lâm Đồng. Mô hình chưa nhận diện đúng ảnh đốm lá vi khuẩn nào trên tập kiểm thử; Recall của lớp khác chỉ đạt 5,8\% và chưa xác định được ngưỡng từ chối phù hợp. Bảng LR mới được kiểm chứng chéo trên cùng một nguồn ảnh, chưa được đánh giá trên dữ liệu độc lập.
 
-Khoảng 93\% ảnh huấn luyện được chụp trong phòng thí nghiệm hoặc đặt trên giấy trắng, và chưa có ảnh thu thập tại Lâm Đồng. Kết quả trên ảnh ngoài thực tế còn thấp, trong đó đốm lá vi khuẩn không được nhận diện đúng ảnh nào trên tập kiểm thử. Recall của lớp khác trên tập kiểm thử chỉ đạt 5,8\% và chưa chọn được ngưỡng từ chối. Bảng LR mới được kiểm tra chéo trên cùng một nguồn ảnh, chưa được đánh giá trên dữ liệu độc lập.
+Về phạm vi hiện thực, hệ thống đã hỗ trợ đánh giá và giải thích rủi ro theo yêu cầu với ma trận hậu quả mẫu. Cơ chế kích hoạt đánh giá định kỳ và giao diện cấu hình ma trận hậu quả sẽ được bổ sung cùng các chức năng quản lý và cấu hình nghiệp vụ. Việc tiếp nhận ảnh lá hiện được thực hiện qua API của Core Service, chưa tích hợp với ứng dụng Mobile.
 
-Mô hình lập lịch mới dừng ở mức thiết kế nên chưa có số liệu về chất lượng lịch và thời gian giải.
-
-
-Về phạm vi hiện thực, do giới hạn thời gian của giai đoạn Đồ án chuyên ngành, Rule Engine, tính điểm ưu tiên, lập lịch, phê duyệt, truy vết, What-if và ứng dụng Mobile mới dừng ở mức thiết kế. Việc tải ảnh lá hiện thực hiện qua API, chưa có màn hình riêng. Các yêu cầu phi chức năng về hiệu năng của Rule Engine và bộ lập lịch, tính toàn vẹn giao dịch và nhật ký hệ thống chưa được kiểm chứng. Những nội dung này được đưa vào kế hoạch của giai đoạn Đồ án tốt nghiệp.
-
-
+Các thành phần Rule Engine, tính điểm ưu tiên, lập lịch, tái lập lịch, phê duyệt, truy vết đề xuất và kế hoạch, cùng chức năng What-if và ứng dụng Mobile mới hoàn thành ở mức thiết kế. Vì vậy, chưa có số liệu thực nghiệm về chất lượng đề xuất, chất lượng lịch, thời gian giải và hiệu quả phân bổ nguồn lực. Các yêu cầu phi chức năng liên quan đến hiệu năng xử lý luật, lập lịch, tính toàn vẹn giao dịch và nhật ký hệ thống cũng cần được kiểm chứng trong giai đoạn tiếp theo.
 \subsection{Hướng phát triển}
 
 Trên cơ sở các phương pháp và mô hình được nghiên cứu,
@@ -102,22 +82,47 @@ Với phần phân tích ảnh, kết quả hiện tại được dùng làm m�
 \subsection{Kế hoạch thực hiện Đồ án tốt nghiệp}
 \label{sec:datn-plan}
 
-Giai đoạn Đồ án tốt nghiệp tập trung hiện thực các thành phần đã được thiết kế trong giai đoạn này, gồm Decision Engine (sinh đề xuất theo luật, tính điểm ưu tiên, lập lịch bằng CP-SAT, phê duyệt và tái lập lịch), truy vết quyết định, phân tích What-if và ứng dụng Mobile. Song song với đó, nhóm cải thiện bộ phân loại ảnh trên ảnh chụp ngoài ruộng và thực hiện các thực nghiệm theo kế hoạch tại Mục~\ref{sec:eval-plan}. Phân công và kết quả mong đợi của từng thành viên được tổng hợp tại Bảng~\ref{tab:datn-roles}.
+Trên cơ sở kết quả đạt được trong giai đoạn Đồ án chuyên ngành, giai đoạn Đồ án tốt nghiệp tập trung hiện thực các thành phần hỗ trợ ra quyết định đã được thiết kế, bao gồm sinh đề xuất theo luật, tính điểm ưu tiên, lập lịch bằng CP-SAT, phê duyệt, quản lý nguồn lực, tái lập lịch, truy vết quyết định và phân tích What-if.
+
+Song song với đó, nhóm hoàn thiện các chức năng quản lý và cấu hình nghiệp vụ, tích hợp cơ chế kích hoạt đánh giá định kỳ với quy trình sinh đề xuất, phát triển ứng dụng Mobile và hoàn thiện luồng tương tác giữa Người quản lý và Công nhân. Các thành phần phân tích ảnh và đánh giá rủi ro đã hiện thực được sử dụng làm nền tảng cho quá trình tích hợp hệ thống và tiếp tục được đánh giá, hiệu chỉnh khi có thêm dữ liệu phù hợp.
+
+Quá trình thực nghiệm được thực hiện theo kế hoạch tại Mục~\ref{sec:eval-plan}, kết hợp với kiểm thử tích hợp và kiểm thử đầu cuối nhằm đánh giá chất lượng của quy trình hỗ trợ ra quyết định tổng thể. Phân công và kết quả mong đợi của từng thành viên được tổng hợp tại Bảng~\ref{tab:datn-roles}.
 
 \begin{table}[H]
 \centering\small
 \caption{Phân công và kết quả mong đợi trong giai đoạn Đồ án tốt nghiệp}
 \label{tab:datn-roles}
-\begin{tabularx}{\textwidth}{|p{0.15\textwidth}|p{0.27\textwidth}|X|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.15\textwidth}|>{\raggedright\arraybackslash}p{0.27\textwidth}|X|}
 \hline
 \textbf{Thành viên} & \textbf{Phụ trách chính} & \textbf{Kết quả mong đợi} \\ \hline
-Lê Thúy Hiền \newline (Backend) & Rule Engine, tổng hợp đề xuất, phê duyệt, giữ chỗ nguồn lực, tái lập lịch và truy vết & Luật sinh đúng đề xuất khi rủi ro vượt ngưỡng, không tạo đề xuất trùng lặp và đạt NFR-01; phê duyệt và giữ chỗ nguồn lực nhất quán trong cùng giao dịch; mọi quyết định truy được đủ chuỗi dữ liệu, luật, điểm ưu tiên và lịch (NFR-05) \\ \hline
-Nguyễn Đăng Khánh \newline (AI và thuật toán) & Mô hình ảnh, tính điểm ưu tiên, lập lịch CP-SAT, What-if và thực nghiệm & Lịch không vi phạm ràng buộc, trả kết quả trong 10 giây (NFR-02) và được so sánh với phương án xếp tham lam; What-if không làm thay đổi dữ liệu vận hành (NFR-04); Macro-F1 của mô hình ảnh trên ảnh ngoài ruộng được cải thiện; có đủ số liệu thực nghiệm theo Bảng~\ref{tab:eval-plan} \\ \hline
-Dương Khả Vân \newline (Frontend Web và Mobile) & Giao diện Web, ứng dụng Mobile, kiểm thử đầu cuối và dữ liệu demo & Web và Mobile hỗ trợ trọn luồng từ cấu hình, đề xuất, lập lịch, phê duyệt đến thực hiện và gửi ảnh lá; giải thích quyết định hiển thị được cho người dùng cuối (NFR-12); các kịch bản kiểm thử đầu cuối chạy thành công trên bộ dữ liệu demo \\ \hline
+
+Lê Thúy Hiền \newline (Backend)
+&
+Quản lý và cấu hình nghiệp vụ; Rule Engine, tổng hợp đề xuất, phê duyệt, quản lý nguồn lực, tích hợp tái lập lịch và truy vết quyết định
+&
+Các quy tắc nghiệp vụ được cấu hình và thực thi theo phiên bản; đề xuất được sinh đúng điều kiện, không trùng lặp và đáp ứng NFR-01. Các giao dịch phê duyệt, giữ chỗ, giải phóng và ghi nhận tiêu hao nguồn lực bảo đảm tính nhất quán. Quyết định có thể được truy vết theo chuỗi dữ liệu, luật, điểm ưu tiên và kết quả lập lịch (NFR-05).
+\\ \hline
+
+Nguyễn Đăng Khánh \newline (AI và thuật toán)
+&
+Cải thiện mô hình ảnh; tính điểm ưu tiên, lập lịch CP-SAT, tái lập lịch, What-if và thực nghiệm
+&
+Điểm ưu tiên được tính theo phương pháp đã thiết kế. Phương án lập lịch tuân thủ các ràng buộc bắt buộc, đáp ứng giới hạn thời gian theo NFR-02 và được so sánh với phương án tham chiếu. What-if không làm thay đổi dữ liệu vận hành (NFR-04). Chất lượng mô hình ảnh được đánh giá trên dữ liệu phù hợp; kết quả thực nghiệm được tổng hợp theo Bảng~\ref{tab:eval-plan}.
+\\ \hline
+
+Dương Khả Vân \newline (Frontend Web và Mobile)
+&
+Hoàn thiện giao diện Web, phát triển ứng dụng Mobile, kiểm thử đầu cuối và xây dựng dữ liệu demo
+&
+Web và Mobile hỗ trợ quy trình từ quản lý, cấu hình nghiệp vụ, đề xuất, lập lịch và phê duyệt đến phân công, thực hiện công việc và gửi ảnh lá. Thông tin giải thích quyết định được trình bày phù hợp với người sử dụng (NFR-12). Các kịch bản kiểm thử đầu cuối được thực hiện trên bộ dữ liệu demo.
+\\ \hline
+
 \end{tabularx}
 \end{table}
 
-Hình~\ref{fig:datn-gantt} trình bày kế hoạch thực hiện. Kế hoạch bám theo các mốc của Khoa gồm chấm giữa kỳ ở tuần 9, nộp báo cáo ở tuần 16 và bảo vệ ở tuần 17. Tuần 8 và tuần 15 được dành làm dự phòng trước hai mốc chấm giữa kỳ và nộp báo cáo. Các công việc trên đường găng được đánh dấu màu đỏ và được ưu tiên hoàn thành đúng hạn.
+Hình~\ref{fig:datn-gantt} trình bày kế hoạch thực hiện trong giai đoạn Đồ án tốt nghiệp. Các công việc được bố trí theo quan hệ phụ thuộc giữa các thành phần, ưu tiên hoàn thành luồng hỗ trợ ra quyết định chính trước mốc đánh giá giữa kỳ. Giai đoạn tiếp theo tập trung hoàn thiện nghiệp vụ vận hành, tái lập lịch, truy vết quyết định, What-if, tích hợp ứng dụng Mobile và thực nghiệm đánh giá hệ thống.
+
+Kế hoạch bám theo các mốc của Khoa gồm chấm giữa kỳ ở tuần 9, nộp báo cáo ở tuần 16 và bảo vệ ở tuần 17. Tuần 8 và tuần 15 được dành làm thời gian dự phòng trước hai mốc chấm giữa kỳ và nộp báo cáo. Các công việc trên đường găng được đánh dấu màu đỏ và được ưu tiên hoàn thành đúng hạn.
 
 \begin{figure}[H]
     \centering

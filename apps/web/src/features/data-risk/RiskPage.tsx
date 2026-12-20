@@ -11,12 +11,14 @@ import {
   formatScore,
   formatShortDate,
   formatShortDateTime,
+  formatStageName,
   formatTimeOnly,
 } from '../../shared/utils/format';
 import { type Zone, fetchZones } from '../farm-context/api';
 import {
   type FarmRiskSummary,
   fetchFarmRiskSummary,
+  fetchRiskAssessment,
 } from './api';
 
 type RiskPageProps = {
@@ -149,26 +151,46 @@ export function RiskPage({ csrfToken, farmId, timezone }: RiskPageProps) {
     () => summary?.recentAssessments.find((r) => r.id === selectedRowId) ?? null,
     [summary, selectedRowId]
   );
+  const detailQuery = useQuery({
+    queryKey: ['assessments', selectedRowId, csrfToken],
+    queryFn: () => selectedRowId
+      ? fetchRiskAssessment(selectedRowId, csrfToken)
+      : Promise.reject(new Error('No assessment selected')),
+    enabled: Boolean(selectedRowId),
+  });
+  const detail = detailQuery.data ?? null;
+  const trace = detail?.evidence ?? selectedRow?.evidence ?? {};
+  const parameters = detail?.parameters ?? {};
 
   const counts = summary?.counts ?? { high: 0, medium: 0, low: 0, insufficient: 0 };
 
   const evidenceDetails = selectedRow?.hazardType === 'HEAT_STRESS' ? [
-    [vi.dataRisk.observationCount, selectedRow.evidence.observationCount],
-    [vi.dataRisk.coveredHours, selectedRow.evidence.coveredHours == null ? null : `${selectedRow.evidence.coveredHours} / 72 h`],
-    [vi.dataRisk.dominantBranch, selectedRow.evidence.dominantBranch],
-    [vi.dataRisk.dhHot, selectedRow.evidence.dhHot],
-    [vi.dataRisk.dhCold, selectedRow.evidence.dhCold],
+    [vi.dataRisk.observationCount, trace.observationCount],
+    [vi.dataRisk.coveredHours, trace.coveredHours == null ? null : `${trace.coveredHours} / 72 h`],
+    [vi.dataRisk.dominantBranch, trace.dominantBranch],
+    [vi.dataRisk.dhHot, trace.dhHot],
+    [vi.dataRisk.dhCold, trace.dhCold],
   ] : selectedRow?.hazardType === 'WATER_DEFICIT' ? [
-    [vi.riskPage.rootDepletion, selectedRow.evidence.depletionMm],
-    [vi.riskPage.availableWater, selectedRow.evidence.tawMm],
-    [vi.riskPage.waterStress, selectedRow.evidence.ks],
+    [vi.riskPage.rootDepletion, trace.depletionMm],
+    [vi.riskPage.availableWater, trace.tawMm],
+    [vi.riskPage.waterStress, trace.ks],
+    [vi.riskPage.readilyAvailableWater, trace.rawMm],
+    [vi.riskPage.soilProfile, parameters.soilProfileMethod],
   ] : selectedRow ? [
-    [vi.riskPage.completeHours, selectedRow.evidence.completeHours],
-    [vi.riskPage.environmentLevel, selectedRow.evidence.environmentLevel],
-    [vi.riskPage.environmentScore, selectedRow.evidence.s7],
-    [vi.riskPage.leafWetMethod, selectedRow.evidence.leafWetnessMethod],
-    [vi.riskPage.estimatedHours, selectedRow.evidence.estimatedLeafWetHours],
-    [vi.riskPage.imageUsed, selectedRow.evidence.imageUsed === true ? vi.common.yes : vi.common.no],
+    [vi.riskPage.completeHours, trace.completeHours],
+    [vi.riskPage.environmentLevel, trace.environmentLevel],
+    [vi.riskPage.environmentScore, trace.s7],
+    [vi.riskPage.seasonScore, trace.seasonComplete === false
+      ? vi.riskPage.seasonIncomplete : trace.seasonTotal],
+    [vi.riskPage.longestWetRun, trace.longestWetHours],
+    [vi.riskPage.wetTemperature, trace.wetRunMeanTemperatureC],
+    [vi.riskPage.leafWetMethod, trace.leafWetnessMethod],
+    [vi.riskPage.estimatedHours, trace.estimatedLeafWetHours],
+    [vi.riskPage.environmentBaseline, trace.priorP0],
+    [vi.riskPage.imageUsed, trace.imageUsed === true ? vi.common.yes : vi.common.no],
+    [vi.riskPage.imageProbability, trace.imageProb ?? trace.candidateImageProb],
+    [vi.riskPage.imageEvidence, trace.evidenceLevel],
+    [vi.riskPage.likelihoodRatio, trace.lr],
   ] : [];
 
   return (
@@ -580,28 +602,83 @@ export function RiskPage({ csrfToken, farmId, timezone }: RiskPageProps) {
             )}
 
             {selectedRow && (
-              <div className="vf-trace-drawer">
-                <div className="vf-trace-head">
-                  <strong>
-                    {vi.riskPage.detailPrefix} {selectedRow.zoneName} {vi.common.separator}{' '}
-                    {formatHazardType(selectedRow.hazardType)}
-                  </strong>
-                  <span className="vf-muted-text">
-                    {formatDateTime(selectedRow.assessedAt, timezone)}
-                  </span>
-                </div>
-                {selectedRow.status === 'INSUFFICIENT_DATA' && selectedRow.missingReasons.length > 0 && (
-                  <ul className="vf-reason-list">
-                    {selectedRow.missingReasons.map((reason) => (
-                      <li key={reason}>{formatMissingReason(reason)}</li>
-                    ))}
-                  </ul>
-                )}
-                <dl className="vf-evidence-grid">
-                  {evidenceDetails.filter(([, value]) => value !== null && value !== undefined).map(([label, value]) => (
-                    <div key={String(label)}><dt>{String(label)}</dt><dd>{String(value)}</dd></div>
-                  ))}
-                </dl>
+              <div className="vf-risk-detail-overlay">
+                <button className="vf-risk-detail-backdrop" type="button"
+                  aria-label={vi.riskPage.closeDetail} onClick={() => setSelectedRowId(null)} />
+                <aside className="vf-risk-detail-panel" role="dialog" aria-modal="true"
+                  aria-label={vi.riskPage.explanationTitle}>
+                  <div className="vf-risk-detail-heading">
+                    <div>
+                      <h2>{formatHazardType(selectedRow.hazardType)} {vi.common.separator} {selectedRow.zoneName}</h2>
+                      <span>{vi.riskPage.explanationTitle}</span>
+                    </div>
+                    <button type="button" aria-label={vi.riskPage.closeDetail}
+                      onClick={() => setSelectedRowId(null)}>x</button>
+                  </div>
+                  {detailQuery.isPending && <p>{vi.riskPage.loadingDetail}</p>}
+                  {detailQuery.isError && <p>{vi.riskPage.detailError}</p>}
+                  <div className="vf-risk-detail-section">
+                    <h3>{vi.riskPage.assessmentSection}</h3>
+                    <dl className="vf-risk-detail-list">
+                      <div><dt>{vi.riskPage.colAssessedAt}</dt><dd>{formatDateTime(selectedRow.assessedAt, timezone)}</dd></div>
+                      <div><dt>{vi.riskPage.growthStage}</dt><dd>{typeof parameters.growthStage === 'string'
+                        ? formatStageName(parameters.growthStage) : vi.common.noData}</dd></div>
+                      <div><dt>{vi.riskPage.result}</dt><dd><RiskLevelBars status={selectedRow.status} level={selectedRow.riskLevel} /></dd></div>
+                    </dl>
+                  </div>
+                  {(detail?.missingReasons ?? selectedRow.missingReasons).length > 0 && (
+                    <div className="vf-risk-detail-section">
+                      <h3>{vi.riskPage.missingInputs}</h3>
+                      <ul className="vf-reason-list">
+                        {(detail?.missingReasons ?? selectedRow.missingReasons).map((reason) => (
+                          <li key={reason}>{formatMissingReason(reason)}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <div className="vf-risk-detail-section">
+                    <h3>{vi.riskPage.evidenceSection}</h3>
+                    <dl className="vf-risk-detail-list">
+                      {evidenceDetails.filter(([, value]) => value !== null && value !== undefined).map(([label, value]) => (
+                        <div key={String(label)}><dt>{String(label)}</dt><dd>{String(value)}</dd></div>
+                      ))}
+                    </dl>
+                    {typeof (trace.imageId ?? trace.candidateImageId) === 'string' && (
+                      <a href={`/api/leaf-images/${trace.imageId ?? trace.candidateImageId}/file`}
+                        target="_blank" rel="noreferrer">{vi.riskPage.viewImage}</a>
+                    )}
+                    {Array.isArray(trace.periods) && trace.periods.length > 0 && (
+                      <div className="vf-risk-periods">
+                        <h4>{vi.riskPage.dailyScores}</h4>
+                        {(trace.periods as Array<Record<string, unknown>>).map((period) => (
+                          <div key={String(period.periodEnd)}>
+                            <span>{formatShortDateTime(String(period.periodEnd), timezone)}</span>
+                            <strong>{String(period.score ?? vi.common.noData)}</strong>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="vf-risk-detail-section">
+                    <h3>{vi.riskPage.calculationSection}</h3>
+                    <dl className="vf-risk-detail-list">
+                      <div><dt>H {vi.common.separator} {vi.riskPage.hazardIndex}</dt><dd>{formatScore(detail?.hazardScore ?? selectedRow.hazardScore)}</dd></div>
+                      <div><dt>I {vi.common.separator} {vi.riskPage.impactIndex}</dt><dd>{formatScore(detail?.impactScore ?? selectedRow.impactScore)}</dd></div>
+                      <div><dt>{vi.riskPage.riskFormula}</dt><dd>{formatScore(detail?.riskScore ?? selectedRow.riskScore)}</dd></div>
+                    </dl>
+                  </div>
+                  <div className="vf-risk-detail-section">
+                    <h3>{vi.riskPage.versionSection}</h3>
+                    <dl className="vf-risk-detail-list">
+                      <div><dt>{vi.riskPage.modelVersion}</dt><dd>{detail?.configVersion ?? vi.common.noData}</dd></div>
+                      <div><dt>{vi.riskPage.damageVersion}</dt><dd title={detail?.damageVersionId ?? undefined}>
+                        {detail?.damageVersionId?.slice(0, 8) ?? vi.common.noData}</dd></div>
+                    </dl>
+                  </div>
+                  <a className="vf-risk-observations-link" href="/observations">
+                    {vi.riskPage.viewObservations}
+                  </a>
+                </aside>
               </div>
             )}
           </section>

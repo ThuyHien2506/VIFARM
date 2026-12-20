@@ -4,46 +4,21 @@
 
 \subsubsection{Mục tiêu đánh giá}
 
-Quá trình đánh giá tập trung vào chất lượng và hiệu quả
-của các mô hình, thuật toán và phương pháp hỗ trợ ra
-quyết định được sử dụng trong hệ thống ViFarm. Phạm vi
-đánh giá bao gồm từng thành phần độc lập và quy trình
-hỗ trợ ra quyết định tổng thể trong các điều kiện
-vận hành khác nhau.
+Quá trình đánh giá nhằm xem xét chất lượng và mức độ phù hợp của các mô hình, thuật toán và phương pháp hỗ trợ ra quyết định được sử dụng trong hệ thống ViFarm. Khác với quá trình kiểm thử tại Chương~6, vốn tập trung vào tính đúng đắn và mức độ đáp ứng các yêu cầu phần mềm, nội dung đánh giá hướng đến chất lượng kết quả phân tích, hiệu quả phân bổ nguồn lực và khả năng hỗ trợ người quản lý trong các điều kiện vận hành khác nhau.
 
-Khác với quá trình kiểm thử tại Chương~6, vốn tập trung
-vào tính đúng đắn và mức độ đáp ứng các yêu cầu phần mềm,
-quá trình đánh giá trong chương này xem xét chất lượng
-của kết quả phân tích, mức độ phù hợp của các quyết định,
-hiệu quả phân bổ nguồn lực và khả năng thích ứng
-của hệ thống.
-
-Các nội dung đánh giá chính bao gồm:
+Trong giai đoạn Đồ án chuyên ngành, quá trình đánh giá tập trung vào các nội dung sau:
 
 \begin{itemize}
-    \item Chất lượng mô hình phân tích hình ảnh
-    và khả năng cung cấp bằng chứng cho quá trình
-    đánh giá rủi ro.
+    \item Chất lượng mô hình phân tích hình ảnh, khả năng tổng quát hóa và hiệu chỉnh độ tin cậy của kết quả dự đoán.
 
-    \item Mức độ phù hợp của kết quả đánh giá rủi ro
-    từ dữ liệu môi trường và hình ảnh cây trồng.
+    \item Khả năng sử dụng kết quả phân tích hình ảnh làm bằng chứng trong quá trình đánh giá rủi ro.
 
-    \item Chất lượng đề xuất công việc và khả năng
-    cấu hình quy tắc nghiệp vụ.
+    \item Ảnh hưởng của các tham số và phương pháp dung hợp dữ liệu đến chỉ số mối nguy.
 
-    \item Mức độ phù hợp của phương pháp xác định
-    thứ tự ưu tiên công việc.
-
-    \item Chất lượng phương án lập lịch, hiệu năng
-    tối ưu hóa và khả năng thích ứng với những
-    thay đổi về điều kiện vận hành.
-
-    \item Khả năng giải thích quyết định và phân tích
-    các kịch bản What-if.
-
-    \item Hiệu quả hỗ trợ ra quyết định khi tích hợp
-    các thành phần trong một quy trình thống nhất.
+    \item Khả năng phối hợp giữa các thành phần tiếp nhận dữ liệu, phân tích ảnh, đánh giá và giải thích rủi ro.
 \end{itemize}
+
+Đối với các thành phần sinh đề xuất theo luật, tính điểm ưu tiên, lập lịch, tái lập lịch, truy vết quyết định và phân tích What-if, nhóm xác định trước các tiêu chí, kịch bản và phương pháp đối chứng làm cơ sở cho quá trình thực nghiệm trong giai đoạn Đồ án tốt nghiệp.
 
 
 \subsubsection{Dữ liệu và kịch bản thực nghiệm}
@@ -81,7 +56,7 @@ Quan trắc chung & 2 & Quan trắc Khu A trong 72 giờ; ma trận đơn vị �
 \end{tabularx}
 \end{table}
 
-Các kịch bản về nguồn lực hạn chế, công việc khẩn cấp và thay đổi khả năng đáp ứng của nguồn lực phục vụ đánh giá Rule Engine, tính điểm ưu tiên và lập lịch sẽ được xây dựng ở giai đoạn Đồ án tốt nghiệp. Tham số đánh giá mối nguy được trình bày tại Phụ lục~E.
+Các kịch bản về nguồn lực hạn chế, công việc khẩn cấp và thay đổi khả năng đáp ứng của nguồn lực phục vụ đánh giá Rule Engine, tính điểm ưu tiên và lập lịch sẽ được xây dựng ở giai đoạn Đồ án tốt nghiệp. Tham số đánh giá mối nguy được trình bày tại \ref{app:vf-hazard-parameters}.
 
 
 \subsubsection{Tiêu chí và phương pháp so sánh}
@@ -357,16 +332,7 @@ số lượng tham số lớn gấp khoảng 3,5 lần
 so với ConvNeXt-Base.
 
 
-\subsubsection{Quá trình huấn luyện}
-
-Hình~\ref{fig:img-curve} là quá trình huấn luyện
-ConvNeXt-Base. Sau hai epoch đầu, Macro-F1 kiểm định
-đạt 0,710. Khi cập nhật toàn mạng, giá trị này tăng nhanh
-lên 0,847 ở epoch 4 và đạt 0,883 ở epoch 14. Loss huấn
-luyện giảm còn 0,008, tức mô hình gần như khớp hết dữ liệu
-huấn luyện. Sai số còn lại chủ yếu đến từ khác biệt giữa
-ảnh huấn luyện và ảnh đánh giá. Điểm trên 104 ảnh ruộng
-dao động mạnh giữa các epoch do số ảnh ít.
+Hình~\ref{fig:img-curve} trình bày quá trình huấn luyện ConvNeXt-Base. Sau hai epoch đầu, Macro-F1 trên tập kiểm định đạt 0,710. Khi cập nhật toàn bộ mạng, giá trị này tăng lên 0,847 ở epoch 4 và đạt 0,883 ở epoch 14. Giá trị hàm mất mát trên tập huấn luyện giảm còn 0,008, cho thấy mô hình có khả năng khớp tốt với dữ liệu huấn luyện. Tuy nhiên, sự chênh lệch giữa kết quả huấn luyện và đánh giá cho thấy khả năng tổng quát hóa vẫn còn hạn chế. Điểm đánh giá trên 104 ảnh nền ruộng dao động đáng kể giữa các epoch, một phần do số lượng mẫu còn hạn chế.
 
 \begin{figure}[H]
 \centering
@@ -806,8 +772,7 @@ trong điều kiện canh tác thực tế.
 \label{sec:eval-explainability}
 \label{sec:eval-whatif}
 
-Rule Engine, tính điểm ưu tiên, lập lịch, truy vết và What-if đã được thiết kế tại Chương~5 nhưng chưa được hiện thực trong giai đoạn Đồ án chuyên ngành, nên chưa có số liệu thực nghiệm. Để bảo đảm các thành phần này được đánh giá có hệ thống ở giai đoạn sau, nhóm xác định trước chỉ số, kịch bản và phương án đối chứng cho từng thành phần, được tóm tắt tại Bảng~\ref{tab:eval-plan}.
-
+Các thành phần sinh đề xuất theo luật, tính điểm ưu tiên, lập lịch, tái lập lịch, truy vết đề xuất và kế hoạch, cùng chức năng What-if đã được thiết kế tại Chương~5. Để đánh giá có hệ thống các thành phần này sau khi hiện thực, nhóm xác định trước các chỉ số, kịch bản thực nghiệm và phương án đối chứng tương ứng, được tổng hợp tại Bảng~\ref{tab:eval-plan}.
 \begin{table}[H]
 \centering\small
 \caption{Kế hoạch đánh giá các thành phần hỗ trợ ra quyết định}
@@ -832,11 +797,11 @@ Việc hiện thực và đánh giá các thành phần này được bố trí 
 \subsection{Đánh giá tổng thể hệ thống}
 \label{sec:eval-overall}
 
-Trong giai đoạn này, chuỗi đã hiện thực được kiểm tra đầu cuối bằng kịch bản quan trắc Khu A trong 72 giờ: dữ liệu được phát từ IoT Gateway, đi qua Mosquitto vào Core Service, được đánh giá rủi ro và hiển thị trên các màn hình Tổng quan, Rủi ro và Dữ liệu quan trắc. Kết quả cho thấy các thành phần trao đổi dữ liệu đúng hợp đồng, trạng thái thiếu dữ liệu được truyền tới giao diện và Người quản lý xem được căn cứ của từng kết quả đánh giá.
+Trong giai đoạn Đồ án chuyên ngành, chuỗi xử lý đầu vào của ViFarm đã được hiện thực và tích hợp, bao gồm tiếp nhận dữ liệu quan trắc, đồng bộ dự báo thời tiết, phân tích ảnh lá và đánh giá rủi ro. Kết quả kiểm thử tại Chương~6 cho thấy các thành phần có khả năng trao đổi dữ liệu theo hợp đồng đã xác định, kiểm soát tính hợp lệ của dữ liệu đầu vào và lưu kết quả đánh giá cùng căn cứ tương ứng.
 
-Đánh giá tổng thể quy trình hỗ trợ ra quyết định, từ đánh giá rủi ro tới đề xuất, xếp ưu tiên và lập lịch, cùng việc so sánh với cách lập kế hoạch tham chiếu, sẽ được thực hiện khi các thành phần ở Mục~\ref{sec:eval-plan} được hiện thực.
+Thông qua các màn hình Tổng quan, Rủi ro và Dữ liệu quan trắc, Người quản lý có thể theo dõi điều kiện canh tác, tra cứu kết quả đánh giá theo từng khu vực và xem xét các bằng chứng được sử dụng trong quá trình tính toán. Đây là nền tảng cho việc tích hợp các thành phần hỗ trợ ra quyết định trong giai đoạn tiếp theo.
 
-
+Hiệu quả của quy trình hỗ trợ ra quyết định tổng thể, từ đánh giá rủi ro đến sinh đề xuất, xác định thứ tự ưu tiên và lập lịch dưới các ràng buộc nguồn lực, sẽ được đánh giá theo kế hoạch tại Mục~\ref{sec:eval-plan}. Kết quả thực nghiệm sẽ là cơ sở để so sánh phương án do hệ thống đề xuất với các phương án tham chiếu.
 \subsection{Thảo luận kết quả}
 
 \noindent\textbf{Mô hình phân tích hình ảnh.}
@@ -879,8 +844,7 @@ LR theo từng bệnh cho phép ảnh tác động ít hay nhiều tùy
 
 Kiểm chứng chéo trên ảnh để riêng cho thấy bằng chứng ảnh giúp giảm log loss và Brier Score so với chỉ dùng tiên nghiệm, trong khi LR lấy từ tập kiểm định lại làm kết quả kém hơn. Điều này ủng hộ việc dùng LR đo trên ảnh gần điều kiện thực tế thay vì ảnh phòng thí nghiệm. Mức ảnh hưởng của ảnh cũng khác nhau giữa các bệnh: với mốc sương, một ảnh mức Rõ đủ để nâng điểm đáng kể; với đốm vòng, môi trường thuận lợi vẫn giữ điểm cao dù ảnh không thấy dấu hiệu.
 
-Về dữ liệu môi trường, các bộ đánh giá xử lý đúng các tình huống thiếu số đo, thiếu tầng cảm biến và nguồn mất kết nối, nhờ đó không tạo ra kết luận rủi ro thấp sai lệch. Tuy nhiên, tham số của các mô hình bệnh hại, thiếu nước và stress nhiệt được lấy từ tài liệu nông học và chưa được hiệu chỉnh bằng dữ liệu đo tại Lâm Đồng; dữ liệu môi trường dùng trong giai đoạn này là dữ liệu giả lập.
-
+Về dữ liệu môi trường, kết quả kiểm thử cho thấy các bộ đánh giá có khả năng xử lý những tình huống thiếu số đo, thiếu tầng cảm biến hoặc dữ liệu quá hạn mà không đồng nhất dữ liệu thiếu với giá trị bằng không. Tuy nhiên, các tham số đánh giá được xây dựng trên cơ sở tài liệu nông học và các giả định thiết kế, chưa được hiệu chỉnh bằng dữ liệu quan trắc tại Lâm Đồng. Vì vậy, kết quả hiện tại chủ yếu phản ánh khả năng vận hành của các mô hình trên những kịch bản giả lập đã xây dựng.
 
 \noindent\textbf{Các phương pháp hỗ trợ ra quyết định.}
 
@@ -894,8 +858,9 @@ Rule Engine, AHP, SAW và CP-SAT mới hoàn thành ở mức thiết kế nên 
 
 \noindent\textbf{Hiệu quả hỗ trợ ra quyết định tổng thể.}
 
-Ở giai đoạn này, hệ thống đã cung cấp được đầu vào tin cậy cho việc ra quyết định: dữ liệu quan trắc được kiểm soát chất lượng, rủi ro được đánh giá kèm bằng chứng và trạng thái dữ liệu. Hiệu quả hỗ trợ ra quyết định tổng thể chỉ có thể kết luận khi các thành phần đề xuất, xếp ưu tiên và lập lịch được hiện thực và đánh giá ở giai đoạn sau.
+Ở phạm vi đã hiện thực, hệ thống cung cấp dữ liệu đầu vào có kiểm soát chất lượng, kết quả đánh giá rủi ro và thông tin giải thích tương ứng. Các kết quả này tạo cơ sở cho việc xác định nhu cầu xử lý và hình thành đề xuất công việc trong các thành phần hỗ trợ ra quyết định tiếp theo.
 
+Hiệu quả hỗ trợ ra quyết định tổng thể cần được xem xét thông qua chất lượng đề xuất, mức độ phù hợp của thứ tự ưu tiên, khả năng đáp ứng các ràng buộc nguồn lực và chất lượng phương án lập lịch. Những nội dung này sẽ được đánh giá sau khi các thành phần tương ứng được hiện thực trong giai đoạn Đồ án tốt nghiệp.
 
 \noindent\textbf{Các yếu tố ảnh hưởng đến độ tin cậy
 của kết quả đánh giá.}

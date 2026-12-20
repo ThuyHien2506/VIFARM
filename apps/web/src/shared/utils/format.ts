@@ -101,6 +101,16 @@ export function formatEvidenceSource(sourceKey: string): string {
   return labels[sourceKey] ?? sourceKey;
 }
 
+export function formatImageEvidenceLevel(level: unknown): string {
+  if (typeof level !== 'string') return vi.common.noData;
+  const labels: Record<string, string> = {
+    CLEAR: 'Rõ',
+    SUSPECT: 'Nghi ngờ',
+    NONE: 'Không có dấu hiệu',
+  };
+  return labels[level] ?? level;
+}
+
 export function formatAiClass(aiClass: string | null | undefined): string {
   if (!aiClass) return vi.common.emDash;
   const labels = vi.aiClasses as Record<string, string>;

@@ -23,12 +23,54 @@ final class DiseaseRiskCalculator {
         "LATE_BLIGHT", new double[] {37.6, 4.58, 0.13},
         "EARLY_BLIGHT", new double[] {16.1, 5.42, 0.32},
         "LEAF_SPOT", new double[] {6.65, 2.03, 0.14});
-    private static final Map<String, Double> IMPACTS = Map.of(
-        "INITIAL", 0.50, "DEVELOPMENT", 0.70, "MID_SEASON", 0.90, "LATE_SEASON", 0.65);
-
     private DiseaseRiskCalculator() {}
     static boolean supports(String type) { return CLASSES.containsKey(type) || "BACTERIAL_SPOT".equals(type); }
     static String aiClassFor(String type) { return CLASSES.get(type); }
+    static Map<String, Object> seasonTotals(String type, Instant asOf, Instant seasonStart,
+                                            List<EnvPoint> points) {
+        Map<String, Object> totals = new LinkedHashMap<>();
+        if ("BACTERIAL_SPOT".equals(type)) return totals;
+        Instant end = asOf.truncatedTo(ChronoUnit.HOURS);
+        Map<Instant, EnvPoint> byHour = new LinkedHashMap<>();
+        for (EnvPoint point : points) byHour.put(point.observedAt(), resolveLeafWetness(point));
+        List<Map<String, Object>> periods = new ArrayList<>();
+        int total = 0;
+        boolean complete = true;
+        for (Instant periodEnd = end; !periodEnd.minus(24, ChronoUnit.HOURS).isBefore(seasonStart);
+             periodEnd = periodEnd.minus(24, ChronoUnit.HOURS)) {
+            List<EnvPoint> period = new ArrayList<>();
+            for (int hour = 23; hour >= 0; hour--) {
+                EnvPoint point = byHour.get(periodEnd.minus(hour, ChronoUnit.HOURS));
+                if (point != null) period.add(point);
+            }
+            Integer score = period.size() == 24 ? scorePeriod(type, period) : null;
+            if (score == null) complete = false;
+            else total += score;
+            periods.add(Map.of("periodEnd", periodEnd.toString(),
+                "score", score == null ? "MISSING" : score));
+        }
+        periods.sort(Comparator.comparing(p -> p.get("periodEnd").toString()));
+        totals.put("seasonPeriods", periods);
+        totals.put("seasonTotal", complete ? total : null);
+        totals.put("seasonComplete", complete);
+        return totals;
+    }
+
+    private static Integer scorePeriod(String type, List<EnvPoint> period) {
+        if (period.stream().anyMatch(p -> p.tempDegC() == null)) return null;
+        if ("LATE_BLIGHT".equals(type)) {
+            if (period.stream().anyMatch(p -> p.humidityPct() == null)) return null;
+            List<EnvPoint> humid = period.stream().filter(p -> p.humidityPct() >= 90).toList();
+            double t = humid.stream().mapToDouble(EnvPoint::tempDegC).average().orElse(Double.NaN);
+            return wallinSv(t, humid.size());
+        }
+        if (period.stream().anyMatch(p -> p.leafWetMinutes() == null)) return null;
+        double wetHours = period.stream().mapToDouble(p -> p.leafWetMinutes() / 60.0).sum();
+        double t = wetHours > 0 ? period.stream()
+            .mapToDouble(p -> p.tempDegC() * p.leafWetMinutes()).sum() / (wetHours * 60.0)
+            : Double.NaN;
+        return tomcastDsv(t, wetHours);
+    }
     record EnvPoint(Instant observedAt, Double tempDegC, Double humidityPct,
                     Double leafWetMinutes, Double rainfallMm, String leafWetnessMethod) {
         EnvPoint(Instant observedAt, Double tempDegC, Double humidityPct,
@@ -66,6 +108,20 @@ final class DiseaseRiskCalculator {
         trace.put("windowStart", start.toString());
         trace.put("windowEnd", end.toString());
         trace.put("availableImageCount", images.size());
+        ImageEvidence image = "BACTERIAL_SPOT".equals(type) ? null : images.stream()
+            .filter(p -> LR_MODEL_VERSION.equals(p.modelVersion()))
+            .filter(p -> p.capturedAt() != null && !p.capturedAt().isAfter(asOf)
+                && !p.capturedAt().isBefore(asOf.minus(Duration.ofHours(48))))
+            .filter(p -> Double.isFinite(p.classProb()) && p.classProb() >= 0 && p.classProb() <= 1)
+            .max(Comparator.comparingDouble(ImageEvidence::classProb)
+                .thenComparing(ImageEvidence::capturedAt)).orElse(null);
+        trace.put("imageUsed", false);
+        if (image != null) {
+            trace.put("candidateImageId", image.imageId());
+            trace.put("candidateImageCapturedAt", image.capturedAt().toString());
+            trace.put("candidateImageProb", round(image.classProb(), 4));
+            trace.put("candidateImageModelVersion", image.modelVersion());
+        }
         List<String> missing = new ArrayList<>();
         List<EnvPoint> hours = new ArrayList<>();
         for (int i = 1; i <= required; i++) {
@@ -139,16 +195,9 @@ final class DiseaseRiskCalculator {
         trace.put("environmentLevel", level);
         double p0 = switch (level) { case "HIGH" -> 0.85; case "MEDIUM" -> 0.50; default -> 0.15; };
         trace.put("priorP0", p0);
-        ImageEvidence image = "BACTERIAL_SPOT".equals(type) ? null : images.stream()
-            .filter(p -> LR_MODEL_VERSION.equals(p.modelVersion()))
-            .filter(p -> p.capturedAt() != null && !p.capturedAt().isAfter(asOf)
-                && !p.capturedAt().isBefore(asOf.minus(Duration.ofHours(48))))
-            .filter(p -> Double.isFinite(p.classProb()) && p.classProb() >= 0 && p.classProb() <= 1)
-            .max(Comparator.comparingDouble(ImageEvidence::classProb)
-                .thenComparing(ImageEvidence::capturedAt)).orElse(null);
         double h = p0;
-        trace.put("imageUsed", image != null);
         if (image != null) {
+            trace.put("imageUsed", true);
             int evidence = image.classProb() >= CLEAR_THRESHOLD ? 0
                 : image.classProb() >= SUSPECT_THRESHOLD ? 1 : 2;
             double lr = LR.get(type)[evidence];
@@ -160,9 +209,13 @@ final class DiseaseRiskCalculator {
             trace.put("modelVersion", image.modelVersion());
         } else trace.put("imageReason", "BACTERIAL_SPOT".equals(type)
             ? "BACTERIAL_SPOT_ENVIRONMENT_ONLY" : "NO_COMPATIBLE_IMAGE");
-        Map<String, Double> impacts = stageImpacts == null || stageImpacts.isEmpty()
-            ? IMPACTS : stageImpacts;
-        double impact = impacts.getOrDefault(stage, IMPACTS.getOrDefault(stage, 0.70));
+        Double impactValue = stageImpacts == null ? null : stageImpacts.get(stage);
+        if (impactValue == null || !Double.isFinite(impactValue)
+            || impactValue < 0 || impactValue > 1) {
+            missing.add("MISSING_IMPACT_CONFIGURATION");
+            return insufficient(params, trace, missing);
+        }
+        double impact = impactValue;
         double risk = h * impact;
         return new EvaluationOutput("SUCCEEDED", decimal(h), decimal(impact), decimal(risk),
             risk >= 0.70 ? "HIGH" : risk >= 0.30 ? "MEDIUM" : "LOW",

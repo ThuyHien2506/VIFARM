@@ -3,7 +3,7 @@
 
 Giai đoạn Đồ án chuyên ngành tập trung vào nghiên cứu, phân tích và thiết kế toàn bộ hệ thống ViFarm, bao gồm các mô hình đánh giá rủi ro, Rule Engine, tính điểm ưu tiên, lập lịch, truy vết và What-if (Chương~4 và Chương~5). Do giới hạn về thời gian, phần hiện thực trong giai đoạn này được ưu tiên cho chuỗi xử lý đầu vào của hệ thống: tiếp nhận dữ liệu quan trắc và thời tiết, phân tích ảnh lá và đánh giá rủi ro. Đây là nền tảng dữ liệu mà các thành phần hỗ trợ ra quyết định phía sau sử dụng.
 
-Bảng~\ref{tab:impl-scope} tóm tắt phạm vi hiện thực. Các thành phần chưa hiện thực đã được thiết kế đầy đủ, có sẵn lược đồ dữ liệu, và sẽ tiếp tục được hiện thực trong giai đoạn Đồ án tốt nghiệp theo kế hoạch tại Mục~\ref{sec:datn-plan}.
+Bảng~\ref{tab:impl-scope} tóm tắt phạm vi hiện thực. Thiết kế và lược đồ dữ liệu của các thành phần còn lại được trình bày tại Chương~5; kế hoạch tiếp tục hiện thực được nêu tại Mục~\ref{sec:datn-plan}.
 
 \begin{table}[H]
 \centering\small
@@ -13,18 +13,17 @@ Bảng~\ref{tab:impl-scope} tóm tắt phạm vi hiện thực. Các thành ph�
 \hline
 \textbf{Thành phần} & \textbf{Trạng thái} & \textbf{Ghi chú} \\
 \hline
-Tài khoản, trang trại, khu vực, vụ trồng & Đã hiện thực & Module \texttt{auth}, \texttt{farm} \\ \hline
+Xác thực và quản lý dữ liệu canh tác & Một phần & Đăng nhập, tra cứu dữ liệu trang trại, khu vực và vụ trồng; Core có API quản lý dữ liệu canh tác cơ bản \\ \hline
 Tiếp nhận dữ liệu quan trắc qua MQTT & Đã hiện thực & Module \texttt{telemetry}; IoT Gateway giả lập 19 kịch bản \\ \hline
-Đồng bộ dự báo thời tiết & Đã hiện thực & Module \texttt{weather}, Open-Meteo \\ \hline
-Đánh giá rủi ro bệnh hại, thiếu nước, stress nhiệt & Đã hiện thực & Module \texttt{risk} \\ \hline
-Phân tích ảnh lá (AI Service) & Đã hiện thực & Tải ảnh qua API; chưa có màn hình tải ảnh \\ \hline
-Cơ sở dữ liệu & Đã hiện thực & Toàn bộ lược đồ theo Mục~\ref{sec:vf-db-design} \\ \hline
-Web: tổng quan, rủi ro, dữ liệu quan trắc & Đã hiện thực & Các màn hình còn lại đã thiết kế trên Figma \\ \hline
+Đồng bộ dự báo thời tiết & Đã hiện thực & Module \texttt{weather} sử dụng tọa độ trang trại để đồng bộ dữ liệu từ Open-Meteo \\ \hline
+Đánh giá và giải thích rủi ro & Đã hiện thực & Ba bộ đánh giá cho sáu mối nguy, dung hợp bằng chứng ảnh, lưu lịch sử và căn cứ đánh giá \\ \hline
+Phân tích ảnh lá (AI Service) & Đã hiện thực & Tiếp nhận ảnh qua API và lưu kết quả phân tích \\ \hline
+Cơ sở dữ liệu & Đã tạo lược đồ & 54 bảng theo Mục~\ref{sec:vf-db-design} \\ \hline
+Web: tổng quan, rủi ro, dữ liệu quan trắc & Đã hiện thực & Các màn hình còn lại đã được thiết kế trên Figma \\ \hline
 Rule Engine, tính điểm ưu tiên, lập lịch, tái lập lịch & Đã thiết kế & Hiện thực trong ĐATN \\ \hline
 Phê duyệt, giữ chỗ và tiêu hao nguồn lực & Đã thiết kế & Hiện thực trong ĐATN \\ \hline
-Truy vết quyết định, What-if & Đã thiết kế & Hiện thực trong ĐATN \\ \hline
+Truy vết đề xuất và kế hoạch, What-if & Đã thiết kế & Hiện thực trong ĐATN \\ \hline
 Ứng dụng Mobile & Đã thiết kế & Thiết kế tại Mục~\ref{sec:vf-ui-design}; hiện thực trong ĐATN \\ \hline
-
 \end{tabularx}
 \end{table}
 
@@ -93,18 +92,18 @@ Trong giai đoạn này, Core Service gồm năm module, được tóm tắt t�
 \texttt{auth} & Đăng nhập theo phiên, bảo vệ CSRF, thông tin người dùng hiện tại & \texttt{POST /login}, \texttt{GET /me} \\ \hline
 \texttt{farm} & Trang trại, khu vực canh tác, vụ trồng; tổng quan và tóm tắt rủi ro của trang trại & \texttt{/farms}, \texttt{/farms/\{id\}/zones}, \texttt{/zones/\{id\}/cycles}, \texttt{/farms/\{id\}/risk-summary} \\ \hline
 \texttt{telemetry} & Nhận quan trắc qua MQTT, kiểm tra hợp lệ, ghi nhận lỗi tiếp nhận; kênh cảm biến, tầng đất; nhận ảnh lá & \texttt{/zones/\{id\}/observations}, \texttt{/sensor-channels}, \texttt{/soil-layers} \\ \hline
-\texttt{weather} & Đồng bộ dự báo Open-Meteo theo khu vực, lịch sử và phân trang & \texttt{/zones/\{id\}/weather}, \texttt{/zones/\{id\}/weather/sync} \\ \hline
-\texttt{risk} & Đánh giá mối nguy bệnh hại, thiếu nước và stress nhiệt; lưu kết quả kèm bằng chứng & \texttt{/cycles/\{id\}/assessments} \\ \hline
-
+\texttt{weather} & Đồng bộ dự báo Open-Meteo theo tọa độ trang trại; tra cứu lịch sử và phân trang dữ liệu thời tiết & \texttt{/zones/\{id\}/weather}, \texttt{/zones/\{id\}/weather/sync} \\ \hline
+\texttt{risk} & Đánh giá sáu mối nguy thuộc ba nhóm bệnh hại, thiếu nước và stress nhiệt; lưu kết quả và căn cứ giải thích & \texttt{/cycles/\{id\}/assessments}, \texttt{/assessments/\{id\}} \\ \hline
 \end{tabularx}
 \end{table}
 
 Module \texttt{telemetry} nhận thông điệp quan trắc từ Mosquitto, chuẩn hóa đơn vị và kiểm tra giá trị trước khi lưu. Thông điệp sai đơn vị, thiếu giá trị, nằm ngoài khoảng hợp lệ, có thời điểm trong tương lai hoặc đến từ nguồn chưa đăng ký đều bị từ chối và được ghi vào bảng lỗi tiếp nhận để Người quản lý biết nguồn dữ liệu đang có vấn đề. Thông điệp gửi lặp được nhận diện theo mã thông điệp và không tạo bản ghi trùng.
 
-Module \texttt{risk} hiện thực ba bộ đánh giá theo thiết kế tại Mục~\ref{sec:vf-risk-design}: bệnh hại (\texttt{DiseaseRiskCalculator}), thiếu nước (\texttt{WaterDeficitCalculator}) và stress nhiệt (\texttt{HeatStressCalculator}). Mỗi lần đánh giá lưu chỉ số mối nguy, mức thiệt hại, chỉ số rủi ro và các bằng chứng đã dùng. Khi dữ liệu không đủ độ phủ, kết quả được gắn trạng thái \textit{Chưa đủ dữ liệu} thay vì gán giá trị bằng không.
+Module \texttt{risk} hiện thực ba bộ đánh giá theo thiết kế tại Mục~\ref{sec:vf-risk-design}: bệnh hại (\texttt{DiseaseRiskCalculator}), thiếu nước (\texttt{WaterDeficitCalculator}) và stress nhiệt (\texttt{HeatStressCalculator}), tương ứng với sáu mối nguy trong phạm vi nghiên cứu. Kết quả đánh giá được lưu cùng các chỉ số $H$, $I$, $R$, phiên bản ma trận hậu quả và căn cứ tính toán. Với ba bệnh sử dụng DSV/SV, hệ thống lưu điểm của từng kỳ 24 giờ, tổng điểm trong bảy kỳ gần nhất và tổng điểm từ đầu vụ khi dữ liệu đầy đủ.
 
-Các module Rule Engine, tính điểm ưu tiên, lập lịch và tái lập lịch, phê duyệt, truy vết và What-if đã được thiết kế tại Mục~\ref{sec:vf-models} và Mục~\ref{sec:vf-operation-design}, với lược đồ dữ liệu đã được tạo sẵn. Do giới hạn thời gian của giai đoạn Đồ án chuyên ngành, các module này sẽ được hiện thực trong giai đoạn Đồ án tốt nghiệp.
+Khi thiếu dữ liệu môi trường, bằng chứng ảnh hợp lệ vẫn được lưu để phục vụ tra cứu và xác minh. Trường hợp thiếu đầu vào hoặc thiếu mức $I$ tương ứng trong ma trận hậu quả, hệ thống ghi nhận trạng thái \textit{Chưa đủ dữ liệu} thay vì sử dụng giá trị thay thế. Trong giai đoạn này, việc đánh giá được thực hiện theo yêu cầu với ma trận hậu quả mẫu bao phủ đầy đủ các mối nguy.
 
+Các thành phần Rule Engine, tính điểm ưu tiên, lập lịch và tái lập lịch, phê duyệt, truy vết đề xuất và kế hoạch, cùng chức năng What-if đã được thiết kế tại Mục~\ref{sec:vf-models} và Mục~\ref{sec:vf-operation-design}. Lược đồ dữ liệu tương ứng đã được xây dựng làm nền tảng cho việc hiện thực trong giai đoạn Đồ án tốt nghiệp.
 
 \subsubsection{Hiện thực AI Service}
 
@@ -132,41 +131,42 @@ Mã nguồn phần ảnh gồm các tệp cấu hình và các script cho từng
 
 Tệp mô hình lưu trọng số cùng tên kiến trúc, danh sách lớp, kích thước ảnh và thông số chuẩn hóa. Nhờ đó bước suy luận dựng lại được mô hình và tiền xử lý ảnh giống lúc đánh giá: thu nhỏ cạnh ngắn về 288 điểm ảnh và nén lại dạng JPEG chất lượng 92 như bước chuẩn bị dữ liệu, sau đó thu nhỏ về 256 điểm ảnh, cắt giữa về $224\times224$ rồi chuẩn hóa. Mô hình ConvNeXt-Base được lưu ở độ chính xác 16 bit để giảm dung lượng. Logits trên các tập đánh giá cũng được lưu lại để hiệu chỉnh và phân tích mà không cần chạy lại mô hình.
 
-API phân tích ảnh được viết bằng FastAPI trong \texttt{serve.py}. Khi khởi động, dịch vụ nạp tệp trọng số 16 bit và tệp hiệu chỉnh chứa nhiệt độ $T$, hai ngưỡng mức bằng chứng và bảng LR. Điểm cuối \texttt{/health} trả trạng thái nạp mô hình và phiên bản mô hình. Điểm cuối \texttt{/predict} nhận một ảnh và trả nhãn dự đoán, độ tin cậy, xác suất đã hiệu chỉnh của mười lớp, mức bằng chứng của bốn bệnh dùng ảnh và phiên bản mô hình; ảnh rỗng hoặc không đọc được trả mã lỗi 400. API dùng chung \texttt{predict.py} nên tiền xử lý giống lúc đánh giá. Trên 18 ảnh của tập kiểm thử, xác suất trả về qua API lệch tối đa 0,0011 so với xác suất tính từ logits đã lưu. Khi chưa có tệp trọng số, chế độ phát triển trả điểm giả lập và gắn hậu tố \texttt{dev-fallback} vào phiên bản mô hình để phân biệt với kết quả thật.
+API phân tích ảnh được viết bằng FastAPI trong \texttt{serve.py}. Khi khởi động, dịch vụ nạp tệp trọng số 16 bit và tệp hiệu chỉnh chứa nhiệt độ $T$, hai ngưỡng mức bằng chứng và bảng LR. Điểm cuối \texttt{/health} trả trạng thái nạp mô hình và phiên bản mô hình. Điểm cuối \texttt{/predict} nhận một ảnh và trả nhãn dự đoán, độ tin cậy, xác suất đã hiệu chỉnh của mười lớp, mức bằng chứng của bốn bệnh dùng ảnh và phiên bản mô hình; ảnh rỗng hoặc không đọc được trả mã lỗi 400. API dùng chung \texttt{predict.py} nên tiền xử lý giống lúc đánh giá. Trên 18 ảnh của tập kiểm thử, xác suất trả về qua API lệch tối đa 0,0011 so với xác suất tính từ logits đã lưu. Chế độ giả lập chỉ hoạt động khi được bật trong môi trường phát triển và gắn hậu tố \texttt{dev-fallback} vào phiên bản mô hình.
 
-Core Service gọi \texttt{/predict} theo địa chỉ cấu hình trong biến môi trường \texttt{VIFARM\_AI\_URL} khi một ảnh lá được tải lên, rồi lưu nhãn, độ tin cậy, xác suất các lớp và phiên bản mô hình cùng ảnh. Nếu không gọi được AI Service, Core Service dùng kết quả giả lập của chế độ phát triển. Khi đánh giá rủi ro bệnh, Core Service lấy xác suất của lớp tương ứng để xác định mức bằng chứng và tra LR.
+Core Service gọi \texttt{/predict} theo địa chỉ cấu hình trong biến môi trường \texttt{VIFARM\_AI\_URL} khi một ảnh lá được tải lên, rồi lưu nhãn, độ tin cậy, xác suất các lớp và phiên bản mô hình cùng ảnh. Nếu AI Service không phản hồi hoặc trả kết quả giả lập, Core Service báo lỗi và không lưu kết quả ấy như một lần suy luận của mô hình. Khi đánh giá rủi ro bệnh, Core Service lấy xác suất của lớp tương ứng để xác định mức bằng chứng và tra LR.
 
-AI Service được đóng gói bằng Dockerfile riêng, dùng Python 3.12 và PyTorch bản CPU, và được khai báo thành dịch vụ \texttt{ai} trong Docker Compose cùng PostgreSQL và Core Service. Tệp trọng số không đưa vào kho mã do dung lượng lớn, mà được gắn vào container từ thư mục \texttt{models} ở chế độ chỉ đọc. Ảnh Docker và luồng gọi từ Core Service sang AI Service trong Docker chưa được kiểm thử đầu cuối.
+AI Service được đóng gói bằng Dockerfile riêng, dùng Python 3.12 và PyTorch bản CPU, và được khai báo thành dịch vụ \texttt{ai} trong Docker Compose cùng PostgreSQL và Core Service. Tệp trọng số không đưa vào kho mã do dung lượng lớn, mà được gắn vào container từ thư mục \texttt{models} ở chế độ chỉ đọc. Luồng tải ảnh qua Core Service, suy luận bằng mô hình đã nạp và đọc lại kết quả đã được kiểm tra trong môi trường Docker.
 
 
 \subsubsection{Hiện thực cơ sở dữ liệu}
 
-Cơ sở dữ liệu sử dụng PostgreSQL 16. Lược đồ gồm 54 bảng, hiện thực toàn bộ mô hình dữ liệu đã thiết kế tại Mục~\ref{sec:vf-db-design}, kể cả các bảng phục vụ những thành phần chưa hiện thực như luật sinh việc, đề xuất, điểm ưu tiên, lần chạy lập lịch, phân công, giữ chỗ, kịch bản What-if và nhật ký hệ thống. Cách làm này giúp giai đoạn sau không phải thay đổi cấu trúc dữ liệu đã có.
+Cơ sở dữ liệu sử dụng PostgreSQL 16. Lược đồ hiện có gồm 54 bảng theo thiết kế tại Mục~\ref{sec:vf-db-design}, kể cả các bảng dự kiến phục vụ luật sinh việc, đề xuất, điểm ưu tiên, lập lịch, phân công, giữ chỗ, What-if và nhật ký hệ thống. Các thay đổi phát sinh khi hiện thực tiếp được quản lý bằng migration.
 
 Lược đồ được tạo bằng script SQL; các thay đổi về sau được ghi thành các tệp migration đặt tên theo ngày. Spring Data JPA chạy ở chế độ kiểm tra lược đồ (\texttt{validate}), nhờ đó sai lệch giữa lớp thực thể và bảng được phát hiện ngay khi khởi động. Bằng chứng của từng lần đánh giá rủi ro được lưu dưới dạng JSONB để giữ đúng cấu trúc dữ liệu tại thời điểm đánh giá. Ảnh lá được lưu dưới dạng tệp trong volume, còn cơ sở dữ liệu lưu đường dẫn, kết quả phân tích và phiên bản mô hình.
 
-Các giao dịch giữ chỗ, giải phóng và ghi nhận tiêu hao nguồn lực đã có bảng dữ liệu nhưng chưa được hiện thực, vì phụ thuộc vào chức năng lập lịch và phê duyệt của giai đoạn sau. Lược đồ chi tiết được trình bày tại Phụ lục~C.
-
+Các bảng dữ liệu phục vụ giữ chỗ, giải phóng và ghi nhận tiêu hao nguồn lực đã được xây dựng theo thiết kế. Logic giao dịch tương ứng sẽ được hiện thực cùng các chức năng lập lịch, phê duyệt và thực hiện công việc trong giai đoạn tiếp theo. Lược đồ chi tiết của các bảng dữ liệu trọng tâm được trình bày tại Phụ lục~D.
 
 \subsubsection{Hiện thực giao diện người dùng}
 
 \noindent\textbf{Giao diện Web dành cho Người quản lý.}
 
-Ứng dụng Web được xây dựng bằng React và TypeScript, sử dụng bộ token màu, chữ và khoảng cách theo hệ thống thiết kế tại Mục~\ref{sec:vf-ui-design}. Trong giai đoạn này, các màn hình đã hiện thực gồm:
+Ứng dụng Web được xây dựng bằng React và TypeScript, sử dụng hệ thống màu sắc, kiểu chữ và khoảng cách thống nhất theo thiết kế tại Mục~\ref{sec:vf-ui-design}. Các chức năng đã hiện thực trong giai đoạn này bao gồm:
 
 \begin{itemize}
-    \item \textbf{Đăng nhập} và chọn trang trại đang làm việc.
-    \item \textbf{Tổng quan}: tình trạng chung của trang trại và tóm tắt rủi ro theo khu vực.
-    \item \textbf{Rủi ro}: kết quả đánh giá theo khu vực và mối nguy, kèm giải thích bằng chứng và trạng thái \textit{Chưa đủ dữ liệu}.
-    \item \textbf{Dữ liệu quan trắc}: số đo tại ruộng, dự báo thời tiết và kết quả ảnh lá; màn hình tự cập nhật khi có số đo mới.
+    \item \textbf{Đăng nhập:} xác thực người dùng và lựa chọn trang trại đang làm việc.
+
+    \item \textbf{Tổng quan:} hiển thị thông tin canh tác, tình trạng chung của trang trại và kết quả đánh giá rủi ro theo khu vực.
+
+    \item \textbf{Rủi ro:} hiển thị kết quả đánh giá theo khu vực và mối nguy, hỗ trợ thực hiện đánh giá theo yêu cầu và tra cứu chi tiết căn cứ tính toán, bằng chứng ảnh, các chỉ số $H$, $I$, $R$, thông tin phiên bản và nguyên nhân thiếu dữ liệu.
+
+    \item \textbf{Dữ liệu quan trắc:} hiển thị số đo tại ruộng, dự báo thời tiết và kết quả phân tích ảnh lá. Dữ liệu quan trắc được làm mới định kỳ để phản ánh các số đo mới được tiếp nhận.
 \end{itemize}
 
-Bố cục và nội dung các màn hình bám theo thiết kế ở Hình~\ref{fig:ui-web-monitoring} và Hình~\ref{fig:ui-web-risk}. Các màn hình cấu hình, đề xuất, lập kế hoạch, What-if và báo cáo đã được thiết kế trên Figma và sẽ được hiện thực cùng các module tương ứng ở giai đoạn sau.
+Bố cục và nội dung các màn hình bám theo thiết kế tại Hình~\ref{fig:ui-web-monitoring} và Hình~\ref{fig:ui-web-risk}. Các màn hình quản lý, cấu hình nghiệp vụ, đề xuất công việc, lập kế hoạch, What-if và báo cáo đã được thiết kế trên Figma và sẽ được hiện thực cùng các thành phần tương ứng trong giai đoạn tiếp theo.
 
 \noindent\textbf{Giao diện Mobile dành cho Công nhân.}
 
-Ứng dụng Mobile đã được thiết kế đầy đủ các luồng điểm danh, nhận và thực hiện công việc, ghi nhận tiêu hao và chụp ảnh lá (Hình~\ref{fig:ui-mobile-task} và Hình~\ref{fig:ui-mobile-execution}). Ứng dụng sẽ được hiện thực bằng React Native trong giai đoạn Đồ án tốt nghiệp. Trong giai đoạn này, việc tải ảnh lá được thực hiện qua API của Core Service để kiểm tra luồng phân tích ảnh.
-
+Ứng dụng Mobile đã được thiết kế với các luồng điểm danh, tiếp nhận và thực hiện công việc, ghi nhận tiêu hao và chụp ảnh lá (Hình~\ref{fig:ui-mobile-task} và Hình~\ref{fig:ui-mobile-execution}). Ứng dụng sẽ được hiện thực bằng React Native trong giai đoạn Đồ án tốt nghiệp. Trong giai đoạn hiện tại, ảnh lá được tiếp nhận qua API của Core Service để phục vụ quá trình phân tích ảnh và đánh giá rủi ro.
 
 \subsubsection{Tích hợp và triển khai hệ thống}
 
@@ -174,7 +174,7 @@ Các thành phần đã hiện thực được tích hợp như sau:
 
 \begin{itemize}
     \item \textbf{Dữ liệu cảm biến:} IoT Gateway giả lập đọc các kịch bản dữ liệu dạng bảng tính và phát thông điệp lên Mosquitto theo chủ đề MQTT. Core Service đăng ký nhận thông điệp, kiểm tra hợp lệ rồi lưu quan trắc. Có 19 kịch bản được chuẩn bị cho các nhóm bệnh hại, stress nhiệt, thiếu nước và quan trắc chung (Mục~\ref{sec:eval-data}).
-    \item \textbf{Thời tiết:} Core Service gọi API Open-Meteo để đồng bộ dự báo theo tọa độ khu vực; dữ liệu dự báo được lưu tách khỏi số đo tại ruộng.
+    \item \textbf{Thời tiết:} Core Service dùng tọa độ trang trại để đồng bộ dự báo từ Open-Meteo; dữ liệu dự báo được lưu tách khỏi số đo tại ruộng. Trang trại chưa khai báo tọa độ được thông báo trước khi đồng bộ.
     \item \textbf{Phân tích ảnh:} khi một ảnh lá được tải lên, Core Service gửi ảnh tới AI Service qua HTTP theo địa chỉ cấu hình, rồi lưu kết quả để dùng làm bằng chứng trong đánh giá rủi ro.
     \item \textbf{Web:} ứng dụng Web gọi REST API của Core Service; tài liệu API được sinh tự động bằng springdoc-openapi (Swagger UI).
     \item \textbf{Triển khai:} Docker Compose khai báo bốn dịch vụ \texttt{postgres}, \texttt{core}, \texttt{ai} và \texttt{mqtt}. Tệp trọng số mô hình không lưu trong kho mã và được tải về theo hướng dẫn trong README.
@@ -219,7 +219,7 @@ ngoại lệ. Kết quả mong đợi được xác định dựa trên
 đặc tả yêu cầu và quy tắc nghiệp vụ tương ứng,
 làm cơ sở đối chiếu với kết quả thực tế.
 
-Kiểm thử tự động của Core Service sử dụng JUnit 5, Spring Boot Test và Spring Modulith Test; IoT Gateway được kiểm thử bằng pytest trên chính các tệp kịch bản dữ liệu. Trong giai đoạn này, kiểm thử được thực hiện cho các thành phần đã hiện thực. Ca kiểm thử của các thành phần còn lại đã được đặc tả tại Phụ lục~D và sẽ được thực hiện khi các thành phần đó được hiện thực.
+Kiểm thử tự động của Core Service sử dụng JUnit 5, Spring Boot Test và Spring Modulith Test; IoT Gateway được kiểm thử bằng pytest trên chính các tệp kịch bản dữ liệu. Trong giai đoạn này, kiểm thử được thực hiện cho các thành phần đã hiện thực.
 
 
 \subsubsection{Kiểm thử chức năng và quy tắc nghiệp vụ}
@@ -246,15 +246,11 @@ kiểm thử trọng tâm và kết quả mong đợi tương ứng.
         Tính điểm ưu tiên & Ma trận AHP không nhất quán; thiếu dữ liệu tiêu chí; thay đổi trọng số và cửa sổ thời gian. & Chỉ dùng bộ trọng số hợp lệ; tính đúng điểm và xác định đúng trạng thái thiếu dữ liệu. & Giai đoạn 2 \\ \hline
         Lập lịch và tái lập lịch & Thiếu nguồn lực, công việc ghim, cửa sổ thời gian không hợp lệ, công việc quá hạn, bộ giải hết giới hạn tìm kiếm. & Tuân thủ ràng buộc bắt buộc; phân biệt việc không khả thi, không được chọn và kết quả chưa xác định. & Giai đoạn 2 \\ \hline
         Phê duyệt và thực hiện công việc & Phê duyệt kế hoạch, tự duyệt việc khẩn, hủy việc, ghi nhận kết quả và tiêu hao. & Chuyển trạng thái đúng điều kiện; giữ chỗ, giải phóng và tiêu hao nhất quán. & Giai đoạn 2 \\ \hline
-        Truy vết và giải thích & Tra cứu quyết định sau khi dữ liệu, phiên bản luật hoặc trọng số thay đổi. & Truy xuất đúng dữ liệu và cấu hình tại thời điểm ra quyết định. & Giai đoạn 2 \\ \hline
+        Truy vết và giải thích & Xem căn cứ của lần đánh giá rủi ro; tra cứu chuỗi quyết định sau khi dữ liệu hoặc cấu hình thay đổi. & Đã xem được căn cứ rủi ro đã lưu; truy vết đề xuất và kế hoạch thuộc giai đoạn sau. & Một phần \\ \hline
         Phân tích What-if & Thay đổi giả định về nguồn lực hoặc thời tiết. & Có kết quả so sánh; không thay đổi kế hoạch và nguồn lực thực tế. & Giai đoạn 2 \\ \hline
         
     \end{tabularx}
 \end{table}
-
-Đặc tả chi tiết các ca kiểm thử, bao gồm mã yêu cầu
-liên quan, điều kiện thực hiện, dữ liệu đầu vào
-và kết quả mong đợi, được trình bày tại \ref{app:vf-test-matrix}.
 
 Bảng~\ref{tab:test-cases} trình bày một số ca kiểm thử tiêu biểu đã được tự động hóa cho nhóm tiếp nhận dữ liệu và đánh giá rủi ro. Các ca này tập trung vào những tình huống dễ dẫn đến kết luận sai, đặc biệt là việc hiểu dữ liệu thiếu thành giá trị bằng không.
 
@@ -269,7 +265,7 @@ Bảng~\ref{tab:test-cases} trình bày một số ca kiểm thử tiêu biểu 
 1 & Không có quan trắc hoặc độ phủ dữ liệu dưới ngưỡng: kết quả stress nhiệt là \textit{Chưa đủ dữ liệu}, không phải rủi ro bằng không. & Đạt \\ \hline
 2 & Thiếu cảm biến độ ẩm đất tầng sâu: không coi độ ẩm tầng đó bằng không khi tính thiếu nước. & Đạt \\ \hline
 3 & Đốm lá vi khuẩn thiếu số đo mưa trong một số giờ: không coi lượng mưa thiếu bằng không. & Đạt \\ \hline
-4 & Có nhiều ảnh lá: chọn ảnh có bằng chứng mạnh nhất và tương thích với bệnh, không chọn ảnh mới nhất. & Đạt \\ \hline
+4 & Có nhiều ảnh lá: chọn ảnh có bằng chứng mạnh nhất và tương thích với bệnh, không chọn ảnh mới nhất; giữ ảnh hợp lệ để kiểm tra khi thiếu môi trường. & Đạt \\ \hline
 5 & Ghi nhận một lần tưới: rủi ro thiếu nước giảm ở lần đánh giá sau. & Đạt \\ \hline
 6 & Ước lượng thời gian lá ướt từ độ ẩm tại ruộng và ưu tiên số đo trực tiếp khi có. & Đạt \\ \hline
 7 & Thông điệp sai đơn vị, độ ẩm ngoài khoảng, thời điểm trong tương lai hoặc nguồn chưa đăng ký: bị từ chối trước khi lưu và được ghi nhận lỗi. & Đạt \\ \hline
@@ -282,45 +278,22 @@ Bảng~\ref{tab:test-cases} trình bày một số ca kiểm thử tiêu biểu 
 
 \subsubsection{Kiểm thử tích hợp}
 
-Kiểm thử tích hợp tập trung vào sự tương tác giữa
-các thành phần và khả năng duy trì tính nhất quán
-của dữ liệu trong những quy trình nghiệp vụ liên tục.
-
-Các luồng kiểm thử trọng tâm bao gồm:
+Kiểm thử tích hợp tập trung vào sự tương tác giữa các thành phần đã hiện thực, khả năng trao đổi dữ liệu và tính nhất quán của kết quả trong chuỗi xử lý đầu vào. Quá trình kiểm thử được thực hiện trong môi trường Docker thông qua chương trình \texttt{scripts/integration\_smoke.py}, bao gồm các luồng sau:
 
 \begin{itemize}
-    \item Tiếp nhận dữ liệu quan trắc và thời tiết,
-    đánh giá rủi ro và kích hoạt Rule Engine.
+    \item \textbf{Tiếp nhận dữ liệu quan trắc và đánh giá rủi ro:}
+    phát thông điệp qua Mosquitto, đối chiếu dữ liệu quan trắc đã lưu thông qua API của Core Service và thực hiện đánh giá stress nhiệt trên kịch bản dữ liệu 72 giờ. Kết quả đánh giá được lưu ở trạng thái thành công.
 
-    \item Tải ảnh lá cây, phân tích tại AI Service
-    và sử dụng kết quả trong quá trình đánh giá rủi ro.
+    \item \textbf{Tiếp nhận và phân tích ảnh lá:}
+    tải ảnh qua Core Service, xác nhận AI Service đã nạp mô hình, thực hiện suy luận và kiểm tra khả năng truy xuất kết quả phân tích cùng tệp ảnh đã lưu thông qua API.
 
-    \item Tổng hợp đề xuất, tính điểm ưu tiên,
-    lập lịch và phê duyệt kế hoạch.
-
-    \item Phân công công việc, giữ chỗ nguồn lực,
-    thực hiện công việc và ghi nhận tiêu hao thực tế.
-
-    \item Cập nhật điều kiện vận hành và thực hiện
-    tái lập lịch.
-
-    \item Thực hiện phân tích What-if và truy vết
-    kết quả quyết định.
+    \item \textbf{Đồng bộ dự báo thời tiết:}
+    sử dụng tọa độ trang trại để đồng bộ dữ liệu từ Open-Meteo, kiểm tra khả năng tiếp nhận và truy xuất dữ liệu dự báo.
 \end{itemize}
 
-Bên cạnh các luồng xử lý thông thường, kiểm thử tích hợp
-xem xét những tình huống như phản hồi đến muộn,
-sự kiện được gửi lại, tác vụ xử lý thất bại,
-yêu cầu phê duyệt đồng thời và thay đổi trạng thái
-nguồn lực trong quá trình lập lịch.
+Các luồng trên đã được thực hiện thành công, xác nhận khả năng phối hợp giữa IoT Gateway, MQTT broker, Core Service, AI Service, cơ sở dữ liệu và dịch vụ thời tiết bên ngoài. Kết quả kiểm thử xác nhận khả năng cung cấp dữ liệu qua API cho ứng dụng Web; việc kiểm thử giao diện trên trình duyệt được xem xét riêng với kiểm thử tích hợp dịch vụ.
 
-Các tình huống này nhằm kiểm tra khả năng xử lý ngoại lệ,
-hạn chế cập nhật trùng lặp và bảo đảm tính nhất quán
-giữa trạng thái công việc, kế hoạch và nguồn lực.
-
-Trong giai đoạn này, hai luồng đầu đã được kiểm thử. Với luồng quan trắc, các kịch bản của IoT Gateway được phát qua Mosquitto vào Core Service; kiểm thử hợp đồng thông điệp xác nhận Core Service đọc đúng thời điểm có múi giờ, khóa kênh cảm biến và từ chối các thông điệp không hợp lệ. Kiểm thử của gateway xác nhận mỗi lần phát lại kịch bản dùng mã thông điệp mới và giữ tách biệt số đo tại ruộng với dữ liệu dự báo. Với luồng ảnh, ảnh được tải lên qua API, gửi tới AI Service và kết quả được lưu, hiển thị trên Web. Các luồng còn lại phụ thuộc vào Rule Engine, bộ lập lịch và ứng dụng Mobile nên sẽ được kiểm thử trong giai đoạn Đồ án tốt nghiệp.
-
-
+Trong giai đoạn Đồ án tốt nghiệp, phạm vi kiểm thử tích hợp sẽ được mở rộng sang chuỗi sinh đề xuất, tính điểm ưu tiên, lập lịch, phê duyệt, phân công và thực hiện công việc. Các tình huống xử lý đồng thời, gửi lại sự kiện, thay đổi trạng thái nguồn lực, tái lập lịch và phân tích What-if sẽ được kiểm chứng cùng các thành phần tương ứng.
 \subsubsection{Kiểm thử yêu cầu phi chức năng}
 
 Các yêu cầu phi chức năng được kiểm thử dựa trên
@@ -367,11 +340,12 @@ Bảng~\ref{tab:nfr-status} đối chiếu các yêu cầu phi chức năng vớ
 \hline
 NFR-03 & Suy luận ảnh $\le$ 2 giây (P95) & 216\,ms trên CPU, 34\,ms trên GPU (Bảng~\ref{tab:img-latency}) & Đạt \\ \hline
 NFR-07 & Xác thực và phân quyền & Đăng nhập theo phiên, bảo vệ CSRF, mật khẩu được băm; phân quyền theo vai trò chưa kiểm thử đầy đủ & Một phần \\ \hline
-NFR-10 & Xử lý gián đoạn nguồn dữ liệu & Nguồn mất kết nối và dữ liệu thiếu được thể hiện bằng trạng thái riêng, không gán bằng không (Bảng~\ref{tab:test-cases}) & Đạt \\ \hline
-NFR-13 & Bảo trì và mở rộng & Ranh giới module được kiểm tra tự động & Đạt \\ \hline
-NFR-14 & Số đo mới hiện trên Web $\le$ 60 giây & Màn hình quan trắc tự cập nhật; chưa đo định lượng & Một phần \\ \hline
+NFR-10 & Xử lý gián đoạn nguồn dữ liệu & Dữ liệu thiếu được thể hiện bằng trạng thái riêng, không gán bằng không; chưa kiểm thử phục hồi sau mất kết nối nguồn & Một phần \\ \hline
+NFR-13 & Bảo trì và mở rộng & Ranh giới module được kiểm tra tự động; chưa đánh giá đầy đủ khả năng mở rộng & Một phần \\ \hline
+NFR-14 & Số đo mới hiện trên Web $\le$ 60 giây & Dữ liệu quan trắc trên Web được làm mới định kỳ; chưa đo thời gian cập nhật thực tế & Một phần \\ \hline
 NFR-01, 02 & Hiệu năng Rule Engine, lập lịch & Thành phần chưa hiện thực & Giai đoạn 2 \\ \hline
-NFR-04, 05, 06, 09, 12 & What-if, truy vết, toàn vẹn giao dịch, nhật ký, giải thích quyết định & Thành phần chưa hiện thực & Giai đoạn 2 \\ \hline
+NFR-12 & Giải thích quyết định & Web đã trình bày căn cứ tính rủi ro; giải thích đề xuất và lịch chưa hiện thực & Một phần \\ \hline
+NFR-04, 05, 06, 09 & What-if, truy vết, toàn vẹn giao dịch và nhật ký & Các luồng tương ứng chưa hiện thực & Giai đoạn 2 \\ \hline
 NFR-08, 11 & Bảo mật dữ liệu, khả năng sử dụng & Cần ứng dụng hoàn chỉnh để đánh giá & Giai đoạn 2 \\ \hline
 
 \end{tabularx}
@@ -380,7 +354,7 @@ NFR-08, 11 & Bảo mật dữ liệu, khả năng sử dụng & Cần ứng dụ
 
 \subsubsection{Tổng hợp kết quả kiểm thử}
 
-Bảng~\ref{tab:test-summary} tổng hợp kết quả kiểm thử tự động tại thời điểm hoàn thành giai đoạn Đồ án chuyên ngành. Toàn bộ 34 ca kiểm thử của các thành phần đã hiện thực đều đạt.
+Bảng~\ref{tab:test-summary} tổng hợp kết quả kiểm thử tự động của Core Service và IoT Gateway. Cả 38 ca hiện có đều đạt; kết quả kiểm thử tích hợp nêu trên được trình bày riêng.
 
 \begin{table}[H]
 \centering\small
@@ -390,13 +364,13 @@ Bảng~\ref{tab:test-summary} tổng hợp kết quả kiểm thử tự động
 \hline
 \textbf{Nhóm kiểm thử} & \textbf{Số ca} & \textbf{Đạt} & \textbf{Không đạt} \\
 \hline
-Đánh giá rủi ro (bệnh hại, thiếu nước, stress nhiệt) & 15 & 15 & 0 \\ \hline
+Đánh giá rủi ro (bệnh hại, thiếu nước, stress nhiệt) & 17 & 17 & 0 \\ \hline
 Hợp đồng dữ liệu quan trắc & 9 & 9 & 0 \\ \hline
-Đọc dự báo Open-Meteo & 1 & 1 & 0 \\ \hline
+Đọc dự báo và tọa độ trang trại & 3 & 3 & 0 \\ \hline
 Ranh giới module Core Service & 1 & 1 & 0 \\ \hline
 Chuyển đổi kịch bản của IoT Gateway & 8 & 8 & 0 \\
 \hline
-\textbf{Tổng} & \textbf{34} & \textbf{34} & \textbf{0} \\ \hline
+\textbf{Tổng} & \textbf{38} & \textbf{38} & \textbf{0} \\ \hline
 
 \end{tabularx}
 \end{table}

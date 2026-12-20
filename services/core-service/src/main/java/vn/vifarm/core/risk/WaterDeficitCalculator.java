@@ -17,10 +17,6 @@ final class WaterDeficitCalculator {
     static final double INITIAL_ROOT_DEPTH_M = 0.20;
     static final double MAX_ROOT_DEPTH_M = 0.80;
 
-    private static final Map<String, Double> STAGE_IMPACT = Map.of(
-        "INITIAL", 0.50, "DEVELOPMENT", 0.70,
-        "MID_SEASON", 0.90, "LATE_SEASON", 0.65);
-
     private WaterDeficitCalculator() {}
 
     record Layer(double fromM, double toM, double fieldCapacity, double wiltingPoint,
@@ -92,9 +88,14 @@ final class WaterDeficitCalculator {
         double raw = P * taw;
         double ks = depletion <= raw ? 1.0 : (taw - depletion) / (taw - raw);
         double h = 1.0 - ks;
-        Map<String, Double> impacts = stageImpacts == null || stageImpacts.isEmpty()
-            ? STAGE_IMPACT : stageImpacts;
-        double impact = impacts.getOrDefault(growthStage, STAGE_IMPACT.getOrDefault(growthStage, 0.70));
+        Double impactValue = stageImpacts == null ? null : stageImpacts.get(growthStage);
+        if (impactValue == null || !Double.isFinite(impactValue)
+            || impactValue < 0 || impactValue > 1) {
+            missing.add("MISSING_IMPACT_CONFIGURATION");
+            return new EvaluationOutput("INSUFFICIENT_DATA", null, null, null, null,
+                missing, params, trace);
+        }
+        double impact = impactValue;
         double risk = h * impact;
         trace.put("depletionMm", round(depletion, 3));
         trace.put("ks", round(ks, 5));

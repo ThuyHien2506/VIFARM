@@ -20,13 +20,6 @@ final class HeatStressCalculator {
     static final double HOT_SCALE_DEG_HOURS = 40.0;
     static final double COLD_SCALE_DEG_HOURS = 40.0;
 
-    private static final Map<String, Double> STAGE_IMPACT = Map.of(
-        "INITIAL", 0.50,
-        "DEVELOPMENT", 0.70,
-        "MID_SEASON", 0.90,
-        "LATE_SEASON", 0.65
-    );
-
     private HeatStressCalculator() {}
 
     record TemperatureSample(String id, Instant observedAt, double valueDegC) {}
@@ -42,10 +35,6 @@ final class HeatStressCalculator {
         Map<String, Object> trace
     ) {}
 
-    static EvaluationOutput evaluate(Instant asOf, String growthStage, List<TemperatureSample> samples) {
-        return evaluate(asOf, growthStage, samples, STAGE_IMPACT);
-    }
-
     static EvaluationOutput evaluate(Instant asOf, String growthStage,
                                      List<TemperatureSample> samples,
                                      Map<String, Double> stageImpacts) {
@@ -55,8 +44,6 @@ final class HeatStressCalculator {
             .sorted(Comparator.comparing(TemperatureSample::observedAt))
             .toList();
 
-        Map<String, Double> effectiveImpacts =
-            stageImpacts == null || stageImpacts.isEmpty() ? STAGE_IMPACT : stageImpacts;
         Map<String, Object> params = defaultParameters(growthStage);
         if (ordered.isEmpty()) {
             Map<String, Object> trace = new LinkedHashMap<>();
@@ -113,7 +100,13 @@ final class HeatStressCalculator {
         double hCold = Math.min(1.0, dhCold / COLD_SCALE_DEG_HOURS);
         double hValue = Math.max(hHot, hCold);
         String dominantBranch = hValue == 0.0 ? "NONE" : (hHot >= hCold ? "HOT" : "COLD");
-        double iValue = effectiveImpacts.getOrDefault(growthStage, STAGE_IMPACT.getOrDefault(growthStage, 0.70));
+        Double impactValue = stageImpacts == null ? null : stageImpacts.get(growthStage);
+        if (impactValue == null || !Double.isFinite(impactValue)
+            || impactValue < 0 || impactValue > 1) {
+            return new EvaluationOutput("INSUFFICIENT_DATA", null, null, null, null,
+                List.of("MISSING_IMPACT_CONFIGURATION"), params, trace);
+        }
+        double iValue = impactValue;
         double rValue = hValue * iValue;
 
         BigDecimal hScore = round(hValue, 5);
