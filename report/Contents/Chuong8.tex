@@ -2,20 +2,26 @@
 
 \subsection{Kết quả đạt được}
 
-% Tổng kết kết quả thực hiện đề tài theo các mục tiêu
-% đã xác định tại Chương 1.
-%
-% - Kết quả xây dựng hệ thống ViFarm.
-% - Kết quả nhận diện và đánh giá rủi ro.
-% - Kết quả xây dựng cơ chế sinh công việc theo luật.
-% - Kết quả tính điểm ưu tiên và lập lịch.
-% - Khả năng truy vết và giải thích quyết định.
-% - Khả năng phân tích kịch bản What-if.
-% - Kết quả kiểm thử và đánh giá hệ thống.
-%
-% Tổng hợp các kết quả thực nghiệm quan trọng
-% và mức độ đáp ứng mục tiêu của đề tài.
+Giai đoạn Đồ án chuyên ngành đã hoàn thành phần nghiên cứu và thiết kế cho toàn bộ hệ thống ViFarm, đồng thời hiện thực chuỗi xử lý đầu vào gồm tiếp nhận dữ liệu, phân tích ảnh và đánh giá rủi ro. Bảng~\ref{tab:goal-status} đối chiếu kết quả với các mục tiêu đã đặt ra tại Chương~1.
 
+\begin{table}[H]
+\centering\small
+\caption{Đối chiếu kết quả với mục tiêu đề tài}
+\label{tab:goal-status}
+\begin{tabularx}{\textwidth}{|p{0.25\textwidth}|X|p{0.15\textwidth}|}
+\hline
+\textbf{Mục tiêu} & \textbf{Kết quả trong giai đoạn này} & \textbf{Mức độ} \\
+\hline
+Nhận diện và đánh giá rủi ro & So sánh 20 kiến trúc, chọn ConvNeXt-Base; AI Service; ba bộ đánh giá mối nguy; dung hợp bằng chứng ảnh bằng LR & Đã hiện thực \\ \hline
+Tri thức nghiệp vụ có thể cấu hình & Thiết kế Rule Engine ECA/DMN, quản lý phiên bản luật; lược đồ dữ liệu & Đã thiết kế \\ \hline
+Ưu tiên và lập lịch dưới ràng buộc nguồn lực & Thiết kế AHP, SAW, mức khẩn cấp; mô hình lập lịch và tái lập lịch CP-SAT & Đã thiết kế \\ \hline
+Giải thích và phân tích phương án & Thiết kế truy vết và What-if; Web hiển thị giải thích kết quả rủi ro & Một phần \\ \hline
+Đánh giá chất lượng hệ thống & Đánh giá mô hình ảnh, LR và độ nhạy; 34 ca kiểm thử tự động đều đạt; 19 kịch bản dữ liệu & Một phần \\ \hline
+
+\end{tabularx}
+\end{table}
+
+Về hệ thống, nhóm đã xây dựng Core Service gồm năm module, cơ sở dữ liệu hiện thực toàn bộ mô hình dữ liệu đã thiết kế, IoT Gateway giả lập, tích hợp Open-Meteo và AI Service, ba màn hình Web chính và môi trường triển khai bằng Docker Compose. Giao diện Web và Mobile đã được thiết kế đầy đủ trên Figma.
 
 Về phân tích ảnh, nhóm đã huấn luyện và so sánh 20 kiến trúc trên cùng dữ liệu, sau đó chọn ConvNeXt-Base. Mô hình đạt độ chính xác 88,7\% trên tập kiểm định và 57,6\% trên tập kiểm thử PlantDoc. Temperature Scaling giảm ECE từ 0,076 xuống 0,027 trên tập kiểm định và từ 0,290 xuống 0,183 trên tập kiểm thử. Bảng LR đã được ước lượng cho ba bệnh có nhánh môi trường để dùng trong dung hợp. Thời gian suy luận P95 trên CPU là 216 ms, đáp ứng NFR-03. AI Service đã cung cấp API phân tích ảnh, được đóng gói bằng Docker và được Core Service gọi khi tải ảnh lá.
 
@@ -50,14 +56,7 @@ Khoảng 93\% ảnh huấn luyện được chụp trong phòng thí nghiệm ho
 Mô hình lập lịch mới dừng ở mức thiết kế nên chưa có số liệu về chất lượng lịch và thời gian giải.
 
 
-% Bổ sung các hạn chế phát hiện từ kết quả hiện thực
-% và đánh giá hệ thống:
-%
-% - Hạn chế của mô hình đánh giá rủi ro và dung hợp.
-% - Hạn chế về chất lượng hoặc hiệu năng lập lịch.
-% - Hạn chế của cơ chế giải thích quyết định.
-% - Hạn chế về dữ liệu và quy mô thực nghiệm.
-% - Hạn chế về khả năng vận hành và mở rộng.
+Về phạm vi hiện thực, do giới hạn thời gian của giai đoạn Đồ án chuyên ngành, Rule Engine, tính điểm ưu tiên, lập lịch, phê duyệt, truy vết, What-if và ứng dụng Mobile mới dừng ở mức thiết kế. Việc tải ảnh lá hiện thực hiện qua API, chưa có màn hình riêng. Các yêu cầu phi chức năng về hiệu năng của Rule Engine và bộ lập lịch, tính toàn vẹn giao dịch và nhật ký hệ thống chưa được kiểm chứng. Những nội dung này được đưa vào kế hoạch của giai đoạn Đồ án tốt nghiệp.
 
 
 \subsection{Hướng phát triển}
@@ -101,27 +100,28 @@ Với phần phân tích ảnh, kết quả hiện tại được dùng làm m�
 
 
 \subsection{Kế hoạch thực hiện Đồ án tốt nghiệp}
+\label{sec:datn-plan}
 
-% Xác định phạm vi phát triển tiếp nối từ Đồ án chuyên ngành.
-%
-% Trình bày các nội dung:
-% - Mục tiêu của Đồ án tốt nghiệp.
-% - Các chức năng và mô hình cần mở rộng.
-% - Kế hoạch thu thập và bổ sung dữ liệu.
-% - Kế hoạch thực nghiệm và đánh giá.
-% - Phân công công việc giữa các thành viên.
-% - Các mốc thời gian và tiêu chí hoàn thành.
-%
-% Bổ sung bảng kế hoạch sau khi nhóm thống nhất
-% phạm vi và định hướng với giảng viên hướng dẫn.
+Giai đoạn Đồ án tốt nghiệp tập trung hiện thực các thành phần đã được thiết kế trong giai đoạn này, gồm Decision Engine (sinh đề xuất theo luật, tính điểm ưu tiên, lập lịch bằng CP-SAT, phê duyệt và tái lập lịch), truy vết quyết định, phân tích What-if và ứng dụng Mobile. Song song với đó, nhóm cải thiện bộ phân loại ảnh trên ảnh chụp ngoài ruộng và thực hiện các thực nghiệm theo kế hoạch tại Mục~\ref{sec:eval-plan}. Phân công và kết quả mong đợi của từng thành viên được tổng hợp tại Bảng~\ref{tab:datn-roles}.
 
+\begin{table}[H]
+\centering\small
+\caption{Phân công và kết quả mong đợi trong giai đoạn Đồ án tốt nghiệp}
+\label{tab:datn-roles}
+\begin{tabularx}{\textwidth}{|p{0.15\textwidth}|p{0.27\textwidth}|X|}
+\hline
+\textbf{Thành viên} & \textbf{Phụ trách chính} & \textbf{Kết quả mong đợi} \\ \hline
+Lê Thúy Hiền \newline (Backend) & Rule Engine, tổng hợp đề xuất, phê duyệt, giữ chỗ nguồn lực, tái lập lịch và truy vết & Luật sinh đúng đề xuất khi rủi ro vượt ngưỡng, không tạo đề xuất trùng lặp và đạt NFR-01; phê duyệt và giữ chỗ nguồn lực nhất quán trong cùng giao dịch; mọi quyết định truy được đủ chuỗi dữ liệu, luật, điểm ưu tiên và lịch (NFR-05) \\ \hline
+Nguyễn Đăng Khánh \newline (AI và thuật toán) & Mô hình ảnh, tính điểm ưu tiên, lập lịch CP-SAT, What-if và thực nghiệm & Lịch không vi phạm ràng buộc, trả kết quả trong 10 giây (NFR-02) và được so sánh với phương án xếp tham lam; What-if không làm thay đổi dữ liệu vận hành (NFR-04); Macro-F1 của mô hình ảnh trên ảnh ngoài ruộng được cải thiện; có đủ số liệu thực nghiệm theo Bảng~\ref{tab:eval-plan} \\ \hline
+Dương Khả Vân \newline (Frontend Web và Mobile) & Giao diện Web, ứng dụng Mobile, kiểm thử đầu cuối và dữ liệu demo & Web và Mobile hỗ trợ trọn luồng từ cấu hình, đề xuất, lập lịch, phê duyệt đến thực hiện và gửi ảnh lá; giải thích quyết định hiển thị được cho người dùng cuối (NFR-12); các kịch bản kiểm thử đầu cuối chạy thành công trên bộ dữ liệu demo \\ \hline
+\end{tabularx}
+\end{table}
 
-Đối với phần phân tích ảnh và Decision Engine, các công việc dự kiến gồm:
+Hình~\ref{fig:datn-gantt} trình bày kế hoạch thực hiện. Kế hoạch bám theo các mốc của Khoa gồm chấm giữa kỳ ở tuần 9, nộp báo cáo ở tuần 16 và bảo vệ ở tuần 17. Tuần 8 và tuần 15 được dành làm dự phòng trước hai mốc chấm giữa kỳ và nộp báo cáo. Các công việc trên đường găng được đánh dấu màu đỏ và được ưu tiên hoàn thành đúng hạn.
 
-\begin{enumerate}
-    \item Kiểm thử đầu cuối luồng tải ảnh từ Core Service sang AI Service trong Docker.
-    \item Thu thập ảnh lá cà chua tại ruộng ở Lâm Đồng, đánh giá lại và huấn luyện bổ sung mô hình.
-    \item Chọn ngưỡng từ chối ảnh và đo lại bảng LR trên tập ảnh độc lập.
-    \item Hiện thực phần tính điểm ưu tiên và mô hình lập lịch CP-SAT.
-    \item So sánh lịch của CP-SAT với cách xếp tuần tự theo điểm ưu tiên và kiểm tra giới hạn 10 giây theo NFR-02.
-\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{Images/Chuong8/gantt-datn.png}
+    \caption{Biểu đồ Gantt kế hoạch thực hiện Đồ án tốt nghiệp}
+    \label{fig:datn-gantt}
+\end{figure}

@@ -1,11 +1,14 @@
 \section{Các bảng dữ liệu trọng tâm}
 \label{app:vf-data-schema}
 
+Các Bảng~\ref{tab:entity-1} đến~\ref{tab:entity-36} trình bày thuộc tính của các thực thể dữ liệu trọng tâm trong lược đồ của ViFarm.
+
 
 
 
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể User}\label{tab:entity-1} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{User}}\\
 \hline
@@ -37,6 +40,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể Farm}\label{tab:entity-2} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{Farm}}\\
 \hline
@@ -74,6 +78,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể Farm.auto\_approval\_config (JSONB)}\label{tab:entity-3} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{Farm.auto\_approval\_config (JSONB)}}\\
 \hline
@@ -97,6 +102,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể Zone}\label{tab:entity-4} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{Zone}}\\
 \hline
@@ -124,6 +130,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.27\textwidth}|p{0.63\textwidth}|}
+\caption{Thuộc tính của thực thể Dữ liệu quan trắc và đất}\label{tab:entity-5} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{Dữ liệu quan trắc và đất}}\\
 \hline
@@ -144,11 +151,12 @@
 \hline
 \texttt{Observation} & Thuộc \texttt{DataSource} và \texttt{Zone}; tham chiếu \texttt{SensorChannel} khi có mã kênh. Lưu mã bản tin, chỉ số, giá trị, đơn vị, thời điểm đo, thời điểm nhận và chất lượng.\\
 \hline
-\texttt{ObservationIngestIssue} & Lưu mã lỗi, thời điểm nhận và các định danh nguồn, khu vực, bản tin đọc được; không đặt khóa ngoại cho các định danh khai báo.\\
+\texttt{Observation\allowbreak Ingest\allowbreak Issue} & Lưu mã lỗi, thời điểm nhận và các định danh nguồn, khu vực, bản tin đọc được; không đặt khóa ngoại cho các định danh khai báo.\\
 \hline
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể CropCycle}\label{tab:entity-6} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{CropCycle}}\\
 \hline
@@ -181,6 +189,7 @@
 
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể DamageMatrixVersion}\label{tab:entity-7} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{DamageMatrixVersion}}\\
 \hline
@@ -206,6 +215,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể DamageMatrixVersion.damage\_rates (JSONB)}\label{tab:entity-8} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{DamageMatrixVersion.damage\_rates (JSONB)}}\\
 \hline
@@ -227,6 +237,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể HazardAssessment}\label{tab:entity-9} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{HazardAssessment}}\\
 \hline
@@ -272,6 +283,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể HazardAssessment.input\_snapshot (JSONB)}\label{tab:entity-10} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{HazardAssessment.input\_snapshot (JSONB)}}\\
 \hline
@@ -295,6 +307,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể TaskTemplate}\label{tab:entity-11} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{TaskTemplate}}\\
 \hline
@@ -330,6 +343,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể RuleVersion}\label{tab:entity-12} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{RuleVersion}}\\
 \hline
@@ -365,6 +379,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể RuleVersion.conditions (JSONB)}\label{tab:entity-13} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{RuleVersion.conditions (JSONB)}}\\
 \hline
@@ -384,6 +399,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể RuleVersion.actions (JSONB)}\label{tab:entity-14} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{RuleVersion.actions (JSONB)}}\\
 \hline
@@ -405,6 +421,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể RuleEvaluation}\label{tab:entity-15} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{RuleEvaluation}}\\
 \hline
@@ -434,6 +451,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể RecurringRuleVersion}\label{tab:entity-16} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{RecurringRuleVersion}}\\
 \hline
@@ -474,6 +492,7 @@
 
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể TaskProposal}\label{tab:entity-17} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{TaskProposal}}\\
 \hline
@@ -535,6 +554,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể TaskProposal.spec\_snapshot (JSONB)}\label{tab:entity-18} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{TaskProposal.spec\_snapshot (JSONB)}}\\
 \hline
@@ -556,6 +576,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể ProposalBundle}\label{tab:entity-19} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{ProposalBundle}}\\
 \hline
@@ -591,6 +612,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể ProposalBundle.merged\_resource\_snapshot (JSONB)}\label{tab:entity-20} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{ProposalBundle.merged\_resource\_snapshot (JSONB)}}\\
 \hline
@@ -614,6 +636,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể PriorityPolicyVersion}\label{tab:entity-21} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{PriorityPolicyVersion}}\\
 \hline
@@ -651,6 +674,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể PriorityScore}\label{tab:entity-22} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{PriorityScore}}\\
 \hline
@@ -686,6 +710,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể PriorityScore.hazard\_contributions (JSONB)}\label{tab:entity-23} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{PriorityScore.hazard\_contributions (JSONB)}}\\
 \hline
@@ -709,6 +734,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể ScheduleRun}\label{tab:entity-24} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{ScheduleRun}}\\
 \hline
@@ -740,6 +766,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể RunCandidate}\label{tab:entity-25} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{RunCandidate}}\\
 \hline
@@ -787,6 +814,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể RunCandidate.resource\_snapshot (JSONB)}\label{tab:entity-26} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{RunCandidate.resource\_snapshot (JSONB)}}\\
 \hline
@@ -812,6 +840,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể RunCandidateWorker}\label{tab:entity-27} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{RunCandidateWorker}}\\
 \hline
@@ -831,6 +860,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể PlanVersion}\label{tab:entity-28} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{PlanVersion}}\\
 \hline
@@ -864,6 +894,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể Task}\label{tab:entity-29} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{Task}}\\
 \hline
@@ -923,6 +954,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể Task.applied\_auto\_config (JSONB)}\label{tab:entity-30} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{Task.applied\_auto\_config (JSONB)}}\\
 \hline
@@ -946,6 +978,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể Task.approved\_resource\_snapshot (JSONB)}\label{tab:entity-31} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{Task.approved\_resource\_snapshot (JSONB)}}\\
 \hline
@@ -969,6 +1002,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể Assignment}\label{tab:entity-32} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{Assignment}}\\
 \hline
@@ -1003,6 +1037,7 @@
 
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể AssignmentWorker}\label{tab:entity-33} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{AssignmentWorker}}\\
 \hline
@@ -1024,6 +1059,7 @@
 \noindent Kết quả lập lịch lưu công nhân dự kiến trong \texttt{RunCandidateWorker}. Khi kế hoạch được duyệt, hệ thống kiểm tra lại khả dụng và ghi phân công có hiệu lực vào \texttt{AssignmentWorker}; số người được giao phải đáp ứng nhu cầu của công việc.\par
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể Equipment}\label{tab:entity-34} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{Equipment}}\\
 \hline
@@ -1055,6 +1091,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể Material}\label{tab:entity-35} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{Material}}\\
 \hline
@@ -1090,6 +1127,7 @@
 \end{longtable}
 
 \begin{longtable}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+\caption{Thuộc tính của thực thể WaterSource}\label{tab:entity-36} \\
 \hline
 \multicolumn{2}{|l|}{\textbf{WaterSource}}\\
 \hline

@@ -1,24 +1,24 @@
 \section{Danh mục quy tắc và logic quyết định}
 \label{app:vf-rule-catalog}
 
-Các mã FR và BR được định nghĩa tại Chương~4. Phụ lục này nhóm các quyết định cần cấu hình hoặc kiểm chứng; nội dung đầy đủ của từng quy tắc vẫn lấy theo mã gốc, không tạo bản sao có thể lệch khi sửa yêu cầu. Mỗi phiên bản luật sinh việc lưu sự kiện kích hoạt, tập điều kiện có thể xét nhiều mối nguy, danh sách hành động với khóa riêng, phạm vi áp dụng và thời điểm hiệu lực. Dấu vết thực thi ghi phiên bản luật và dữ kiện đã dùng.
+Các mã FR và BR được định nghĩa tại Chương~4. Phụ lục này nhóm các quyết định cần cấu hình hoặc kiểm chứng; nội dung đầy đủ của từng quy tắc vẫn lấy theo mã gốc, không tạo bản sao có thể lệch khi sửa yêu cầu. Mỗi phiên bản luật sinh việc lưu sự kiện kích hoạt, tập điều kiện có thể xét nhiều mối nguy, danh sách hành động với khóa riêng, phạm vi áp dụng và thời điểm hiệu lực. Dấu vết thực thi ghi phiên bản luật và dữ kiện đã dùng (Bảng~\ref{tab:vf-rule-catalog}).
 
 \begin{table}[H]
 \centering\small
-\begin{tabularx}{\textwidth}{@{}p{0.21\textwidth}p{0.20\textwidth}X@{}}
-\toprule
-\textbf{Nhóm quyết định} & \textbf{Mã truy vết} & \textbf{Đầu ra hoặc điều kiện cần kiểm chứng} \\
-\midrule
-Đánh giá mối nguy & FR-06, FR-07, FR-21, FR-22, FR-43 & Điểm và trạng thái đủ dữ liệu theo từng mối nguy; ảnh là bằng chứng hỗ trợ, quan sát tác nhân truyền bệnh được phân biệt với thiếu quan sát. \\
-Sinh và cập nhật việc & BR-21--BR-27, BR-40 & Đề xuất theo luật đang hiệu lực; chống trùng khi đánh giá lại; giữ định mức gốc khi gộp hoặc tách. \\
-Nguồn lực & BR-19, BR-20, BR-35 & Giữ chỗ khác tiêu hao; hủy việc chưa làm giải phóng giữ chỗ; tổng phân bổ không vượt lượng khả dụng. \\
-Lập lịch và tái lập lịch & BR-27--BR-32 & Việc quá hạn còn hợp lệ được xét lại; việc đang làm hoặc đã hoàn thành không bị di chuyển. \\
-Tự động duyệt & FR-30, FR-31, BR-33 & Chỉ xét khi được bật cho loại việc, điểm đạt ngưỡng cấu hình, hết thời gian chờ và có phương án khả thi; phê duyệt mặc định vẫn thuộc Người quản lý. \\
-Mô phỏng & FR-32, BR-34 & So sánh với kế hoạch tham chiếu mà không thay lịch và sổ nguồn lực thực tế. \\
-\bottomrule
-\end{tabularx}
 \caption{Các nhóm logic cần truy vết khi hiện thực}
 \label{tab:vf-rule-catalog}
+\begin{tabularx}{\textwidth}{|p{0.21\textwidth}|p{0.20\textwidth}|X|}
+\hline
+\textbf{Nhóm quyết định} & \textbf{Mã truy vết} & \textbf{Đầu ra hoặc điều kiện cần kiểm chứng} \\
+\hline
+Đánh giá mối nguy & FR-06, FR-07, FR-21, FR-22, FR-43 & Điểm và trạng thái đủ dữ liệu theo từng mối nguy; ảnh là bằng chứng hỗ trợ, quan sát tác nhân truyền bệnh được phân biệt với thiếu quan sát. \\ \hline
+Sinh và cập nhật việc & BR-21--BR-27, BR-40 & Đề xuất theo luật đang hiệu lực; chống trùng khi đánh giá lại; giữ định mức gốc khi gộp hoặc tách. \\ \hline
+Nguồn lực & BR-19, BR-20, BR-35 & Giữ chỗ khác tiêu hao; hủy việc chưa làm giải phóng giữ chỗ; tổng phân bổ không vượt lượng khả dụng. \\ \hline
+Lập lịch và tái lập lịch & BR-27--BR-32 & Việc quá hạn còn hợp lệ được xét lại; việc đang làm hoặc đã hoàn thành không bị di chuyển. \\ \hline
+Tự động duyệt & FR-30, FR-31, BR-33 & Chỉ xét khi được bật cho loại việc, điểm đạt ngưỡng cấu hình, hết thời gian chờ và có phương án khả thi; phê duyệt mặc định vẫn thuộc Người quản lý. \\ \hline
+Mô phỏng & FR-32, BR-34 & So sánh với kế hoạch tham chiếu mà không thay lịch và sổ nguồn lực thực tế. \\ \hline
+
+\end{tabularx}
 \end{table}
 \medskip
 \noindent\textbf{Các mẫu luật sinh công việc}
@@ -31,6 +31,8 @@ giai đoạn sinh trưởng và phạm vi khu vực canh tác
 
 \begin{table}[H]
     \centering
+\caption{Các mẫu luật sinh công việc theo mô hình ECA}
+    \label{tab:vf-eca-examples}
     \small
     \begin{tabularx}{\textwidth}{|p{0.23\textwidth}|X|X|}
         \hline
@@ -61,9 +63,6 @@ giai đoạn sinh trưởng và phạm vi khu vực canh tác
         Sinh đề xuất công việc theo cấu hình
         xử lý kết hợp của luật. \\ \hline
     \end{tabularx}
-
-    \caption{Các mẫu luật sinh công việc theo mô hình ECA.}
-    \label{tab:vf-eca-examples}
 \end{table}
 
 Các mẫu trên minh họa phạm vi cấu hình được hỗ trợ,
@@ -75,5 +74,5 @@ với điều kiện canh tác và tri thức chuyên ngành.
 điều kiện thỏa mãn, không thỏa mãn, thiếu dữ kiện,
 sự kiện được tiếp nhận lặp và thay đổi phiên bản luật.
 Các tham số đánh giá mối nguy được trình bày
-tại Phụ lục~E; các ca kiểm thử tương ứng được
-tổng hợp tại Phụ lục~D.
+tại \ref{app:vf-hazard-parameters}; các ca kiểm thử tương ứng được
+tổng hợp tại \ref{app:vf-test-matrix}.

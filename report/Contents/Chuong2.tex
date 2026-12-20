@@ -6,10 +6,12 @@ Tri thức nông học trong đề tài được xây dựng dựa trên đặc 
 
 \subsubsection{Giai đoạn sinh trưởng và nhu cầu chăm sóc}
 
-Giai đoạn sinh trưởng ảnh hưởng đến nhu cầu nước, dinh dưỡng và mức độ nhạy cảm của cây trồng trước các điều kiện bất lợi. FAO-56 \cite{allen1998} phân chia chu kỳ phát triển của cây trồng thành bốn giai đoạn phục vụ xác định hệ số cây trồng ($K_c$) và tính toán nhu cầu nước.
+Giai đoạn sinh trưởng ảnh hưởng đến nhu cầu nước, dinh dưỡng và mức độ nhạy cảm của cây trồng trước các điều kiện bất lợi. FAO-56 \cite{allen1998} phân chia chu kỳ phát triển của cây trồng thành bốn giai đoạn phục vụ xác định hệ số cây trồng ($K_c$) và tính toán nhu cầu nước (Bảng~\ref{tab:fao56_stages}).
 
 \begin{table}[H]
 \centering
+\caption{Các giai đoạn phát triển của cây trồng theo FAO-56}
+\label{tab:fao56_stages}
 \begin{tabularx}{\textwidth}{|l|X|}
 \hline
 \textbf{Giai đoạn} & \textbf{Đặc điểm} \\ \hline
@@ -18,8 +20,6 @@ Crop Development Stage & Từ cuối giai đoạn ban đầu đến khi đạt �
 Mid-season Stage & Từ khi đạt độ che phủ hiệu quả đến khi bắt đầu chín. \\ \hline
 Late-season Stage & Từ khi bắt đầu chín đến khi thu hoạch hoặc kết thúc chu kỳ sinh trưởng. \\ \hline
 \end{tabularx}
-\caption{Các giai đoạn phát triển của cây trồng theo FAO-56}
-\label{tab:fao56_stages}
 \end{table}
 
 Cách phân chia này phục vụ tính toán nhu cầu nước,
@@ -52,7 +52,7 @@ Nhiệt độ không khí, độ ẩm tương đối và lượng mưa ảnh hư
 Thời gian lá ướt (LWD) là đại lượng được sử dụng trong một số mô hình dịch tễ học. Sentelhas và cộng sự \cite{sentelhas2008} nghiên cứu việc ước lượng LWD từ độ ẩm tương đối bằng phương pháp ngưỡng. Tuy nhiên, độ ẩm không khí cao không đồng nhất với sự hiện diện của nước tự do trên bề mặt lá; kết quả ước lượng cần được xem xét trong giới hạn của phương pháp.
 
 \noindent\textbf{b) Độ ẩm và đặc tính giữ nước của đất}\par\nopagebreak
-Độ ẩm thể tích (VWC) là tỷ lệ giữa thể tích nước $V_w$ và tổng thể tích mẫu đất $V_s$:
+Độ ẩm thể tích (VWC) cho biết phần thể tích của mẫu đất do nước chiếm chỗ \cite{hillel1998}, tính bằng thể tích nước $V_w$ chia cho tổng thể tích mẫu $V_s$:
 \begin{equation}
 \theta_v = \frac{V_w}{V_s}
 \end{equation}
@@ -60,10 +60,12 @@ Thời gian lá ướt (LWD) là đại lượng được sử dụng trong mộ
 Khả năng cung cấp nước của đất còn phụ thuộc vào sức chứa đồng ruộng (FC), là độ ẩm sau khi phần lớn nước dư thừa do trọng lực đã thoát đi, và điểm héo vĩnh viễn (PWP), là độ ẩm tại đó cây không còn khả năng phục hồi sức trương trong điều kiện xác định. Chênh lệch giữa độ ẩm thể tích tại FC và tại PWP biểu thị lượng nước hữu dụng trên một đơn vị thể tích đất \cite{allen1998}. Đặc tính giữ nước của đất có thể được xác định trong phòng thử nghiệm bằng các phương pháp quy định trong TCVN 6651:2021 \cite{tcvn6651}.
 
 \noindent\textbf{c) Dữ liệu quan sát cây trồng}\par\nopagebreak
-Dữ liệu quan sát bao gồm hình ảnh triệu chứng trên lá, sự hiện diện của tác nhân truyền bệnh và giai đoạn sinh trưởng thực tế. Các thông tin này bổ sung bằng chứng cho quá trình đánh giá mối nguy dựa trên môi trường.
+Dữ liệu quan sát bao gồm hình ảnh triệu chứng trên lá, sự hiện diện của tác nhân truyền bệnh và giai đoạn sinh trưởng thực tế. Các thông tin này bổ sung bằng chứng cho quá trình đánh giá mối nguy dựa trên môi trường (Bảng~\ref{tab:monitoring_variables}).
 
 \begin{table}[H]
 \centering
+\caption{Các đại lượng quan trắc phục vụ đánh giá mối nguy}
+\label{tab:monitoring_variables}
 \begin{tabularx}{\textwidth}{|l|X|l|}
 \hline
 \textbf{Đại lượng} & \textbf{Ý nghĩa} & \textbf{Mối nguy liên quan} \\ \hline
@@ -76,14 +78,12 @@ Hình ảnh lá & Bằng chứng về triệu chứng & Bệnh hại \\ \hline
 Quan sát tác nhân truyền bệnh & Bằng chứng về điều kiện lây truyền & Bệnh hại \\ \hline
 Giai đoạn sinh trưởng & Mức độ nhạy cảm của cây & Các nhóm mối nguy \\ \hline
 \end{tabularx}
-\caption{Các đại lượng quan trắc phục vụ đánh giá mối nguy}
-\label{tab:monitoring_variables}
 \end{table}
 
 Các đại lượng quan trắc có phương pháp đo, tần suất cập nhật và độ tin cậy khác nhau. Dữ liệu chuỗi thời gian cần gắn với đơn vị, vị trí và thời điểm quan trắc. Dữ liệu giả lập có thể phục vụ kiểm chứng quá trình xử lý nhưng không thay thế đánh giá độ chính xác của quan trắc thực tế. Cần phân biệt không ghi nhận mối nguy với không đủ dữ liệu để đánh giá.
 \subsubsection{Các nhóm mối nguy và phương pháp đánh giá}
 
-Mối nguy là yếu tố hoặc điều kiện có khả năng gây ảnh hưởng bất lợi đến cây trồng. Mức độ nghiêm trọng phản ánh hậu quả tiềm năng. Rủi ro được xem xét trên cơ sở kết hợp khả năng xuất hiện hậu quả và mức độ nghiêm trọng của hậu quả đó. Trong phạm vi đề tài, các mối nguy được phân thành ba nhóm: bệnh hại, thiếu nước và stress nhiệt.
+Đề tài dựa trên cách phân biệt thường dùng trong quản lý rủi ro \cite{iso31000}: mối nguy là nguồn có thể gây hại cho cây trồng, còn rủi ro chỉ được xác định khi xét đồng thời khả năng hậu quả xảy ra và mức độ nghiêm trọng của hậu quả đó. Đây là lý do hệ thống tách chỉ số mối nguy, phản ánh mức thuận lợi của điều kiện môi trường đối với mối nguy, khỏi mức hậu quả tiềm năng tại từng khu vực. Trong phạm vi đề tài, các mối nguy được phân thành ba nhóm: bệnh hại, thiếu nước và stress nhiệt.
 
 \noindent\textbf{a) Bệnh hại cây trồng}\par\nopagebreak
 Sự phát sinh và phát triển bệnh phụ thuộc vào tương tác giữa cây ký chủ, tác nhân gây bệnh và môi trường. Nhiệt độ, độ ẩm, thời gian lá ướt và lượng mưa là các yếu tố thường được sử dụng trong mô hình dịch tễ học thực vật.
@@ -102,7 +102,7 @@ Ngoài đốm vòng, TOM-CAST cũng được sử dụng để định thời đ
 Trong đề tài, đốm lá dùng cùng bảng tra DSV; cách chọn khoảng tổng hợp để đánh giá mối nguy được trình bày ở Chương~5.
 
 \noindent\textit{Bệnh mốc sương -- Mô hình Wallin}\par\nopagebreak
-Mô hình Wallin \cite{ucipmWallin} đánh giá điều kiện thuận lợi cho bệnh mốc sương dựa trên thời gian duy trì độ ẩm tương đối từ 90\% trở lên và nhiệt độ trung bình trong thời kỳ đó. Bảng được University of California IPM trình bày cho khoai tây; công trình Wallin ban đầu cũng đề cập cà chua. Các tổ hợp nhiệt độ và thời gian ẩm cao được quy thành chỉ số mức độ nghiêm trọng (SV), rồi tích lũy theo thời gian:
+Mô hình Wallin \cite{ucipmWallin} đánh giá điều kiện thuận lợi cho bệnh mốc sương dựa trên thời gian duy trì độ ẩm tương đối từ 90\% trở lên và nhiệt độ trung bình trong thời kỳ đó. Bảng được University of California IPM trình bày cho khoai tây, nhưng công trình gốc của Wallin đã xây dựng mô hình dự báo cho cả cà chua và khoai tây \cite{wallin1951}, vì bệnh mốc sương trên hai cây đều do cùng tác nhân \textit{Phytophthora infestans} gây ra \cite{lamdong1972}. Do đó, đề tài dùng bảng này cho cà chua như một cấu hình tham khảo. Các tổ hợp nhiệt độ và thời gian ẩm cao được quy thành chỉ số mức độ nghiêm trọng (SV), rồi tích lũy theo thời gian:
 \begin{equation}
 \begin{aligned}
 \text{SV}_d &= f_{\text{Wallin}}(H_d, T_{\text{RH}, d}) \\
@@ -139,17 +139,19 @@ Tại $D_r = \text{RAW}$, $K_s = 1$; tại $D_r = \text{TAW}$, $K_s = 0$. Hệ s
 \noindent\textbf{c) Stress nhiệt}\par\nopagebreak
 Nhiệt độ bất lợi ảnh hưởng đến các quá trình sinh lý, phát triển hoa và hình thành quả. Theo quy trình kỹ thuật tại Lâm Đồng \cite{lamdong1972}, nhiệt độ dưới $15^\circ\text{C}$ hoặc trên $35^\circ\text{C}$ có thể ảnh hưởng bất lợi đến sinh trưởng. Nghiên cứu của Sato, Peet và Thomas \cite{sato2002} cho thấy khả năng sinh sản của cà chua nhạy cảm với nhiệt độ cao trong những thời kỳ phát triển nhất định của hoa.
 
-Mức phơi nhiễm nhiệt có thể được biểu diễn bằng tổng độ lệch nhiệt độ vượt ngưỡng tích lũy theo thời gian. Trong phạm vi trình bày này, hai đại lượng được định nghĩa toán học như sau:
+Mức phơi nhiễm nhiệt có thể được biểu diễn bằng tổng độ lệch nhiệt độ vượt ngưỡng tích lũy theo thời gian. Dựa trên ý tưởng tích lũy nhiệt theo thời gian của phương pháp Degree-hours, đề tài định nghĩa hai đại lượng như sau:
 \begin{align}
 \text{DH}_{\text{hot}} &= \int_{t_0}^{t_1} \max\big(0, T(t) - T_{\text{high}}\big) \, dt \\
 \text{DH}_{\text{cold}} &= \int_{t_0}^{t_1} \max\big(0, T_{\text{low}} - T(t)\big) \, dt
 \end{align}
 Trong đó $T(t)$ là nhiệt độ không khí tại thời điểm $t$, $T_{\text{high}}$ và $T_{\text{low}}$ là ngưỡng tham chiếu, $[t_0, t_1]$ là khoảng đánh giá. Đơn vị là $^\circ\text{C}\cdot\text{h}$ nếu thời gian tính bằng giờ. Với dữ liệu rời rạc, tích phân có thể được xấp xỉ bằng tổng độ lệch vượt ngưỡng nhân với độ dài khoảng quan trắc.
 
-Hai biểu thức trên định nghĩa mức phơi nhiễm nhiệt, không phải mô hình dự báo tổn thương đã được kiểm chứng trong nghiên cứu Sato và cộng sự. Cùng một giá trị tích lũy có thể dẫn đến hậu quả khác nhau do nhiệt độ cực trị, giai đoạn sinh trưởng và khả năng phục hồi.
+Hai biểu thức trên định nghĩa mức phơi nhiễm nhiệt, không phải mô hình dự báo tổn thương đã được kiểm chứng trong nghiên cứu Sato và cộng sự. Cùng một giá trị tích lũy có thể dẫn đến hậu quả khác nhau do nhiệt độ cực trị, giai đoạn sinh trưởng và khả năng phục hồi (Bảng~\ref{tab:hazard_assessment_summary}).
 
 \begin{table}[H]
 \centering
+\caption{Tổng hợp phương pháp đánh giá mối nguy}
+\label{tab:hazard_assessment_summary}
 \begin{tabularx}{\textwidth}{|l|l|X|}
 \hline
 \textbf{Mối nguy} & \textbf{Phương pháp} & \textbf{Đại lượng đầu ra} \\ \hline
@@ -161,8 +163,6 @@ Xoăn vàng lá & Nhận diện từ ảnh & Cảnh báo cần kiểm tra \\ \hl
 Thiếu nước & FAO-56 & Hệ số stress nước \\ \hline
 Stress nhiệt & Degree-hours & Mức phơi nhiễm nhiệt \\ \hline
 \end{tabularx}
-\caption{Tổng hợp phương pháp đánh giá mối nguy}
-\label{tab:hazard_assessment_summary}
 \end{table}
 
 Các phương pháp cung cấp những đại lượng có đơn vị, thang đo và ý nghĩa khác nhau. Việc chuẩn hóa về một thang chung không mặc nhiên tạo ra xác suất hoặc bảo đảm khả năng so sánh trực tiếp giữa các mối nguy. Cần phân biệt chỉ số mối nguy với hậu quả tiềm năng. Phương pháp chuẩn hóa và biểu diễn chỉ số được trình bày tại Mục~\ref{sec:vf-risk-design}; các thông số nông học tham chiếu được tổng hợp tại \ref{app:vf-hazard-parameters}.
@@ -172,7 +172,7 @@ Trí tuệ nhân tạo cung cấp phương pháp nhận diện triệu chứng b
 
 \subsubsection{Thị giác máy tính và mạng nơ-ron tích chập}
 
-Phân loại ảnh là bài toán gán ảnh đầu vào $x$ một nhãn thuộc tập hữu hạn $\mathcal{D} = \{d_1, \dots, d_K\}$. Mạng nơ-ron tích chập (CNN) sử dụng các bộ lọc học được để phát hiện đặc trưng cục bộ. Các lớp đầu thường biểu diễn cạnh, màu sắc và kết cấu; các lớp sâu hơn tổ hợp thành đặc trưng phức tạp. Các phép gộp, khi được sử dụng, giúp giảm kích thước biểu diễn và tăng khả năng chịu dịch chuyển cục bộ \cite{lecun2015}. CNN đã được ứng dụng rộng rãi trong phân tích ảnh nông nghiệp \cite{kamilaris2018}.
+Phân loại ảnh là bài toán gán ảnh đầu vào $x$ một nhãn thuộc tập hữu hạn $\mathcal{D} = \{d_1, \dots, d_K\}$. Mạng nơ-ron tích chập (CNN) sử dụng các bộ lọc học được để phát hiện đặc trưng cục bộ. Theo LeCun và cộng sự \cite{lecun2015}, CNN học đặc trưng theo cấp bậc: tầng nông nắm bắt chi tiết cục bộ như cạnh và kết cấu, tầng sâu kết hợp chúng thành mẫu có ý nghĩa hơn; phép gộp, nếu có, giúp thu gọn biểu diễn và giảm nhạy cảm với dịch chuyển nhỏ. Với ảnh lá cà chua, các mẫu này tương ứng với vết đốm, quầng vàng hay vùng hoại tử, vốn là dấu hiệu dùng để phân biệt bệnh. CNN đã được ứng dụng rộng rãi trong phân tích ảnh nông nghiệp \cite{kamilaris2018}.
 
 Đầu ra của mạng phân loại là vector logits $z(x) = (z_1(x), \dots, z_K(x))$. Hàm softmax chuyển các logits thành phân phối xác suất dự đoán:
 \begin{equation}
@@ -213,7 +213,7 @@ Hai cách tiếp cận phổ biến là trích xuất đặc trưng, trong đó 
 
 Too và cộng sự \cite{too2019} khảo sát hiệu quả tinh chỉnh các kiến trúc học sâu trong nhận diện bệnh cây. Học chuyển giao hữu ích khi dữ liệu có nhãn chuyên biệt còn hạn chế. Tuy nhiên, hiệu quả phụ thuộc vào sự tương đồng giữa miền nguồn và đích, chất lượng dữ liệu và khả năng tổng quát hóa.
 
-\subsubsection{Kỹ thuật dung hợp dữ liệu đa phương thức (Multimodal Fusion)}
+\subsubsection{Kỹ thuật dung hợp dữ liệu đa phương thức}
 
 Dung hợp đa phương thức là quá trình kết hợp thông tin từ nhiều phương thức biểu diễn nhằm khai thác những đặc điểm bổ sung của từng nguồn \cite{baltrusaitis2019}. Trong đánh giá bệnh cây, dữ liệu môi trường cung cấp thông tin về điều kiện thuận lợi đối với tác nhân gây bệnh, còn ảnh lá cung cấp bằng chứng về triệu chứng quan sát được. Môi trường thuận lợi không đồng nghĩa cây đã nhiễm bệnh; ảnh cũng có thể không biểu hiện triệu chứng hoặc bị ảnh hưởng bởi chất lượng quan trắc.
 
@@ -246,6 +246,7 @@ Nếu ảnh và môi trường độc lập có điều kiện theo từng trạ
 Việc chuẩn hóa chỉ số thuận lợi môi trường về $[0, 1]$ không mặc nhiên tạo ra xác suất tiên nghiệm. Khi giá trị đầu vào được quy ước nhưng chưa kiểm chứng về ý nghĩa xác suất, đầu ra của hàm dung hợp lấy cảm hứng từ Bayes cần được diễn giải là chỉ số mối nguy tích hợp, không phải xác suất nhiễm bệnh thực tế. Phương pháp ánh xạ, cấu hình và dung hợp cụ thể được trình bày tại Mục~\ref{sec:vf-risk-design}.
 
 \subsubsection{Các chỉ số đánh giá hiệu năng mô hình}
+\label{sec:th-metrics}
 
 \noindent\textbf{a) Chỉ số đánh giá phân loại}\par\nopagebreak
 Với lớp $k$, $\text{TP}_k$, $\text{FP}_k$ và $\text{FN}_k$ lần lượt là số mẫu dự đoán đúng thuộc lớp, số mẫu không thuộc lớp bị dự đoán nhầm vào lớp và số mẫu thuộc lớp bị bỏ sót.
@@ -261,14 +262,14 @@ Với lớp $k$, $\text{TP}_k$, $\text{FP}_k$ và $\text{FN}_k$ lần lượt l�
 \begin{equation}
 \text{Macro-F1} = \frac{1}{K} \sum_{k=1}^{K} \text{F1}_k
 \end{equation}
-Precision phản ánh tỷ lệ đúng trong các mẫu được dự đoán thuộc lớp; Recall phản ánh tỷ lệ mẫu thật thuộc lớp được nhận diện đúng. F1 là trung bình điều hòa của hai chỉ số. Macro-F1 lấy trung bình F1 của từng lớp \cite{opitz2019}, do đó các lớp có đóng góp như nhau bất kể số mẫu. Cần công bố quy ước xử lý mẫu số bằng 0. Ma trận nhầm lẫn cung cấp thông tin về các cặp lớp thường bị phân loại nhầm.
+Precision phản ánh tỷ lệ đúng trong các mẫu được dự đoán thuộc lớp; Recall phản ánh tỷ lệ mẫu thật thuộc lớp được nhận diện đúng. F1 là trung bình điều hòa của hai chỉ số \cite{sokolova2009}. Macro-F1 lấy trung bình F1 của từng lớp \cite{opitz2019}, do đó các lớp có đóng góp như nhau bất kể số mẫu. Cần công bố quy ước xử lý mẫu số bằng 0. Ma trận nhầm lẫn cung cấp thông tin về các cặp lớp thường bị phân loại nhầm.
 
 \noindent\textbf{b) Chỉ số hiệu chỉnh xác suất}\par\nopagebreak
 Expected Calibration Error (ECE) đánh giá chênh lệch giữa độ tin cậy và tỷ lệ dự đoán đúng. Theo Guo và cộng sự \cite{guo2017}, các dự đoán được phân thành $M$ nhóm theo độ tin cậy:
 \begin{equation}
 \text{ECE} = \sum_{b=1}^{M} \frac{|B_b|}{N} \big| \text{acc}(B_b) - \text{conf}(B_b) \big|
 \end{equation}
-Trong đó $N$ là số mẫu, $B_b$ là nhóm thứ $b$, $\text{acc}(B_b)$ là tỷ lệ dự đoán đúng và $\text{conf}(B_b)$ là độ tin cậy trung bình của nhóm. Nhóm rỗng không đóng góp vào tổng. ECE thấp phản ánh sai lệch trung bình thấp theo cách phân nhóm được sử dụng. Biểu đồ độ tin cậy (Reliability Diagram) hỗ trợ diễn giải. ECE theo độ tin cậy của lớp dự đoán không bảo đảm xác suất từng lớp được hiệu chỉnh tốt; cần xem xét hiệu chỉnh theo từng lớp khi các xác suất đó được sử dụng riêng.
+Trong đó $N$ là số mẫu, $B_b$ là nhóm thứ $b$, $\text{acc}(B_b)$ là tỷ lệ dự đoán đúng và $\text{conf}(B_b)$ là độ tin cậy trung bình của nhóm. Nhóm rỗng không đóng góp vào tổng. ECE thấp phản ánh sai lệch trung bình thấp theo cách phân nhóm được sử dụng. Biểu đồ độ tin cậy hỗ trợ diễn giải. ECE theo độ tin cậy của lớp dự đoán không bảo đảm xác suất từng lớp được hiệu chỉnh tốt; cần xem xét hiệu chỉnh theo từng lớp khi các xác suất đó được sử dụng riêng.
 
 \noindent\textbf{c) Chỉ số giá trị bằng chứng}\par\nopagebreak
 LR của một mức kết quả có thể được ước lượng từ hai nhóm mẫu có bệnh và không có bệnh:
@@ -299,13 +300,13 @@ Trong đó $p_u$ là xác suất dự báo biến cố trong trường hợp $u$
 
 \subsubsubsection{Hệ thống thông tin quản lý nông nghiệp}
 
-FMIS là hệ thống thông tin hỗ trợ quản lý và vận hành sản xuất nông nghiệp thông qua thu thập, xử lý, lưu trữ và cung cấp thông tin về hoạt động trang trại. Sørensen và cộng sự \cite{sorensen2010} nhấn mạnh vai trò của thông tin trong quản lý và điều hành trang trại, không chỉ trong ghi chép dữ liệu.
+Sørensen và cộng sự \cite{sorensen2010} xem FMIS là hệ thống thu thập, xử lý và cung cấp thông tin để người quản lý điều hành trang trại; nói cách khác, giá trị chính của FMIS nằm ở việc hỗ trợ quản lý chứ không chỉ ở ghi chép dữ liệu.
 
 Phạm vi chức năng của FMIS thay đổi theo loại hình sản xuất và nhu cầu quản lý. Tummers và cộng sự \cite{tummers2019} tổng quan 38 công trình và xác định 81 chức năng FMIS, bao gồm quản lý khu vực canh tác, cây trồng, lao động, thiết bị, vật tư, dữ liệu và kế hoạch. FMIS có thể liên kết các đối tượng nghiệp vụ với dữ liệu môi trường và kết quả thực hiện, tạo nền tảng thông tin cho các hoạt động phân tích.
 
 \subsubsubsection{Hệ thống hỗ trợ ra quyết định}
 
-DSS là hệ thống thông tin hỗ trợ người dùng giải quyết các bài toán ra quyết định bằng dữ liệu, mô hình, tri thức và phương pháp phân tích. Các thành phần thường gặp bao gồm quản lý dữ liệu, quản lý mô hình và giao diện tương tác; đối với DSS dựa trên tri thức, cơ sở tri thức và cơ chế suy luận có thể được bổ sung \cite{power2002}.
+Theo Power \cite{power2002}, DSS khác hệ thống thông tin thông thường ở chỗ kết hợp dữ liệu với mô hình, tri thức và phương pháp phân tích để hỗ trợ một quyết định cụ thể. Cấu trúc điển hình gồm phần quản lý dữ liệu, phần quản lý mô hình và giao diện tương tác; DSS dựa trên tri thức có thêm cơ sở tri thức và cơ chế suy luận, tương ứng với hướng tiếp cận dựa trên luật của đề tài.
 
 Trong nông nghiệp, DSS hỗ trợ các bài toán như lập kế hoạch, quản lý tài nguyên nước và ứng phó với biến động môi trường \cite{zhai2020}. DSS cung cấp thông tin phân tích và phương án đề xuất để người dùng xem xét; kết quả hệ thống không mặc nhiên là quyết định cuối cùng.
 
@@ -328,17 +329,14 @@ của nghiệp vụ \cite{brg2000}. Trong canh tác, quy tắc có thể mô t�
 vận hành. Việc tách nội dung quy tắc khỏi mã xử lý cho phép điều
 chỉnh chính sách trong phạm vi cấu hình mà hệ thống hỗ trợ.
 
-Rule Engine là thành phần đánh giá các quy tắc dựa trên dữ kiện
-đầu vào. Thông thường, hệ thống dựa trên luật gồm ba thành phần:
-\begin{itemize}
-    \item \textbf{Fact Base:} Tập dữ kiện phản ánh trạng thái
-    của đối tượng và môi trường tại thời điểm đánh giá.
-    \item \textbf{Knowledge Base:} Tập quy tắc biểu diễn tri thức
-    chuyên ngành và chính sách nghiệp vụ.
-    \item \textbf{Inference Engine:} Thành phần xác định các quy tắc
-    có điều kiện được thỏa mãn trên dữ kiện hiện có, từ đó đưa ra
-    kết quả để hệ thống xử lý.
-\end{itemize}
+Rule Engine là thành phần đánh giá quy tắc trên dữ kiện đầu vào.
+Các hệ thống dựa trên luật thường tách ba phần \cite{giarratano2005}:
+Fact Base chứa dữ kiện về trạng thái đối tượng và môi trường tại
+thời điểm đánh giá, Knowledge Base chứa các quy tắc biểu diễn tri
+thức chuyên ngành và chính sách nghiệp vụ, còn Inference Engine xác
+định quy tắc nào có điều kiện được thỏa mãn để đưa ra kết quả.
+Trong ViFarm, Fact Base là kết quả đánh giá rủi ro theo khu vực
+canh tác, còn Knowledge Base là tập luật do người quản lý cấu hình.
 
 Tùy bài toán, Rule Engine có thể đánh giá trực tiếp từng quy tắc
 hoặc thực hiện suy luận qua nhiều bước. Khi dữ kiện đầu vào đã
@@ -366,7 +364,7 @@ có điều kiện thỏa mãn mới dẫn đến hành động tương ứng.
     \centering
     \includegraphics[width=0.75\textwidth]
     {Images/Chuong2/Screenshot 2026-11-27 140215.png}
-    \caption{Cấu trúc quy tắc theo mô hình ECA.}
+    \caption{Cấu trúc quy tắc theo mô hình ECA}
     \label{fig:eca_rule_template}
 \end{figure}
 
@@ -389,13 +387,15 @@ lần kiểm tra lặp không thực hiện lại cùng một hành động.
 \par\nopagebreak
 
 Decision Model and Notation (DMN) là chuẩn mô hình hóa quyết định
-nghiệp vụ do Object Management Group phát triển. Một Decision Table
+nghiệp vụ do Object Management Group phát triển \cite{omgdmn}. Một Decision Table
 biểu diễn mỗi quy tắc bằng một hàng; các cột đầu vào xác định điều
 kiện và cột đầu ra xác định kết quả. Ngôn ngữ FEEL cho phép mô tả
 các phép so sánh, khoảng giá trị và tập giá trị trong điều kiện.
 
-Khi nhiều hàng cùng thỏa mãn, Hit Policy quy định cách xác định
-kết quả. Các chính sách thường gặp gồm:
+Khi nhiều hàng cùng thỏa mãn, Hit Policy quy định cách chọn kết
+quả \cite{omgdmn}. Với bài toán sinh công việc, nhiều luật cùng
+kích hoạt là bình thường vì một mối nguy có thể cần cả kiểm tra lẫn
+xử lý, nên chính sách COLLECT là phù hợp. Các chính sách thường gặp gồm:
 \begin{itemize}
     \item \textbf{UNIQUE:} Tối đa một hàng được thỏa mãn.
     \item \textbf{ANY:} Cho phép nhiều hàng cùng thỏa mãn nếu
@@ -408,7 +408,7 @@ kết quả. Các chính sách thường gặp gồm:
 DMN đảm nhiệm việc biểu diễn và đánh giá logic quyết định, còn
 sự kiện kích hoạt và hành động nghiệp vụ do thành phần ứng dụng
 quản lý. Việc biểu diễn điều kiện bằng Decision Table cũng tạo
-cơ sở kiểm tra tập quy tắc:
+cơ sở kiểm tra tập quy tắc \cite{calvanese2016}:
 \begin{itemize}
     \item \textbf{Mâu thuẫn nội tại:} Các điều kiện trong cùng
     một quy tắc không thể đồng thời thỏa mãn.
@@ -425,7 +425,8 @@ có thể cùng hợp lệ, và một tình huống có thể không cần hành
 Vì vậy, việc xác định xung đột còn phụ thuộc ý nghĩa kết quả
 và các ràng buộc nghiệp vụ, ngoài phép so sánh điều kiện.
 
-Về trạng thái giữa các lần đánh giá, Stateful Execution duy trì
+Về trạng thái giữa các lần đánh giá, các Rule Engine như Drools
+\cite{drools} phân biệt hai chế độ. Stateful Execution duy trì
 dữ kiện và trạng thái suy luận trong phiên thực thi. Stateless
 Execution xử lý mỗi lần trên dữ kiện được cung cấp, không duy trì
 trạng thái suy luận từ lần trước. Thực thi Stateless vẫn có thể
@@ -437,7 +438,7 @@ việc thực hiện lặp hành động.
 
 \subsubsubsection{Bài toán ra quyết định đa tiêu chí}
 
-Multi-Criteria Decision Making (MCDM) là nhóm phương pháp hỗ trợ đánh giá, lựa chọn, xếp hạng hoặc phân loại phương án theo nhiều tiêu chí, giữa các tiêu chí có thể tồn tại sự đánh đổi. Hwang và Yoon \cite{hwang1981} phân biệt ra quyết định đa mục tiêu (MODM) với ra quyết định đa thuộc tính (MADM). MODM xác định phương án thông qua biến quyết định, hàm mục tiêu và ràng buộc; MADM đánh giá một tập hữu hạn phương án theo nhiều tiêu chí.
+Multi-Criteria Decision Making (MCDM) được dùng khi cần so sánh các phương án theo nhiều tiêu chí có thể mâu thuẫn nhau; kết quả có thể là một lựa chọn, một thứ hạng hoặc một cách phân nhóm phương án. Hwang và Yoon \cite{hwang1981} phân biệt ra quyết định đa mục tiêu (MODM) với ra quyết định đa thuộc tính (MADM). MODM xác định phương án thông qua biến quyết định, hàm mục tiêu và ràng buộc; MADM đánh giá một tập hữu hạn phương án theo nhiều tiêu chí.
 
 Gọi $A = \{a_1, \dots, a_m\}$ là tập phương án và $C = \{c_1, \dots, c_n\}$ là tập tiêu chí. Ma trận quyết định có dạng:
 \begin{equation}
@@ -451,7 +452,7 @@ Kết quả của MCDM có thể là điểm tổng hợp, thứ hạng, quan h�
 
 \subsubsubsection{Cơ sở đánh giá mức độ khẩn cấp trong điều độ công việc}
 
-Mức độ khẩn cấp phản ánh áp lực thời gian đối với công việc. Gọi $E_i$ là thời điểm sẵn sàng thực hiện, $L_i$ là thời hạn hoàn thành, $d_i$ là thời lượng xử lý và $t$ là thời điểm đánh giá. Khi chưa xét tranh chấp nguồn lực, thời gian dự trữ (ST) có thể biểu diễn bằng hiệu giữa thời hạn và thời điểm hoàn thành sớm nhất theo cửa sổ thời gian:
+Mức độ khẩn cấp phản ánh áp lực thời gian đối với công việc. Gọi $E_i$ là thời điểm sẵn sàng thực hiện, $L_i$ là thời hạn hoàn thành, $d_i$ là thời lượng xử lý và $t$ là thời điểm đánh giá. Khi chưa xét tranh chấp nguồn lực, thời gian dự trữ (ST) có thể biểu diễn bằng hiệu giữa thời hạn và thời điểm hoàn thành sớm nhất theo cửa sổ thời gian \cite{pinedo2016}:
 \begin{equation}
 \text{ST}_i(t) = L_i - \max(t, E_i) - d_i
 \end{equation}
@@ -468,10 +469,12 @@ Analytic Hierarchy Process (AHP) là phương pháp phân tích thứ bậc do S
 
 \textbf{Bước 1. Xây dựng cấu trúc thứ bậc.} Phân rã bài toán thành mục tiêu, các tiêu chí và các phương án. Khi chỉ sử dụng AHP để xác định trọng số tiêu chí, không cần thực hiện so sánh cặp các phương án theo từng tiêu chí.
 
-\textbf{Bước 2. Xây dựng ma trận so sánh cặp.} Các tiêu chí được so sánh theo thang đo mức độ quan trọng tương đối của Saaty.
+\textbf{Bước 2. Xây dựng ma trận so sánh cặp.} Các tiêu chí được so sánh theo thang đo mức độ quan trọng tương đối của Saaty (Bảng~\ref{tab:ahp_scale}).
 
 \begin{table}[H]
 \centering
+\caption[Thang đo so sánh cặp AHP]{Thang đo so sánh cặp AHP \cite{saaty1980,saaty1990}}
+\label{tab:ahp_scale}
 \begin{tabularx}{\textwidth}{|c|X|}
 \hline
 \textbf{Giá trị} & \textbf{Ý nghĩa} \\ \hline
@@ -482,8 +485,6 @@ Analytic Hierarchy Process (AHP) là phương pháp phân tích thứ bậc do S
 9 & Quan trọng hơn ở mức cực kỳ mạnh \\ \hline
 2, 4, 6, 8 & Các mức trung gian \\ \hline
 \end{tabularx}
-\caption[Thang đo so sánh cặp AHP]{Thang đo so sánh cặp AHP \cite{saaty1980,saaty1990}}
-\label{tab:ahp_scale}
 \end{table}
 
 Ma trận so sánh cặp $A = [a_{jk}]_{n \times n}$ thỏa mãn:
@@ -503,28 +504,27 @@ Có thể xấp xỉ trọng số bằng phương pháp chuẩn hóa cột và l
 w_j = \frac{1}{n} \sum_{k=1}^{n} \frac{a_{jk}}{\sum_{\ell=1}^{n} a_{\ell k}}
 \end{equation}
 
-Một phương pháp khác là trung bình nhân theo hàng (Row Geometric Mean) \cite{crawford1985}:
+Một phương pháp khác là trung bình nhân theo hàng \cite{crawford1985}:
 \begin{equation}
 g_j = \left( \prod_{k=1}^{n} a_{jk} \right)^{1/n}, \qquad w_j = \frac{g_j}{\sum_{\ell=1}^{n} g_\ell}
 \end{equation}
 Khi ma trận hoàn toàn nhất quán, các phương pháp trên cho cùng vector trọng số. Khi không nhất quán, kết quả có thể khác nhau.
 
-\textbf{Bước 4. Kiểm tra tính nhất quán.} Với ma trận nhất quán hoàn toàn, $a_{jk} a_{k\ell} = a_{j\ell}$ và $\lambda_{\max} = n$. Chỉ số nhất quán (Consistency Index -- CI) và tỷ số nhất quán (Consistency Ratio -- CR) được xác định:
+\textbf{Bước 4. Kiểm tra tính nhất quán.} Với ma trận nhất quán hoàn toàn, $a_{jk} a_{k\ell} = a_{j\ell}$ và $\lambda_{\max} = n$. Chỉ số nhất quán CI và tỷ số nhất quán CR được xác định:
 \begin{equation}
 \text{CI} = \frac{\lambda_{\max} - n}{n - 1}, \qquad \text{CR} = \frac{\text{CI}}{\text{RI}_n}
 \end{equation}
-Trong đó $\text{RI}_n$ là chỉ số nhất quán trung bình của các ma trận nghịch đảo được tạo ngẫu nhiên có kích thước $n$. Các công thức CI và CR trên chỉ được sử dụng đồng thời khi $n \ge 3$ và $\text{RI}_n > 0$. Ngưỡng $\text{CR} < 0{,}10$ thường được sử dụng để xem xét mức độ nhất quán của các phán đoán; nếu vượt ngưỡng, cần xem xét lại đánh giá so sánh cặp.
+Trong đó $\text{RI}_n$ là chỉ số nhất quán trung bình của các ma trận nghịch đảo được tạo ngẫu nhiên có kích thước $n$. Các công thức CI và CR trên chỉ được sử dụng đồng thời khi $n \ge 3$ và $\text{RI}_n > 0$. Ngưỡng $\text{CR} < 0{,}10$ thường được sử dụng để xem xét mức độ nhất quán của các phán đoán; nếu vượt ngưỡng, cần xem xét lại đánh giá so sánh cặp (Bảng~\ref{tab:ahp_ri}).
 
 \begin{table}[H]
 \centering
+\caption[Giá trị RI tham khảo theo kích thước ma trận]{Giá trị RI tham khảo theo kích thước ma trận \cite{saaty1980}}
+\label{tab:ahp_ri}
 \begin{tabularx}{\textwidth}{|c|*{8}{>{\centering\arraybackslash}X|}}
 \hline
 $n$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
 $\text{RI}$ & 0,58 & 0,90 & 1,12 & 1,24 & 1,32 & 1,41 & 1,45 & 1,49 \\ \hline
 \end{tabularx}
-\caption[Giá trị RI tham khảo theo kích thước ma trận]{Giá trị RI tham khảo theo kích thước ma trận \cite{saaty1980}}
-\label{tab:ahp_ri}
-\par\vspace{4pt}
 \end{table}
 
 \textit{Tổng hợp phán đoán nhiều chuyên gia.} Khi các chuyên gia có mức đóng góp như nhau, có thể tổng hợp phán đoán bằng trung bình nhân \cite{forman1998}:
@@ -534,6 +534,7 @@ a_{jk} = \left( \prod_{e=1}^{E} a_{jk}^{(e)} \right)^{1/E}
 Trong đó $E$ là số chuyên gia, $a_{jk}^{(e)}$ là phán đoán của chuyên gia $e$. Trung bình nhân bảo toàn tính nghịch đảo của các ma trận. Tính nhất quán không bảo đảm phán đoán chuyên gia phản ánh đúng giá trị thực tế; chất lượng trọng số còn phụ thuộc vào tiêu chí và phương pháp thu thập đánh giá.
 
 \subsubsubsection{Phương pháp cộng trọng số đơn giản (SAW)}
+\label{sec:th-saw}
 
 Simple Additive Weighting (SAW) tổng hợp các giá trị đánh giá của phương án bằng phép cộng có trọng số \cite{hwang1981}. Các tiêu chí cần được chuyển đổi về thang đo tương thích và hướng ưu tiên nhất quán. Gọi $r_{ij}$ là giá trị chuẩn hóa của phương án $i$ theo tiêu chí $j$, $w_j$ là trọng số tiêu chí:
 \begin{equation}
@@ -577,17 +578,17 @@ Khi có nhiều mục tiêu, một cách làm là cộng chúng lại với các
 
 Resource-Constrained Project Scheduling Problem (RCPSP) là bài toán lập lịch tập công việc có thời lượng xác định, quan hệ thứ tự trước--sau và nhu cầu nguồn lực, trong điều kiện dung lượng nguồn lực bị giới hạn. Dạng cơ bản xét các công việc bắt buộc, không gián đoạn và nguồn lực tái tạo; mục tiêu là tối thiểu hóa thời điểm hoàn thành toàn bộ dự án (makespan). RCPSP là bài toán NP-khó theo nghĩa mạnh trong trường hợp tổng quát \cite{brucker1999}.
 
-Nguồn lực tái tạo (Renewable Resources) có dung lượng giới hạn tại mỗi thời điểm và được giải phóng sau khi công việc kết thúc, chẳng hạn nhân công và thiết bị. Nguồn lực không tái tạo (Non-renewable Resources) có tổng dung lượng giới hạn trong kỳ lập kế hoạch và bị tiêu hao khi thực hiện công việc, chẳng hạn vật tư. Việc phân loại phụ thuộc vào cách mô hình hóa nguồn lực trong kỳ lập lịch.
+Nguồn lực tái tạo có dung lượng giới hạn tại mỗi thời điểm và được giải phóng sau khi công việc kết thúc, chẳng hạn nhân công và thiết bị. Nguồn lực không tái tạo có tổng dung lượng giới hạn trong kỳ lập kế hoạch và bị tiêu hao khi thực hiện công việc, chẳng hạn vật tư. Việc phân loại phụ thuộc vào cách mô hình hóa nguồn lực trong kỳ lập lịch \cite{brucker1999}.
 
 Các biến thể của RCPSP có thể xét cửa sổ thời gian, lịch khả dụng của nguồn lực, các công việc tùy chọn, nhiều loại nguồn lực hoặc hàm mục tiêu khác makespan \cite{hartmann2010}. Đối với điều phối hoạt động dưới ràng buộc nguồn lực, việc lựa chọn công việc và xác định thời điểm thực hiện có thể được xem xét đồng thời. Nếu chỉ xét lựa chọn tập công việc với giá trị và nhu cầu nguồn lực cố định, bỏ trục thời gian và các phụ thuộc giữa công việc, mô hình có thể trở thành bài toán cái túi nhiều chiều.
 
 \subsubsubsection{Các phương pháp giải bài toán lập lịch}
 
-Các phương pháp giải lập lịch dưới ràng buộc nguồn lực gồm:
+Theo các tổng quan về RCPSP \cite{kolisch2006,hartmann2010}, phương pháp giải có thể chia thành ba hướng:
 \begin{enumerate}
     \item \textbf{Phương pháp chính xác:} Quy hoạch nguyên hỗn hợp (MIP), lập trình ràng buộc (CP) và các phương pháp tìm kiếm có chứng nhận tối ưu. Tùy trạng thái tìm kiếm, bộ giải có thể cung cấp lời giải khả thi, chặn tối ưu hoặc chứng nhận tối ưu.
     \item \textbf{Heuristic:} Sử dụng luật ưu tiên và chiến lược xây dựng lịch, chẳng hạn Serial Schedule Generation Scheme, để tìm lời giải khả thi mà không bảo đảm tối ưu trong trường hợp tổng quát \cite{kolisch1996}.
-    \item \textbf{Metaheuristic:} Sử dụng chiến lược tìm kiếm tổng quát như thuật toán di truyền, luyện kim mô phỏng hoặc tìm kiếm tabu để khám phá không gian lời giải.
+    \item \textbf{Metaheuristic:} Sử dụng chiến lược tìm kiếm tổng quát như thuật toán di truyền, luyện kim mô phỏng hoặc tìm kiếm tabu để khám phá không gian lời giải, cân bằng giữa chất lượng lời giải và thời gian tính \cite{kolisch2006}.
 \end{enumerate}
 
 \textit{Lập trình ràng buộc và bộ giải CP-SAT.} Lập trình ràng buộc (CP) kết hợp biểu diễn ràng buộc, lan truyền ràng buộc và tìm kiếm. CP-SAT tích hợp kỹ thuật CP, giải bài toán thỏa mãn Boolean (SAT), học mệnh đề từ xung đột và tối ưu tuyến tính \cite{perron2023}. Trong bài toán lập lịch, các cấu trúc thường dùng trong OR-Tools gồm:
@@ -598,14 +599,14 @@ Các phương pháp giải lập lịch dưới ràng buộc nguồn lực gồm
     \item \textbf{Cumulative:} Bảo đảm tổng nhu cầu nguồn lực của các khoảng hiện diện đồng thời không vượt quá dung lượng.
 \end{enumerate}
 
-Theo tài liệu OR-Tools, CP-SAT có thể trả về \texttt{OPTIMAL} (tối ưu), \texttt{FEASIBLE} (khả thi nhưng chưa chứng minh tối ưu), \texttt{INFEASIBLE} (đã chứng minh không khả thi), \texttt{MODEL\_INVALID} (mô hình không hợp lệ) hoặc \texttt{UNKNOWN} (chưa xác định được kết quả). Khi dừng tìm kiếm, không thể mặc nhiên coi lời giải khả thi là tối ưu. Các biến quyết định và ràng buộc tuyến tính cần được biểu diễn phù hợp với miền nguyên của CP-SAT.
+Theo tài liệu OR-Tools \cite{ortools}, CP-SAT có thể trả về \texttt{OPTIMAL} (tối ưu), \texttt{FEASIBLE} (khả thi nhưng chưa chứng minh tối ưu), \texttt{INFEASIBLE} (đã chứng minh không khả thi), \texttt{MODEL\_INVALID} (mô hình không hợp lệ) hoặc \texttt{UNKNOWN} (chưa xác định được kết quả). Khi dừng tìm kiếm, không thể mặc nhiên coi lời giải khả thi là tối ưu. Các biến quyết định và ràng buộc tuyến tính cần được biểu diễn phù hợp với miền nguyên của CP-SAT.
 \subsubsection{Tính minh bạch và truy vết quyết định}
 
 \subsubsubsection{Khả năng giải thích}
 
 Trong trí tuệ nhân tạo có thể giải thích (XAI), khả năng giải thích đề cập đến khả năng cung cấp thông tin có ý nghĩa về cơ sở hình thành kết quả. Miller \cite{miller2019} nhấn mạnh tính đối chiếu của lời giải thích: người dùng thường muốn hiểu vì sao một kết quả xuất hiện thay vì một kết quả khác.
 
-Interpretability (khả năng diễn giải) là mức độ người dùng có thể hiểu được cách mô hình tạo kết quả; Traceability (khả năng truy vết) là khả năng xác định các dữ liệu, quy tắc, tham số và bước xử lý tham gia hình thành kết quả. Hai đặc tính hỗ trợ khả năng giải thích nhưng không đồng nhất với nhau.
+Khả năng diễn giải là mức độ người dùng có thể hiểu được cách mô hình tạo kết quả \cite{doshivelez2017}; khả năng truy vết là khả năng xác định các dữ liệu, quy tắc, tham số và bước xử lý tham gia hình thành kết quả. Hai đặc tính hỗ trợ khả năng giải thích nhưng không đồng nhất với nhau.
 
 Trong học máy, LIME \cite{ribeiro2016} và SHAP \cite{lundberg2017} cung cấp các phương pháp giải thích sau dự đoán, dựa trên phân tích ảnh hưởng của đặc trưng. Rudin \cite{rudin2019} nhấn mạnh giá trị của mô hình có khả năng diễn giải trực tiếp trong các quyết định có ảnh hưởng thực tế.
 
@@ -614,47 +615,19 @@ Các hệ thống dựa trên luật có thể truy vết quy tắc và điều 
 \subsubsubsection{Các dạng giải thích trong DSS}
 
 \begin{itemize}
-    \item \textbf{Giải thích dựa trên luật (Rule-based Explanation):}
+    \item \textbf{Giải thích dựa trên luật:}
 Xác định quy tắc và phiên bản được áp dụng, dữ kiện liên quan
 và các điều kiện dẫn đến kết luận hoặc hành động.
 Việc bảo toàn ngữ cảnh đánh giá cho phép truy vết
 cơ sở hình thành quyết định ngay cả khi dữ liệu
 hoặc cấu hình quy tắc đã thay đổi.
-    \item \textbf{Giải thích dựa trên mức đóng góp (Contribution-based Explanation):} Phân rã điểm tổng hợp hoặc chênh lệch giữa phương án thành các đóng góp theo tiêu chí, như các biểu thức SAW tại mục 2.3.3.4.
-    \item \textbf{Giải thích dựa trên ràng buộc (Constraint-based Explanation):} Xem xét các điều kiện giới hạn tập lời giải khả thi. Một phương án không được lựa chọn có thể do bất khả thi hoặc do sự đánh đổi theo hàm mục tiêu. Không thể kết luận phương án vi phạm ràng buộc chỉ từ việc nó không xuất hiện trong lời giải. Đối với lời giải chưa chứng minh tối ưu, cũng không thể khẳng định việc loại bỏ một phương án là tối ưu toàn cục.
-    \item \textbf{Giải thích phản thực (Counterfactual Explanation):} Xem xét thay đổi giả định về đầu vào hoặc điều kiện bài toán để tìm hiểu khi nào kết quả khác có thể xuất hiện \cite{wachter2018}. Giải thích này phụ thuộc vào mô hình và giả định, không tự động chứng minh tác động nhân quả thực tế.
+    \item \textbf{Giải thích dựa trên mức đóng góp:} Phân rã điểm tổng hợp hoặc chênh lệch giữa phương án thành các đóng góp theo tiêu chí, như các biểu thức SAW tại Mục~\ref{sec:th-saw}.
+    \item \textbf{Giải thích dựa trên ràng buộc:} Xem xét các điều kiện giới hạn tập lời giải khả thi. Một phương án không được lựa chọn có thể do bất khả thi hoặc do sự đánh đổi theo hàm mục tiêu. Không thể kết luận phương án vi phạm ràng buộc chỉ từ việc nó không xuất hiện trong lời giải. Đối với lời giải chưa chứng minh tối ưu, cũng không thể khẳng định việc loại bỏ một phương án là tối ưu toàn cục.
+    \item \textbf{Giải thích phản thực:} Xem xét thay đổi giả định về đầu vào hoặc điều kiện bài toán để tìm hiểu khi nào kết quả khác có thể xuất hiện \cite{wachter2018}. Giải thích này phụ thuộc vào mô hình và giả định, không tự động chứng minh tác động nhân quả thực tế.
 \end{itemize}
 
 \subsubsection{Mô phỏng và phân tích kịch bản What-if}
 
-Phân tích What-if (What-if Analysis) là phương pháp hỗ trợ
-ra quyết định thông qua việc thay đổi một hoặc nhiều giả định
-đầu vào của mô hình nhằm xem xét tác động của những thay đổi
-đó đến kết quả đầu ra. Phương pháp cho phép người ra quyết định
-khảo sát các tình huống giả định, so sánh những phương án
-thay thế và đánh giá sự đánh đổi trước khi đưa ra quyết định
-trong thực tế.
+Phân tích What-if là chức năng đặc trưng của DSS hướng mô hình \cite{power2002}: người dùng thay đổi một hoặc nhiều giả định đầu vào, chạy lại mô hình và so sánh kết quả với kịch bản tham chiếu, tức điều kiện ban đầu của bài toán. Kịch bản có thể được tạo bằng cách điều chỉnh dữ liệu đầu vào, tham số mô hình hoặc ràng buộc. Với bài toán lập lịch dưới ràng buộc nguồn lực, một thay đổi như thiếu nhân công hay mất một thiết bị có thể làm thay đổi miền lời giải khả thi, giá trị hàm mục tiêu và cách phân bổ nguồn lực. What-if cho phép người quản lý thấy trước các tác động này mà không phải thay đổi kế hoạch thực tế.
 
-Về nguyên lý, quá trình phân tích bắt đầu từ một kịch bản
-tham chiếu (Baseline Scenario), đại diện cho điều kiện ban đầu
-của bài toán. Các kịch bản giả định được xây dựng bằng cách
-điều chỉnh dữ liệu đầu vào, tham số mô hình hoặc các ràng buộc.
-Mô hình được thực hiện lại trên từng kịch bản và kết quả
-được so sánh với phương án tham chiếu dựa trên các tiêu chí
-đánh giá tương ứng.
-
-Trong các bài toán tối ưu hóa dưới ràng buộc nguồn lực,
-sự thay đổi về điều kiện đầu vào có thể ảnh hưởng đến
-miền nghiệm khả thi, giá trị hàm mục tiêu và phương án
-phân bổ nguồn lực. Do đó, What-if hỗ trợ người ra quyết định
-xem xét tác động của những biến động trong điều kiện
-vận hành mà không cần trực tiếp thay đổi phương án thực tế.
-
-What-if có mối liên hệ với phân tích độ nhạy
-(Sensitivity Analysis). Trong khi What-if tập trung vào
-kết quả của các kịch bản giả định cụ thể, phân tích độ nhạy
-xem xét mức độ biến động của kết quả khi các biến đầu vào
-hoặc tham số thay đổi. Kết quả của What-if phụ thuộc vào
-tính phù hợp của mô hình, chất lượng dữ liệu và các giả định
-được sử dụng, không đồng nhất với dự báo xác suất xảy ra
-của kịch bản.
+What-if gần với phân tích độ nhạy nhưng khác ở cách đặt câu hỏi. Phân tích độ nhạy \cite{saltelli2008} đo mức biến động của đầu ra khi tham số thay đổi trong một miền giá trị, còn What-if chỉ xét một số kịch bản rời rạc có ý nghĩa nghiệp vụ. Kết quả What-if chỉ có giá trị trong phạm vi giả định của mô hình và chất lượng dữ liệu, không phải dự báo xác suất kịch bản đó xảy ra.

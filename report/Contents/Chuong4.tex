@@ -14,10 +14,12 @@ Công nhân trực tiếp thực hiện các công việc được phân công t
 
 \subsubsection{Quy trình nghiệp vụ tổng quan}
 
-Quy trình vận hành trang trại được tổ chức thành các giai đoạn từ theo dõi tình trạng canh tác, xác định nhu cầu công việc, lập kế hoạch đến thực hiện và ghi nhận kết quả.
+Quy trình vận hành trang trại được tổ chức thành các giai đoạn từ theo dõi tình trạng canh tác, xác định nhu cầu công việc, lập kế hoạch đến thực hiện và ghi nhận kết quả (Bảng~\ref{tab:overall_business_process}).
 
 \begin{table}[H]
 \centering
+\caption{Quy trình nghiệp vụ tổng quan}
+\label{tab:overall_business_process}
 \begin{tabularx}{\textwidth}{|l|X|}
 \hline
 \textbf{Giai đoạn} & \textbf{Nội dung nghiệp vụ} \\ \hline
@@ -28,8 +30,6 @@ Phê duyệt và phân công & Người quản lý xem xét, phê duyệt kế h
 Thực hiện công việc & Công nhân thực hiện công việc, xác nhận kết quả và nêu lý do khi chưa hoàn thành. \\ \hline
 Theo dõi và điều chỉnh & Cập nhật trạng thái công việc, nguồn lực và điều chỉnh kế hoạch khi điều kiện vận hành thay đổi. \\ \hline
 \end{tabularx}
-\caption{Quy trình nghiệp vụ tổng quan}
-\label{tab:overall_business_process}
 \end{table}
 
 Các giai đoạn trên tạo thành một chu trình vận hành liên tục. Kết quả của quá trình thực hiện được sử dụng làm thông tin đầu vào cho các lần lập kế hoạch tiếp theo.
@@ -289,8 +289,12 @@ Các yêu cầu phi chức năng được xác định nhằm bảo đảm hệ 
     \item \textbf{NFR-14 -- Độ mới dữ liệu quan trắc trên Web:} Khi màn quan trắc đang mở và kết nối hoạt động bình thường, số đo hợp lệ đã được Core Service lưu phải xuất hiện trên giao diện trong tối đa 60 giây.
 \end{itemize}
 
+Bảng~\ref{tab:nfr_verification} tổng hợp tiêu chí kiểm chứng yêu cầu phi chức năng.
+
 \begin{table}[H]
 \centering
+\caption{Tiêu chí kiểm chứng yêu cầu phi chức năng}
+\label{tab:nfr_verification}
 \begin{tabularx}{\textwidth}{|l|X|}
 \hline
 \textbf{Mã yêu cầu} & \textbf{Tiêu chí kiểm chứng} \\ \hline
@@ -308,6 +312,4 @@ NFR-12 & Nội dung giải thích phản ánh đúng cơ sở hình thành quy�
 NFR-13 & Các thành phần được phân tách trách nhiệm trong thiết kế và hiện thực hệ thống. \\ \hline
 NFR-14 & Số đo mới đã lưu xuất hiện trên màn quan trắc đang mở trong tối đa 60 giây. \\ \hline
 \end{tabularx}
-\caption{Tiêu chí kiểm chứng yêu cầu phi chức năng}
-\label{tab:nfr_verification}
 \end{table}

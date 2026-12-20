@@ -46,10 +46,12 @@ farmOS là nền tảng quản lý trang trại mã nguồn mở trên web. Mô 
 
 \subsection{Đánh giá và so sánh}
 
-Các tiêu chí được xây dựng dựa trên mục tiêu, dữ liệu đầu vào, phương pháp xử lý và kết quả hỗ trợ quyết định của các hệ thống. Bảng so sánh mô tả năng lực được công bố trong tài liệu tương ứng, không đánh giá theo sự hiện diện hay vắng mặt của từng tính năng. Cột ViFarm phản ánh phạm vi thiết kế đề xuất, chưa phải kết quả thực nghiệm. Các hàng so sánh mô tả vai trò của từng hệ thống trong chuỗi dữ liệu đến hành động; chúng không tạo thành bảng xếp hạng chất lượng phần mềm.
+Các tiêu chí được xây dựng dựa trên mục tiêu, dữ liệu đầu vào, phương pháp xử lý và kết quả hỗ trợ quyết định của các hệ thống. Bảng so sánh mô tả năng lực được công bố trong tài liệu tương ứng, không đánh giá theo sự hiện diện hay vắng mặt của từng tính năng. Cột ViFarm phản ánh phạm vi thiết kế đề xuất, chưa phải kết quả thực nghiệm. Các hàng so sánh mô tả vai trò của từng hệ thống trong chuỗi dữ liệu đến hành động; chúng không tạo thành bảng xếp hạng chất lượng phần mềm (Bảng~\ref{tab:system_comparison}).
 
 \begin{table}[H]
 \centering
+\caption{So sánh các hệ thống hỗ trợ quản lý và ra quyết định trong nông nghiệp}
+\label{tab:system_comparison}
 \footnotesize
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 \hline
@@ -63,8 +65,6 @@ Các tiêu chí được xây dựng dựa trên mục tiêu, dữ liệu đầu
 \textbf{Diễn giải và truy xuất} & Chỉ tiêu và kết quả mô phỏng & Giải thích dự báo và đánh giá độ chính xác & Nhật ký và trạng thái công việc & Truy vết dữ liệu, rủi ro, luật, điểm và lịch \\ \hline
 \textbf{Kết quả hỗ trợ quyết định} & Kết quả mô phỏng, so sánh kịch bản & Dự báo và phân tích biến động & Thông tin quản lý, công việc và lịch sử & Danh sách ưu tiên, lịch đề xuất và kết quả What-if \\ \hline
 \end{tabularx}
-\caption{So sánh các hệ thống hỗ trợ quản lý và ra quyết định trong nông nghiệp}
-\label{tab:system_comparison}
 \end{table}
 
 DSSAT cung cấp năng lực mô phỏng nông học và phân tích kịch bản quản lý, trong đó có quy tắc tưới và giới hạn nước. AgroDSS tập trung vào phân tích dữ liệu, dự báo và diễn giải mô hình. farmOS hỗ trợ tổ chức dữ liệu, theo dõi nguồn lực, công việc và lịch sử vận hành. Các hệ thống khác nhau về đối tượng ra quyết định và dạng kết quả cung cấp, do đó không thể đánh giá mức độ phù hợp chỉ bằng số lượng tính năng.
