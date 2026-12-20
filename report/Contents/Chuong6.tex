@@ -145,7 +145,7 @@ Cơ sở dữ liệu sử dụng PostgreSQL 16. Lược đồ gồm 54 bảng, h
 
 Lược đồ được tạo bằng script SQL; các thay đổi về sau được ghi thành các tệp migration đặt tên theo ngày. Spring Data JPA chạy ở chế độ kiểm tra lược đồ (\texttt{validate}), nhờ đó sai lệch giữa lớp thực thể và bảng được phát hiện ngay khi khởi động. Bằng chứng của từng lần đánh giá rủi ro được lưu dưới dạng JSONB để giữ đúng cấu trúc dữ liệu tại thời điểm đánh giá. Ảnh lá được lưu dưới dạng tệp trong volume, còn cơ sở dữ liệu lưu đường dẫn, kết quả phân tích và phiên bản mô hình.
 
-Các giao dịch giữ chỗ, giải phóng và ghi nhận tiêu hao nguồn lực đã có bảng dữ liệu nhưng chưa được hiện thực, vì phụ thuộc vào chức năng lập lịch và phê duyệt của giai đoạn sau. Lược đồ chi tiết được trình bày tại Phụ lục~C.
+Các giao dịch giữ chỗ, giải phóng và ghi nhận tiêu hao nguồn lực đã có bảng dữ liệu nhưng chưa được hiện thực, vì phụ thuộc vào chức năng lập lịch và phê duyệt của giai đoạn sau. Lược đồ chi tiết được trình bày tại \ref{app:vf-data-schema}.
 
 
 \subsubsection{Hiện thực giao diện người dùng}
@@ -219,7 +219,7 @@ ngoại lệ. Kết quả mong đợi được xác định dựa trên
 đặc tả yêu cầu và quy tắc nghiệp vụ tương ứng,
 làm cơ sở đối chiếu với kết quả thực tế.
 
-Kiểm thử tự động của Core Service sử dụng JUnit 5, Spring Boot Test và Spring Modulith Test; IoT Gateway được kiểm thử bằng pytest trên chính các tệp kịch bản dữ liệu. Trong giai đoạn này, kiểm thử được thực hiện cho các thành phần đã hiện thực. Ca kiểm thử của các thành phần còn lại đã được đặc tả tại Phụ lục~D và sẽ được thực hiện khi các thành phần đó được hiện thực.
+Kiểm thử tự động của Core Service sử dụng JUnit 5, Spring Boot Test và Spring Modulith Test; IoT Gateway được kiểm thử bằng pytest trên chính các tệp kịch bản dữ liệu. Trong giai đoạn này, kiểm thử được thực hiện cho các thành phần đã hiện thực. Ca kiểm thử của các thành phần còn lại đã được đặc tả tại \ref{app:vf-test-matrix} và sẽ được thực hiện khi các thành phần đó được hiện thực.
 
 
 \subsubsection{Kiểm thử chức năng và quy tắc nghiệp vụ}

@@ -81,7 +81,7 @@ Quan trắc chung & 2 & Quan trắc Khu A trong 72 giờ; ma trận đơn vị �
 \end{tabularx}
 \end{table}
 
-Các kịch bản về nguồn lực hạn chế, công việc khẩn cấp và thay đổi khả năng đáp ứng của nguồn lực phục vụ đánh giá Rule Engine, tính điểm ưu tiên và lập lịch sẽ được xây dựng ở giai đoạn Đồ án tốt nghiệp. Tham số đánh giá mối nguy được trình bày tại Phụ lục~E.
+Các kịch bản về nguồn lực hạn chế, công việc khẩn cấp và thay đổi khả năng đáp ứng của nguồn lực phục vụ đánh giá Rule Engine, tính điểm ưu tiên và lập lịch sẽ được xây dựng ở giai đoạn Đồ án tốt nghiệp. Tham số đánh giá mối nguy được trình bày tại \ref{app:vf-hazard-parameters}.
 
 
 \subsubsection{Tiêu chí và phương pháp so sánh}
@@ -175,7 +175,7 @@ Dữ liệu ảnh được tổng hợp từ bảy nguồn công khai.
 Các nguồn khác nhau về điều kiện chụp, từ lá đơn
 trên nền đồng nhất trong phòng thí nghiệm đến ảnh
 chụp tại nơi trồng. Mỗi nguồn được ánh xạ về mười lớp
-chung của bộ phân loại theo Mục~\ref{sec:vf-risk-design}.
+chung của bộ phân loại.
 Số ảnh của từng tập được trình bày tại
 Bảng~\ref{tab:img-sources}.
 
@@ -502,8 +502,7 @@ về khả năng nhận diện nhện đỏ trong điều kiện
 canh tác thực tế.
 
 Kết quả trên là một trong những cơ sở xác định
-phạm vi sử dụng hình ảnh tại
-Mục~\ref{sec:vf-risk-design}. Mốc sương, đốm lá và
+phạm vi sử dụng hình ảnh. Mốc sương, đốm lá và
 đốm vòng được sử dụng bằng chứng hình ảnh trong quá trình
 dung hợp đánh giá mối nguy. Đối với đốm lá vi khuẩn,
 hệ thống chỉ sử dụng dữ liệu môi trường
@@ -680,14 +679,12 @@ bao gồm các ảnh mang nhãn $k$, trong khi nhóm
 không có bệnh bao gồm các ảnh mang nhãn khác.
 
 Tỷ số khả dĩ LR
-và khoảng tin cậy 95\% được tính theo các công thức
-tại Mục~\ref{sec:th-metrics}. Khi một mức bằng chứng có số đếm
+và khoảng tin cậy 95\% được tính trên thang logarit. Khi một mức bằng chứng có số đếm
 bằng 0, mọi ô trong bảng đếm tương ứng được
 cộng thêm 0,5.
 
 Các giá trị LR được ước lượng trên chính 686 ảnh
-PlantDoc sử dụng trong quá trình đánh giá
-bộ phân loại ảnh tại Mục~\ref{sec:eval-image}.
+PlantDoc dùng để đánh giá bộ phân loại ảnh.
 Vì vậy, các giá trị này được sử dụng làm tham số
 khởi tạo cho mô hình dung hợp, không phải kết quả
 đánh giá độc lập của toàn bộ mô hình đánh giá
